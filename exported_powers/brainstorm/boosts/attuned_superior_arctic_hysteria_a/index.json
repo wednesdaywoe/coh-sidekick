@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Arctic_Hysteria_A",
+  "display_name": "Attuned Superior Arctic Hysteria A",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Increases confusion duration by {Boost.Attrib.Mez.Scale}%.",
+  "short_help": "Set: Superior Arctic Hysteria",
+  "icon": "e_icon_arctic_hysteria",
+  "powers": [
+    "Boosts.Attuned_Superior_Arctic_Hysteria_A.Attuned_Superior_Arctic_Hysteria_A"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Arctic Hysteria: Accuracy/Confusion Duration"
+  ],
+  "power_short_helps": [
+    "+ACC, +Confuse"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

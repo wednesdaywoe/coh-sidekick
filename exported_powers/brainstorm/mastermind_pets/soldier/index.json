@@ -25,7 +25,7 @@
   "power_short_helps": [
     "Resistance",
     "Melee, DMG(Smash)",
-    "-Def",
+    "Ranged, DMG(Lethal), Foe -DEF",
     "Self Leap"
   ],
   "buy_requires": [],

@@ -6,7 +6,7 @@
   "display_name": "Quick Burst",
   "display_fullname": "Mastermind Pets Medic SMG Burst",
   "display_help": "Your Defense has been reduced by the Submachine Gun.<br><br><color #fcfc95>Notes: Quick Burst is unaffected by Recharge Time changes.</color>",
-  "display_short_help": "-Def",
+  "display_short_help": "Ranged, DMG(Lethal), Foe -DEF",
   "icon": "assaultweapons_arburst.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,7 +16,7 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 70.0,
+  "range": 80.0,
   "range_secondary": 0.0,
   "activation_time": 1.0,
   "time_to_root": 1.0,
@@ -164,6 +164,12 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
           "flags_raw": 1280
         }
       ]
@@ -239,6 +245,12 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
           "flags_raw": 1280
         }
       ]

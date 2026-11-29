@@ -22,7 +22,7 @@
   "time_to_root": 1.87,
   "recharge_time": 8.0,
   "activate_period": 0.0,
-  "endurance_cost": 8.528,
+  "endurance_cost": 10.192,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",

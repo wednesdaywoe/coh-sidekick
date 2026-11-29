@@ -296,6 +296,27 @@ ICON_OVERRIDES = {
     # superior version of it.
     'winters_gift':                    'WintersGift.png',
     'superior_winters_gift':           'SEO_Winters_Gift.png',
+    # The 2026-11 open-beta winter sets: each client e_icon_<set> symbol on its
+    # aspect's POG (Components/README.md). Superior shares the art; the SEO_
+    # prefix is what gives it the purple frame.
+    'arctic_hysteria':                 'EO_Arctic_Hysteria.png',
+    'superior_arctic_hysteria':        'SEO_Arctic_Hysteria.png',
+    'bears_slumber':                   'EO_Bears_Slumber.png',
+    'superior_bears_slumber':          'SEO_Bears_Slumber.png',
+    'black_ice':                       'EO_Black_Ice.png',
+    'superior_black_ice':              'SEO_Black_Ice.png',
+    'boreal_storm':                    'EO_Boreal_Storm.png',
+    'superior_boreal_storm':           'SEO_Boreal_Storm.png',
+    'brain_freeze':                    'EO_Brain_Freeze.png',
+    'superior_brain_freeze':           'SEO_Brain_Freeze.png',
+    'chilling_howl':                   'EO_Chilling_Howl.png',
+    'superior_chilling_howl':          'SEO_Chilling_Howl.png',
+    'cold_exposure':                   'EO_Cold_Exposure.png',
+    'superior_cold_exposure':          'SEO_Cold_Exposure.png',
+    'polar_vortex':                    'EO_Polar_Vortex.png',
+    'superior_polar_vortex':           'SEO_Polar_Vortex.png',
+    'whiteout':                        'EO_Whiteout.png',
+    'superior_whiteout':               'SEO_Whiteout.png',
     # Thunderspy's 2026-11 Melee Damage set: the client's own e_icon_viperstrike
     # (tspy/gui.pigg), taken out at 64x64 and scaled to the folder's 30x30.
     'sthenos_fangs':                   'SthenosFangs.png',

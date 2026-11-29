@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Whiteout_C",
+  "display_name": "Attuned Whiteout C",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Enhances damage by {Boost.Attrib.Damage.Scale}%. Reduces endurance cost by {Boost.Attrib.Endurance.Scale}%.",
+  "short_help": "Set: Whiteout",
+  "icon": "e_icon_whiteout",
+  "powers": [
+    "Boosts.Attuned_Whiteout_C.Attuned_Whiteout_C"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Whiteout: Accuracy/Damage/Endurance"
+  ],
+  "power_short_helps": [
+    "+ACC, +DMG, -End Cost"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

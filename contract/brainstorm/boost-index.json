@@ -221,6 +221,42 @@
   "piece": 3,
   "attuned": true
  },
+ "Attuned_Arctic_Hysteria_A": {
+  "kind": "io-set",
+  "set": "arctic_hysteria",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Arctic_Hysteria_B": {
+  "kind": "io-set",
+  "set": "arctic_hysteria",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Arctic_Hysteria_C": {
+  "kind": "io-set",
+  "set": "arctic_hysteria",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Arctic_Hysteria_D": {
+  "kind": "io-set",
+  "set": "arctic_hysteria",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Arctic_Hysteria_E": {
+  "kind": "io-set",
+  "set": "arctic_hysteria",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Arctic_Hysteria_F": {
+  "kind": "io-set",
+  "set": "arctic_hysteria",
+  "piece": 6,
+  "attuned": true
+ },
  "Attuned_Artillery_A": {
   "kind": "io-set",
   "set": "artillery",
@@ -401,6 +437,42 @@
   "piece": 6,
   "attuned": true
  },
+ "Attuned_Bears_Slumber_A": {
+  "kind": "io-set",
+  "set": "bears_slumber",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Bears_Slumber_B": {
+  "kind": "io-set",
+  "set": "bears_slumber",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Bears_Slumber_C": {
+  "kind": "io-set",
+  "set": "bears_slumber",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Bears_Slumber_D": {
+  "kind": "io-set",
+  "set": "bears_slumber",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Bears_Slumber_E": {
+  "kind": "io-set",
+  "set": "bears_slumber",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Bears_Slumber_F": {
+  "kind": "io-set",
+  "set": "bears_slumber",
+  "piece": 6,
+  "attuned": true
+ },
  "Attuned_Befuddling_Aura_A": {
   "kind": "io-set",
   "set": "befuddling_aura",
@@ -429,6 +501,42 @@
   "kind": "io-set",
   "set": "befuddling_aura",
   "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Black_Ice_A": {
+  "kind": "io-set",
+  "set": "black_ice",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Black_Ice_B": {
+  "kind": "io-set",
+  "set": "black_ice",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Black_Ice_C": {
+  "kind": "io-set",
+  "set": "black_ice",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Black_Ice_D": {
+  "kind": "io-set",
+  "set": "black_ice",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Black_Ice_E": {
+  "kind": "io-set",
+  "set": "black_ice",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Black_Ice_F": {
+  "kind": "io-set",
+  "set": "black_ice",
+  "piece": 6,
   "attuned": true
  },
  "Attuned_Blasters_Wrath_A": {
@@ -609,6 +717,78 @@
   "kind": "io-set",
   "set": "bonesnap",
   "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Boreal_Storm_A": {
+  "kind": "io-set",
+  "set": "boreal_storm",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Boreal_Storm_B": {
+  "kind": "io-set",
+  "set": "boreal_storm",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Boreal_Storm_C": {
+  "kind": "io-set",
+  "set": "boreal_storm",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Boreal_Storm_D": {
+  "kind": "io-set",
+  "set": "boreal_storm",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Boreal_Storm_E": {
+  "kind": "io-set",
+  "set": "boreal_storm",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Boreal_Storm_F": {
+  "kind": "io-set",
+  "set": "boreal_storm",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Brain_Freeze_A": {
+  "kind": "io-set",
+  "set": "brain_freeze",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Brain_Freeze_B": {
+  "kind": "io-set",
+  "set": "brain_freeze",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Brain_Freeze_C": {
+  "kind": "io-set",
+  "set": "brain_freeze",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Brain_Freeze_D": {
+  "kind": "io-set",
+  "set": "brain_freeze",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Brain_Freeze_E": {
+  "kind": "io-set",
+  "set": "brain_freeze",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Brain_Freeze_F": {
+  "kind": "io-set",
+  "set": "brain_freeze",
+  "piece": 6,
   "attuned": true
  },
  "Attuned_Brilliant_Leadership_A": {
@@ -863,6 +1043,42 @@
   "piece": 3,
   "attuned": true
  },
+ "Attuned_Chilling_Howl_A": {
+  "kind": "io-set",
+  "set": "chilling_howl",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Chilling_Howl_B": {
+  "kind": "io-set",
+  "set": "chilling_howl",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Chilling_Howl_C": {
+  "kind": "io-set",
+  "set": "chilling_howl",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Chilling_Howl_D": {
+  "kind": "io-set",
+  "set": "chilling_howl",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Chilling_Howl_E": {
+  "kind": "io-set",
+  "set": "chilling_howl",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Chilling_Howl_F": {
+  "kind": "io-set",
+  "set": "chilling_howl",
+  "piece": 6,
+  "attuned": true
+ },
  "Attuned_Cleaving_Blow_A": {
   "kind": "io-set",
   "set": "cleaving_blow",
@@ -920,6 +1136,42 @@
  "Attuned_Cloud_Senses_F": {
   "kind": "io-set",
   "set": "cloud_senses",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Cold_Exposure_A": {
+  "kind": "io-set",
+  "set": "cold_exposure",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Cold_Exposure_B": {
+  "kind": "io-set",
+  "set": "cold_exposure",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Cold_Exposure_C": {
+  "kind": "io-set",
+  "set": "cold_exposure",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Cold_Exposure_D": {
+  "kind": "io-set",
+  "set": "cold_exposure",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Cold_Exposure_E": {
+  "kind": "io-set",
+  "set": "cold_exposure",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Cold_Exposure_F": {
+  "kind": "io-set",
+  "set": "cold_exposure",
   "piece": 6,
   "attuned": true
  },
@@ -3983,6 +4235,42 @@
   "piece": 6,
   "attuned": true
  },
+ "Attuned_Polar_Vortex_A": {
+  "kind": "io-set",
+  "set": "polar_vortex",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Polar_Vortex_B": {
+  "kind": "io-set",
+  "set": "polar_vortex",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Polar_Vortex_C": {
+  "kind": "io-set",
+  "set": "polar_vortex",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Polar_Vortex_D": {
+  "kind": "io-set",
+  "set": "polar_vortex",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Polar_Vortex_E": {
+  "kind": "io-set",
+  "set": "polar_vortex",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Polar_Vortex_F": {
+  "kind": "io-set",
+  "set": "polar_vortex",
+  "piece": 6,
+  "attuned": true
+ },
  "Attuned_Positrons_Blast_A": {
   "kind": "io-set",
   "set": "positrons_blast",
@@ -5105,6 +5393,330 @@
   "piece": 6,
   "attuned": true
  },
+ "Attuned_Superior_Arctic_Hysteria_A": {
+  "kind": "io-set",
+  "set": "superior_arctic_hysteria",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Arctic_Hysteria_B": {
+  "kind": "io-set",
+  "set": "superior_arctic_hysteria",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Arctic_Hysteria_C": {
+  "kind": "io-set",
+  "set": "superior_arctic_hysteria",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Arctic_Hysteria_D": {
+  "kind": "io-set",
+  "set": "superior_arctic_hysteria",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Arctic_Hysteria_E": {
+  "kind": "io-set",
+  "set": "superior_arctic_hysteria",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Arctic_Hysteria_F": {
+  "kind": "io-set",
+  "set": "superior_arctic_hysteria",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Superior_Bears_Slumber_A": {
+  "kind": "io-set",
+  "set": "superior_bears_slumber",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Bears_Slumber_B": {
+  "kind": "io-set",
+  "set": "superior_bears_slumber",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Bears_Slumber_C": {
+  "kind": "io-set",
+  "set": "superior_bears_slumber",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Bears_Slumber_D": {
+  "kind": "io-set",
+  "set": "superior_bears_slumber",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Bears_Slumber_E": {
+  "kind": "io-set",
+  "set": "superior_bears_slumber",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Bears_Slumber_F": {
+  "kind": "io-set",
+  "set": "superior_bears_slumber",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Superior_Black_Ice_A": {
+  "kind": "io-set",
+  "set": "superior_black_ice",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Black_Ice_B": {
+  "kind": "io-set",
+  "set": "superior_black_ice",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Black_Ice_C": {
+  "kind": "io-set",
+  "set": "superior_black_ice",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Black_Ice_D": {
+  "kind": "io-set",
+  "set": "superior_black_ice",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Black_Ice_E": {
+  "kind": "io-set",
+  "set": "superior_black_ice",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Black_Ice_F": {
+  "kind": "io-set",
+  "set": "superior_black_ice",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Superior_Boreal_Storm_A": {
+  "kind": "io-set",
+  "set": "superior_boreal_storm",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Boreal_Storm_B": {
+  "kind": "io-set",
+  "set": "superior_boreal_storm",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Boreal_Storm_C": {
+  "kind": "io-set",
+  "set": "superior_boreal_storm",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Boreal_Storm_D": {
+  "kind": "io-set",
+  "set": "superior_boreal_storm",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Boreal_Storm_E": {
+  "kind": "io-set",
+  "set": "superior_boreal_storm",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Boreal_Storm_F": {
+  "kind": "io-set",
+  "set": "superior_boreal_storm",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Superior_Brain_Freeze_A": {
+  "kind": "io-set",
+  "set": "superior_brain_freeze",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Brain_Freeze_B": {
+  "kind": "io-set",
+  "set": "superior_brain_freeze",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Brain_Freeze_C": {
+  "kind": "io-set",
+  "set": "superior_brain_freeze",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Brain_Freeze_D": {
+  "kind": "io-set",
+  "set": "superior_brain_freeze",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Brain_Freeze_E": {
+  "kind": "io-set",
+  "set": "superior_brain_freeze",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Brain_Freeze_F": {
+  "kind": "io-set",
+  "set": "superior_brain_freeze",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Superior_Chilling_Howl_A": {
+  "kind": "io-set",
+  "set": "superior_chilling_howl",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Chilling_Howl_B": {
+  "kind": "io-set",
+  "set": "superior_chilling_howl",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Chilling_Howl_C": {
+  "kind": "io-set",
+  "set": "superior_chilling_howl",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Chilling_Howl_D": {
+  "kind": "io-set",
+  "set": "superior_chilling_howl",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Chilling_Howl_E": {
+  "kind": "io-set",
+  "set": "superior_chilling_howl",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Chilling_Howl_F": {
+  "kind": "io-set",
+  "set": "superior_chilling_howl",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Superior_Cold_Exposure_A": {
+  "kind": "io-set",
+  "set": "superior_cold_exposure",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Cold_Exposure_B": {
+  "kind": "io-set",
+  "set": "superior_cold_exposure",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Cold_Exposure_C": {
+  "kind": "io-set",
+  "set": "superior_cold_exposure",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Cold_Exposure_D": {
+  "kind": "io-set",
+  "set": "superior_cold_exposure",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Cold_Exposure_E": {
+  "kind": "io-set",
+  "set": "superior_cold_exposure",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Cold_Exposure_F": {
+  "kind": "io-set",
+  "set": "superior_cold_exposure",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Superior_Polar_Vortex_A": {
+  "kind": "io-set",
+  "set": "superior_polar_vortex",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Polar_Vortex_B": {
+  "kind": "io-set",
+  "set": "superior_polar_vortex",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Polar_Vortex_C": {
+  "kind": "io-set",
+  "set": "superior_polar_vortex",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Polar_Vortex_D": {
+  "kind": "io-set",
+  "set": "superior_polar_vortex",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Polar_Vortex_E": {
+  "kind": "io-set",
+  "set": "superior_polar_vortex",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Polar_Vortex_F": {
+  "kind": "io-set",
+  "set": "superior_polar_vortex",
+  "piece": 6,
+  "attuned": true
+ },
+ "Attuned_Superior_Whiteout_A": {
+  "kind": "io-set",
+  "set": "superior_whiteout",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Superior_Whiteout_B": {
+  "kind": "io-set",
+  "set": "superior_whiteout",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Superior_Whiteout_C": {
+  "kind": "io-set",
+  "set": "superior_whiteout",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Superior_Whiteout_D": {
+  "kind": "io-set",
+  "set": "superior_whiteout",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Superior_Whiteout_E": {
+  "kind": "io-set",
+  "set": "superior_whiteout",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Superior_Whiteout_F": {
+  "kind": "io-set",
+  "set": "superior_whiteout",
+  "piece": 6,
+  "attuned": true
+ },
  "Attuned_Synapses_Shock_A": {
   "kind": "io-set",
   "set": "synapses_shock",
@@ -5817,6 +6429,42 @@
   "kind": "io-set",
   "set": "warp",
   "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Whiteout_A": {
+  "kind": "io-set",
+  "set": "whiteout",
+  "piece": 1,
+  "attuned": true
+ },
+ "Attuned_Whiteout_B": {
+  "kind": "io-set",
+  "set": "whiteout",
+  "piece": 2,
+  "attuned": true
+ },
+ "Attuned_Whiteout_C": {
+  "kind": "io-set",
+  "set": "whiteout",
+  "piece": 3,
+  "attuned": true
+ },
+ "Attuned_Whiteout_D": {
+  "kind": "io-set",
+  "set": "whiteout",
+  "piece": 4,
+  "attuned": true
+ },
+ "Attuned_Whiteout_E": {
+  "kind": "io-set",
+  "set": "whiteout",
+  "piece": 5,
+  "attuned": true
+ },
+ "Attuned_Whiteout_F": {
+  "kind": "io-set",
+  "set": "whiteout",
+  "piece": 6,
   "attuned": true
  },
  "Attuned_Will_of_the_Controller_A": {

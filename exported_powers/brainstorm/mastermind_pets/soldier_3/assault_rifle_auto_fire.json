@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Assault Rifle Auto Fire",
   "display_fullname": "Mastermind Pets Soldier 3 Assault Rifle Auto Fire",
-  "display_help": "Your Defense has been reduced by fire from the Assault Rifle.<br><br><color #fcfc95>Notes: Assault Rifle Auto Fire is unaffected by Recharge Time changes.</color>",
-  "display_short_help": "-Def",
+  "display_help": "You fire a fully automatic burst at a target, striking multiple foes if they are caught in the burst's cone. Affected targets suffer lethal damage over time.<br><br><color #fcfc95>Notes: Assault Rifle Auto Fire is unaffected by Recharge Time changes.</color>",
+  "display_short_help": "Ranged (Cone), DoT(Lethal), Foe -DEF",
   "icon": "assaultweapons_arfullauto.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -93,7 +93,7 @@
           "target": "AnyAffected",
           "table": "Ranged_Damage",
           "scale": 0.098,
-          "duration": "5.2 seconds",
+          "duration": "2.08 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -122,7 +122,7 @@
             "+",
             "*"
           ],
-          "application_period": 0.25,
+          "application_period": 0.10000000149011612,
           "tick_chance": 1.0,
           "tick_mag_multiplier": 1.0,
           "tick_mag_additive": 0.0,
@@ -164,6 +164,12 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
           "flags_raw": 1280
         }
       ]
@@ -239,6 +245,12 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
           "flags_raw": 1280
         }
       ]

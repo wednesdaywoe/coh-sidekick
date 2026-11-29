@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Bears_Slumber_A",
+  "display_name": "Attuned Superior Bears Slumber A",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Increases sleep duration by {Boost.Attrib.Mez.Scale}%.",
+  "short_help": "Set: Superior Bear's Slumber",
+  "icon": "e_icon_bears_slumber",
+  "powers": [
+    "Boosts.Attuned_Superior_Bears_Slumber_A.Attuned_Superior_Bears_Slumber_A"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Bear's Slumber: Accuracy/Sleep Duration"
+  ],
+  "power_short_helps": [
+    "+ACC, +Sleep"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

@@ -36,7 +36,7 @@
   "cast_through": [],
   "toggle_ignore": [],
   "num_allowed": 10,
-  "lifetime": 15.0,
+  "lifetime": 30.0,
   "destroy_on_limit": true,
   "stacking_usage": false,
   "requires": [],

@@ -16,7 +16,7 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 75.0,
+  "range": 100.0,
   "range_secondary": 0.0,
   "activation_time": 1.87,
   "time_to_root": 1.87,

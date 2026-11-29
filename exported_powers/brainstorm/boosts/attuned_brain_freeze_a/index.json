@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Brain_Freeze_A",
+  "display_name": "Attuned Brain Freeze A",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Increases stun duration by {Boost.Attrib.Mez.Scale}%.",
+  "short_help": "Set: Brain Freeze",
+  "icon": "e_icon_brain_freeze",
+  "powers": [
+    "Boosts.Attuned_Brain_Freeze_A.Attuned_Brain_Freeze_A"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Brain Freeze: Accuracy/Stun Duration"
+  ],
+  "power_short_helps": [
+    "+ACC, +Stun"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

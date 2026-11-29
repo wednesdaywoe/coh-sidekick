@@ -24,8 +24,8 @@
   ],
   "power_short_helps": [
     "Ranged, DMG(Lethal)",
-    "Choke, DoT (Toxic), -DMG",
-    "Self Stealth, +DEF (Special)",
+    "Ranged (Targeted AoE), DoT(Toxic), Foe Hold, -DMG",
+    "Auto: Self Stealth, +DEF (Special)",
     "Tactical Upgrade"
   ],
   "buy_requires": [],

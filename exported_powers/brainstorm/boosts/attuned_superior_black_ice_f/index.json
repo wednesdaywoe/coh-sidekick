@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Black_Ice_F",
+  "display_name": "Attuned Superior Black Ice F",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Gives a small chance to create a patch of ice under your target that slows foes who enter it and may knock them down. This effect will trigger roughly 3 times per minute.",
+  "short_help": "Set: Superior Black Ice",
+  "icon": "e_icon_black_ice",
+  "powers": [
+    "Boosts.Attuned_Superior_Black_Ice_F.Attuned_Superior_Black_Ice_F"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Black Ice: Recharge/Chance for Ice Patch"
+  ],
+  "power_short_helps": [
+    "+Rech, Chance for Ice Patch"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

@@ -5,8 +5,8 @@
   "type": "Auto",
   "display_name": "Stealth",
   "display_fullname": "Mastermind Pets Spec Ops 3 Stealth",
-  "display_help": "You blend into your environment and can only be seen at very close range. Even if discovered, you are hard to see and have a bonus to Defense from melee and ranged attacks. If, however, you attack while using this power, you will be discovered and will lose your Stealth and some of your Defense bonus. Stealth will not work with any other form of Concealment power such as Shadow Fall or Steamy Mist. Very low Endurance cost.",
-  "display_short_help": "Self Stealth, +DEF (Special)",
+  "display_help": "This Cloaking Device is the ultimate in infiltration technology. It uses an LCD body coating to become all but impossible to detect. While concealed you can only be seen at very close range. If you attack while concealed, you will be discovered. Even if discovered, you are hard to see but will retain some of your Defense bonus to all attacks.",
+  "display_short_help": "Auto: Self Stealth, +DEF (Special)",
   "icon": "invisibility_stealth.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -19,7 +19,7 @@
   "range": 0.0,
   "range_secondary": 0.0,
   "activation_time": 0.0,
-  "recharge_time": 20.0,
+  "recharge_time": 0.0,
   "activate_period": 0.5,
   "endurance_cost": 0.0,
   "interrupt_time": 0.0,
@@ -32,7 +32,6 @@
     "Self"
   ],
   "boosts_allowed": [
-    "EnduranceDiscount",
     "Buff_Defense"
   ],
   "allowed_set_categories": null,

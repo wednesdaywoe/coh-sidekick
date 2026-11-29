@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Cold_Exposure_C",
+  "display_name": "Attuned Superior Cold Exposure C",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Enhances damage by {Boost.Attrib.Damage.Scale}%. Reduces endurance cost by {Boost.Attrib.Endurance.Scale}%.",
+  "short_help": "Set: Superior Cold Exposure",
+  "icon": "e_icon_cold_exposure",
+  "powers": [
+    "Boosts.Attuned_Superior_Cold_Exposure_C.Attuned_Superior_Cold_Exposure_C"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Cold Exposure: Accuracy/Damage/Endurance"
+  ],
+  "power_short_helps": [
+    "+ACC, +DMG, -End Cost"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

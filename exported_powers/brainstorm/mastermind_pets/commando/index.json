@@ -28,7 +28,7 @@
   "power_short_helps": [
     "Resistance",
     "Melee, DMG(Smash)",
-    "Ranged, Foe -DEF",
+    "Ranged, DMG(Lethal), Foe -DEF",
     "Ranged, DMG(Lethal), Foe Knockback",
     "Self Leap"
   ],

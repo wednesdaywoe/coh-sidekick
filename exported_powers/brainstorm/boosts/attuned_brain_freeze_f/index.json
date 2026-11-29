@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Brain_Freeze_F",
+  "display_name": "Attuned Brain Freeze F",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Provides a chance to cause minor Psionic damage to your targets. This effect will trigger roughly 3.5 times per minute.",
+  "short_help": "Set: Brain Freeze",
+  "icon": "e_icon_brain_freeze",
+  "powers": [
+    "Boosts.Attuned_Brain_Freeze_F.Attuned_Brain_Freeze_F"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Brain Freeze: Recharge/Chance for Psionic Damage"
+  ],
+  "power_short_helps": [
+    "+Rech, Chance for Minor DMG (Psionic)"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

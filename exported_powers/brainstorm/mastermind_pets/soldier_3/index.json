@@ -23,9 +23,9 @@
     "Tactical Upgrade"
   ],
   "power_short_helps": [
-    "-Def",
-    "-Def",
-    "-Def",
+    "Ranged (Cone), DoT(Lethal), Foe -DEF",
+    "Ranged, DMG(Lethal), Foe -DEF",
+    "Ranged, DMG(Lethal), Foe -DEF",
     "Tactical Upgrade"
   ],
   "buy_requires": [],

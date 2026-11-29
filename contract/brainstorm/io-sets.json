@@ -1169,6 +1169,158 @@
   "rarity": "ECVeryRare",
   "type": "Ranged Damage"
  },
+ "arctic_hysteria": {
+  "attunedOnly": true,
+  "binOrder": 227,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+3.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 3
+     },
+     {
+      "desc": "+5.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 5
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+10.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 10
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Recovery",
+      "stat": "recovery",
+      "value": 2.5
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Energy)",
+      "stat": "defense_(energy)",
+      "value": 1.88
+     },
+     {
+      "desc": "+0.94% Defense (Ranged)",
+      "stat": "defense_(ranged)",
+      "value": 0.94
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Arctic_Hysteria.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Arctic Hysteria",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Confuse"
+    ],
+    "name": "Accuracy/Confusion Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Confuse"
+    ],
+    "name": "Damage/Confusion Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Confuse",
+     "Recharge"
+    ],
+    "name": "Damage/Confusion Duration/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Confuse"
+    ],
+    "name": "Accuracy/Damage/Endurance/Confusion Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Transference",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Confuse"
+ },
  "armageddon": {
   "attunedOnly": false,
   "binOrder": 40,
@@ -2042,6 +2194,153 @@
   "rarity": "ECRare",
   "type": "Holds"
  },
+ "bears_slumber": {
+  "attunedOnly": true,
+  "binOrder": 228,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+10.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 10
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.25% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 2.25
+     },
+     {
+      "desc": "+3.75% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.0% Recovery",
+      "stat": "recovery",
+      "value": 2
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Psionic)",
+      "stat": "defense_(psionic)",
+      "value": 2.5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Bears_Slumber.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Bear's Slumber",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Sleep"
+    ],
+    "name": "Accuracy/Sleep Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Sleep"
+    ],
+    "name": "Damage/Sleep Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "Sleep"
+    ],
+    "name": "Damage/Recharge/Sleep Duration",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Sleep"
+    ],
+    "name": "Accuracy/Damage/Endurance/Sleep Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for +Regen/+Recovery",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Sleep"
+ },
  "befuddling_aura": {
   "attunedOnly": false,
   "binOrder": 119,
@@ -2160,6 +2459,158 @@
   ],
   "rarity": "ECUncommon",
   "type": "Confuse"
+ },
+ "black_ice": {
+  "attunedOnly": true,
+  "binOrder": 229,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+2.25% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 2.25
+     },
+     {
+      "desc": "+3.75% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+10.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 10
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Recovery",
+      "stat": "recovery",
+      "value": 2.5
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.25% Defense (Energy)",
+      "stat": "defense_(energy)",
+      "value": 1.25
+     },
+     {
+      "desc": "+2.5% Defense (Ranged)",
+      "stat": "defense_(ranged)",
+      "value": 2.5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Black_Ice.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Black Ice",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Knockback"
+    ],
+    "name": "Accuracy/Knockback",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Knockback"
+    ],
+    "name": "Damage/Knockback",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Knockback",
+     "Recharge"
+    ],
+    "name": "Damage/Knockback/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Knockback"
+    ],
+    "name": "Accuracy/Damage/Endurance/Knockback",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Ice Patch",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Knockback"
  },
  "blasters_wrath": {
   "attunedOnly": true,
@@ -2898,6 +3349,305 @@
   ],
   "rarity": "ECUncommon",
   "type": "Melee Damage"
+ },
+ "boreal_storm": {
+  "attunedOnly": true,
+  "binOrder": 230,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+10.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 10
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+3.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 3
+     },
+     {
+      "desc": "+5.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 5
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.0% Recovery",
+      "stat": "recovery",
+      "value": 2
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+0.94% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 0.94
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Boreal_Storm.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Boreal Storm",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Immobilize"
+    ],
+    "name": "Accuracy/Immobilization Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Immobilize"
+    ],
+    "name": "Damage/Immobilization Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Immobilize",
+     "Recharge"
+    ],
+    "name": "Damage/Immobilization Duration/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Immobilize"
+    ],
+    "name": "Accuracy/Damage/Endurance/Immobilization Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Snow Storm",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Immobilize"
+ },
+ "brain_freeze": {
+  "attunedOnly": true,
+  "binOrder": 231,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+2.25% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 2.25
+     },
+     {
+      "desc": "+3.75% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+10.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 10
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.0% Recovery",
+      "stat": "recovery",
+      "value": 2
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Psionic)",
+      "stat": "defense_(psionic)",
+      "value": 2.5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Brain_Freeze.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Brain Freeze",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Stun"
+    ],
+    "name": "Accuracy/Stun Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Stun"
+    ],
+    "name": "Damage/Stun Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "Stun"
+    ],
+    "name": "Damage/Recharge/Stun Duration",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Stun"
+    ],
+    "name": "Accuracy/Damage/Endurance/Stun Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Psionic Damage",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Stuns"
  },
  "brilliant_leadership": {
   "attunedOnly": false,
@@ -3894,6 +4644,153 @@
   "rarity": "ECRare",
   "type": "Running & Sprints"
  },
+ "chilling_howl": {
+  "attunedOnly": true,
+  "binOrder": 232,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+10.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 10
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.0% Recovery",
+      "stat": "recovery",
+      "value": 2
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+3.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 3
+     },
+     {
+      "desc": "+5.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 5
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Psionic)",
+      "stat": "defense_(psionic)",
+      "value": 2.5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Chilling_Howl.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Chilling Howl",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Terrorize"
+    ],
+    "name": "Accuracy/Fear Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Terrorize"
+    ],
+    "name": "Damage/Fear Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "Terrorize"
+    ],
+    "name": "Damage/Fear Duration/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Terrorize"
+    ],
+    "name": "Accuracy/Damage/Endurance/Fear Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Confuse",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Fear"
+ },
  "cleaving_blow": {
   "attunedOnly": false,
   "binOrder": 37,
@@ -4251,6 +5148,158 @@
   ],
   "rarity": "ECVeryRare",
   "type": "Confuse"
+ },
+ "cold_exposure": {
+  "attunedOnly": true,
+  "binOrder": 233,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+3.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 3
+     },
+     {
+      "desc": "+5.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 5
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+10.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 10
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.0% Recovery",
+      "stat": "recovery",
+      "value": 2
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.25% Defense (Energy)",
+      "stat": "defense_(energy)",
+      "value": 1.25
+     },
+     {
+      "desc": "+2.5% Defense (Ranged)",
+      "stat": "defense_(ranged)",
+      "value": 2.5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Cold_Exposure.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Cold Exposure",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Defense Debuff"
+    ],
+    "name": "Accuracy/Defense Debuff",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Defense Debuff"
+    ],
+    "name": "Damage/Defense Debuff",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Defense Debuff",
+     "Recharge"
+    ],
+    "name": "Damage/Defense Debuff/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Defense Debuff",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Defense Debuff/Endurance",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Stun",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Accurate Defense Debuff"
  },
  "command_of_the_mastermind": {
   "attunedOnly": true,
@@ -17414,6 +18463,153 @@
   "rarity": "ECUncommon",
   "type": "Confuse"
  },
+ "polar_vortex": {
+  "attunedOnly": true,
+  "binOrder": 234,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+7.5% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 7.5
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+3.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 3
+     },
+     {
+      "desc": "+5.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 5
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Recovery",
+      "stat": "recovery",
+      "value": 2.5
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Increased Movement",
+      "stat": "increased_movement",
+      "value": 6
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Polar_Vortex.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Polar Vortex",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Slow"
+    ],
+    "name": "Accuracy/Slow",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Slow"
+    ],
+    "name": "Damage/Slow",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "Slow"
+    ],
+    "name": "Damage/Recharge/Slow",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Slow"
+    ],
+    "name": "Accuracy/Damage/Endurance/Slow",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for To Hit Debuff",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Slow Movement"
+ },
  "positrons_blast": {
   "attunedOnly": false,
   "binOrder": 30,
@@ -22172,6 +23368,158 @@
   "rarity": "ECRare",
   "type": "Knockback"
  },
+ "superior_arctic_hysteria": {
+  "attunedOnly": true,
+  "binOrder": 236,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+5.0% Defense (Energy)",
+      "stat": "defense_(energy)",
+      "value": 5
+     },
+     {
+      "desc": "+2.5% Defense (Ranged)",
+      "stat": "defense_(ranged)",
+      "value": 2.5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Arctic_Hysteria.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Arctic Hysteria",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Confuse"
+    ],
+    "name": "Accuracy/Confusion Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Confuse"
+    ],
+    "name": "Damage/Confusion Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Confuse",
+     "Recharge"
+    ],
+    "name": "Damage/Confusion Duration/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Confuse"
+    ],
+    "name": "Accuracy/Damage/Endurance/Confusion Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Transference",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Confuse"
+ },
  "superior_ascendency_of_the_dominator": {
   "attunedOnly": true,
   "binOrder": 195,
@@ -22616,6 +23964,305 @@
   "rarity": "ECSWinter",
   "type": "Melee AoE Damage"
  },
+ "superior_bears_slumber": {
+  "attunedOnly": true,
+  "binOrder": 237,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+5.0% Defense (Psionic)",
+      "stat": "defense_(psionic)",
+      "value": 5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Bears_Slumber.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Bear's Slumber",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Sleep"
+    ],
+    "name": "Accuracy/Sleep Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Sleep"
+    ],
+    "name": "Damage/Sleep Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "Sleep"
+    ],
+    "name": "Damage/Recharge/Sleep Duration",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Sleep"
+    ],
+    "name": "Accuracy/Damage/Endurance/Sleep Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for +Regen/+Recovery",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Sleep"
+ },
+ "superior_black_ice": {
+  "attunedOnly": true,
+  "binOrder": 238,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Energy)",
+      "stat": "defense_(energy)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Ranged)",
+      "stat": "defense_(ranged)",
+      "value": 5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Black_Ice.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Black Ice",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Knockback"
+    ],
+    "name": "Accuracy/Knockback",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Knockback"
+    ],
+    "name": "Damage/Knockback",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Knockback",
+     "Recharge"
+    ],
+    "name": "Damage/Knockback/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Knockback"
+    ],
+    "name": "Accuracy/Damage/Endurance/Knockback",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Ice Patch",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Knockback"
+ },
  "superior_blasters_wrath": {
   "attunedOnly": true,
   "binOrder": 163,
@@ -22902,6 +24549,305 @@
   "rarity": "ECSWinter",
   "type": "Melee Damage"
  },
+ "superior_boreal_storm": {
+  "attunedOnly": true,
+  "binOrder": 239,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+5.0% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 5
+     },
+     {
+      "desc": "+2.5% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 2.5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Boreal_Storm.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Boreal Storm",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Immobilize"
+    ],
+    "name": "Accuracy/Immobilization Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Immobilize"
+    ],
+    "name": "Damage/Immobilization Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Immobilize",
+     "Recharge"
+    ],
+    "name": "Damage/Immobilization Duration/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Immobilize"
+    ],
+    "name": "Accuracy/Damage/Endurance/Immobilization Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Snow Storm",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Immobilize"
+ },
+ "superior_brain_freeze": {
+  "attunedOnly": true,
+  "binOrder": 240,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+5.0% Defense (Psionic)",
+      "stat": "defense_(psionic)",
+      "value": 5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Brain_Freeze.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Brain Freeze",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Stun"
+    ],
+    "name": "Accuracy/Stun Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Stun"
+    ],
+    "name": "Damage/Stun Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "Stun"
+    ],
+    "name": "Damage/Recharge/Stun Duration",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Stun"
+    ],
+    "name": "Accuracy/Damage/Endurance/Stun Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Psionic Damage",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Stuns"
+ },
  "superior_brutes_fury": {
   "attunedOnly": true,
   "binOrder": 187,
@@ -23048,6 +24994,305 @@
   ],
   "rarity": "ECSATO",
   "type": "Brute Archetype Sets"
+ },
+ "superior_chilling_howl": {
+  "attunedOnly": true,
+  "binOrder": 241,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+5.0% Defense (Psionic)",
+      "stat": "defense_(psionic)",
+      "value": 5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Chilling_Howl.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Chilling Howl",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Terrorize"
+    ],
+    "name": "Accuracy/Fear Duration",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Terrorize"
+    ],
+    "name": "Damage/Fear Duration",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "Terrorize"
+    ],
+    "name": "Damage/Fear Duration/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Terrorize"
+    ],
+    "name": "Accuracy/Damage/Endurance/Fear Duration",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Confuse",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Fear"
+ },
+ "superior_cold_exposure": {
+  "attunedOnly": true,
+  "binOrder": 242,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Energy)",
+      "stat": "defense_(energy)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Ranged)",
+      "stat": "defense_(ranged)",
+      "value": 5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Cold_Exposure.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Cold Exposure",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Defense Debuff"
+    ],
+    "name": "Accuracy/Defense Debuff",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Defense Debuff"
+    ],
+    "name": "Damage/Defense Debuff",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Defense Debuff",
+     "Recharge"
+    ],
+    "name": "Damage/Defense Debuff/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Defense Debuff",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Defense Debuff/Endurance",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for Stun",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Accurate Defense Debuff"
  },
  "superior_command_of_the_mastermind": {
   "attunedOnly": true,
@@ -25428,6 +27673,153 @@
   "rarity": "ECSATO",
   "type": "Controller Archetype Sets"
  },
+ "superior_polar_vortex": {
+  "attunedOnly": true,
+  "binOrder": 243,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+12.0% Increased Movement",
+      "stat": "increased_movement",
+      "value": 12
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Polar_Vortex.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Polar Vortex",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "Slow"
+    ],
+    "name": "Accuracy/Slow",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Slow"
+    ],
+    "name": "Damage/Slow",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "Slow"
+    ],
+    "name": "Damage/Recharge/Slow",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "Slow"
+    ],
+    "name": "Accuracy/Damage/Endurance/Slow",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for To Hit Debuff",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Slow Movement"
+ },
  "superior_scourging_blast": {
   "attunedOnly": true,
   "binOrder": 193,
@@ -26414,6 +28806,158 @@
   ],
   "rarity": "ECSATO",
   "type": "Defender Archetype Sets"
+ },
+ "superior_whiteout": {
+  "attunedOnly": true,
+  "binOrder": 244,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+15.0% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 15
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+4.0% Recovery",
+      "stat": "recovery",
+      "value": 4
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+6.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 6
+     },
+     {
+      "desc": "+10.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 10
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Lethal)",
+      "stat": "defense_(lethal)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Melee)",
+      "stat": "defense_(melee)",
+      "value": 5
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.5% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 2.5
+     },
+     {
+      "desc": "+5.0% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 5
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "SEO_Whiteout.png",
+  "maxLevel": 50,
+  "minLevel": 50,
+  "name": "Superior Whiteout",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "ToHit Debuff"
+    ],
+    "name": "Accuracy/To Hit Debuff",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "ToHit Debuff"
+    ],
+    "name": "Damage/To Hit Debuff",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "ToHit Debuff"
+    ],
+    "name": "Damage/To Hit Debuff/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "ToHit Debuff"
+    ],
+    "name": "Accuracy/Damage/Endurance/To Hit Debuff",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for -Defense",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECSWinter",
+  "type": "Accurate To-Hit Debuff"
  },
  "superior_will_of_the_controller": {
   "attunedOnly": true,
@@ -29673,6 +32217,158 @@
   ],
   "rarity": "ECRare",
   "type": "Teleport"
+ },
+ "whiteout": {
+  "attunedOnly": true,
+  "binOrder": 235,
+  "bonuses": [
+   {
+    "effects": [
+     {
+      "desc": "+7.5% +Res(Recharge Debuff)",
+      "stat": "+res(recharge_debuff)",
+      "value": 7.5
+     }
+    ],
+    "pieces": 2
+   },
+   {
+    "effects": [
+     {
+      "desc": "+2.0% Recovery",
+      "stat": "recovery",
+      "value": 2
+     }
+    ],
+    "pieces": 3
+   },
+   {
+    "effects": [
+     {
+      "desc": "+3.0% Damage Resistance (Cold)",
+      "stat": "damage_resistance_(cold)",
+      "value": 3
+     },
+     {
+      "desc": "+5.0% Mez Resistance (All)",
+      "mez_types": [
+       "confuse",
+       "fear",
+       "hold",
+       "immobilize",
+       "sleep",
+       "stun"
+      ],
+      "stat": "mez_resistance_(all)",
+      "value": 5
+     }
+    ],
+    "pieces": 4
+   },
+   {
+    "effects": [
+     {
+      "desc": "+0.94% Defense (Lethal)",
+      "stat": "defense_(lethal)",
+      "value": 0.94
+     },
+     {
+      "desc": "+1.88% Defense (Melee)",
+      "stat": "defense_(melee)",
+      "value": 1.88
+     }
+    ],
+    "pieces": 5
+   },
+   {
+    "effects": [
+     {
+      "desc": "+1.88% Defense (Aoe)",
+      "stat": "defense_(aoe)",
+      "value": 1.88
+     },
+     {
+      "desc": "+3.75% Defense (Cold)",
+      "stat": "defense_(cold)",
+      "value": 3.75
+     }
+    ],
+    "pieces": 6
+   }
+  ],
+  "category": "event",
+  "icon": "EO_Whiteout.png",
+  "maxLevel": 50,
+  "minLevel": 10,
+  "name": "Whiteout",
+  "pieces": [
+   {
+    "aspects": [
+     "Accuracy",
+     "ToHit Debuff"
+    ],
+    "name": "Accuracy/To Hit Debuff",
+    "num": 1,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "ToHit Debuff"
+    ],
+    "name": "Damage/To Hit Debuff",
+    "num": 2,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance"
+    ],
+    "name": "Accuracy/Damage/Endurance",
+    "num": 3,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Damage",
+     "Recharge",
+     "ToHit Debuff"
+    ],
+    "name": "Damage/To Hit Debuff/Recharge",
+    "num": 4,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Accuracy",
+     "Damage",
+     "Endurance",
+     "ToHit Debuff"
+    ],
+    "name": "Accuracy/Damage/Endurance/To Hit Debuff",
+    "num": 5,
+    "proc": false,
+    "unique": true
+   },
+   {
+    "aspects": [
+     "Recharge"
+    ],
+    "name": "Recharge/Chance for -Defense",
+    "num": 6,
+    "proc": true,
+    "totalAspects": 4,
+    "unique": true
+   }
+  ],
+  "rarity": "ECWinter",
+  "type": "Accurate To-Hit Debuff"
  },
  "will_of_the_controller": {
   "attunedOnly": true,

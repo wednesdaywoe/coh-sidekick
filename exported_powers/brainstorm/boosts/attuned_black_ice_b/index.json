@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Black_Ice_B",
+  "display_name": "Attuned Black Ice B",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Enhances damage by {Boost.Attrib.Damage.Scale}%. Increases knockback distance by {Boost.Attrib.Knock.Scale}%.",
+  "short_help": "Set: Black Ice",
+  "icon": "e_icon_black_ice",
+  "powers": [
+    "Boosts.Attuned_Black_Ice_B.Attuned_Black_Ice_B"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Black Ice: Damage/Knockback"
+  ],
+  "power_short_helps": [
+    "+DMG, +Knockback"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

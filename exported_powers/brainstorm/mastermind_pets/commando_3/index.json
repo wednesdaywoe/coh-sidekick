@@ -26,10 +26,10 @@
     "Tactical Upgrade"
   ],
   "power_short_helps": [
-    "-Def",
-    "Ranged (Targeted AoE), DMG(Smash/Lethal), Knockback",
-    "Ranged (Cone), DoT (Fire)",
-    "Sniper (Targeted AoE), DMG(Smash/Lethal), Foe Knockback",
+    "Ranged, DMG(Lethal), Foe -DEF",
+    "Ranged (Targeted AoE), DMG(Fire/Lethal), Foe Knockback",
+    "Ranged (Cone), DoT(Fire)",
+    "Ranged (Sniper AoE), DMG(Fire/Lethal), Foe Knockback",
     "Tactical Upgrade"
   ],
   "buy_requires": [],

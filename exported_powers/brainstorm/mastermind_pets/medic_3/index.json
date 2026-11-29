@@ -21,7 +21,7 @@
   ],
   "power_short_helps": [
     "Close, Ally Res(Disorient, Hold, Immobilize, Sleep, Fear, Confuse)",
-    "Targeted AoE Lethal/Fire, Knockback",
+    "Ranged (Targeted AoE), DMG(Fire/Lethal), Foe Knockback",
     "Tactical Upgrade"
   ],
   "buy_requires": [],

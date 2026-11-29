@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Chilling_Howl_D",
+  "display_name": "Attuned Superior Chilling Howl D",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Enhances damage by {Boost.Attrib.Damage.Scale}%. Increases fear duration by {Boost.Attrib.Mez.Scale}%. Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%.",
+  "short_help": "Set: Superior Chilling Howl",
+  "icon": "e_icon_chilling_howl",
+  "powers": [
+    "Boosts.Attuned_Superior_Chilling_Howl_D.Attuned_Superior_Chilling_Howl_D"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Chilling Howl: Damage/Fear Duration/Recharge"
+  ],
+  "power_short_helps": [
+    "+DMG, +Fear, +Rech"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

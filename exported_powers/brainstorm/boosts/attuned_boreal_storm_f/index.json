@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Boreal_Storm_F",
+  "display_name": "Attuned Boreal Storm F",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Gives a small chance to unleash a snow storm that slows and reduces the recharge of nearby foes. This effect will trigger roughly 2 times per minute.",
+  "short_help": "Set: Boreal Storm",
+  "icon": "e_icon_boreal_storm",
+  "powers": [
+    "Boosts.Attuned_Boreal_Storm_F.Attuned_Boreal_Storm_F"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Boreal Storm: Recharge/Chance for Snow Storm"
+  ],
+  "power_short_helps": [
+    "+Rech, Chance for Snow Storm"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

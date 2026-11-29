@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Impale",
   "display_fullname": "Stalker Melee Spines Impale",
-  "display_help": "You can throw a single large Spine at a targeted foe. This Spine does moderate damage, and carries a large amount of Spine poison. A successful attack can completely Immobilize most foes, as well as reducing their regeneration. Impale can also bring down flying entities.<br><br>Spine poison deals additional Toxic damage and Slows affected foes. The more the poison stacks, the stonger it becomes. Impale inflicts poison at twice the rate of other powers.",
+  "display_help": "You can throw a single large Spine at a targeted foe. This Spine does moderate damage, and carries a large amount of Spine poison. A successful attack can completely Immobilize most foes. Impale can also bring down flying entities.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and regeneration. The more the poison stacks, the more damage it deals.<br><br>Impale inflicts 2 stacks of poison. Double stacks on a Critical Hit!",
   "display_short_help": "Ranged, DMG(Lethal), DoT(Toxic), Immobilize, -Recharge, -Fly",
   "icon": "quills_impale.png",
   "auto_issue": false,
@@ -214,6 +214,45 @@
                 "display_info": null
               },
               "flags_raw": 1280
+            },
+            {
+              "attribs": [
+                "Grant_Power"
+              ],
+              "type": "Magnitude",
+              "application_type": "OnTick",
+              "aspect": "Absolute",
+              "target": "AnyAffected",
+              "table": "Ranged_Ones",
+              "scale": 1.0,
+              "duration": "0 seconds",
+              "magnitude": 1.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 0.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Individual",
+              "stack": "Stack",
+              "stack_limit": 2,
+              "stack_key": null,
+              "params": {
+                "power_names": [
+                  "Temporary_Powers.Temporary_Powers.Poison"
+                ],
+                "count": 2,
+                "type": "Power"
+              },
+              "flags": [
+                "IgnoreStrength",
+                "IgnoreResistance",
+                "NoHitDelay",
+                "NoProjectileDelay"
+              ],
+              "flags_raw": 197680
             }
           ]
         },
@@ -278,6 +317,45 @@
                 "HideZero"
               ],
               "flags_raw": 9472
+            },
+            {
+              "attribs": [
+                "Grant_Power"
+              ],
+              "type": "Magnitude",
+              "application_type": "OnTick",
+              "aspect": "Absolute",
+              "target": "AnyAffected",
+              "table": "Ranged_Ones",
+              "scale": 1.0,
+              "duration": "0 seconds",
+              "magnitude": 1.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 0.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Individual",
+              "stack": "Stack",
+              "stack_limit": 2,
+              "stack_key": null,
+              "params": {
+                "power_names": [
+                  "Temporary_Powers.Temporary_Powers.Poison"
+                ],
+                "count": 2,
+                "type": "Power"
+              },
+              "flags": [
+                "IgnoreStrength",
+                "IgnoreResistance",
+                "NoHitDelay",
+                "NoProjectileDelay"
+              ],
+              "flags_raw": 197680
             }
           ]
         }
@@ -469,6 +547,45 @@
                 "display_info": null
               },
               "flags_raw": 1280
+            },
+            {
+              "attribs": [
+                "Grant_Power"
+              ],
+              "type": "Magnitude",
+              "application_type": "OnTick",
+              "aspect": "Absolute",
+              "target": "AnyAffected",
+              "table": "Ranged_Ones",
+              "scale": 1.0,
+              "duration": "0 seconds",
+              "magnitude": 1.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 0.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Individual",
+              "stack": "Stack",
+              "stack_limit": 2,
+              "stack_key": null,
+              "params": {
+                "power_names": [
+                  "Temporary_Powers.Temporary_Powers.Poison"
+                ],
+                "count": 2,
+                "type": "Power"
+              },
+              "flags": [
+                "IgnoreStrength",
+                "IgnoreResistance",
+                "NoHitDelay",
+                "NoProjectileDelay"
+              ],
+              "flags_raw": 197680
             }
           ]
         },
@@ -538,6 +655,45 @@
                 "display_info": null
               },
               "flags_raw": 1280
+            },
+            {
+              "attribs": [
+                "Grant_Power"
+              ],
+              "type": "Magnitude",
+              "application_type": "OnTick",
+              "aspect": "Absolute",
+              "target": "AnyAffected",
+              "table": "Ranged_Ones",
+              "scale": 1.0,
+              "duration": "0 seconds",
+              "magnitude": 1.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 0.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Individual",
+              "stack": "Stack",
+              "stack_limit": 2,
+              "stack_key": null,
+              "params": {
+                "power_names": [
+                  "Temporary_Powers.Temporary_Powers.Poison"
+                ],
+                "count": 2,
+                "type": "Power"
+              },
+              "flags": [
+                "IgnoreStrength",
+                "IgnoreResistance",
+                "NoHitDelay",
+                "NoProjectileDelay"
+              ],
+              "flags_raw": 197680
             }
           ]
         }
@@ -856,7 +1012,7 @@
       ]
     },
     {
-      "chance": 0.8999999761581421,
+      "chance": 0.949999988079071,
       "ppm": 0.0,
       "delay": 0.0,
       "radius_inner": -1.0,

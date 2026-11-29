@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Spine Burst",
   "display_fullname": "Scrapper Melee Quills Fling Quills",
-  "display_help": "You can fling dozens of Spines in all directions. These Spines only travel a short distance, but they can deal moderate damage and poison any target close to you. <br><br>Spine poison deals additional Toxic damage and Slows affected foes. The more the poison stacks, the stonger it becomes.",
+  "display_help": "You can fling dozens of Spines in all directions. These Spines only travel a short distance, but they can deal moderate damage and poison any target close to you. <br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and regeneration. The more the poison stacks, the more damage it deals.<br><br>Spine Burst inflicts 1 stack of poison. Double stacks on a Critical Hit!",
   "display_short_help": "PBAoE Melee, DMG(Lethal), DoT(Toxic), -SPD, -Recharge",
   "icon": "quills_flingquills.png",
   "auto_issue": false,
@@ -20,9 +20,9 @@
   "range_secondary": 0.0,
   "activation_time": 1.67,
   "time_to_root": 1.67,
-  "recharge_time": 13.0,
+  "recharge_time": 17.0,
   "activate_period": 0.0,
-  "endurance_cost": 12.688,
+  "endurance_cost": 16.016,
   "interrupt_time": 0.0,
   "target_type": "Self",
   "target_type_secondary": "None",
@@ -85,7 +85,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.7507,
+          "scale": 0.9476,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -174,8 +174,8 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_Slow",
-          "scale": 0.2,
-          "duration": "10 seconds",
+          "scale": 0.5,
+          "duration": "20 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -200,8 +200,8 @@
           "aspect": "Strength",
           "target": "AnyAffected",
           "table": "Melee_Slow",
-          "scale": 0.1,
-          "duration": "8 seconds",
+          "scale": 0.2,
+          "duration": "16 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -229,8 +229,8 @@
           "aspect": "Strength",
           "target": "AnyAffected",
           "table": "Melee_Slow",
-          "scale": 0.2,
-          "duration": "10 seconds",
+          "scale": 0.5,
+          "duration": "20 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -404,7 +404,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_PvPDamage",
-          "scale": 0.6428,
+          "scale": 0.692,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -461,7 +461,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_PvPDamage",
-          "scale": 0.6428,
+          "scale": 0.692,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -484,6 +484,45 @@
             "display_info": null
           },
           "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Grant_Power"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Ranged_Ones",
+          "scale": 1.0,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "params": {
+            "power_names": [
+              "Temporary_Powers.Temporary_Powers.Poison"
+            ],
+            "count": 1,
+            "type": "Power"
+          },
+          "flags": [
+            "IgnoreStrength",
+            "IgnoreResistance",
+            "NoHitDelay",
+            "NoProjectileDelay"
+          ],
+          "flags_raw": 197680
         }
       ]
     },
@@ -533,7 +572,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_InherentDamage",
-          "scale": 0.7507,
+          "scale": 0.9476,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -556,6 +595,45 @@
             "display_info": null
           },
           "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Grant_Power"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Ranged_Ones",
+          "scale": 1.0,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "params": {
+            "power_names": [
+              "Temporary_Powers.Temporary_Powers.Poison"
+            ],
+            "count": 1,
+            "type": "Power"
+          },
+          "flags": [
+            "IgnoreStrength",
+            "IgnoreResistance",
+            "NoHitDelay",
+            "NoProjectileDelay"
+          ],
+          "flags_raw": 197680
         }
       ]
     },
@@ -611,7 +689,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_InherentDamage",
-          "scale": 0.7507,
+          "scale": 0.9476,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -634,6 +712,45 @@
             "display_info": null
           },
           "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Grant_Power"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Ranged_Ones",
+          "scale": 1.0,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "params": {
+            "power_names": [
+              "Temporary_Powers.Temporary_Powers.Poison"
+            ],
+            "count": 1,
+            "type": "Power"
+          },
+          "flags": [
+            "IgnoreStrength",
+            "IgnoreResistance",
+            "NoHitDelay",
+            "NoProjectileDelay"
+          ],
+          "flags_raw": 197680
         }
       ]
     },
@@ -662,7 +779,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.3385,
+          "scale": 0.4273,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,

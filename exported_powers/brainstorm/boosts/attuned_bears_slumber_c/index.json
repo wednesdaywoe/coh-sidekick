@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Bears_Slumber_C",
+  "display_name": "Attuned Bears Slumber C",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Enhances damage by {Boost.Attrib.Damage.Scale}%. Reduces endurance cost by {Boost.Attrib.Endurance.Scale}%.",
+  "short_help": "Set: Bear's Slumber",
+  "icon": "e_icon_bears_slumber",
+  "powers": [
+    "Boosts.Attuned_Bears_Slumber_C.Attuned_Bears_Slumber_C"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Bear's Slumber: Accuracy/Damage/Endurance"
+  ],
+  "power_short_helps": [
+    "+ACC, +DMG, -End Cost"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

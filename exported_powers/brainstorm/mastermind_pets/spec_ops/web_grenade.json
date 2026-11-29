@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Web Grenade",
   "display_fullname": "Mastermind Pets Spec Ops Web Grenade",
-  "display_help": "You have been caught in a web. You cannot move or fly and your attack speed is reduced.<br><br><color #fcfc95>Notes: Web Grenade is unaffected by Recharge Time changes.</color>",
-  "display_short_help": "Immobilize, -Fly, -Recharge",
+  "display_help": "Upon impact, the Web Grenade expels a strong, tenuous, and very sticky substance that can Immobilize most targets. This device deals high Smashing damage and does not prevent targets from attacking, although their attack rate is Slowed. The Web can bring down flying entities and halts jumping.<br><br><color #fcfc95>Notes: Web Grenade is unaffected by Recharge Time changes.</color>",
+  "display_short_help": "Ranged, DMG(Smash), Foe Immobilize, -Recharge, -SPD, -Fly, -Jump",
   "icon": "traps_targetedimmoblize.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -48,7 +48,7 @@
   "slot_requires": [],
   "attack_types": [
     104,
-    144
+    116
   ],
   "effects": [
     {

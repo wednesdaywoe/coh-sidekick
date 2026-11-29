@@ -23,9 +23,9 @@
     "Equip"
   ],
   "power_short_helps": [
-    "Disorient",
-    "Disorient, -To Hit, -Perception",
-    "-Def",
+    "Melee, DMG(Smash), Foe Disorient",
+    "Ranged (Targeted AoE), DMG(Energy), Foe Disorient, -ToHit, -Perception",
+    "Ranged, DMG(Lethal), Foe -DEF",
     "Equip"
   ],
   "buy_requires": [],

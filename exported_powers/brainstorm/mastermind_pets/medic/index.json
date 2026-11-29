@@ -29,7 +29,7 @@
     "Resistance",
     "Melee, DMG(Smash)",
     "Close, Ally Heal",
-    "-Def",
+    "Ranged, DMG(Lethal), Foe -DEF",
     "Self Leap"
   ],
   "buy_requires": [],

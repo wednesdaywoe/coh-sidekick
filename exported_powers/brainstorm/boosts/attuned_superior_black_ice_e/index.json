@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Black_Ice_E",
+  "display_name": "Attuned Superior Black Ice E",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Enhances damage by {Boost.Attrib.Damage.Scale}%. Reduces endurance cost by {Boost.Attrib.Endurance.Scale}%. Increases knockback distance by {Boost.Attrib.Knock.Scale}%.",
+  "short_help": "Set: Superior Black Ice",
+  "icon": "e_icon_black_ice",
+  "powers": [
+    "Boosts.Attuned_Superior_Black_Ice_E.Attuned_Superior_Black_Ice_E"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Black Ice: Accuracy/Damage/Endurance/Knockback"
+  ],
+  "power_short_helps": [
+    "+ACC, +DMG, -End Cost, +Knockback"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

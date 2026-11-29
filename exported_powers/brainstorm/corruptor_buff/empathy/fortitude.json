@@ -207,10 +207,11 @@
           "stack_limit": 2,
           "stack_key": null,
           "flags": [
+            "IgnoreStrength",
             "IgnoreResistance",
             "IgnoreCombatMods"
           ],
-          "flags_raw": 96
+          "flags_raw": 112
         },
         {
           "attribs": [
@@ -237,10 +238,11 @@
           "stack_limit": 2,
           "stack_key": null,
           "flags": [
+            "IgnoreStrength",
             "IgnoreResistance",
             "IgnoreCombatMods"
           ],
-          "flags_raw": 96
+          "flags_raw": 112
         }
       ]
     }

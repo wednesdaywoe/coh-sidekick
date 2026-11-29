@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Cold_Exposure_D",
+  "display_name": "Attuned Cold Exposure D",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Enhances damage by {Boost.Attrib.Damage.Scale}%. Increases defense debuffs by {Boost.Attrib.Defense.Scale}%. Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%.",
+  "short_help": "Set: Cold Exposure",
+  "icon": "e_icon_cold_exposure",
+  "powers": [
+    "Boosts.Attuned_Cold_Exposure_D.Attuned_Cold_Exposure_D"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Cold Exposure: Damage/Defense Debuff/Recharge"
+  ],
+  "power_short_helps": [
+    "+DMG, +Defense Debuff, +Rech"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

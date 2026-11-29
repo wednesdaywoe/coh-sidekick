@@ -23,7 +23,7 @@
     "Equip"
   ],
   "power_short_helps": [
-    "-Def",
+    "Ranged, DMG(Lethal), Foe -DEF",
     "Ranged (Cone), DMG(Lethal), Foe Knockback",
     "Ranged (Cone), DMG(Lethal), +Special",
     "Equip"
