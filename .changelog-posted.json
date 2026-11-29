@@ -840,6 +840,26 @@
       "id": "toggle-proc-area",
       "date": "2026-11-21",
       "preview": "Proc chances in area toggles now include the power's area factor."
+    },
+    {
+      "id": "live-link-restored",
+      "date": "2026-11-29",
+      "preview": "Restored the Copy Live Link option to the File menu."
+    },
+    {
+      "id": "build-image-preview",
+      "date": "2026-11-29",
+      "preview": "Fixed the Eport as Image feature to create a png post/preview image with the cor"
+    },
+    {
+      "id": "copy-live-link",
+      "date": "2026-11-29",
+      "preview": "Restored the Copy Live Link option to the File menu."
+    },
+    {
+      "id": "enhancement-list-headings",
+      "date": "2026-11-29",
+      "preview": "Each set in the Enhancement List now shows its category."
     }
   ]
 }
