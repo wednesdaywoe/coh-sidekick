@@ -380,10 +380,16 @@ fn describe(
                 .io_sets
                 .as_ref()
                 .and_then(|catalog| catalog.get(set_id));
-            let heading = if set_name.is_empty() {
-                set_id.clone()
-            } else {
+            let name = if !set_name.is_empty() {
                 set_name.clone()
+            } else {
+                set.map_or_else(|| set_id.clone(), |set| set.name.clone())
+            };
+            // The category is what the auction house files the set under, so it's what you
+            // search by. An unresolved set has none to show.
+            let heading = match set.map(|set| set.set_type.as_str()) {
+                Some(category) if !category.is_empty() => format!("{name} - {category}"),
+                _ => name,
             };
             (
                 SectionRank::IoSet,
@@ -1125,6 +1131,16 @@ mod tests {
         let text = skif::encode(&picked, &database).expect("encodes");
         let reopened = skif::decode(&text, &database).expect("decodes").build;
         assert_eq!(keys(&reopened, &database), before);
+    }
+
+    /// A set's heading names its category too, since that's how the auction house files it —
+    /// even on a reopened build, whose set names come back blank.
+    #[test]
+    fn a_set_heading_names_its_category() {
+        let database = homecoming();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database);
+        assert_eq!(list.sections[0].heading, "Absolute Amazement - Stuns");
     }
 
     fn row(estimate: Option<i64>) -> Option<PriceRow> {
