@@ -148,6 +148,9 @@ pub struct BoostIndex {
     /// yet named a record, and this makes that visible instead of handing back
     /// whichever came first.
     by_set_piece: HashMap<(String, u8), Vec<String>>,
+    /// (family, registry id) -> the records that ARE that special. A list for the same
+    /// reason as `by_set_piece`: a caller holding a coordinate must see when it names two.
+    by_special: HashMap<(String, String), Vec<String>>,
 }
 
 impl BoostIndex {
@@ -164,6 +167,7 @@ impl BoostIndex {
             .map_err(|e| format!("boost-index section: {e}"))?;
         let mut by_lower = HashMap::with_capacity(entries.len());
         let mut by_set_piece: HashMap<(String, u8), Vec<String>> = HashMap::new();
+        let mut by_special: HashMap<(String, String), Vec<String>> = HashMap::new();
         for (name, entry) in &entries {
             if let Some(prior) = by_lower.insert(name.to_lowercase(), name.clone()) {
                 return Err(format!(
@@ -176,6 +180,12 @@ impl BoostIndex {
                     .or_default()
                     .push(name.clone());
             }
+            if let BoostEntry::Special { family, id } = entry {
+                by_special
+                    .entry((family.clone(), id.clone()))
+                    .or_default()
+                    .push(name.clone());
+            }
         }
         let craft_levels = craft_levels(&entries)?;
         Ok(Some(Self {
@@ -183,6 +193,7 @@ impl BoostIndex {
             by_lower,
             craft_levels,
             by_set_piece,
+            by_special,
         }))
     }
 
@@ -211,6 +222,14 @@ impl BoostIndex {
     pub fn io_set_records(&self, set: &str, piece: u8) -> &[String] {
         self.by_set_piece
             .get(&(set.to_string(), piece))
+            .map_or(&[], Vec::as_slice)
+    }
+
+    /// Every record that IS the special `id` of `family`, canonically spelled — the
+    /// [`Self::io_set_records`] of the special families. Normally exactly one.
+    pub fn special_records(&self, family: &str, id: &str) -> &[String] {
+        self.by_special
+            .get(&(family.to_string(), id.to_string()))
             .map_or(&[], Vec::as_slice)
     }
 

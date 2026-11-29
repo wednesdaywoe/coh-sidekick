@@ -57,8 +57,8 @@
 //!
 //! On a Homecoming build each row is priced from recent auction house sales
 //! ([`crate::cloud::auction`]), and the header totals what is still to buy. The auction house
-//! sells set pieces, catalysts and boosters under the keys the proxy reads, so those are what
-//! is priced; commons, origins and specials are not, and the hint says so rather than leaving
+//! sells set pieces, specials, catalysts and boosters under the keys the proxy reads, so those
+//! are what is priced; commons and origins are not, and the hint says so rather than leaving
 //! a total that quietly means less than it looks.
 //!
 //! A set piece with no recent sales is not a zero. It is left out of the total and counted
@@ -122,7 +122,7 @@ pub struct Item {
     /// rather than guessed either way (Rule 1).
     pub set_unresolved: bool,
     /// What the auction house calls this piece, or `None` when it is not priced: not a set
-    /// piece, not a Homecoming build, or a piece the boost index cannot name
+    /// piece or special, not a Homecoming build, or a piece the boost index cannot name
     /// ([`auction::identifier_for`]).
     pub auction_id: Option<String>,
 }
@@ -201,7 +201,7 @@ impl ShoppingList {
         for power in build.all_selected() {
             for enhancement in power.slots.iter().flatten() {
                 total_pieces += 1;
-                let (key, item) = describe(enhancement, database, index);
+                let (key, item) = describe(enhancement, build.level, database, index);
                 groups
                     .entry(key)
                     .and_modify(|existing| existing.count += 1)
@@ -283,7 +283,7 @@ impl PowerList {
             .map(|power| {
                 let mut groups: BTreeMap<GroupKey, Item> = BTreeMap::new();
                 for enhancement in power.slots.iter().flatten() {
-                    let (key, item) = describe(enhancement, database, index);
+                    let (key, item) = describe(enhancement, build.level, database, index);
                     groups
                         .entry(key)
                         .and_modify(|existing| existing.count += 1)
@@ -362,6 +362,7 @@ impl ListOrder {
 /// One slotted piece as its group key and the row it opens.
 fn describe(
     enhancement: &Enhancement,
+    character_level: u8,
     database: &PowerDatabase,
     index: Option<&BoostIndex>,
 ) -> (GroupKey, Item) {
@@ -445,8 +446,9 @@ fn describe(
         catalysts_each,
         boosters_each,
         set_unresolved,
-        auction_id: index
-            .and_then(|index| auction::identifier_for(enhancement, enhancement.level, index)),
+        auction_id: index.and_then(|index| {
+            auction::identifier_for(enhancement, enhancement.level, character_level, index)
+        }),
     };
     (key, item)
 }
@@ -907,7 +909,7 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
             if let Some(cost) = cost() {
                 p { class: "enh-list__hint",
                     "Influence is estimated from recent auction house sales, and covers set pieces, "
-                    "catalysts and boosters."
+                    "special enhancements, catalysts and boosters."
                     if cost.unpriced == 1 {
                         " 1 item with no recent sales is not counted."
                     } else if cost.unpriced > 1 {
@@ -1138,27 +1140,72 @@ mod tests {
         })
     }
 
-    /// The set piece is priced under the key the export names it by, the two commons-and-origins
-    /// rows are not priced at all, and the booster its +2 implies is asked for alongside it.
+    /// The set piece and the special are priced under the keys the export names them by, the
+    /// common and the origin are not priced at all, and the booster the +2 implies is asked for
+    /// alongside them.
     #[test]
-    fn a_homecoming_build_asks_for_its_set_pieces_and_materials() {
+    fn a_homecoming_build_asks_for_its_set_pieces_specials_and_materials() {
         let database = homecoming();
         let build = skif::decode(FILE, &database).expect("decodes").build;
         let list = ShoppingList::build(&build, &database);
         assert!(list.priced);
 
-        let priced: Vec<&Item> = list.items().filter(|i| i.auction_id.is_some()).collect();
-        assert_eq!(priced.len(), 1, "only the set piece: {priced:?}");
-        let piece = priced[0].auction_id.clone().unwrap();
+        let priced: Vec<String> = list.items().filter_map(|i| i.auction_id.clone()).collect();
+        assert_eq!(priced.len(), 2, "the set piece and the special: {priced:?}");
         assert!(
-            piece.starts_with("5 Boosts.") && piece.ends_with(" 49"),
-            "{piece}"
+            priced[0].starts_with("5 Boosts.") && priced[0].ends_with(" 49"),
+            "{priced:?}"
+        );
+        assert_eq!(
+            priced[1],
+            "5 Boosts.Hamidon_Accuracy_Mez.Hamidon_Accuracy_Mez 49"
         );
 
+        let mut wanted = priced;
+        wanted.push(auction::BOOSTER_IDENTIFIER.to_string());
+        assert_eq!(list.auction_identifiers(), wanted);
+    }
+
+    /// The bug report: two D-Sync Conduits at +3 on a level-50 build are level-53 pieces, priced
+    /// as such, and ticking them off takes their price out of what is left to spend.
+    #[test]
+    fn a_special_is_priced_at_its_absolute_level_and_follows_the_ticks() {
+        let database = homecoming();
+        let file = r#"{
+          "version": 5,
+          "build": {
+            "dataset": "homecoming",
+            "archetype": "tanker",
+            "level": 50,
+            "primary": {
+              "id": "tanker/stone-armor",
+              "powers": [{
+                "internalName": "Granite_Armor",
+                "level": 26,
+                "slots": [
+                  { "type": "special", "category": "d-sync", "id": "conduit", "relativeLevel": 3 },
+                  { "type": "special", "category": "d-sync", "id": "conduit", "relativeLevel": 3 }
+                ]
+              }]
+            },
+            "secondary": { "id": "tanker/super-strength" }
+          }
+        }"#;
+        let build = skif::decode(file, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database);
+        let item = list.items().next().expect("one row").clone();
+        assert_eq!(item.count, 2);
+        let id = item.auction_id.clone().expect("the conduit is priced");
         assert_eq!(
-            list.auction_identifiers(),
-            vec![piece, auction::BOOSTER_IDENTIFIER.to_string()]
+            id,
+            "5 Boosts.DSync_Endurance_Modification_Recharge.DSync_Endurance_Modification_Recharge 52"
         );
+
+        let prices: Prices = [(id, row(Some(100_000_000)))].into_iter().collect();
+        assert_eq!(list.cost(&Acquired::new(), &prices).remaining, 200_000_000);
+        let ticked: Acquired = [(item.key, 2)].into_iter().collect();
+        let after = list.cost(&ticked, &prices);
+        assert_eq!((after.remaining, after.total), (0, 200_000_000));
     }
 
     /// A tick moves a row's share out of what is left without repricing it, and a piece with no
@@ -1176,16 +1223,22 @@ mod tests {
             .key
             .clone();
 
+        let special = list
+            .items()
+            .filter_map(|i| i.auction_id.clone())
+            .nth(1)
+            .unwrap();
         let mut prices: Prices = HashMap::new();
         prices.insert(piece.clone(), row(Some(1_000_000)));
+        prices.insert(special, row(Some(10_000_000)));
         prices.insert(auction::BOOSTER_IDENTIFIER.to_string(), row(Some(100_000)));
 
         let fresh = list.cost(&Acquired::new(), &prices);
         assert_eq!(
             fresh,
             Cost {
-                remaining: 1_200_000,
-                total: 1_200_000,
+                remaining: 11_200_000,
+                total: 11_200_000,
                 unpriced: 0
             }
         );
@@ -1195,8 +1248,8 @@ mod tests {
         assert_eq!(
             after,
             Cost {
-                remaining: 0,
-                total: 1_200_000,
+                remaining: 10_000_000,
+                total: 11_200_000,
                 unpriced: 0
             }
         );
@@ -1206,8 +1259,8 @@ mod tests {
         assert_eq!(
             unsold,
             Cost {
-                remaining: 200_000,
-                total: 200_000,
+                remaining: 10_200_000,
+                total: 10_200_000,
                 unpriced: 1
             }
         );

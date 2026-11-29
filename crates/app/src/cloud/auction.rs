@@ -41,10 +41,12 @@
 //!
 //! # An unpriced row is not an error
 //!
-//! [`identifier_for`] answers `None` for every kind but an IO set piece, because those are all
-//! the auction house sells under a `5 Boosts.` key — commons, origins and specials are bought
-//! elsewhere or not at all. `not_found` on the wire is the same class of ordinary: the piece
-//! exists and has no recent sales. Four sets were in that state on the day this landed, spelled
+//! [`identifier_for`] answers `None` for commons and origins, which are bought from vendors.
+//! Set pieces and specials (Hamidon, D-Sync, Titan, Hydra) are sold under a `5 Boosts.` key.
+//! The Vault answers one market per special across those four families — a D-Sync Conduit and
+//! a Hamidon Vesicle return the same sales — so a special's price is that shared market's.
+//!
+//! `not_found` on the wire is ordinary too: the piece exists and has no recent sales. Four sets were in that state on the day this landed, spelled
 //! correctly and unsold across all six pieces.
 //!
 //! Rule 1 is owed to a call that FAILED, and that is [`CloudError`] — not to a piece the auction
@@ -154,9 +156,11 @@ struct PricesResponse {
 /// The auction identifier for a slotted piece, or `None` if the auction house does not sell it
 /// under one.
 ///
-/// `level` is the craft level to price at — the caller's, because [`Enhancement::level`] is
-/// `None` for a piece that defers to the build's global IO level, and resolving that deferral
-/// needs the build this function does not have.
+/// `level` is the craft level to price a set piece at — the caller's, because
+/// [`Enhancement::level`] is `None` for a piece that defers to the build's global IO level, and
+/// resolving that deferral needs the build this function does not have. A special has no craft
+/// level; it is priced at `character_level` plus its relative level, the inverse of the
+/// subtraction the importers store it by.
 ///
 /// Refuses rather than guesses when the index holds more than one record for the coordinate and
 /// none matches the piece's attunement: that means the dataset disagrees with the build about
@@ -164,24 +168,38 @@ struct PricesResponse {
 pub fn identifier_for(
     enhancement: &Enhancement,
     level: Option<Level>,
+    character_level: u8,
     index: &BoostIndex,
 ) -> Option<String> {
-    let EnhancementKind::IoSet {
-        set_id, piece_num, ..
-    } = &enhancement.kind
-    else {
-        return None;
-    };
-
-    let record = index
-        .io_set_records(set_id, *piece_num)
-        .iter()
-        .find(|name| match index.get(name) {
-            Some(BoostEntry::IoSet { attuned, .. }) => *attuned == enhancement.attuned,
-            _ => false,
-        })?;
-
-    Some(identifier_from_record(record, enhancement.attuned, level))
+    match &enhancement.kind {
+        EnhancementKind::IoSet {
+            set_id, piece_num, ..
+        } => {
+            let record =
+                index
+                    .io_set_records(set_id, *piece_num)
+                    .iter()
+                    .find(|name| match index.get(name) {
+                        Some(BoostEntry::IoSet { attuned, .. }) => *attuned == enhancement.attuned,
+                        _ => false,
+                    })?;
+            Some(identifier_from_record(record, enhancement.attuned, level))
+        }
+        EnhancementKind::Special { category, .. } => {
+            let id = enhancement
+                .id
+                .strip_prefix(category.as_str())
+                .and_then(|rest| rest.strip_prefix('-'))
+                .unwrap_or(&enhancement.id);
+            let [record] = index.special_records(category, id) else {
+                return None;
+            };
+            let absolute = i16::from(character_level) + i16::from(enhancement.boost);
+            let level = Level::new(u8::try_from(absolute).ok()?)?;
+            Some(identifier_from_record(record, false, Some(level)))
+        }
+        EnhancementKind::GenericIo { .. } | EnhancementKind::Origin { .. } => None,
+    }
 }
 
 /// The wire form of a boost record. Split out so the wrapper is testable without an index, and
