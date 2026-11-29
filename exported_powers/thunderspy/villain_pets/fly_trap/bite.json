@@ -206,6 +206,7 @@
   ],
   "strengths_disallowed": [
     "RechargeTime",
+    "Unknown(88)",
     "Range"
   ],
   "modes_disallowed": [

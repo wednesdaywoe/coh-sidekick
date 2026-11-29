@@ -8,14 +8,14 @@
     "sources": [
       {
         "name": "bin.pigg",
-        "bytes": 26384155,
-        "modified": "2026-07-31T01:36:05Z",
-        "sha256": "65b6b703fa3fdcd48ad64a4596588169c72502c0113425abd0fff9236b546628"
+        "bytes": 27414058,
+        "modified": "2026-11-29T12:12:22Z",
+        "sha256": "8c1493d57c791b212611cb9c86e3fe47eef6448b3daee9931e4c8ea3e0e04161"
       }
     ]
   },
-  "content_digest": "db526e7e7cbd115404a8697192ffb7c7b41f7bffa2cf58f0d549b5b6a6f622da",
-  "file_count": 16710,
+  "content_digest": "818b845c46e576866b4d4c138124ef286a188339d5252411a3dcb521b82ba1dd",
+  "file_count": 16711,
   "categories": 59,
-  "power_files": 10561
+  "power_files": 10557
 }

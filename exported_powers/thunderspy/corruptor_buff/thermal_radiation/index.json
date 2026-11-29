@@ -44,9 +44,9 @@
     "Ranged, Ally +Res(Energy, Negative, Fire)",
     "Ally Rez, Special",
     "Ally +Res(Disorient, Hold, Sleep, Immobilize, Confuse, Fear, Cold, Slow)",
-    "Ally +DMG, +To Hit",
+    "Ally +DMG, +To Hit, +Haste",
     "Ranged Foe -DMG, -END, -Recovery, -Regeneration",
-    "Ranged (Targeted AoE), Foe -Res, -DEF"
+    "Ranged (Targeted AoE), Foe -Res, -DEF, -Haste"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

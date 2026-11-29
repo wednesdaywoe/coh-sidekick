@@ -583,7 +583,8 @@
   ],
   "max_boosts": 0,
   "strengths_disallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "modes_disallowed": [
     "Disable_All",

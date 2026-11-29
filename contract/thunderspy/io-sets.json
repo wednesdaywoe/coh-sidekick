@@ -20567,6 +20567,34 @@
   "rarity": "ECUncommon",
   "type": "Resist Damage"
  },
+ "sthenos_fangs": {
+  "attunedOnly": false,
+  "binOrder": 213,
+  "bonuses": [],
+  "category": "purple",
+  "icon": "SthenosFangs.png",
+  "maxLevel": 50,
+  "minLevel": 20,
+  "name": "Stheno's Fangs",
+  "pieces": [
+   {
+    "aspects": [],
+    "name": "Chance",
+    "num": 1,
+    "proc": true,
+    "unique": false
+   },
+   {
+    "aspects": [],
+    "name": "Chance",
+    "num": 2,
+    "proc": true,
+    "unique": false
+   }
+  ],
+  "rarity": "ECVeryRare",
+  "type": "Melee Damage"
+ },
  "sting_of_the_manticore": {
   "attunedOnly": false,
   "binOrder": 50,

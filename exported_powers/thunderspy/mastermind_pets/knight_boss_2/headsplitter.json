@@ -21,7 +21,7 @@
   "activation_time": 2.33,
   "recharge_time": 20.0,
   "activate_period": 0.0,
-  "endurance_cost": 12.0,
+  "endurance_cost": 15.0,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -58,18 +58,13 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
+      "requires_expression": [],
       "tags": [
         "Damage"
       ],
       "flags": [],
-      "is_pvp": "PVE_ONLY",
-      "requires_pv": "PVE_ONLY",
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
       "eval_flags": 0,
       "templates": [
@@ -113,18 +108,13 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
+      "requires_expression": [],
       "tags": [
         "Ones"
       ],
       "flags": [],
-      "is_pvp": "PVE_ONLY",
-      "requires_pv": "PVE_ONLY",
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
       "eval_flags": 0,
       "templates": [
@@ -172,358 +162,6 @@
             "display_victim_hit": "{PlayerSource} knocks you from your feet with their {PowerName} attack!",
             "display_float": null,
             "display_attrib_defense_float": null
-          },
-          "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 1.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "player",
-        "eq"
-      ],
-      "tags": [
-        "Damage"
-      ],
-      "flags": [],
-      "is_pvp": "PVP_ONLY",
-      "requires_pv": "PVP_ONLY",
-      "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Lethal_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Melee_Damage",
-          "scale": 3.589674,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You swing at {PlayerDest} with your mighty {PowerName} for {Damage} points of lethal damage and reduce his Defense!",
-            "display_victim_hit": null,
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
-          "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 0.15000000596046448,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "player",
-        "eq"
-      ],
-      "tags": [
-        "BossCrit"
-      ],
-      "flags": [],
-      "is_pvp": "PVP_ONLY",
-      "requires_pv": "PVP_ONLY",
-      "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Lethal_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Melee_Damage",
-          "scale": 3.589674,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You land a critical hit with your Broad Sword for an extra {Damage} points of lethal damage!",
-            "display_victim_hit": null,
-            "display_float": "CRITICAL",
-            "display_attrib_defense_float": null
-          },
-          "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 0.6000000238418579,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "player",
-        "eq"
-      ],
-      "tags": [
-        "Ones"
-      ],
-      "flags": [],
-      "is_pvp": "PVP_ONLY",
-      "requires_pv": "PVP_ONLY",
-      "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Knockback"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Melee_Ones",
-          "scale": 0.67,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "params": {
-            "vec_start": "Target",
-            "vec_end": "Target",
-            "priority": 1,
-            "vel": 1.0,
-            "vel_mag": 0.02500000037252903,
-            "height": 3.0,
-            "height_mag": 0.25,
-            "vec_adjust_pyr": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "type": "Knock"
-          },
-          "messages": {
-            "display_attacker_hit": "You knocked {PlayerDest} from their feet with your {PowerName} attack!",
-            "display_victim_hit": "{PlayerSource} knocks you from your feet with their {PowerName} attack!",
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
-          "suppress_events": [
-            {
-              "event": "Knocked",
-              "event_id": 29,
-              "duration": 10.0,
-              "always": 0
-            }
-          ],
-          "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 0.15000000596046448,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
-      "tags": [
-        "BossCrit"
-      ],
-      "flags": [],
-      "is_pvp": "PVE_ONLY",
-      "requires_pv": "PVE_ONLY",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Lethal_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Melee_Damage",
-          "scale": 2.6,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You land a critical hit with your Broad Sword for an extra {Damage} points of lethal damage!",
-            "display_victim_hit": "{PlayerSource} lands a critical hit with his Broad Sword for an extra {Damage} points of lethal damage!",
-            "display_float": "CRITICAL",
-            "display_attrib_defense_float": null
-          },
-          "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 1.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [],
-      "tags": [
-        "Debuff_Def"
-      ],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "EITHER",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Base_Defense"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Melee_Debuff_Def",
-          "scale": 1.0,
-          "duration": "10 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 0.9980000257492065,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
-            "conditional_bits": [],
-            "conditional_fx": null
-          },
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
-        }
-      ]
-    },
-    {
-      "chance": 0.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [],
-      "tags": [
-        "FieryEmbrace"
-      ],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "EITHER",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Fire_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Melee_Damage",
-          "scale": 1.17,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You burn {PlayerDest} with your Fiery Embrace for {Damage} bonus points of fire damage!",
-            "display_victim_hit": "{PlayerSource} burns you for {Damage} points of bonus fire damage!",
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "POWERS/FIRECONTROL/CINDERSHIT.FX",
-            "conditional_bits": [],
-            "conditional_fx": null
           },
           "flags_raw": 1280
         }
@@ -532,7 +170,8 @@
   ],
   "strengths_disallowed": [
     "Range",
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "modes_disallowed": [
     "Disable_All"

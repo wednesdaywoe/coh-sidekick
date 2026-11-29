@@ -74,7 +74,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 1.25,
+          "scale": 1.0,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -155,6 +155,7 @@
   ],
   "strengths_disallowed": [
     "RechargeTime",
+    "Unknown(88)",
     "Range"
   ],
   "modes_disallowed": [

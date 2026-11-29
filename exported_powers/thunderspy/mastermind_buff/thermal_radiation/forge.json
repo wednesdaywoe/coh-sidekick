@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Forge",
   "display_fullname": "Mastermind Buff Thermal Radiation Forge",
-  "display_help": "Forge a single ally target into a killing machine.  Forge immensely enhances a single ally's Damage and chance to hit.  Recharge: Long",
-  "display_short_help": "Ally +DMG, +To Hit",
+  "display_help": "Forge a single ally target into a killing machine.  Forge immensely enhances a single ally's Damage, chance to hit, and attack speed. Recharge: Long",
+  "display_short_help": "Ally +DMG, +To Hit, +Haste",
   "icon": "thermalradiation_forge.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -182,6 +182,52 @@
           "target": "AnyAffected",
           "table": "Ranged_Buff_Dmg",
           "scale": 4.0,
+          "duration": "120 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "flags": [
+            "IgnoreStrength",
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1072
+        }
+      ]
+    },
+    {
+      "chance": 1.0,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [],
+      "tags": [
+        "Ones"
+      ],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
+        {
+          "attribs": [],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Strength",
+          "target": "AnyAffected",
+          "table": "Ranged_Ones",
+          "scale": 0.15,
           "duration": "120 seconds",
           "magnitude": 1.0,
           "delay": 0.0,

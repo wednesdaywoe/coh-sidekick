@@ -537,7 +537,8 @@
     }
   ],
   "strengths_disallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "available_level": 5,
   "powerset": "Pets.Gremlin"

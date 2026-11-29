@@ -18,7 +18,7 @@
   "arc": 0.0,
   "range": 70.0,
   "range_secondary": 0.0,
-  "activation_time": 2.33,
+  "activation_time": 1.2,
   "recharge_time": 2.0,
   "activate_period": 0.0,
   "endurance_cost": 5.2,
@@ -101,7 +101,8 @@
     }
   ],
   "strengths_disallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "modes_disallowed": [
     "Disable_All"

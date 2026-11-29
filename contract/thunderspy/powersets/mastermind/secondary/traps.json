@@ -642,7 +642,8 @@
    "targetType": "Location",
    "effectArea": "Location",
    "strengthsDisallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
    ],
    "targetsAffected": [
     "Self"

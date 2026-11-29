@@ -13270,6 +13270,7 @@
     "radius": 25,
     "recharge": 105,
     "endurance": 20.8,
+    "castTime": 3,
     "maxTargets": 16
    },
    "allowedEnhancements": [

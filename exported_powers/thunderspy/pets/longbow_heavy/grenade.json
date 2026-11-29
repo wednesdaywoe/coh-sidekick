@@ -213,7 +213,8 @@
     }
   ],
   "strengths_disallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "available_level": 0,
   "powerset": "Pets.Longbow_Heavy"

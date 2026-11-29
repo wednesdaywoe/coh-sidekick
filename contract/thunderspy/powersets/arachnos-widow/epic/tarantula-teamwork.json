@@ -50,7 +50,6 @@
    "stats": {
     "accuracy": 1,
     "recharge": 3,
-    "castTime": 1.5,
     "activatePeriod": 10
    },
    "allowedEnhancements": [

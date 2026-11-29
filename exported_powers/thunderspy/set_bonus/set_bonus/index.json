@@ -545,9 +545,11 @@
     "Set_Bonus.Set_Bonus.Endurance_Drain_Resistance_6",
     "Set_Bonus.Set_Bonus.Endurance_Drain_Resistance_7",
     "Set_Bonus.Set_Bonus.Primalists_Nature",
-    "Set_Bonus.Set_Bonus.Superior_Primalists_Nature"
+    "Set_Bonus.Set_Bonus.Superior_Primalists_Nature",
+    "Set_Bonus.Set_Bonus.Stheno_Venom"
   ],
   "available_level": [
+    0,
     0,
     0,
     0,
@@ -1631,7 +1633,8 @@
     "Gargantuan Endurance Drain Resistance",
     "Ultimate Endurance Drain Resistance",
     "Primalist's Nature: Primal Energy Bonus",
-    "Superior Primalist's Nature: Primal Energy Bonus"
+    "Superior Primalist's Nature: Primal Energy Bonus",
+    "Stheno's Venom"
   ],
   "power_short_helps": [
     "+Knockback",
@@ -2174,7 +2177,8 @@
     "+Res (End Drain)",
     "+Res (End Drain)",
     "Primal Energy Generation Bonus",
-    "Primal Energy Generation Bonus"
+    "Primal Energy Generation Bonus",
+    "Causes self Toxic damage to empoower Stheno's Strike"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

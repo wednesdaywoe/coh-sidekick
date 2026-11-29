@@ -9,7 +9,6 @@
     "Mastermind_Pets.Knight_Lt_2.Jawbreaker",
     "Mastermind_Pets.Knight_Lt_2.Deflection",
     "Mastermind_Pets.Knight_Lt_2.Active_Defense",
-    "Mastermind_Pets.Knight_Lt_2.Against_all_Odds",
     "Mastermind_Pets.Knight_Lt_2.Equipped",
     "Mastermind_Pets.Knight_Lt_2.Equip_1_2",
     "Mastermind_Pets.Knight_Lt_2.Equip_2_2"
@@ -19,7 +18,6 @@
     0,
     1,
     0,
-    15,
     0,
     0,
     0
@@ -29,7 +27,6 @@
     "Jawbreaker",
     "Battle Agility",
     "Active Defense",
-    "Against All Odds",
     "Equip",
     "Equip",
     "Equip"
@@ -39,7 +36,6 @@
     "Melee, Superior DMG(Smash), Knockup",
     "Toggle: Self +DEF(Ranged, AoE), +Res(Defense Debuff)",
     "Toggle: Self +DEF(Melee), +Res(Lethal, Smashing)",
-    "Toggle: Self +DMG, Foe -DMG",
     "Equip",
     "Equip",
     "Equip"

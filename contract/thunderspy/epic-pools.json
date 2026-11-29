@@ -86072,7 +86072,7 @@
      "range": 80,
      "recharge": 45,
      "endurance": 10.66,
-     "castTime": 1
+     "castTime": 1.5
     },
     "effectArea": "SingleTarget",
     "atoms": [

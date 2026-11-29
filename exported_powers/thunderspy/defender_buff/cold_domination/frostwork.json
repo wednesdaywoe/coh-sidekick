@@ -149,10 +149,9 @@
             "conditional_fx": null
           },
           "flags": [
-            "IgnoreStrength",
             "IgnoreResistance"
           ],
-          "flags_raw": 1072
+          "flags_raw": 1056
         }
       ]
     }

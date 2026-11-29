@@ -118,7 +118,7 @@
       "templates": [
         {
           "attribs": [
-            "Afraid"
+            "Avoid"
           ],
           "type": "Duration",
           "application_type": "OnTick",

@@ -2052,7 +2052,7 @@
     "range": 60,
     "recharge": 16,
     "endurance": 10.388,
-    "castTime": 2.17
+    "castTime": 1
    },
    "allowedEnhancements": [
     "Hold",

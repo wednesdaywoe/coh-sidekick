@@ -57,18 +57,13 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
+      "requires_expression": [],
       "tags": [
         "Damage"
       ],
       "flags": [],
-      "is_pvp": "PVE_ONLY",
-      "requires_pv": "PVE_ONLY",
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
       "eval_flags": 0,
       "templates": [
@@ -81,7 +76,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 1.61,
+          "scale": 1.45,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -112,18 +107,13 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
+      "requires_expression": [],
       "tags": [
         "Ones"
       ],
       "flags": [],
-      "is_pvp": "PVE_ONLY",
-      "requires_pv": "PVE_ONLY",
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
       "eval_flags": 0,
       "templates": [
@@ -172,139 +162,6 @@
             "display_float": null,
             "display_attrib_defense_float": null
           },
-          "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 1.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "player",
-        "eq"
-      ],
-      "tags": [
-        "Damage"
-      ],
-      "flags": [],
-      "is_pvp": "PVP_ONLY",
-      "requires_pv": "PVP_ONLY",
-      "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Smashing_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Melee_Damage",
-          "scale": 1.422018,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You smash {PlayerDest} with your mighty Mace for {Damage} points of smashing damage!",
-            "display_victim_hit": "{PlayerSource} Bashes you with their Mighty Mace for {Damage} points of smashing damage!",
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
-          "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 1.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "player",
-        "eq"
-      ],
-      "tags": [
-        "Ones"
-      ],
-      "flags": [],
-      "is_pvp": "PVP_ONLY",
-      "requires_pv": "PVP_ONLY",
-      "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Knockback"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Melee_Ones",
-          "scale": 0.67,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "params": {
-            "vec_start": "Target",
-            "vec_end": "Target",
-            "priority": 1,
-            "vel": 1.0,
-            "vel_mag": 0.02500000037252903,
-            "height": 3.0,
-            "height_mag": 0.25,
-            "vec_adjust_pyr": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "type": "Knock"
-          },
-          "messages": {
-            "display_attacker_hit": "You knocked {PlayerDest} from their feet!",
-            "display_victim_hit": "{PlayerSource} knocks you from your feet!",
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
-          "suppress_events": [
-            {
-              "event": "Knocked",
-              "event_id": 29,
-              "duration": 10.0,
-              "always": 0
-            }
-          ],
           "flags_raw": 1280
         }
       ]
@@ -312,7 +169,8 @@
   ],
   "strengths_disallowed": [
     "Range",
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "modes_disallowed": [
     "Disable_All"

@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Detention Field",
   "display_fullname": "RoguesGallery HoloMan Detention Field",
-  "display_help": "You encase a targeted foe in a detention field. The captured target is held and immobilized.",
+  "display_help": "You are encased in a Detention Force Field. Your powers are significantly slowed and your threat level to enemies is reduced.",
   "display_short_help": "Ranged, Hold (Foe), Immobilize (Foe)",
   "icon": "forcefield_refractionshield.png",
   "auto_issue": false,
@@ -50,33 +50,26 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
+      "requires_expression": [],
       "tags": [
-        "Immobilize"
+        "Ones"
       ],
       "flags": [],
-      "is_pvp": "PVE_ONLY",
-      "requires_pv": "PVE_ONLY",
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
       "eval_flags": 0,
       "templates": [
         {
-          "attribs": [
-            "Held"
-          ],
-          "type": "Duration",
+          "attribs": [],
+          "type": "Magnitude",
           "application_type": "OnTick",
-          "aspect": "Current",
+          "aspect": "Strength",
           "target": "AnyAffected",
-          "table": "Ranged_Immobilize",
-          "scale": 10.0,
-          "duration": "0 seconds",
-          "magnitude": 3.0,
+          "table": "Ranged_Ones",
+          "scale": -0.35,
+          "duration": "15 seconds",
+          "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
           "magnitude_expression": [],
@@ -86,22 +79,19 @@
           "tick_mag_additive": 0.0,
           "jit_requires": [],
           "caster_stack": "Individual",
-          "stack": "Stack",
+          "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
-          "messages": {
-            "display_attacker_hit": null,
-            "display_victim_hit": "You have been held by {PlayerSource}'s {PowerName}.",
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
           "fx": {
             "continuing_bits": [],
             "continuing_fx": null,
             "conditional_bits": [],
             "conditional_fx": "POWERS/FORCEFIELD/DETENTIONFIELD.FX"
           },
-          "flags_raw": 2560
+          "flags": [
+            "IgnoreStrength"
+          ],
+          "flags_raw": 1296
         }
       ]
     },
@@ -111,88 +101,28 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
+      "requires_expression": [],
       "tags": [
-        "Immobilize"
+        "Ones"
       ],
       "flags": [],
-      "is_pvp": "PVE_ONLY",
-      "requires_pv": "PVE_ONLY",
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
       "eval_flags": 0,
       "templates": [
         {
           "attribs": [
-            "Immobilized"
+            "ThreatLevel"
           ],
-          "type": "Duration",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Ranged_Immobilize",
-          "scale": 15.0,
-          "duration": "0 seconds",
-          "magnitude": 3.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": null,
-            "display_victim_hit": "You have been immobilized by {PlayerSource}'s {PowerName}.",
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
-          "flags_raw": 2560
-        }
-      ]
-    },
-    {
-      "chance": 1.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "player",
-        "eq"
-      ],
-      "tags": [
-        "Ones"
-      ],
-      "flags": [],
-      "is_pvp": "PVP_ONLY",
-      "requires_pv": "PVP_ONLY",
-      "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Held"
-          ],
-          "type": "Duration",
+          "type": "Magnitude",
           "application_type": "OnTick",
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Ranged_Ones",
-          "scale": 6.0,
-          "duration": "0 seconds",
-          "magnitude": 3.0,
+          "scale": -4.0,
+          "duration": "15 seconds",
+          "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
           "magnitude_expression": [],
@@ -202,95 +132,10 @@
           "tick_mag_additive": 0.0,
           "jit_requires": [],
           "caster_stack": "Individual",
-          "stack": "Stack",
+          "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
-          "messages": {
-            "display_attacker_hit": null,
-            "display_victim_hit": "You have been held by {PlayerSource}'s {PowerName}.",
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
-          "suppress_events": [
-            {
-              "event": "Held",
-              "event_id": 21,
-              "duration": 10.0,
-              "always": 0
-            }
-          ],
-          "flags": [
-            "IgnoreStrength",
-            "IgnoreCombatMods"
-          ],
-          "flags_raw": 592
-        }
-      ]
-    },
-    {
-      "chance": 1.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "player",
-        "eq"
-      ],
-      "tags": [
-        "Ones"
-      ],
-      "flags": [],
-      "is_pvp": "PVP_ONLY",
-      "requires_pv": "PVP_ONLY",
-      "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Immobilized"
-          ],
-          "type": "Duration",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Ranged_Ones",
-          "scale": 12.0,
-          "duration": "0 seconds",
-          "magnitude": 3.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": null,
-            "display_victim_hit": "You have been immobilized by {PlayerSource}'s {PowerName}.",
-            "display_float": null,
-            "display_attrib_defense_float": null
-          },
-          "suppress_events": [
-            {
-              "event": "Immobilized",
-              "event_id": 20,
-              "duration": 10.0,
-              "always": 0
-            }
-          ],
-          "flags": [
-            "IgnoreStrength",
-            "IgnoreCombatMods"
-          ],
-          "flags_raw": 592
+          "flags_raw": 1280
         }
       ]
     }

@@ -102,6 +102,12 @@
               "event_id": 8,
               "duration": 5.0,
               "always": 1
+            },
+            {
+              "event": "ActivateAttackClick",
+              "event_id": 1,
+              "duration": 5.0,
+              "always": 1
             }
           ],
           "flags": [

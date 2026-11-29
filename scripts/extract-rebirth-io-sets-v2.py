@@ -296,6 +296,9 @@ ICON_OVERRIDES = {
     # superior version of it.
     'winters_gift':                    'WintersGift.png',
     'superior_winters_gift':           'SEO_Winters_Gift.png',
+    # Thunderspy's 2026-11 Melee Damage set: the client's own e_icon_viperstrike
+    # (tspy/gui.pigg), taken out at 64x64 and scaled to the folder's 30x30.
+    'sthenos_fangs':                   'SthenosFangs.png',
     # Misc Rebirth-only (IO Sets/)
     'forced_indoctrination':           'ForcedIndoctrination.png',
     'imperial_might':                  'ImperialMight.png',

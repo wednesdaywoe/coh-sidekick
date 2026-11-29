@@ -8689,7 +8689,7 @@
     "range": 7,
     "recharge": 14,
     "endurance": 12.48,
-    "castTime": 2.67
+    "castTime": 1.5
    },
    "allowedEnhancements": [
     "EnduranceReduction",

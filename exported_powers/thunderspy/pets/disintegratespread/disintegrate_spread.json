@@ -338,7 +338,8 @@
     }
   ],
   "strengths_disallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "show_in_inventory": "Never",
   "show_in_manage": false,

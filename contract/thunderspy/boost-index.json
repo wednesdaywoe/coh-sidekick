@@ -11080,6 +11080,18 @@
   "piece": 3,
   "attuned": false
  },
+ "Crafted_Stheno_Strike": {
+  "kind": "io-set",
+  "set": "sthenos_fangs",
+  "piece": 2,
+  "attuned": false
+ },
+ "Crafted_Stheno_Venom": {
+  "kind": "io-set",
+  "set": "sthenos_fangs",
+  "piece": 1,
+  "attuned": false
+ },
  "Crafted_Sting_of_the_Manticore_A": {
   "kind": "io-set",
   "set": "sting_of_the_manticore",

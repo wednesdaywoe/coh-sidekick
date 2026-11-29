@@ -21,7 +21,7 @@
   "activation_time": 2.0,
   "recharge_time": 6.0,
   "activate_period": 0.0,
-  "endurance_cost": 5.2,
+  "endurance_cost": 5.8,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -74,7 +74,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Ranged_Damage",
-          "scale": 0.334,
+          "scale": 0.425,
           "duration": "0.51 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -101,7 +101,8 @@
     }
   ],
   "strengths_disallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "modes_disallowed": [
     "Disable_All"

@@ -1775,7 +1775,7 @@
 {"key":"powerset/mastermind/pain-domination/Pain_Monitor@0","applier":"damageBuffValue","value":null}
 {"key":"powerset/mastermind/pain-domination/Nullify_Pain@0","applier":"damageBuffValue","value":null}
 {"key":"powerset/mastermind/pain-domination/Soothe@0","applier":"damageBuffValue","value":{"scale":3,"table":"Ranged_Buff_Dmg"}}
-{"key":"powerset/mastermind/pain-domination/Share_Pain@0","applier":"damageBuffValue","value":{"scale":15,"table":"Ranged_Buff_Dmg"}}
+{"key":"powerset/mastermind/pain-domination/Share_Pain@0","applier":"damageBuffValue","value":{"scale":5,"table":"Ranged_Buff_Dmg"}}
 {"key":"powerset/mastermind/pain-domination/Enforced_Morale@0","applier":"damageBuffValue","value":null}
 {"key":"powerset/mastermind/pain-domination/World_of_Pain@0","applier":"damageBuffValue","value":null}
 {"key":"powerset/mastermind/pain-domination/Soothing_Aura@0","applier":"damageBuffValue","value":null}

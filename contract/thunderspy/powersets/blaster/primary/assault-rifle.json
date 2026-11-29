@@ -2995,7 +2995,7 @@
     "arc": 0.7853981852531433,
     "recharge": 20,
     "endurance": 23.92,
-    "castTime": 2,
+    "castTime": 2.33,
     "maxTargets": 10
    },
    "allowedEnhancements": [
@@ -4304,7 +4304,7 @@
     "arc": 0.3490658700466156,
     "recharge": 60,
     "endurance": 15.6,
-    "castTime": 3,
+    "castTime": 4,
     "maxTargets": 10
    },
    "allowedEnhancements": [

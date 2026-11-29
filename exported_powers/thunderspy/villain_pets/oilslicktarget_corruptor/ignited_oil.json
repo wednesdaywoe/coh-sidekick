@@ -103,7 +103,8 @@
   ],
   "castable_after_death": "DeadOnly",
   "strengths_disallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
   ],
   "available_level": 0,
   "powerset": "Villain_Pets.OilSlickTarget_Corruptor"

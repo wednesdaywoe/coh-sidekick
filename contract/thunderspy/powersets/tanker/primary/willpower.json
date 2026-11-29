@@ -3303,7 +3303,8 @@
     "terror"
    ],
    "strengthsDisallowed": [
-    "RechargeTime"
+    "RechargeTime",
+    "Unknown(88)"
    ],
    "targetsAffected": [
     "Self"

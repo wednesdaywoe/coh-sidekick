@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Detention Field",
   "display_fullname": "Council Ascendant Boss Detention Field",
-  "display_help": "You are captured in a Detention Force Field. You cannot be harmed, but you are Immobilized, and cannot attack or aid your allies. You can, however, use powers on yourself.",
+  "display_help": "You are encased in a Detention Force Field. Your powers are significantly slowed and your threat level to enemies is reduced.",
   "display_short_help": "Capture (Special)",
   "icon": "forcefield_refractionshield.png",
   "auto_issue": false,
@@ -19,9 +19,9 @@
   "range": 80.0,
   "range_secondary": 0.0,
   "activation_time": 2.07,
-  "recharge_time": 120.0,
+  "recharge_time": 60.0,
   "activate_period": 0.0,
-  "endurance_cost": 16.8,
+  "endurance_cost": 11.48,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -52,7 +52,7 @@
       "radius_outer": -1.0,
       "requires_expression": [],
       "tags": [
-        "Immobilize"
+        "Ones"
       ],
       "flags": [],
       "is_pvp": "EITHER",
@@ -61,15 +61,13 @@
       "eval_flags": 0,
       "templates": [
         {
-          "attribs": [
-            "Untouchable"
-          ],
+          "attribs": [],
           "type": "Magnitude",
           "application_type": "OnTick",
-          "aspect": "Current",
+          "aspect": "Strength",
           "target": "AnyAffected",
-          "table": "Ranged_Immobilize",
-          "scale": 4.0,
+          "table": "Ranged_Ones",
+          "scale": -0.35,
           "duration": "15 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -81,7 +79,7 @@
           "tick_mag_additive": 0.0,
           "jit_requires": [],
           "caster_stack": "Individual",
-          "stack": "Stack",
+          "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
           "fx": {
@@ -90,57 +88,15 @@
             "conditional_bits": [],
             "conditional_fx": "POWERS/FORCEFIELD/REFRACTIONSHIELD.FX"
           },
-          "flags_raw": 1280
+          "flags": [
+            "IgnoreStrength"
+          ],
+          "flags_raw": 1296
         }
       ]
     },
     {
       "chance": 1.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [],
-      "tags": [
-        "Immobilize"
-      ],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "EITHER",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "OnlyAffectsSelf",
-            "Immobilized"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Ranged_Immobilize",
-          "scale": 4.0,
-          "duration": "15 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 2.0,
       "ppm": 0.0,
       "delay": 0.0,
       "radius_inner": -1.0,
@@ -176,7 +132,7 @@
           "tick_mag_additive": 0.0,
           "jit_requires": [],
           "caster_stack": "Individual",
-          "stack": "Stack",
+          "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
           "flags_raw": 1280
