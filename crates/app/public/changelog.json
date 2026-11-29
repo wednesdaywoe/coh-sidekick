@@ -4,7 +4,6 @@
     "items": [
       { "id": "live-link-restored", "type": "feat", "message": "Restored the Copy Live Link option to the File menu."},
       { "id": "build-image-preview", "type": "fix", "message": "Fixed the Eport as Image feature to create a png post/preview image with the correct styling."},
-      { "id": "copy-live-link", "type": "feat", "message": "Restored the Copy Live Link option to the File menu."},
       { "id": "enhancement-list-headings", "type": "fix", "message": "Each set in the Enhancement List now shows its category."}
     ]
   },  
