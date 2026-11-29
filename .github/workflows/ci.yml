@@ -433,6 +433,15 @@ jobs:
       # nothing. `npm run fmt:rust` is the rewrite, for a person to run and read the diff of.
       - name: rustfmt --check
         run: cargo fmt -p coh_data -p coh_math -p coh_pigg -p coh_wasm -p app -- --check
+      # Comments, counted rather than trusted. Provenance that used to be retold here has a home
+      # in `worklog.jsonl` (`main-menu-*`) that a comment can cite and `worklog item` resolves, so
+      # what remains may only shrink: `comment-budget.json` is the per-file allowance, and a file
+      # over it, or an id no worklog item defines, is red. `--write` re-measures, for the commit
+      # that lowers a file's allowance on purpose.
+      - name: comments do not grow, and cite only what resolves
+        run: |
+          python3 scripts/keys/comment-budget.py --self-test
+          python3 scripts/keys/comment-budget.py
       # `vendor/dioxus-asset-resolver` is EXCLUDED from both steps and that is not an oversight.
       # It is upstream 0.7.9 with a single marked patch (F86, see the root Cargo.toml) and its
       # value is that it stays diffable against the crates.io release; reformatting it or

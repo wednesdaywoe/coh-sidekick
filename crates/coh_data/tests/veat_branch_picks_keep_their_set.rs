@@ -240,6 +240,21 @@ fn a_vault_veat_build_keeps_its_branch_powers_under_their_own_set() {
     assert_widow(&from_client_json(NIGHT_WIDOW_CLIENT_JSON, &db), &db);
 }
 
+/// A live link keeps them as well. This is why the link carries v5: v4 has no field for a
+/// pick's own set, so the branch would come back as a base-set pick.
+#[test]
+fn a_live_link_veat_build_keeps_them_too() {
+    let db = homecoming();
+    let build = from_client_json(NIGHT_WIDOW_CLIENT_JSON, &db);
+    let fragment = coh_data::import_link::encode_build(&build, &db).expect("encodes");
+    let coh_data::import_link::LinkPayload::Json(text) =
+        coh_data::import_link::decode_fragment(&fragment).expect("decodes")
+    else {
+        panic!("a live link carries JSON");
+    };
+    assert_widow(&skif::decode(&text, &db).expect("reads").build, &db);
+}
+
 #[test]
 fn a_buildsave_veat_build_keeps_them_too() {
     let db = homecoming();

@@ -775,6 +775,7 @@ pub fn hydrate(file: SkifFile, database: &PowerDatabase) -> Result<Decoded, Skif
         .into_iter()
         .map(SlotOrderEntry::from)
         .collect();
+    respell_slot_order(&mut build);
     build.proc_overrides = slim.proc_overrides;
     build.disabled_proc_categories = slim.disabled_proc_categories;
     build.attack_chains = slim.attack_chains;
@@ -791,6 +792,34 @@ pub fn hydrate(file: SkifFile, database: &PowerDatabase) -> Result<Decoded, Skif
         .collect();
 
     Ok(Decoded { build, unresolved })
+}
+
+/// Give each slot-order entry the spelling its power resolved to.
+///
+/// A pick can resolve under a name the file didn't write (case drift, a renamed inherent), and
+/// the entries still under the old name address no power, so their levels are lost. Only a
+/// single unambiguous match is taken.
+fn respell_slot_order(build: &mut CharacterState) {
+    let names: BTreeSet<String> = build
+        .all_selected()
+        .map(|power| power.internal_name.clone())
+        .collect();
+    for entry in &mut build.slot_order {
+        if names.contains(&entry.power_name) {
+            continue;
+        }
+        let renamed = crate::current_inherent_name(&entry.power_name);
+        if names.contains(renamed) {
+            entry.power_name = renamed.to_string();
+            continue;
+        }
+        let mut matches = names
+            .iter()
+            .filter(|name| name.eq_ignore_ascii_case(&entry.power_name));
+        if let (Some(name), None) = (matches.next(), matches.next()) {
+            entry.power_name = name.clone();
+        }
+    }
 }
 
 /// Move a stance key the dataset no longer spells onto the keys it does.

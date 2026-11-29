@@ -2700,6 +2700,13 @@ pub(crate) async fn copy_url(id: &str) -> Result<(), String> {
     crate::clipboard::copy(&format!("{origin}/builds/{id}")).await
 }
 
+/// A live link: the build itself in the fragment, on the same origin a short link uses.
+pub(crate) async fn copy_fragment_url(fragment: &str) -> Result<(), String> {
+    let page_origin = read_origin().await;
+    let origin = share_origin(page_origin.as_deref());
+    crate::clipboard::copy(&format!("{origin}/#{fragment}")).await
+}
+
 /// The calendar day a build was published, cut from its RFC3339 timestamp
 /// ("2026-09-16"). The planner never reads the wall clock on wasm — wasm32 has
 /// no `SystemTime`, and `chrono::Local::now()` panics there — so a relative

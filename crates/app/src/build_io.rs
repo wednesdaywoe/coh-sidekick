@@ -421,6 +421,7 @@ pub fn BuildHandoffEntries(database: Option<Db>) -> Element {
     rsx! {
         SaveToCloudEntry { database: database.clone() }
         CopyShortLinkEntry { database: database.clone() }
+        CopyLiveLinkEntry { database: database.clone() }
         ShareToForumEntry { database: database.clone() }
         PrintEntry { database: database.clone() }
         ExportImageEntry { database: database.clone() }
@@ -915,6 +916,58 @@ fn CopyShortLinkEntry(database: Option<Db>) -> Element {
                 }
             }
             span { class: "main-menu__hint", "A one-click unlisted URL, on the clipboard" }
+        }
+    }
+}
+
+/// The build itself in the URL. No server and no sign-in, so it works for anyone and keeps
+/// working as long as the format reads. Same receipt convention as [`CopyShortLinkEntry`].
+#[component]
+fn CopyLiveLinkEntry(database: Option<Db>) -> Element {
+    let session = use_context::<BuildSession>();
+    let mut report = use_context::<BuildIoReport>().0;
+    let mut menu = use_context::<crate::popover::PopoverOpen>().0;
+    let mut copied = use_signal(|| false);
+
+    rsx! {
+        button {
+            class: "main-menu__item",
+            r#type: "button",
+            disabled: database.is_none(),
+            onclick: {
+                let database = database.clone();
+                move |_| {
+                    let database = database.clone();
+                    async move {
+                        let Some(database) = database else { return };
+                        let build = session.build.peek().clone();
+                        let refusal = match coh_data::import_link::encode_build(&build, &database) {
+                            Err(reason) => Some(reason.to_string()),
+                            Ok(fragment) => {
+                                crate::cloud::browser::copy_fragment_url(&fragment).await.err()
+                            }
+                        };
+                        match refusal {
+                            None => copied.set(true),
+                            Some(reason) => {
+                                report.set(Some(BuildIoOutcome::Refused {
+                                    action: "Copying a live link".to_string(),
+                                    reason,
+                                }));
+                                menu.set(false);
+                            }
+                        }
+                    }
+                }
+            },
+            span { class: "main-menu__label",
+                if copied() {
+                    "Copied!"
+                } else {
+                    "Copy live link"
+                }
+            }
+            span { class: "main-menu__hint", "The whole build in the URL, no sign-in needed" }
         }
     }
 }

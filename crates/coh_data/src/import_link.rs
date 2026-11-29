@@ -1,9 +1,9 @@
-//! A build arriving as a URL fragment — the `#…` on a share link or an `/import` link.
+//! A build as a URL fragment — the `#…` on a share link, an `/import` link, or a live link.
 //!
 //! The fragment is base64, sometimes over a deflate stream, and what comes out is one of two
 //! documents this repo already has a reader for: a JSON build, or the text a game client's
 //! `/buildsave` wrote. This module unwraps the transport and says which reader takes what it
-//! found. It resolves nothing, and it holds no [`crate::PowerDatabase`].
+//! found, and wraps a build back up for a live link ([`encode_build`]). It resolves nothing.
 //!
 //! **Transport and payload are orthogonal, so they are decided separately.** The beta pairs
 //! them — its uncompressed branch accepts a payload only if it starts with `{` — which makes a
@@ -19,8 +19,12 @@
 //! because its reader needs no dataset, so proving the arm and producing its value are one act.
 
 use crate::game_export::{self, ExportError, GameExport};
+use crate::skif::{self, SkifError};
+use crate::{CharacterState, PowerDatabase};
 use flate2::read::{DeflateDecoder, ZlibDecoder};
-use std::io::Read;
+use flate2::write::DeflateEncoder;
+use flate2::Compression;
+use std::io::{Read, Write};
 
 /// What a fragment turned out to be carrying.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -72,6 +76,51 @@ const MAX_FRAGMENT_BYTES: usize = 1 << 20;
 /// and the ratios run 3.41 to 12.64. One mebibyte is about twenty-five times the largest, so a
 /// document declaring more than this is not a build whatever else it is.
 const MAX_INFLATED_BYTES: usize = 1 << 20;
+
+#[derive(Debug, PartialEq, thiserror::Error)]
+pub enum EncodeError {
+    #[error(transparent)]
+    Skif(#[from] SkifError),
+    /// Past a bound [`decode_fragment`] enforces, so the link would not open.
+    #[error("the build is too large for a link ({size} bytes, the most is {limit})")]
+    TooLarge { size: usize, limit: usize },
+}
+
+/// A build as a live-link fragment, without the `#`.
+///
+/// The document is the share's own ([`skif::encode_shared`]), so the owner's shopping and
+/// crafting progress stays home for the same reason it does in a share.
+pub fn encode_build(
+    build: &CharacterState,
+    database: &PowerDatabase,
+) -> Result<String, EncodeError> {
+    encode_fragment(&skif::encode_shared(build, database)?)
+}
+
+/// Text to a fragment: raw deflate, then unpadded URL-safe base64.
+///
+/// Refuses anything [`decode_fragment`] would refuse rather than handing out a dead link.
+pub fn encode_fragment(text: &str) -> Result<String, EncodeError> {
+    if text.len() > MAX_INFLATED_BYTES {
+        return Err(EncodeError::TooLarge {
+            size: text.len(),
+            limit: MAX_INFLATED_BYTES,
+        });
+    }
+    let mut deflater = DeflateEncoder::new(Vec::new(), Compression::best());
+    // Writing into a Vec can't fail.
+    deflater
+        .write_all(text.as_bytes())
+        .expect("deflate into memory");
+    let encoded = base64_url(&deflater.finish().expect("deflate into memory"));
+    if encoded.len() > MAX_FRAGMENT_BYTES {
+        return Err(EncodeError::TooLarge {
+            size: encoded.len(),
+            limit: MAX_FRAGMENT_BYTES,
+        });
+    }
+    Ok(encoded)
+}
 
 /// Read a URL fragment as a build, with or without its leading `#`.
 pub fn decode_fragment(fragment: &str) -> Result<LinkPayload, LinkError> {
@@ -146,10 +195,27 @@ fn inflate(decoder: impl Read) -> Option<Vec<u8>> {
     (!out.is_empty()).then_some(out)
 }
 
+/// Bytes to URL-safe base64 with no padding: no `+`, `/` or `=` for a chat client or URL
+/// parser to mangle. [`base64`] reads it back.
+fn base64_url(bytes: &[u8]) -> String {
+    const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
+    for chunk in bytes.chunks(3) {
+        let word = chunk
+            .iter()
+            .enumerate()
+            .fold(0u32, |acc, (i, &b)| acc | u32::from(b) << (16 - 8 * i));
+        // n bytes fill n + 1 sextets.
+        for i in 0..=chunk.len() {
+            out.push(char::from(ALPHABET[(word >> (18 - 6 * i) & 63) as usize]));
+        }
+    }
+    out
+}
+
 /// Base64 to bytes, tolerant in the three ways a fragment that has been through a URL bar, a
 /// chat client or an email needs: either alphabet, padding optional, embedded whitespace
-/// ignored. Decode only: nothing in this repo writes a fragment, so there is no encoder here to
-/// stay in step with (`app::clipboard::base64` is the app's, and it encodes PNG bytes for JS).
+/// ignored.
 fn base64(text: &str) -> Option<Vec<u8>> {
     let mut out = Vec::with_capacity(text.len() / 4 * 3);
     let (mut acc, mut bits) = (0u32, 0u32);
