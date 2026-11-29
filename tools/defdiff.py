@@ -278,6 +278,48 @@ def cmd_report(powers, exp):
                 print(f"    {tag.upper()} {full}  def={sorted(dt)} export={sorted(et)}")
 
 
+PV_FLAGS = {"pveonly", "pvponly"}
+
+
+def group_flag_mismatches(powers, exp):
+    """Effect-group Flags, def vs export, walking the two group trees in step.
+
+    Returns (compared, mismatches, unaligned). A power whose two trees differ in
+    shape is counted as unaligned rather than graded: pairing its groups by
+    position would compare the wrong groups."""
+    compared, mismatches, unaligned = 0, [], 0
+
+    def shape(eff_list, kids):
+        return [shape(kids(e), kids) for e in eff_list]
+
+    for full, pw, _f in powers.values():
+        d = exp.get(full.lower())
+        if not d:
+            continue
+        defs = pw.kids("Effect")
+        exps = d.get("effects") or []
+        if (shape(defs, lambda e: e.kids("Effect"))
+                != shape(exps, lambda e: e.get("child_effects") or [])):
+            unaligned += 1
+            continue
+
+        def walk(defs, exps, path, full=full):
+            nonlocal compared
+            for i, (de, ee) in enumerate(zip(defs, exps, strict=True)):
+                # PvE/PvP left out: five groups disagree on them because the
+                # live game moved since the defs snapshot, not the parser.
+                want = {f.lower() for f in (de.get1("Flags") or [])} - PV_FLAGS
+                got = {f.lower() for f in (ee.get("flags") or [])} - PV_FLAGS
+                compared += 1
+                if want != got:
+                    mismatches.append(f"{full} group {path + [i]}: def {sorted(want)}, "
+                                      f"export {sorted(got)}")
+                walk(de.kids("Effect"), ee.get("child_effects") or [], path + [i], full)
+
+        walk(defs, exps, [])
+    return compared, mismatches, unaligned
+
+
 def cmd_gate(powers, exp):
     """Fail-loud gate on HC damage-typing FAITHFULNESS vs authored source defs.
     Invariant: the parser must never DROP or MISTYPE a damage the power directly
@@ -301,6 +343,10 @@ def cmd_gate(powers, exp):
     stale = [k for k in GATE_MISSING_ALLOWLIST
              if k not in {f for f, _, _ in b["missing"]}]
     matched = sum(len(v) for v in b.values())
+    # Effect-group flags: MainTargetOnly / SecondaryTargetsOnly decide who an
+    # Envenom-style split reaches, and the parser dropped them for years.
+    flag_groups, flag_bad, flag_unaligned = group_flag_mismatches(powers, exp)
+    failures.extend(f"FLAGS    {m}" for m in flag_bad)
     if failures:
         print(f"FAIL — def-fidelity gate ({len(failures)}):")
         for m in failures:
@@ -309,7 +355,8 @@ def cmd_gate(powers, exp):
     note = f" (stale allowlist entries no longer missing: {stale})" if stale else ""
     print(f"OK — def-fidelity: {matched} HC damage-dealing powers vs authored defs; "
           f"0 dropped, 0 mistyped; {len(b['missing'])} summon-pattern allowlisted, "
-          f"{len(b['richer'])} export-richer.{note}")
+          f"{len(b['richer'])} export-richer; {flag_groups} effect groups' flags match "
+          f"({flag_unaligned} powers' group trees unaligned, not graded).{note}")
     return 0
 
 

@@ -102,7 +102,9 @@
               "radius_outer": -1.0,
               "requires_expression": [],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -229,7 +231,9 @@
                 "CritLarge",
                 "ScrapperCrit_AoE"
               ],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "PVE_ONLY",
               "requires_default": "INDETERMINATE",
@@ -379,7 +383,9 @@
                 "CritSmall",
                 "ScrapperCrit_AoE"
               ],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "INDETERMINATE",
@@ -502,7 +508,9 @@
               "tags": [
                 "FieryEmbrace"
               ],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -614,7 +622,9 @@
               "radius_outer": -1.0,
               "requires_expression": [],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -717,7 +727,9 @@
                 "eq"
               ],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "PVE_ONLY",
               "requires_default": "SATISFIED",
@@ -843,7 +855,9 @@
               "radius_outer": -1.0,
               "requires_expression": [],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -944,7 +958,9 @@
                 "CritPlayer",
                 "ScrapperCrit_AoE"
               ],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -1045,7 +1061,9 @@
               "radius_outer": -1.0,
               "requires_expression": [],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -1143,7 +1161,9 @@
               "radius_outer": -1.0,
               "requires_expression": [],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",

@@ -6664,7 +6664,19 @@
      null,
      null,
      null,
-     0.05
+     0.05,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ]
   },
@@ -7030,7 +7042,23 @@
      null,
      null,
      null,
-     "AssassinsFocus"
+     "AssassinsFocus",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -7669,7 +7697,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -7748,7 +7781,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -7819,7 +7857,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -7905,7 +7956,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -7997,7 +8061,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -8068,7 +8145,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -8134,7 +8224,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -9098,7 +9193,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -9177,7 +9277,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -9248,7 +9353,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -9334,7 +9452,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -9426,7 +9557,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -9497,7 +9641,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -9563,7 +9720,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -10221,7 +10383,23 @@
      null,
      null,
      null,
-     "AssassinsFocus"
+     "AssassinsFocus",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",

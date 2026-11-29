@@ -293,7 +293,9 @@
       "tags": [
         "Defiance"
       ],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -370,7 +372,9 @@
       "tags": [
         "Seismic"
       ],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",

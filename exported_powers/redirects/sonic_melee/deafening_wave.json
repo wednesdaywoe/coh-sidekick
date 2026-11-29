@@ -73,7 +73,11 @@
       "tags": [
         "SMAttune"
       ],
-      "flags": [],
+      "flags": [
+        "SecondaryTargetsOnly",
+        "HideFromInfo",
+        "HitRollSuccess"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",

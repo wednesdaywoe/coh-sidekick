@@ -4074,7 +4074,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -4153,7 +4158,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -4224,7 +4234,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -4310,7 +4333,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -4402,7 +4438,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -4473,7 +4522,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -4539,7 +4601,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -5998,7 +6065,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -6077,7 +6149,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -6148,7 +6225,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -6234,7 +6324,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -6326,7 +6429,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -6397,7 +6513,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -6463,7 +6592,12 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [

@@ -66,7 +66,9 @@
       "radius_outer": -1.0,
       "requires_expression": [],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -118,7 +120,8 @@
       "requires_expression": [],
       "tags": [],
       "flags": [
-        "PVEOnly"
+        "PVEOnly",
+        "HitRollSuccess"
       ],
       "is_pvp": "PVE_ONLY",
       "requires_pv": "EITHER",
@@ -204,7 +207,9 @@
             "target.ownPower?"
           ],
           "tags": [],
-          "flags": [],
+          "flags": [
+            "MainTargetOnly"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "UNSATISFIED",
@@ -256,7 +261,8 @@
       "requires_expression": [],
       "tags": [],
       "flags": [
-        "PVPOnly"
+        "PVPOnly",
+        "HitRollSuccess"
       ],
       "is_pvp": "PVP_ONLY",
       "requires_pv": "EITHER",
@@ -381,7 +387,9 @@
             "target.ownPower?"
           ],
           "tags": [],
-          "flags": [],
+          "flags": [
+            "MainTargetOnly"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "UNSATISFIED",
@@ -542,7 +550,9 @@
       "tags": [
         "IncreaseStormStrength"
       ],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -626,7 +636,9 @@
       "radius_outer": -1.0,
       "requires_expression": [],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",

@@ -64,6 +64,10 @@ pub const SCALE_TERMS_KEY: &str = "scaleTerms";
 /// after ENT-8's split one KEY can hold rows from two pets of different classes (ENT-10).
 pub const PET_CLASS_KEY: &str = "petClass";
 
+/// The label on a targeted AoE's secondary-target rows: `-Defense (others)` beside the main
+/// target's `-Defense`.
+pub const OTHER_TARGETS_LABEL: &str = "others";
+
 /// The class one display value's tables resolve against: the pet class the value names, else
 /// the caller's scope (the build's archetype, in every non-pet case).
 fn scope_of<'a>(value: &'a Value, outer: TableScope<'a>) -> TableScope<'a> {
@@ -829,6 +833,33 @@ pub fn display_effects(
                 .or_insert_with(|| Value::Object(Map::new()))
             {
                 durations.extend(timed.clone());
+            }
+        }
+    }
+
+    // A targeted AoE's lesser copy for the foes around the main target (Envenom) keeps rows of
+    // its own beside the main target's, through the same suffixed-key form as an instance.
+    let others = crate::window_slots::secondary_target_slots(power, dataset);
+    for (key, value) in others.values {
+        bag.insert(
+            format!(
+                "{key}{}{OTHER_TARGETS_LABEL}",
+                crate::effective::INSTANCE_SEP
+            ),
+            value,
+        );
+    }
+    if !others.durations.is_empty() {
+        if let Value::Object(durations) = bag
+            .entry("durations")
+            .or_insert_with(|| Value::Object(Map::new()))
+        {
+            for (key, seconds) in others.durations {
+                let key = format!(
+                    "{key}{}{OTHER_TARGETS_LABEL}",
+                    crate::effective::INSTANCE_SEP
+                );
+                durations.insert(key, Value::from(seconds));
             }
         }
     }
@@ -2071,7 +2102,6 @@ pub fn resolve_display_bag(
         let lookup_key = bag_key
             .split_once(crate::effective::INSTANCE_SEP)
             .map_or(bag_key.as_str(), |(effect, _)| effect);
-        let is_instance = lookup_key != bag_key;
         let (config, effect_key, from_split_slot) = match effect_registry::lookup(lookup_key) {
             Some(config) => (config, lookup_key, false),
             None => {
@@ -2089,8 +2119,10 @@ pub fn resolve_display_bag(
         // first-entry collapse keeps the row carrying the slot's mark, where the expansion
         // reads each entry's own (absent) one. A non-expandable value falls through to the
         // generic path, as in the beta.
+        // An instance expands like its effect (Envenom's `Res: Heal` for the foes around the
+        // main target); its rows keep the instance suffix so the walk below labels them.
+        let first_expanded = rows.len();
         if !from_split_slot
-            && !is_instance
             && config.expand_by_type
             && value.is_object()
             && push_expanded_rows(
@@ -2106,6 +2138,15 @@ pub fn resolve_display_bag(
                 db,
             )
         {
+            if let Some((_, instance)) = bag_key.split_once(crate::effective::INSTANCE_SEP) {
+                for row in &mut rows[first_expanded..] {
+                    row.row_key = format!(
+                        "{}{}{instance}",
+                        row.row_key,
+                        crate::effective::INSTANCE_SEP
+                    );
+                }
+            }
             continue;
         }
 
@@ -2245,10 +2286,15 @@ pub fn resolve_display_bag(
         }
     }
 
-    // A second instance reads as its effect, named for the conditional that casts it.
+    // A second instance reads as its effect, named for the conditional that casts it (or for
+    // the other targets it reaches). The type summary goes first, so it stays beside the stat:
+    // `-Resist (All) (others)`.
     for row in &mut rows {
         if let Some((_, conditional)) = row.row_key.split_once(crate::effective::INSTANCE_SEP) {
-            row.label = format!("{} ({conditional})", row.label);
+            row.label = match row.by_type_label.take() {
+                Some(types) => format!("{} ({types}) ({conditional})", row.label),
+                None => format!("{} ({conditional})", row.label),
+            };
         }
     }
     rows

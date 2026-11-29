@@ -151,7 +151,9 @@
         "&&"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
@@ -260,7 +262,9 @@
         "<"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",

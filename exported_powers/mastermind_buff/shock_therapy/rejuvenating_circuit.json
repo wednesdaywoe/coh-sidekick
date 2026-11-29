@@ -115,7 +115,9 @@
       "tags": [
         "BuildStatic"
       ],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -169,7 +171,8 @@
       "requires_expression": [],
       "tags": [],
       "flags": [
-        "PVPOnly"
+        "PVPOnly",
+        "MainTargetOnly"
       ],
       "is_pvp": "PVP_ONLY",
       "requires_pv": "EITHER",

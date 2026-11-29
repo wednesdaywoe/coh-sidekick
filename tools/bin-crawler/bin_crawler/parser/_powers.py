@@ -1494,6 +1494,20 @@ def _parse_effect_template(r: BinReader, *, veracity: bool = False) -> EffectTem
     )
 
 
+# Parse7 Effect-group flag bits above the PvE/PvP pair, as the .powers source
+# spells them. MainTargetOnly / SecondaryTargetsOnly split a targeted AoE into
+# the full effect on the clicked foe and a lesser one on the rest (Envenom).
+_EFFECT_GROUP_FLAG_BITS = (
+    (4, "Fallback"),
+    (8, "MainTargetOnly"),
+    (16, "SecondaryTargetsOnly"),
+    (32, "HideFromInfo"),
+    (64, "HitRollSuccess"),
+    (128, "HitRollFail"),
+)
+_EFFECT_GROUP_FLAG_KNOWN = 3 | sum(bit for bit, _ in _EFFECT_GROUP_FLAG_BITS)
+
+
 def _parse_effect_group(r: BinReader, *, veracity: bool = False,
                         power_name: str = "",
                         player_classes=()) -> EffectGroup:
@@ -1535,10 +1549,9 @@ def _parse_effect_group(r: BinReader, *, veracity: bool = False,
     eval_flags = r.read_u4()
 
     # flags_val is a bitmask, not a single enum value. Bit 0 = PvEOnly,
-    # bit 1 = PvPOnly; higher bits encode other Effect-level flags from
-    # the .powers source (MainTargetOnly, Fallback, HideFromInfo, etc.)
-    # that aren't yet decoded. The earlier exact-match lookup mis-classified
-    # any combined value (e.g. PvEOnly+MainTargetOnly = 5) as EITHER.
+    # bit 1 = PvPOnly; the rest are the other Effect-level flags of the
+    # .powers source, named below. The earlier exact-match lookup mis-classified
+    # any combined value (e.g. PvEOnly+Fallback = 5) as EITHER.
     flags = []
     if flags_val & 1:
         flags.append("PVEOnly")
@@ -1548,6 +1561,17 @@ def _parse_effect_group(r: BinReader, *, veracity: bool = False,
         is_pvp = "PVP_ONLY"
     else:
         is_pvp = "EITHER"
+    # The higher bits, matched group by group against the HC .powers defs
+    # (Envenom, Scramble Thoughts, Placate, Siren's Song, Laser Beam Eyes).
+    # Veracity's bitmask is unverified, so it keeps only the PvE/PvP pair.
+    if not veracity:
+        for bit, name in _EFFECT_GROUP_FLAG_BITS:
+            if flags_val & bit:
+                flags.append(name)
+        unnamed = flags_val & ~_EFFECT_GROUP_FLAG_KNOWN
+        for i in range(32):
+            if unnamed & (1 << i):
+                flags.append(f"Bit{1 << i}")
 
     # Veracity encodes the PvE/PvP split in the group's Requires RPN
     # (`enttype target> critter eq` / `… player eq`), parse6-style, rather than

@@ -77,7 +77,9 @@
       "tags": [
         "Mez"
       ],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVE_ONLY",
       "requires_default": "SATISFIED",
@@ -147,7 +149,9 @@
         "&&"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",

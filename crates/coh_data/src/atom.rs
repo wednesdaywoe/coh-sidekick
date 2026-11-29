@@ -455,6 +455,14 @@ wire_enum!(
 );
 
 wire_enum!(
+    /// Which of a targeted AoE's targets a row reaches — see [`AtomicEffect::target_scope`].
+    TargetScope {
+        MainTarget => "MainTarget",
+        SecondaryTargets => "SecondaryTargets",
+    }
+);
+
+wire_enum!(
     /// How re-application combines — the game's `StackTypeEnum`
     /// (`Common/entity/attribmod.h`) plus Mids' `Yes`/`No`. `Yes` is in the TS union
     /// but unseen in the current corpus; kept so a future regen carrying it still
@@ -780,6 +788,13 @@ pub struct AtomicEffect {
     /// non-`EntCreate` atom and on an `EntCreate` that states no named entity (DATA-GAP-REGISTER
     /// ENT-10, the henchman roster).
     pub entity_def: Option<Box<str>>,
+
+    /// Which of a targeted AoE's targets this row reaches: the one clicked, or everyone else
+    /// in the area. Envenom's full −Def is `MainTarget` and its half-strength copy
+    /// `SecondaryTargets`; `None` reaches every target. STAMPED BY THE CONVERTER from the
+    /// group's `MainTargetOnly` / `SecondaryTargetsOnly` flags (Homecoming) or its distance
+    /// ring on a targeted AoE (Rebirth, Thunderspy).
+    pub target_scope: Option<TargetScope>,
 }
 
 impl AtomicEffect {
@@ -805,6 +820,11 @@ impl AtomicEffect {
     /// (`baseAtoms` drops `gated` atoms; absent ⇒ base.)
     pub fn is_gated(&self) -> bool {
         self.gated == Some(true)
+    }
+
+    /// Reaches only the targets around a targeted AoE's main one (Envenom's lesser copy).
+    pub fn is_secondary_targets_only(&self) -> bool {
+        self.target_scope == Some(TargetScope::SecondaryTargets)
     }
 
     /// Whether this atom applies to a caster of class `class_name` (the export's

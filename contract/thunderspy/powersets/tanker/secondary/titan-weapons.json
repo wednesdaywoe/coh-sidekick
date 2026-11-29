@@ -678,7 +678,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Defense",
@@ -758,7 +771,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -847,7 +873,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ],
    "modeVariants": {
@@ -914,7 +953,23 @@
        null,
        null,
        null,
-       "Damage"
+       "Damage",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Damage",
@@ -949,7 +1004,23 @@
        null,
        null,
        null,
-       "FieryEmbrace"
+       "FieryEmbrace",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Defense",
@@ -1063,7 +1134,23 @@
        null,
        null,
        null,
-       "Ones"
+       "Ones",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ]
      ]
     }
@@ -1814,7 +1901,23 @@
      null,
      null,
      null,
-     "Damage"
+     "Damage",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -1854,7 +1957,23 @@
      null,
      0.85,
      true,
-     "Damage"
+     "Damage",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -1894,7 +2013,23 @@
      null,
      null,
      null,
-     "Ones"
+     "Ones",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -1934,7 +2069,23 @@
      null,
      null,
      null,
-     "Stun"
+     "Stun",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -2013,7 +2164,23 @@
      null,
      null,
      null,
-     "FieryEmbrace"
+     "FieryEmbrace",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -2053,7 +2220,23 @@
      null,
      null,
      null,
-     "Ones"
+     "Ones",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -2093,7 +2276,23 @@
      null,
      null,
      null,
-     "Stun"
+     "Stun",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -2177,7 +2376,23 @@
      null,
      null,
      null,
-     "Ones"
+     "Ones",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -2217,7 +2432,23 @@
      null,
      null,
      null,
-     "Damage"
+     "Damage",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ],
    "specialEffects": [
@@ -2760,7 +2991,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Defense",
@@ -2800,7 +3044,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Resistance",
@@ -2840,7 +3097,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Resistance",
@@ -2880,7 +3150,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Resistance",
@@ -2920,7 +3203,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Resistance",
@@ -2960,7 +3256,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Resistance",
@@ -3000,7 +3309,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Resistance",
@@ -3040,7 +3362,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Resistance",
@@ -3080,7 +3415,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Resistance",
@@ -3120,7 +3468,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -3160,7 +3521,20 @@
      null,
      [
       "Foe"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -3276,7 +3650,23 @@
        null,
        null,
        null,
-       "Damage"
+       "Damage",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Defense",
@@ -3311,7 +3701,23 @@
        null,
        null,
        null,
-       "Debuff_Def"
+       "Debuff_Def",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Resistance",
@@ -3346,7 +3752,23 @@
        null,
        null,
        null,
-       "Res_DMG"
+       "Res_DMG",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Resistance",
@@ -3381,7 +3803,23 @@
        null,
        null,
        null,
-       "Res_DMG"
+       "Res_DMG",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Resistance",
@@ -3416,7 +3854,23 @@
        null,
        null,
        null,
-       "Res_DMG"
+       "Res_DMG",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Resistance",
@@ -3451,7 +3905,23 @@
        null,
        null,
        null,
-       "Res_DMG"
+       "Res_DMG",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Resistance",
@@ -3486,7 +3956,23 @@
        null,
        null,
        null,
-       "Res_DMG"
+       "Res_DMG",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Resistance",
@@ -3521,7 +4007,23 @@
        null,
        null,
        null,
-       "Res_DMG"
+       "Res_DMG",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Resistance",
@@ -3556,7 +4058,23 @@
        null,
        null,
        null,
-       "Res_DMG"
+       "Res_DMG",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Resistance",
@@ -3591,7 +4109,23 @@
        null,
        null,
        null,
-       "Res_DMG"
+       "Res_DMG",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Damage",
@@ -3626,7 +4160,23 @@
        null,
        null,
        null,
-       "FieryEmbrace"
+       "FieryEmbrace",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "MainTarget"
       ],
       [
        "Mez",

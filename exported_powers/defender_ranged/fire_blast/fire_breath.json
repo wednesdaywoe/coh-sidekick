@@ -129,7 +129,9 @@
         "eq"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "SecondaryTargetsOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
@@ -189,7 +191,9 @@
         "eq"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",

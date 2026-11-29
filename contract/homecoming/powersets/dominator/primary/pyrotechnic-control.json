@@ -2730,7 +2730,23 @@
      null,
      null,
      null,
-     "Main Target"
+     "Main Target",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -2801,7 +2817,32 @@
      null,
      null,
      null,
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -3039,7 +3080,13 @@
      null,
      null,
      null,
-     7
+     7,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ]
   },

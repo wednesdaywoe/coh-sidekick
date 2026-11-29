@@ -1147,7 +1147,19 @@
      [
       "Foe"
      ],
-     0.1
+     0.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -1196,7 +1208,19 @@
      [
       "Foe"
      ],
-     2.1
+     2.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Movement",
@@ -1245,7 +1269,19 @@
      [
       "Foe"
      ],
-     2.1
+     2.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -1327,7 +1363,19 @@
      [
       "Foe"
      ],
-     2.1
+     2.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "RechargePower",
@@ -1376,7 +1424,19 @@
      [
       "Foe"
      ],
-     0.30000000000000004
+     0.30000000000000004,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -1425,7 +1485,19 @@
      [
       "Foe"
      ],
-     0.30000000000000004
+     0.30000000000000004,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -1474,7 +1546,19 @@
      [
       "Foe"
      ],
-     0.30000000000000004
+     0.30000000000000004,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Mez",
@@ -1523,7 +1607,19 @@
      [
       "Foe"
      ],
-     0.1
+     0.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -1572,7 +1668,19 @@
      [
       "Foe"
      ],
-     2.1
+     2.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Movement",
@@ -1621,7 +1729,19 @@
      [
       "Foe"
      ],
-     2.1
+     2.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -1703,7 +1823,19 @@
      [
       "Foe"
      ],
-     2.1
+     2.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "RechargePower",
@@ -1752,7 +1884,19 @@
      [
       "Foe"
      ],
-     0.30000000000000004
+     0.30000000000000004,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -1801,7 +1945,19 @@
      [
       "Foe"
      ],
-     0.30000000000000004
+     0.30000000000000004,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -1850,7 +2006,19 @@
      [
       "Foe"
      ],
-     0.30000000000000004
+     0.30000000000000004,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ]
   },
@@ -2771,7 +2939,21 @@
      null,
      "Telekinesis",
      null,
-     "set_mode"
+     "set_mode",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -2925,7 +3107,23 @@
      "Immobilized",
      null,
      null,
-     "Telekinesis"
+     "Telekinesis",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -2969,7 +3167,23 @@
      null,
      null,
      null,
-     "Telekinesis"
+     "Telekinesis",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -3017,7 +3231,23 @@
      "Immobilized",
      null,
      null,
-     "Telekinesis"
+     "Telekinesis",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -3061,7 +3291,23 @@
      null,
      null,
      null,
-     "Telekinesis"
+     "Telekinesis",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Mez",
@@ -3101,7 +3347,23 @@
      "Immobilized",
      null,
      null,
-     "Telekinesis"
+     "Telekinesis",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Movement",

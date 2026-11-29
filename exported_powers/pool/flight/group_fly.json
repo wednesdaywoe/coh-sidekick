@@ -131,7 +131,9 @@
         "!"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "SecondaryTargetsOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -294,7 +296,10 @@
       "tags": [
         "SelfAndPets"
       ],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly",
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -513,7 +518,10 @@
           "tags": [
             "Backup"
           ],
-          "flags": [],
+          "flags": [
+            "MainTargetOnly",
+            "HideFromInfo"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",

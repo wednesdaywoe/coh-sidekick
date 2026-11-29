@@ -1214,7 +1214,19 @@
      null,
      null,
      null,
-     0.25
+     0.25,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -1413,7 +1425,23 @@
      null,
      null,
      null,
-     "PVP_MainTargetOnly"
+     "PVP_MainTargetOnly",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ]
   },

@@ -177,7 +177,9 @@
       "tags": [
         "Seismic"
       ],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -292,7 +294,9 @@
           "tags": [
             "SeismicStress"
           ],
-          "flags": [],
+          "flags": [
+            "Fallback"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",

@@ -1724,7 +1724,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Endurance",
@@ -1764,7 +1777,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Meta",
@@ -1804,7 +1830,20 @@
           "null",
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Damage",
@@ -1867,7 +1906,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Damage",
@@ -1912,7 +1964,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Meta",
@@ -1956,7 +2021,20 @@
           "set_mode",
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Mez",
@@ -2000,7 +2078,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Mez",
@@ -2044,7 +2135,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Damage",
@@ -2084,7 +2188,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "SecondaryTargets"
          ],
          [
           "Endurance",
@@ -2124,7 +2241,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "SecondaryTargets"
          ],
          [
           "Meta",
@@ -2164,7 +2294,20 @@
           "null",
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "SecondaryTargets"
          ],
          [
           "Damage",
@@ -2227,7 +2370,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "SecondaryTargets"
          ],
          [
           "Meta",
@@ -2271,7 +2427,20 @@
           "set_mode",
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "SecondaryTargets"
          ],
          [
           "Mez",
@@ -2315,7 +2484,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "SecondaryTargets"
          ],
          [
           "Mez",
@@ -2359,7 +2541,20 @@
           null,
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "SecondaryTargets"
          ],
          [
           "Damage",
@@ -2674,7 +2869,20 @@
           "set_mode",
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Meta",
@@ -2714,7 +2922,20 @@
           "set_mode",
           [
            "Foe"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "MainTarget"
          ],
          [
           "Meta",
@@ -3736,7 +3957,21 @@
      null,
      null,
      null,
-     "null"
+     "null",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -3895,7 +4130,12 @@
      null,
      null,
      null,
-     "stormblast_instormcell"
+     "stormblast_instormcell",
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -4002,7 +4242,32 @@
       "temporary_powers.temporary_powers.StormBlast_InStormCell",
       "target.ownPower?"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -4031,7 +4296,32 @@
       "temporary_powers.temporary_powers.StormBlast_InStormCell",
       "target.ownPower?"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ],
    "conditionalEffects": [

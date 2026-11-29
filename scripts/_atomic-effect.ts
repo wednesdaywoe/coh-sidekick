@@ -59,6 +59,8 @@
 
 /** ePvX — which combat context this effect applies in. */
 export type PvMode = 'Any' | 'PvE' | 'PvP';
+/** See {@link AtomicEffect.targetScope}. */
+export type TargetScope = 'MainTarget' | 'SecondaryTargets';
 
 /**
  * eAspect — which face of the attribute is modified.
@@ -398,6 +400,17 @@ export interface AtomicEffect {
    * ENT-10, the henchman roster).
    */
   entityDef?: string;
+
+  /**
+   * Which of a targeted AoE's targets this row reaches: `MainTarget`, the one clicked, or
+   * `SecondaryTargets`, everyone else in the area. Envenom's full -Def lands on the first and a
+   * half-strength copy on the rest; without this the two share a slot and the weaker one wins.
+   *
+   * STAMPED BY THE CONVERTER (`_stampTargetScopes`): Homecoming states it as group flags,
+   * Rebirth and Thunderspy as a distance ring that only means this on a targeted AoE, so the
+   * verdict needs the power's geometry. Absent on every row that reaches all targets.
+   */
+  targetScope?: TargetScope;
 
   /**
    * True when this atom is combat-SUPPRESSED — the game turns it off while the
@@ -794,6 +807,9 @@ export const ATOM_TUPLE_FIELDS = [
   // state a named `entity_def` carry one (~1k corpus-wide against ~190k atoms), so every other
   // atom's encoding stays byte-identical and the summon rows pay the interior nulls.
   'entityDef',
+  // `targetScope` appends last on the same trailing-null economics: only the rows of a
+  // targeted AoE's main-target or secondary-target groups carry one.
+  'targetScope',
 ] as const satisfies ReadonlyArray<keyof AtomicEffect>;
 
 /** One atom, positionally encoded. A `null` at position `i` means the field

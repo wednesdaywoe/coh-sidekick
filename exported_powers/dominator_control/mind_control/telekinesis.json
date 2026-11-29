@@ -93,7 +93,9 @@
         "&&"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HitRollSuccess"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVE_ONLY",
       "requires_default": "SATISFIED",
@@ -211,7 +213,9 @@
         "&&"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HitRollSuccess"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
@@ -359,7 +363,10 @@
           "tags": [
             "Telekinesis"
           ],
-          "flags": [],
+          "flags": [
+            "MainTargetOnly",
+            "HideFromInfo"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "INDETERMINATE",
@@ -504,7 +511,10 @@
           "tags": [
             "Telekinesis"
           ],
-          "flags": [],
+          "flags": [
+            "MainTargetOnly",
+            "HideFromInfo"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "INDETERMINATE",
@@ -645,7 +655,9 @@
           "tags": [
             "Telekinesis"
           ],
-          "flags": [],
+          "flags": [
+            "SecondaryTargetsOnly"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",
@@ -720,7 +732,9 @@
           "tags": [
             "Telekinesis"
           ],
-          "flags": [],
+          "flags": [
+            "HitRollSuccess"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",
@@ -822,7 +836,9 @@
           "tags": [
             "Telekinesis"
           ],
-          "flags": [],
+          "flags": [
+            "MainTargetOnly"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",

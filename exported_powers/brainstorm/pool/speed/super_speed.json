@@ -354,7 +354,9 @@
       "tags": [
         "MomentumLeap"
       ],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -530,7 +532,9 @@
       "tags": [
         "MomentumLeap"
       ],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",

@@ -1268,7 +1268,13 @@
      null,
      null,
      null,
-     60
+     60,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ]
   },
@@ -4294,7 +4300,13 @@
      null,
      null,
      null,
-     20
+     20,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "DamageBuff",

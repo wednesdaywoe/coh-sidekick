@@ -344,7 +344,9 @@
             "<="
           ],
           "tags": [],
-          "flags": [],
+          "flags": [
+            "HitRollSuccess"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "INDETERMINATE",

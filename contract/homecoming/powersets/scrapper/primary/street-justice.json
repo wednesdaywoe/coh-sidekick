@@ -2467,7 +2467,23 @@
      null,
      null,
      null,
-     "PVP_MainTargetOnly"
+     "PVP_MainTargetOnly",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ],
    "specialEffects": [
@@ -5743,7 +5759,23 @@
      null,
      null,
      null,
-     "PVP_MainTargetOnly"
+     "PVP_MainTargetOnly",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ],
    "specialEffects": [

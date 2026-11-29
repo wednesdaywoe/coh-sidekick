@@ -6234,7 +6234,23 @@
       null,
       null,
       null,
-      "PVP_MainTargetOnly"
+      "PVP_MainTargetOnly",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "MainTarget"
      ],
      [
       "Mez",
@@ -10302,7 +10318,38 @@
       null,
       1,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "SecondaryTargets"
      ],
      [
       "Movement",
@@ -10353,7 +10400,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "SecondaryTargets"
      ],
      [
       "Movement",
@@ -10404,7 +10455,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "SecondaryTargets"
      ],
      [
       "Movement",
@@ -10455,7 +10510,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "SecondaryTargets"
      ],
      [
       "Movement",
@@ -10506,7 +10565,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "SecondaryTargets"
      ],
      [
       "Movement",
@@ -10553,7 +10616,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "MainTarget"
      ],
      [
       "Movement",
@@ -10600,7 +10667,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "MainTarget"
      ],
      [
       "Movement",
@@ -10647,7 +10718,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "MainTarget"
      ],
      [
       "Movement",
@@ -10694,7 +10769,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "MainTarget"
      ],
      [
       "GlobalChanceMod",
@@ -10729,7 +10808,23 @@
       null,
       null,
       null,
-      "SelfAndPets"
+      "SelfAndPets",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "MainTarget"
      ],
      [
       "Movement",
@@ -10776,7 +10871,11 @@
       null,
       null,
       null,
-      true
+      true,
+      null,
+      null,
+      null,
+      "MainTarget"
      ],
      [
       "Movement",
@@ -10811,7 +10910,23 @@
       null,
       null,
       null,
-      "HypersonicFly"
+      "HypersonicFly",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "MainTarget"
      ]
     ]
    },
@@ -14737,7 +14852,33 @@
        "target>",
        "critter",
        "eq"
-      ]
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "SecondaryTargets"
      ],
      [
       "Mez",
@@ -14768,7 +14909,32 @@
        "player",
        "eq"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "SecondaryTargets"
      ]
     ]
    }
@@ -34788,7 +34954,8 @@
       null,
       null,
       null,
-      "Pets_Enflame_Pet"
+      "Pets_Enflame_Pet",
+      "MainTarget"
      ],
      [
       "Meta",
@@ -34825,7 +34992,21 @@
       null,
       null,
       null,
-      "null"
+      "null",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "MainTarget"
      ]
     ],
     "summon": {

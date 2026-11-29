@@ -1109,7 +1109,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -1157,7 +1162,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Mez",
@@ -1205,7 +1215,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -2709,7 +2724,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -2757,7 +2777,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Mez",
@@ -2805,7 +2830,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -3106,7 +3136,23 @@
      null,
      null,
      null,
-     "Damage"
+     "Damage",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Damage",
@@ -3149,7 +3195,23 @@
      null,
      null,
      null,
-     "Might"
+     "Might",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Movement",
@@ -3308,7 +3370,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -3356,7 +3423,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Mez",
@@ -3404,7 +3476,12 @@
      null,
      null,
      null,
-     "unleashmight"
+     "unleashmight",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [

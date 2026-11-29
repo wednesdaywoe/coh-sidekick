@@ -320,7 +320,9 @@
       "radius_outer": 8.0,
       "requires_expression": [],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HitRollSuccess"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -376,7 +378,9 @@
       "tags": [
         "InherentTaunt"
       ],
-      "flags": [],
+      "flags": [
+        "SecondaryTargetsOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVE_ONLY",
       "requires_default": "SATISFIED",

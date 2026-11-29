@@ -2773,7 +2773,13 @@
      null,
      null,
      null,
-     60
+     60,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "Meta",
@@ -2810,7 +2816,21 @@
      null,
      null,
      null,
-     "silent_kill"
+     "silent_kill",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ]
   },

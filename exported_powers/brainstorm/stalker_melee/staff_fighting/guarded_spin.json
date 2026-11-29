@@ -65,7 +65,9 @@
       "radius_outer": -1.0,
       "requires_expression": [],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -392,7 +394,9 @@
           "tags": [
             "PVP_MainTargetOnly"
           ],
-          "flags": [],
+          "flags": [
+            "MainTargetOnly"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",
@@ -573,7 +577,9 @@
       "radius_outer": -1.0,
       "requires_expression": [],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",

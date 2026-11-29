@@ -384,7 +384,9 @@
         "eq"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "SecondaryTargetsOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
@@ -484,7 +486,9 @@
             "SentCrit",
             "SentCritAoE"
           ],
-          "flags": [],
+          "flags": [
+            "SecondaryTargetsOnly"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",
@@ -573,7 +577,9 @@
         "eq"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "MainTargetOnly"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
@@ -673,7 +679,9 @@
             "SentCrit",
             "SentCritST"
           ],
-          "flags": [],
+          "flags": [
+            "MainTargetOnly"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",

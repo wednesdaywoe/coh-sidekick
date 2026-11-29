@@ -82,7 +82,8 @@
       ],
       "tags": [],
       "flags": [
-        "PVEOnly"
+        "PVEOnly",
+        "SecondaryTargetsOnly"
       ],
       "is_pvp": "PVE_ONLY",
       "requires_pv": "EITHER",
@@ -178,7 +179,8 @@
       ],
       "tags": [],
       "flags": [
-        "PVEOnly"
+        "PVEOnly",
+        "SecondaryTargetsOnly"
       ],
       "is_pvp": "PVE_ONLY",
       "requires_pv": "EITHER",

@@ -1290,7 +1290,8 @@
      null,
      null,
      null,
-     "Pets_OilSlickLighter"
+     "Pets_OilSlickLighter",
+     "MainTarget"
     ],
     [
      "ToHit",
@@ -4159,7 +4160,8 @@
      null,
      null,
      null,
-     "Pets_OilSlickLighter"
+     "Pets_OilSlickLighter",
+     "MainTarget"
     ],
     [
      "Mez",

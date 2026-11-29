@@ -1,7 +1,7 @@
 {
   "schema": "bin-crawler-export-manifest/3",
   "note": "parser_fingerprint is the sha256 of the powers exporter (every .py in bin_crawler) at export time. If it disagrees with the current committed exporter source, THIS tree is stale \u2014 re-run export_powers for this dataset and commit. Guarded by audit:export-integrity (staleness). `source` names the assets shard the bytes were read from; guarded by audit:export-integrity (provenance). `content_digest` is the sha256 of the bytes this export WROTE; guarded by audit:export-integrity (contents).",
-  "parser_fingerprint": "ad1b643f763549365d8b050ee61e39cbbf9d34e9f6995365a7b81cb94a50c1aa",
+  "parser_fingerprint": "c0d8c01708ae623e2b86fa885f9a40127d3d0c12e7a9e4e6660a51deb07218f7",
   "source": {
     "assets_dir": "/home/jiiwii/.wine/drive_c/Games/Homecoming/assets/beta",
     "shard": "beta",
@@ -50,7 +50,7 @@
       }
     ]
   },
-  "content_digest": "22d15b6d9abbdd3d5016a090bea0ae613b2ce196d1cbfb993dc9c330e0d81c7d",
+  "content_digest": "eb8beba5cd7100969ae3b2aaa244c964b4664c7083775d28d1d2ffa289b6ac71",
   "file_count": 20245,
   "categories": 66,
   "power_files": 13543

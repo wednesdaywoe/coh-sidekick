@@ -2425,7 +2425,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "GrantPower",
@@ -2481,7 +2486,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -2537,7 +2547,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [

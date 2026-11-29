@@ -468,7 +468,9 @@
               "tags": [
                 "Display"
               ],
-              "flags": [],
+              "flags": [
+                "Fallback"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "UNSATISFIED",
@@ -994,7 +996,9 @@
               "radius_outer": -1.0,
               "requires_expression": [],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "HideFromInfo"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -1110,7 +1114,9 @@
                   "radius_outer": -1.0,
                   "requires_expression": [],
                   "tags": [],
-                  "flags": [],
+                  "flags": [
+                    "Fallback"
+                  ],
                   "is_pvp": "EITHER",
                   "requires_pv": "EITHER",
                   "requires_default": "SATISFIED",
@@ -1226,7 +1232,9 @@
                       "radius_outer": -1.0,
                       "requires_expression": [],
                       "tags": [],
-                      "flags": [],
+                      "flags": [
+                        "Fallback"
+                      ],
                       "is_pvp": "EITHER",
                       "requires_pv": "EITHER",
                       "requires_default": "SATISFIED",
@@ -1342,7 +1350,9 @@
                           "radius_outer": -1.0,
                           "requires_expression": [],
                           "tags": [],
-                          "flags": [],
+                          "flags": [
+                            "Fallback"
+                          ],
                           "is_pvp": "EITHER",
                           "requires_pv": "EITHER",
                           "requires_default": "SATISFIED",
@@ -1462,7 +1472,9 @@
                               "radius_outer": -1.0,
                               "requires_expression": [],
                               "tags": [],
-                              "flags": [],
+                              "flags": [
+                                "Fallback"
+                              ],
                               "is_pvp": "EITHER",
                               "requires_pv": "EITHER",
                               "requires_default": "SATISFIED",
@@ -2010,7 +2022,9 @@
               "radius_outer": -1.0,
               "requires_expression": [],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "HideFromInfo"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -2091,7 +2105,9 @@
                   "radius_outer": -1.0,
                   "requires_expression": [],
                   "tags": [],
-                  "flags": [],
+                  "flags": [
+                    "Fallback"
+                  ],
                   "is_pvp": "EITHER",
                   "requires_pv": "EITHER",
                   "requires_default": "SATISFIED",
@@ -2196,7 +2212,9 @@
                       "radius_outer": -1.0,
                       "requires_expression": [],
                       "tags": [],
-                      "flags": [],
+                      "flags": [
+                        "Fallback"
+                      ],
                       "is_pvp": "EITHER",
                       "requires_pv": "EITHER",
                       "requires_default": "SATISFIED",
@@ -2301,7 +2319,9 @@
                           "radius_outer": -1.0,
                           "requires_expression": [],
                           "tags": [],
-                          "flags": [],
+                          "flags": [
+                            "Fallback"
+                          ],
                           "is_pvp": "EITHER",
                           "requires_pv": "EITHER",
                           "requires_default": "SATISFIED",
@@ -2408,7 +2428,9 @@
                               "radius_outer": -1.0,
                               "requires_expression": [],
                               "tags": [],
-                              "flags": [],
+                              "flags": [
+                                "Fallback"
+                              ],
                               "is_pvp": "EITHER",
                               "requires_pv": "EITHER",
                               "requires_default": "SATISFIED",

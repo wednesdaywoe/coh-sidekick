@@ -387,7 +387,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -436,7 +441,19 @@
      [
       "Foe"
      ],
-     0.5
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -900,7 +917,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -949,7 +971,19 @@
      [
       "Foe"
      ],
-     0.5
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -1363,7 +1397,19 @@
      null,
      null,
      null,
-     0.5
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ],
    "specialEffects": [
@@ -2089,7 +2135,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -2138,7 +2189,19 @@
      [
       "Foe"
      ],
-     0.2
+     0.2,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -2873,7 +2936,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Damage",
@@ -2922,7 +2990,19 @@
      [
       "Foe"
      ],
-     0.5
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [

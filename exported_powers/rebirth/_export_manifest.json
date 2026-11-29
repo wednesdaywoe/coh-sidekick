@@ -1,20 +1,20 @@
 {
   "schema": "bin-crawler-export-manifest/3",
   "note": "parser_fingerprint is the sha256 of the powers exporter (every .py in bin_crawler) at export time. If it disagrees with the current committed exporter source, THIS tree is stale \u2014 re-run export_powers for this dataset and commit. Guarded by audit:export-integrity (staleness). `source` names the assets shard the bytes were read from; guarded by audit:export-integrity (provenance). `content_digest` is the sha256 of the bytes this export WROTE; guarded by audit:export-integrity (contents).",
-  "parser_fingerprint": "ad1b643f763549365d8b050ee61e39cbbf9d34e9f6995365a7b81cb94a50c1aa",
+  "parser_fingerprint": "c0d8c01708ae623e2b86fa885f9a40127d3d0c12e7a9e4e6660a51deb07218f7",
   "source": {
     "assets_dir": "/mnt/games-1tb/Games/coh-sweettea/drive_c/users/jiiwii/AppData/Local/Thunderspy Gaming/Sweet Tea/rebirth",
     "shard": "rebirth",
     "sources": [
       {
         "name": "z_rebirth_bin.pigg",
-        "bytes": 40646533,
-        "modified": "2026-09-12T16:28:59Z",
-        "sha256": "64e22732e8d6cdbd3d457761e0817753906a853bfcb75128f86f7a258740582b"
+        "bytes": 40646579,
+        "modified": "2026-11-29T12:12:33Z",
+        "sha256": "26631813ae71c6ea851cf8e4afa4088a0a59104c2ec3f06d9f476bc23b97e7a2"
       }
     ]
   },
-  "content_digest": "392c7489200a1d0584331c1dccac6af4d3842da7b27d42ee2a955d071bea3ec7",
+  "content_digest": "66453ad7f6c732519425d28f338564f281be3d77764762708bfa4e29f83b30f7",
   "file_count": 17529,
   "categories": 58,
   "power_files": 10644

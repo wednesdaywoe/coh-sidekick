@@ -65,7 +65,9 @@
         "eq"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HideFromInfo"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVE_ONLY",
       "requires_default": "SATISFIED",
@@ -183,7 +185,9 @@
       "radius_outer": -1.0,
       "requires_expression": [],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HitRollSuccess"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -323,7 +327,9 @@
         "eq"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HitRollSuccess"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",

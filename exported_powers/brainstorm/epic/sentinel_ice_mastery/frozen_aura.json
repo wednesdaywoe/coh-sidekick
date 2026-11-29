@@ -74,7 +74,9 @@
         "eq"
       ],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HitRollSuccess"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
@@ -215,7 +217,9 @@
             "SentCrit",
             "SentCritAoE"
           ],
-          "flags": [],
+          "flags": [
+            "HitRollSuccess"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",
@@ -286,7 +290,9 @@
           "radius_outer": -1.0,
           "requires_expression": [],
           "tags": [],
-          "flags": [],
+          "flags": [
+            "Fallback"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "SATISFIED",
@@ -343,7 +349,9 @@
               "radius_outer": -1.0,
               "requires_expression": [],
               "tags": [],
-              "flags": [],
+              "flags": [
+                "HitRollSuccess"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "EITHER",
               "requires_default": "SATISFIED",
@@ -410,7 +418,9 @@
                     "SentCrit",
                     "SentCritAoE"
                   ],
-                  "flags": [],
+                  "flags": [
+                    "HitRollSuccess"
+                  ],
                   "is_pvp": "EITHER",
                   "requires_pv": "EITHER",
                   "requires_default": "SATISFIED",
@@ -466,7 +476,10 @@
             "target.HasTag?"
           ],
           "tags": [],
-          "flags": [],
+          "flags": [
+            "HideFromInfo",
+            "HitRollSuccess"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "EITHER",
           "requires_default": "UNSATISFIED",

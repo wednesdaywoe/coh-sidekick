@@ -80,7 +80,40 @@ const RAW_DATA_PATH = (datasetId === 'homecoming' && !fs.existsSync(path.join(RA
 function _readPowerFile(filePath) {
   const json = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
   applyVariantGates(json.effects);
+  _stampTargetScopes(json);
   return json;
+}
+
+/**
+ * Which of a targeted AoE's targets a group reaches: `MainTarget` (the foe or ally clicked),
+ * `SecondaryTargets` (everyone else in the area), or neither. Envenom puts its full debuff on
+ * the first and a lesser copy on the rest; with no mark the two land in one slot.
+ *
+ * Homecoming states it as the group flags `MainTargetOnly` / `SecondaryTargetsOnly`. Rebirth
+ * and Thunderspy state it as a distance ring from the area's centre, which on a targeted AoE is
+ * the main target: an outer radius of 0 is the main target alone, an inner one above 0 leaves
+ * it out. A ring on any other shape (a PBAoE skipping its caster) is not this split. Inherited
+ * by child groups; written onto each template, where the atom encoder reads it.
+ */
+function _stampTargetScopes(json) {
+  const targetedArea = json.effect_area === 'Sphere' && (json.range || 0) > 0;
+  const own = (g) => {
+    const flags = g.flags || [];
+    if (flags.includes('MainTargetOnly')) return 'MainTarget';
+    if (flags.includes('SecondaryTargetsOnly')) return 'SecondaryTargets';
+    if (!targetedArea) return undefined;
+    if (g.radius_inner > 0) return 'SecondaryTargets';
+    if (g.radius_outer === 0) return 'MainTarget';
+    return undefined;
+  };
+  const walk = (groups, inherited) => {
+    for (const g of groups || []) {
+      const scope = own(g) ?? inherited;
+      if (scope) for (const t of g.templates || []) t._targetScope = scope;
+      walk(g.child_effects, scope);
+    }
+  };
+  walk(json.effects, undefined);
 }
 
 /**
@@ -6565,6 +6598,8 @@ function encodeAtomsForEmit(templates, baseTemplates, powerName) {
     // entity def that names the class is two files away from the row (AtomicEffect.petClass).
     if (src && src._petClass) patch.petClass = src._petClass;
     if (src && src._summonWindow > 0) patch.summonWindow = src._summonWindow;
+    // Main target vs the rest of a targeted AoE, off the group (AtomicEffect.targetScope).
+    if (src && src._targetScope) patch.targetScope = src._targetScope;
     // The entity this EntCreate row spawns, verbatim from the template's params. Carried so a
     // roster projection can name each summoned pet INCLUDING the gated templates extractSummon
     // skips (the Soldiers Medic at combatlevel>17), whose entity name otherwise never reaches the

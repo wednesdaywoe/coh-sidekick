@@ -903,7 +903,9 @@
             "eq"
           ],
           "tags": [],
-          "flags": [],
+          "flags": [
+            "HideFromInfo"
+          ],
           "is_pvp": "EITHER",
           "requires_pv": "PVE_ONLY",
           "requires_default": "SATISFIED",

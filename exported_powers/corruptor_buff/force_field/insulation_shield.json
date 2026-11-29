@@ -179,7 +179,8 @@
       "requires_expression": [],
       "tags": [],
       "flags": [
-        "PVPOnly"
+        "PVPOnly",
+        "MainTargetOnly"
       ],
       "is_pvp": "PVP_ONLY",
       "requires_pv": "EITHER",

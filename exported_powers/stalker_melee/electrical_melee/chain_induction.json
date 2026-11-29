@@ -161,7 +161,9 @@
               "tags": [
                 "StealthCrit"
               ],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "PVE_ONLY",
               "requires_default": "UNSATISFIED",
@@ -505,7 +507,9 @@
               "tags": [
                 "StealthCrit"
               ],
-              "flags": [],
+              "flags": [
+                "MainTargetOnly"
+              ],
               "is_pvp": "EITHER",
               "requires_pv": "PVP_ONLY",
               "requires_default": "UNSATISFIED",

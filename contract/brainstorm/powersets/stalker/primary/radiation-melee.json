@@ -719,7 +719,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "GrantPower",
@@ -775,7 +780,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -831,7 +841,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -1657,7 +1672,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "GrantPower",
@@ -1713,7 +1733,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -1769,7 +1794,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -2427,7 +2457,19 @@
      null,
      null,
      null,
-     0.5
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ],
    "specialEffects": [
@@ -5117,7 +5159,19 @@
      null,
      null,
      null,
-     0.05
+     0.05,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ]
    ],
    "setsModes": [
@@ -5951,7 +6005,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "GrantPower",
@@ -6007,7 +6066,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -6063,7 +6127,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Regeneration",
@@ -6969,7 +7038,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "GrantPower",
@@ -7025,7 +7099,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -7081,7 +7160,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
@@ -7890,7 +7974,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "MainTarget"
     ],
     [
      "GrantPower",
@@ -7946,7 +8035,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ],
     [
      "Meta",
@@ -8002,7 +8096,12 @@
      null,
      null,
      null,
-     "radiation_melee_contaminated"
+     "radiation_melee_contaminated",
+     null,
+     null,
+     null,
+     null,
+     "SecondaryTargets"
     ]
    ],
    "conditionalEffects": [
