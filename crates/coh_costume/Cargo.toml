@@ -6,10 +6,13 @@ license.workspace = true
 description = "Reads the game's costume data (menus, parts, models) from bytes the caller supplies; no file access of its own"
 
 [dependencies]
+flate2 = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
 coh_pigg = { path = "../coh_pigg" }
+sha2 = { version = "0.10", default-features = false }
+flate2 = { workspace = true }
 
 [lints]
 workspace = true
