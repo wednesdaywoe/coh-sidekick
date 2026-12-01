@@ -1523,8 +1523,7 @@ pub fn ExportImageEntry(database: Option<Db>) -> Element {
                 export.set(true);
                 menu.set(false);
             },
-            span { class: "main-menu__label", "Export as image…" }
-            span { class: "main-menu__hint", "PNG of the build, to post or save" }
+            span { class: "main-menu__label", "Save as image…" }
         }
     }
 }

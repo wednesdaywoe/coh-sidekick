@@ -1107,6 +1107,7 @@ pub async fn delete_build(
 }
 
 /// What `claim-builds` did with the tokens it was handed.
+#[allow(dead_code)] // Used by ClaimBuildsEntry, temporarily removed from menu.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
 pub struct Claimed {
     #[serde(default)]
@@ -1125,6 +1126,7 @@ pub struct Claimed {
 /// The server caps a single call at 50 (`claim-builds/index.ts:68`) and this does not pre-check
 /// it, for the same reason nothing here pre-checks a rate limit: the cap is the server's, and a
 /// client copy of it would refuse a call the server might accept.
+#[allow(dead_code)] // Used by ClaimBuildsEntry, temporarily removed from menu.
 pub async fn claim_builds(
     cloud: &Cloud,
     owner_tokens: &[(String, String)],

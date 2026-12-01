@@ -927,6 +927,33 @@ fn ProfileBody() -> Element {
                     span { class: "sb-profile__saved", "Saved." }
                 }
             }
+
+            // Tucked away from the save actions: a door to deletion that cannot be hit by
+            // accident, reached only through the profile the user just chose to open.
+            div { class: "main-menu__hair" }
+            DeleteAccountLink {}
+        }
+    }
+}
+
+/// A link inside the profile modal that opens the existing delete-account confirmation.
+///
+/// Separated from the profile's own save actions by a hairline so it reads as a different
+/// section, and styled as a plain text link rather than a button — the confirmation dialog
+/// is the act, and this is only the door to it.
+#[component]
+fn DeleteAccountLink() -> Element {
+    let mut profile_open = use_context::<ProfileOpen>().0;
+    let mut delete_open = use_context::<super::delete_account::DeleteAccountOpen>().0;
+    rsx! {
+        button {
+            class: "sb-profile__delete-link",
+            r#type: "button",
+            onclick: move |_| {
+                profile_open.set(false);
+                delete_open.set(true);
+            },
+            "Delete account…"
         }
     }
 }

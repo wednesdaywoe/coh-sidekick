@@ -39,17 +39,32 @@ fn FileEntries(
     dataset: Signal<DatasetId>,
 ) -> Element {
     rsx! {
+        // The player: who is signed in, and their profile.
         AccountEntries {}
-        BrowseBuildsEntry {}
+        div { class: "main-menu__hair" }
+
+        // The build: create, find, import, save, share — ordered by consequence.
+        crate::build_io::NewBuildEntry { dataset }
         MyBuildsEntry {}
-        div { class: "main-menu__hair" }
+        BrowseBuildsEntry {}
 
-        // The steepest step in the menu: both of the acts above this hairline replace
-        // the build wholesale, and everything below it leaves the build alone.
-        crate::build_io::BuildFileEntries { database: database.clone(), dataset }
-        div { class: "main-menu__hair" }
+        // Import: the two doors a build arrives through.
+        span { class: "main-menu__group-label", "Import" }
+        crate::build_io::OpenFileEntry { database: database.clone(), dataset }
+        crate::build_io::PasteBuildEntry {}
 
-        crate::build_io::BuildHandoffEntries { database }
+        // Save: keep the build somewhere.
+        span { class: "main-menu__group-label", "Save" }
+        crate::build_io::SaveToCloudEntry { database: database.clone() }
+        crate::build_io::SaveFileEntry { database: database.clone() }
+
+        // Share: hand a copy to someone else.
+        span { class: "main-menu__group-label", "Share" }
+        crate::build_io::CopyShortLinkEntry { database: database.clone() }
+        crate::build_io::CopyLiveLinkEntry { database: database.clone() }
+        crate::build_io::ShareToForumEntry { database: database.clone() }
+        crate::build_io::PrintEntry { database: database.clone() }
+        crate::export_image::ExportImageEntry { database }
     }
 }
 
@@ -166,7 +181,6 @@ fn BrowseBuildsEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Browse builds…" }
-            span { class: "main-menu__hint", "Search builds the community has shared" }
         }
     }
 }
@@ -187,7 +201,6 @@ fn MyBuildsEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "My builds…" }
-            span { class: "main-menu__hint", "Builds you have saved to your account" }
         }
     }
 }
@@ -237,12 +250,12 @@ fn AccountEntries() -> Element {
                 span { class: "main-menu__hint", "Signed in as {name}" }
             }
             ProfileEntry {}
-            ClaimBuildsEntry {}
-            DeleteAccountEntry {}
         };
     }
 
     rsx! {
+        span { class: "main-menu__group-label", "Sign in" }
+        span { class: "main-menu__hint", "Share builds, claim an author handle, create short links" }
         for provider in crate::cloud::oauth::PROVIDERS {
             button {
                 key: "{provider.id()}",
@@ -277,8 +290,7 @@ fn AccountEntries() -> Element {
                         menu.set(false);
                     }
                 },
-                span { class: "main-menu__label", "Sign in with {provider.label()}" }
-                span { class: "main-menu__hint", "{provider.hint()}" }
+                span { class: "main-menu__label", "with {provider.label()}" }
             }
         }
     }
@@ -301,8 +313,7 @@ fn ProfileEntry() -> Element {
                 open.set(true);
                 menu.set(false);
             },
-            span { class: "main-menu__label", "Public profile…" }
-            span { class: "main-menu__hint", "Your handle, display name and bio" }
+            span { class: "main-menu__label", "Profile…" }
         }
     }
 }
@@ -321,7 +332,6 @@ fn DeleteAccountEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Delete account…" }
-            span { class: "main-menu__hint", "Erase your account and everything saved to it" }
         }
     }
 }
@@ -397,7 +407,7 @@ fn ClaimBuildsEntry() -> Element {
                     "Claim {count} anonymous builds"
                 }
             }
-            span { class: "main-menu__hint", "Attach builds shared from this browser to your account" }
+
         }
     }
 }

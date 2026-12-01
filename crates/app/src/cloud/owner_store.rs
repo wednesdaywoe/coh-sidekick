@@ -70,6 +70,7 @@ fn parse_object(text: &str) -> Map<String, Value> {
 ///
 /// Skipping rather than failing: an entry this reader cannot use is one build that cannot be
 /// edited, and failing the parse instead would make it every build.
+#[allow(dead_code)] // Used by ClaimBuildsEntry, temporarily removed from menu.
 pub fn tokens_of(text: &str) -> Vec<(String, String)> {
     parse_object(text)
         .into_iter()
@@ -189,6 +190,7 @@ pub async fn owner_token(build_id: &str) -> Option<String> {
 }
 
 /// Every `id → token` pair this browser holds. What `claim-builds` is handed.
+#[allow(dead_code)] // Used by ClaimBuildsEntry, temporarily removed from menu.
 pub async fn owner_tokens() -> Vec<(String, String)> {
     tokens_of(&read_key(OWNER_TOKENS_KEY).await)
 }

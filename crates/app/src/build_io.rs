@@ -437,7 +437,7 @@ pub fn BuildHandoffEntries(database: Option<Db>) -> Element {
 /// It commits like any edit, so it is undoable and the discarded build is one Ctrl+Z away for as
 /// long as the session lasts. That is what makes one confirm enough.
 #[component]
-fn NewBuildEntry(dataset: Signal<DatasetId>) -> Element {
+pub(crate) fn NewBuildEntry(dataset: Signal<DatasetId>) -> Element {
     let session = use_context::<BuildSession>();
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
     let tracked = use_context::<crate::tracked_stats::TrackedStats>();
@@ -474,8 +474,7 @@ fn NewBuildEntry(dataset: Signal<DatasetId>) -> Element {
             class: "main-menu__item",
             r#type: "button",
             onclick: move |_| confirming.set(true),
-            span { class: "main-menu__label", "New build" }
-            span { class: "main-menu__hint", "Clears every pick and slot" }
+            span { class: "main-menu__label", "New build…" }
         }
     }
 }
@@ -517,7 +516,7 @@ pub(crate) fn start_over(
 const OPEN_FILE_ACCEPT: &str = ".skif,.mbd,.mxd,.txt,application/json,text/plain";
 
 #[component]
-fn OpenFileEntry(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
+pub(crate) fn OpenFileEntry(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let session = use_context::<BuildSession>();
     let pending = use_context::<BuildIoPending>().0;
     let choice = use_context::<BuildIoChoice>().0;
@@ -528,9 +527,6 @@ fn OpenFileEntry(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     rsx! {
         label { class: "main-menu__item main-menu__item--file",
             span { class: "main-menu__label", "Open file…" }
-            span { class: "main-menu__hint",
-                "A .skif, a Mids .mbd or .mxd, or the .txt the game's /buildsave wrote"
-            }
             input {
                 key: "{reads()}",
                 class: "main-menu__file-input",
@@ -597,7 +593,7 @@ pub struct PasteBuildOpen(pub Signal<bool>);
 /// as an opened file does, and refusing a paste for the two seconds a fetch takes would be the
 /// app being unavailable for no reason.
 #[component]
-fn PasteBuildEntry() -> Element {
+pub(crate) fn PasteBuildEntry() -> Element {
     let mut paste = use_context::<PasteBuildOpen>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
 
@@ -610,7 +606,6 @@ fn PasteBuildEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Paste a build…" }
-            span { class: "main-menu__hint", "A share link, or a build's text pasted whole" }
         }
     }
 }
@@ -713,7 +708,7 @@ fn paste_refusal(error: &LinkError) -> String {
 
 /// Open the save window: a `.skif`, or a Mids `.mbd` ([`crate::save_file`]).
 #[component]
-fn SaveFileEntry(database: Option<Db>) -> Element {
+pub(crate) fn SaveFileEntry(database: Option<Db>) -> Element {
     let mut save = use_context::<crate::save_file::SaveFileOpen>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
 
@@ -727,7 +722,6 @@ fn SaveFileEntry(database: Option<Db>) -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Save to file…" }
-            span { class: "main-menu__hint", "As a Sidekick file, or for Mids Reborn" }
         }
     }
 }
@@ -738,7 +732,7 @@ fn SaveFileEntry(database: Option<Db>) -> Element {
 /// formats and three optional sections, and which one a destination wants is the user's to see
 /// before they paste. See [`crate::forum_export`].
 #[component]
-fn ShareToForumEntry(database: Option<Db>) -> Element {
+pub(crate) fn ShareToForumEntry(database: Option<Db>) -> Element {
     let mut share = use_context::<crate::forum_export::ForumExportOpen>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
 
@@ -752,7 +746,6 @@ fn ShareToForumEntry(database: Option<Db>) -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Share to a forum…" }
-            span { class: "main-menu__hint", "The build as a post — BBCode, Markdown or plain" }
         }
     }
 }
@@ -760,7 +753,7 @@ fn ShareToForumEntry(database: Option<Db>) -> Element {
 /// Put the build on paper. Opens a surface, as the forum export does: the layout is the user's
 /// to pick and see before the print dialog. See [`crate::print_sheet`].
 #[component]
-fn PrintEntry(database: Option<Db>) -> Element {
+pub(crate) fn PrintEntry(database: Option<Db>) -> Element {
     let mut print = use_context::<crate::print_sheet::PrintSheetOpen>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
 
@@ -774,7 +767,6 @@ fn PrintEntry(database: Option<Db>) -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Print…" }
-            span { class: "main-menu__hint", "A sheet of the powers, slots and totals" }
         }
     }
 }
@@ -797,7 +789,6 @@ fn PopmenuEntry(database: Option<Db>) -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Test server popmenu…" }
-            span { class: "main-menu__hint", "A .mnu that grants every enhancement in game" }
         }
     }
 }
@@ -809,7 +800,7 @@ fn PopmenuEntry(database: Option<Db>) -> Element {
 /// visibility least of all — it is the difference between a build in a personal vault and one
 /// listed publicly under the user's name.
 #[component]
-fn SaveToCloudEntry(database: Option<Db>) -> Element {
+pub(crate) fn SaveToCloudEntry(database: Option<Db>) -> Element {
     let mut save = use_context::<crate::cloud::save_build::SaveBuildOpen>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
 
@@ -822,8 +813,7 @@ fn SaveToCloudEntry(database: Option<Db>) -> Element {
                 save.set(true);
                 menu.set(false);
             },
-            span { class: "main-menu__label", "Save to the cloud…" }
-            span { class: "main-menu__hint", "Keep it in your vault, or share it with everyone" }
+            span { class: "main-menu__label", "Save to the Cloud…" }
         }
     }
 }
@@ -845,7 +835,7 @@ fn SaveToCloudEntry(database: Option<Db>) -> Element {
 /// reclaimable by whoever made it, and an anonymous caller has no identity to reclaim it with —
 /// which is why the server forces an anonymous save public.
 #[component]
-fn CopyShortLinkEntry(database: Option<Db>) -> Element {
+pub(crate) fn CopyShortLinkEntry(database: Option<Db>) -> Element {
     let account = use_context::<crate::cloud::account::Account>();
     let session = use_context::<BuildSession>();
     let totals = use_context::<crate::panels::stats::BuildTotals>().0;
@@ -915,7 +905,7 @@ fn CopyShortLinkEntry(database: Option<Db>) -> Element {
                     "Copy short link"
                 }
             }
-            span { class: "main-menu__hint", "A one-click unlisted URL, on the clipboard" }
+
         }
     }
 }
@@ -923,7 +913,7 @@ fn CopyShortLinkEntry(database: Option<Db>) -> Element {
 /// The build itself in the URL. No server and no sign-in, so it works for anyone and keeps
 /// working as long as the format reads. Same receipt convention as [`CopyShortLinkEntry`].
 #[component]
-fn CopyLiveLinkEntry(database: Option<Db>) -> Element {
+pub(crate) fn CopyLiveLinkEntry(database: Option<Db>) -> Element {
     let session = use_context::<BuildSession>();
     let mut report = use_context::<BuildIoReport>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
@@ -967,12 +957,13 @@ fn CopyLiveLinkEntry(database: Option<Db>) -> Element {
                     "Copy live link"
                 }
             }
-            span { class: "main-menu__hint", "The whole build in the URL, no sign-in needed" }
+
         }
     }
 }
 
 /// One flow off this menu that is not built yet.
+#[allow(dead_code)]
 struct UnbuiltFlow {
     label: &'static str,
     /// Why it is inert, as a whole sentence — it goes to `title` verbatim, because a disabled
@@ -987,6 +978,7 @@ struct UnbuiltFlow {
 /// answered from the document every time, so a menu row per format would only have asked the
 /// user to answer it first. The row this held last was `Open a Mids .mxd…`; the type and the
 /// renderer stay because the next unbuilt flow should cost one line rather than a component.
+#[allow(dead_code)]
 const UNBUILT: [UnbuiltFlow; 0] = [];
 
 #[component]

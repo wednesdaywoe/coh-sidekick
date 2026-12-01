@@ -240,9 +240,10 @@
             // Swaps the boot screen for the app once the app has drawn and every stylesheet it
             // asked for has loaded, so the planner never shows unstyled. Shows it anyway 20s
             // after drawing, so a stylesheet that never arrives can't hide the app for good.
+            // A minimum time keeps the splash readable when the WASM loads fast (desktop/cache).
             (function () {
                 var root = document.documentElement, main = document.getElementById('main');
-                var drawnAt = 0;
+                var bootStart = Date.now(), minMs = 1500, drawnAt = 0;
                 function styled() {
                     var links = document.querySelectorAll('link[rel="stylesheet"]');
                     if (!links.length) return false;
@@ -252,7 +253,7 @@
                 var timer = setInterval(function () {
                     if (!main.firstElementChild) return;
                     if (!drawnAt) drawnAt = Date.now();
-                    if (styled() || Date.now() - drawnAt > 20000) {
+                    if ((styled() || Date.now() - drawnAt > 20000) && Date.now() - bootStart >= minMs) {
                         root.classList.add('sk-styled');
                         clearInterval(timer);
                     }
