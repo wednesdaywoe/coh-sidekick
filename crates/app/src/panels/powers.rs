@@ -3316,6 +3316,16 @@ pub fn PickedPowerCard(
     } else {
         "picked-power-card"
     };
+    // A slot on its way to another power: this card's part in it (source, eligible, refused).
+    let moving = use_context::<crate::panels::moving_slot::MovingSlotState>().0;
+    let this_power = crate::shell::PowerRef {
+        powerset_id: powerset_id.clone(),
+        power: power_id.clone(),
+    };
+    let card_class = format!(
+        "{card_class} {}",
+        crate::panels::moving_slot::card_move_class(&moving.read(), &this_power)
+    );
     // Held without its prerequisite at a lower level (guided-picking-6): a small mark after the
     // name, its tooltip naming what is missing. It clears on the render after the build is
     // reordered.
@@ -3323,6 +3333,9 @@ pub fn PickedPowerCard(
 
     rsx! {
         div { class: card_class,
+            // How a slot drag finds this card to measure and name the power under the pointer.
+            "data-move-set": "{powerset_id}",
+            "data-move-power": "{power_id}",
             oncontextmenu: {
                 let target = crate::shell::PowerRef {
                     powerset_id: powerset_id.clone(),
@@ -3346,6 +3359,7 @@ pub fn PickedPowerCard(
                 }
             },
             onmouseleave: move |_| power_hover.leave(),
+            crate::panels::moving_slot::MoveSlotCatch { power: this_power.clone(), database: database.clone() }
             // Top row: level, name, toggle, tools, remove.
             div { class: "power-card-top",
                 // A granted power has no pick level to show — `level` is 0 on one, and "L0"
@@ -3733,6 +3747,156 @@ fn EnhancementSlot(
             }));
         }
     };
+    // Dragging a slot onto another power moves it there (slot-move-2). The press only records
+    // where it started; the move is decided once the pointer has travelled, so a plain click
+    // pays nothing and still opens the picker. The base slot and the game's own trailing slots
+    // never move, which is exactly the band `removable_slot` marks.
+    let mut moving = use_context::<crate::panels::moving_slot::MovingSlotState>().0;
+    let level_up = use_context::<crate::level_control::LevelUpMode>().0;
+    let mut swallow_click = use_signal(|| false);
+    let this_slot = crate::slot_move::SlotRef {
+        power: crate::shell::PowerRef {
+            powerset_id: powerset_id.clone(),
+            power: power_internal_name.clone(),
+        },
+        index: slot_index as usize,
+    };
+    let drags_this = move |current: &Option<crate::panels::moving_slot::MovingSlot>,
+                           slot: &crate::slot_move::SlotRef| {
+        current.as_ref().is_some_and(|m| {
+            m.from == *slot
+                && matches!(
+                    m.route,
+                    crate::panels::moving_slot::MoveRoute::Dragging { .. }
+                )
+        })
+    };
+    let press = |slot: crate::slot_move::SlotRef| {
+        move |evt: Event<PointerData>| {
+            swallow_click.set(false);
+            let primary =
+                evt.trigger_button() == Some(dioxus::html::input_data::MouseButton::Primary);
+            let starts = removable_slot && primary;
+            let slot = slot.clone();
+            if starts {
+                // No native image drag or text selection under a slot being dragged.
+                evt.prevent_default();
+                let point = evt.client_coordinates();
+                moving.set(Some(crate::panels::moving_slot::MovingSlot {
+                    from: slot.clone(),
+                    piece: None,
+                    verdicts: Vec::new(),
+                    route: crate::panels::moving_slot::MoveRoute::Dragging {
+                        origin: (point.x, point.y),
+                        moved: false,
+                        pointer: (point.x, point.y),
+                        rects: Vec::new(),
+                        hover: None,
+                    },
+                }));
+            }
+            let pointer_id = evt.pointer_id();
+            // Returned for Dioxus to drive, not spawned: see `arm_slot_drag`.
+            async move {
+                if !starts {
+                    return;
+                }
+                crate::panels::moving_slot::follow_slot_move(slot, pointer_id, moving).await;
+            }
+        }
+    };
+    let drag_move = |slot: crate::slot_move::SlotRef| {
+        let database = database.clone();
+        move |evt: Event<PointerData>| {
+            if !drags_this(&moving.peek(), &slot) {
+                return;
+            }
+            let point = evt.client_coordinates();
+            let mut crossed = false;
+            moving.with_mut(|current| {
+                let Some(m) = current.as_mut() else { return };
+                let hover = m.power_at(point.x, point.y);
+                if let crate::panels::moving_slot::MoveRoute::Dragging {
+                    origin,
+                    moved,
+                    pointer,
+                    hover: hovered,
+                    ..
+                } = &mut m.route
+                {
+                    let travel = (point.x - origin.0).hypot(point.y - origin.1);
+                    if !*moved && travel > crate::panels::moving_slot::SLOT_MOVE_THRESHOLD_PX {
+                        *moved = true;
+                        crossed = true;
+                    }
+                    *pointer = (point.x, point.y);
+                    *hovered = hover;
+                }
+            });
+            if crossed {
+                // Decided once, now that this is a drag and not a click.
+                let mut tip = tip;
+                tip.set(None);
+                let decided = crate::panels::moving_slot::MovingSlot::begin(
+                    &session,
+                    &database,
+                    level_up(),
+                    slot.clone(),
+                    crate::panels::moving_slot::MoveRoute::Armed { notice: None },
+                );
+                moving.with_mut(|current| {
+                    if let Some(m) = current.as_mut() {
+                        m.piece = decided.piece;
+                        m.verdicts = decided.verdicts;
+                    }
+                });
+            }
+        }
+    };
+    let release = |slot: crate::slot_move::SlotRef| {
+        let database = database.clone();
+        move |_: Event<PointerData>| {
+            if !drags_this(&moving.peek(), &slot) {
+                return;
+            }
+            let Some(finished) = moving.take() else {
+                return;
+            };
+            let crate::panels::moving_slot::MoveRoute::Dragging { moved, hover, .. } =
+                &finished.route
+            else {
+                return;
+            };
+            if !*moved {
+                return;
+            }
+            swallow_click.set(true);
+            if let Some(to) = hover {
+                let _ =
+                    crate::panels::moving_slot::land(session, &database, level_up(), &finished, to);
+            }
+        }
+    };
+    let cancel = |slot: crate::slot_move::SlotRef| {
+        move |_: Event<PointerData>| {
+            if drags_this(&moving.peek(), &slot) {
+                moving.set(None);
+            }
+        }
+    };
+    let grip_key = format!("{powerset_id}|{power_internal_name}|{slot_index}");
+    let open_picker = |powerset_id: String, power_internal_name: String| {
+        let open = open_picker(powerset_id, power_internal_name);
+        move |evt: Event<MouseData>| {
+            // The click a drag's release produces is the drag's, not a request for the picker.
+            if swallow_click() {
+                swallow_click.set(false);
+                return;
+            }
+            open(evt);
+        }
+    };
+
     let clear_slot = |powerset_id: String, power_internal_name: String| {
         move |evt: Event<MouseData>| {
             // Right-click: suppress the browser's native context menu so the gesture only ever
@@ -3769,6 +3933,12 @@ fn EnhancementSlot(
                 // pop a competing browser tooltip over it (beta drops it too, using its own).
                 button {
                     class: "slot-cell slot--{enhancement_type_class(&enh.kind)}",
+                    "data-slot-grip": "{grip_key}",
+                    onpointerdown: press(this_slot.clone()),
+                    onpointermove: drag_move(this_slot.clone()),
+                    onpointerup: release(this_slot.clone()),
+                    onpointercancel: cancel(this_slot.clone()),
+                    onlostpointercapture: cancel(this_slot.clone()),
                     onclick: open_picker(powerset_id.clone(), power_internal_name.clone()),
                     oncontextmenu: clear_slot(powerset_id.clone(), power_internal_name.clone()),
                     onmouseenter: {
@@ -3831,6 +4001,12 @@ fn EnhancementSlot(
             } else {
                 button {
                     class: "slot-cell slot-cell--empty",
+                    "data-slot-grip": "{grip_key}",
+                    onpointerdown: press(this_slot.clone()),
+                    onpointermove: drag_move(this_slot.clone()),
+                    onpointerup: release(this_slot.clone()),
+                    onpointercancel: cancel(this_slot.clone()),
+                    onlostpointercapture: cancel(this_slot.clone()),
                     title: if removable_slot {
                         format!("Slot {} — click to add, right-click to remove", slot_index + 1)
                     } else {
@@ -4094,6 +4270,20 @@ fn EnhancementPickerModal(
     // slotting, so a Compare row's footer never offers to empty a slot that is full only in the
     // build behind it.
     let slot_filled = slots.get(slot_index as usize).is_some_and(Option::is_some);
+    // Whether this slot can go to another power (slot-move-3): a build slot past the free first
+    // one and before the game's own trailing slots — the band a drag may move too. The picker is
+    // the route a phone has, and a keyboard.
+    let slot_movable = destination == PickerDestination::Build
+        && session
+            .build
+            .read()
+            .selected_power(&powerset_id, &power_internal_name)
+            .is_some_and(|power| {
+                let index = slot_index as usize;
+                index >= 1 && index + (power.inherent_slot_count as usize) < power.slots.len()
+            });
+    let mut moving = use_context::<crate::panels::moving_slot::MovingSlotState>().0;
+    let level_up = use_context::<crate::level_control::LevelUpMode>().0;
     // The slots a bulk placement would fill, and therefore how many marks can actually land.
     let open_slots = crate::picker_queue::slots_to_fill_from(&slots, slot_index as usize);
 
@@ -5561,6 +5751,36 @@ fn EnhancementPickerModal(
                                 }
                             },
                             "Empty this slot"
+                        }
+                    }
+                    if slot_movable {
+                        button {
+                            class: "picker-clear picker-move",
+                            r#type: "button",
+                            title: "Move this slot, and what it holds, to another power: choose the power next",
+                            onclick: {
+                                let database = database.clone();
+                                let powerset_id = powerset_id.clone();
+                                let power_internal_name = power_internal_name.clone();
+                                move |_| {
+                                    let from = crate::slot_move::SlotRef {
+                                        power: crate::shell::PowerRef {
+                                            powerset_id: powerset_id.clone(),
+                                            power: power_internal_name.clone(),
+                                        },
+                                        index: slot_index as usize,
+                                    };
+                                    moving.set(Some(crate::panels::moving_slot::MovingSlot::begin(
+                                        &session,
+                                        &database,
+                                        level_up(),
+                                        from,
+                                        crate::panels::moving_slot::MoveRoute::Armed { notice: None },
+                                    )));
+                                    on_close.call(());
+                                }
+                            },
+                            "Move this slot"
                         }
                     }
                     button {

@@ -631,6 +631,39 @@ pub fn forget_removed_slot(
     prune(state);
 }
 
+/// Record that one power's slot at `from` now sits at `to`, the slots between sliding one place
+/// to make room, so each entry still addresses the slot it did. Call after the slots themselves
+/// have moved.
+pub fn reorder_slot(
+    state: &mut CharacterState,
+    category: SlotCategory,
+    power_name: &str,
+    from: usize,
+    to: usize,
+) {
+    let categories: Vec<Option<SlotCategory>> = state
+        .slot_order
+        .iter()
+        .map(|entry| entry_category(state, entry))
+        .collect();
+    for (entry, entry_category) in state.slot_order.iter_mut().zip(categories) {
+        if entry_category != Some(category) || entry.power_name != power_name {
+            continue;
+        }
+        let slot = usize::from(entry.slot_index);
+        let moved = if slot == from {
+            to
+        } else if to < from && (to..from).contains(&slot) {
+            slot + 1
+        } else if from < to && (from + 1..=to).contains(&slot) {
+            slot - 1
+        } else {
+            slot
+        };
+        entry.slot_index = moved as u8;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

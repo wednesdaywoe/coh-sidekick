@@ -142,6 +142,7 @@ pub enum Surface {
     PinnedPowers,
     // Slotting
     EnhancementPicker,
+    MovingSlot,
     SlotTooltip,
     SetBonusTotals,
     SetBonusFinder,
@@ -187,7 +188,7 @@ impl Surface {
     /// list cannot silently fall behind the enum — and `help_covers_every_surface` reads this
     /// array, so a surface added here with no topic reds rather than disappearing.
     #[allow(dead_code)] // read by the coverage and symbol tests; that is the whole job.
-    pub const ALL: [Surface; 51] = {
+    pub const ALL: [Surface; 52] = {
         match Surface::Identity {
             Surface::Identity
             | Surface::PowersetSelect
@@ -207,6 +208,7 @@ impl Surface {
             | Surface::PowersByLevel
             | Surface::PinnedPowers
             | Surface::EnhancementPicker
+            | Surface::MovingSlot
             | Surface::SlotTooltip
             | Surface::SetBonusTotals
             | Surface::SetBonusFinder
@@ -260,6 +262,7 @@ impl Surface {
             Surface::PowersByLevel,
             Surface::PinnedPowers,
             Surface::EnhancementPicker,
+            Surface::MovingSlot,
             Surface::SlotTooltip,
             Surface::SetBonusTotals,
             Surface::SetBonusFinder,
@@ -323,6 +326,7 @@ impl Surface {
             Surface::PowersByLevel => "panels::powers_by_level::PowersByLevel",
             Surface::PinnedPowers => "pinned_powers::PinnedPowersStrip",
             Surface::EnhancementPicker => "panels::powers::EnhancementPickerHost",
+            Surface::MovingSlot => "panels::moving_slot::MovingSlotHost",
             Surface::SlotTooltip => "panels::powers::SlotTooltipHost",
             Surface::SetBonusTotals => "panels::set_bonus_totals::SetBonusTotals",
             Surface::SetBonusFinder => "panels::set_bonus_finder::SetBonusFinderHost",
@@ -758,6 +762,29 @@ pub const TOPICS: &[Topic] = &[
             "attuned",
             "booster",
             "catalyst",
+        ],
+    },
+    Topic {
+        id: "slot-move",
+        title: "Moving a slot to another power",
+        category: Category::Slotting,
+        surface: Surface::MovingSlot,
+        body: "A slot can move to another power with the enhancement in it. Drag the slot onto \
+               the other power, or open the slot and choose Move this slot, then click or tap \
+               the power. Powers that can take it are outlined and the rest are dimmed; a power \
+               that is full says why, and one that cannot hold the enhancement — or already \
+               holds that set piece — takes the slot with the enhancement off, saying so before \
+               you let go. The slot keeps the level it was earned at wherever its new power is \
+               taken by then, and a power's first slot and the slots the game grants with it \
+               stay put.",
+        keywords: &[
+            "move",
+            "slot",
+            "drag",
+            "relocate",
+            "transfer",
+            "Mids",
+            "another power",
         ],
     },
     Topic {

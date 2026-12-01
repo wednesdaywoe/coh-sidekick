@@ -238,6 +238,10 @@ pub fn Shell() -> Element {
     // The one ⋮ menu on a picked power, hosted below both layout roots for the same reason.
     let power_menu = use_signal(|| Option::<panels::powers::PowerMenuTarget>::None);
     use_context_provider(|| panels::powers::PowerMenu(power_menu));
+    // A slot on its way to another power: every card reads it, and its label and banner are
+    // hosted below both layout roots for the same reason.
+    let moving_slot = use_signal(|| Option::<panels::moving_slot::MovingSlot>::None);
+    use_context_provider(|| panels::moving_slot::MovingSlotState(moving_slot));
     // The VEAT branch the rail browses, and a switch waiting on its confirm — view state, held
     // here because the confirm is a modal and is hosted below both layout roots
     // (`branch_view::BranchSwitchHost`).
@@ -1458,6 +1462,9 @@ pub fn Shell() -> Element {
         if let Some(Ok(database)) = &*db.read() {
             panels::powers::SlotTooltipHost { database: Db(database.clone()) }
         }
+
+        // A slot move's pointer label and armed banner, hosted here for the same reason.
+        panels::moving_slot::MovingSlotHost {}
 
         // The floating power card, hosted OUTSIDE both layout roots for the same reason.
         if let Some(Ok(database)) = &*db.read() {

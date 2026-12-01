@@ -536,9 +536,26 @@ fn PowerCard(
     let pending = SlotDrag::pending(drag());
     let doomed = doomed_slot_range(count, inherent_slots, pending);
     let capsule_key = format!("{set_id}/{ident}");
+    // A slot on its way to another power (slot-move-3): this card's part in it, and the cover
+    // that takes the tap choosing it.
+    let moving = use_context::<crate::panels::moving_slot::MovingSlotState>().0;
+    let this_power = crate::shell::PowerRef {
+        powerset_id: set_id.clone(),
+        power: ident.clone(),
+    };
+    let card_class = format!(
+        "{} {}",
+        if is_open {
+            "phone-card is-open"
+        } else {
+            "phone-card"
+        },
+        crate::panels::moving_slot::card_move_class(&moving.read(), &this_power)
+    );
 
     rsx! {
-        div { class: if is_open { "phone-card is-open" } else { "phone-card" },
+        div { class: card_class,
+            crate::panels::moving_slot::MoveSlotCatch { power: this_power, database: database.clone() }
             div { class: "phone-card__row",
                 div { class: "phone-card__name",
                 match level {

@@ -787,7 +787,9 @@ fn counterpart<'a>(
     peers(set_type)?.get(position).copied()
 }
 
-fn fits(
+/// Whether `power` accepts `piece`: its enhancement types, set categories and generic IOs.
+/// Shared with [`crate::slot_move`], which refuses a slot move whose piece would not fit.
+pub(crate) fn fits(
     piece: &Enhancement,
     power: &Power,
     sets: Option<&IoSetCatalog>,

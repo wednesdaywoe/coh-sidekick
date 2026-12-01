@@ -79,6 +79,7 @@ mod save_file;
 mod shell;
 mod slot_colour;
 mod slot_level_store;
+mod slot_move;
 mod stats_store;
 mod storage;
 mod theme;

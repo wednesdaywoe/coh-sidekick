@@ -1978,6 +1978,73 @@ button.power-pick--empty {
   pointer-events: none;
 }
 
+/* Moving a slot to another power (slot-move). While a move is live every power card says
+   what landing on it would do: eligible ones wear the dashed outline a pick drag uses, the one
+   under the pointer fills, refused ones recede, and the card the slot came from is marked. On
+   the armed route (the picker's Move this slot) a transparent cover takes each card's click or
+   tap, so nothing inside the card acts on it. */
+:is(.picked-power-card, .phone-card):is(.move-source, .move-target, .move-refused) {
+  position: relative;
+}
+:is(.picked-power-card, .phone-card).move-target {
+  outline: 1px dashed color-mix(in srgb, var(--action-active) 55%, transparent);
+  outline-offset: 1px;
+}
+:is(.picked-power-card, .phone-card).move-target--hover {
+  outline: 2px solid var(--action-active);
+  background: color-mix(in srgb, var(--action-active) 14%, var(--surface-raised));
+}
+:is(.picked-power-card, .phone-card).move-refused { opacity: 0.5; }
+:is(.picked-power-card, .phone-card).move-source { outline: 1px dashed var(--text-dim); outline-offset: 1px; }
+.move-slot-catch {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.move-refused .move-slot-catch { cursor: not-allowed; }
+/* A pressed slot can travel: no native image drag, and on a touch screen a finger on a slot
+   drags it rather than scrolling the panel. Desktop grid only; phones move slots through the
+   picker and keep their scroll. */
+.slot-cell img { -webkit-user-drag: none; user-select: none; }
+.desktop-grid .slot-cell { touch-action: none; }
+/* The armed route's prompt: which piece is waiting for a power, why the last tap was refused,
+   and a way out. Fixed at the top so it clears the phone's bottom navigation. */
+.slot-move-banner {
+  position: fixed;
+  z-index: 1100;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px 10px 8px 14px;
+  border: 1px solid var(--action-active);
+  border-radius: 8px;
+  background: var(--surface-panel);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+  font-size: 13px;
+  color: var(--text);
+}
+.slot-move-banner:focus { outline: none; }
+.slot-move-banner__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.slot-move-banner__notice { color: var(--action-danger); font-size: 12px; }
+.slot-move-banner__cancel {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--seam-raised);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: pointer;
+}
+
 /* The rail's body: as many set columns as the panel's width can pay for, never a count named
    here. At the twelve-column grid step Available is four cells (~475px) and this draws two, so
    primary and secondary sit side by side; at the eight-column step it is two cells (~250px) and

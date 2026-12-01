@@ -11,6 +11,7 @@ pub mod incarnate_crafting;
 pub mod incarnate_picker;
 pub mod info;
 pub mod inherents_section;
+pub mod moving_slot;
 pub mod pool_picker;
 pub mod power_group;
 pub mod powers;
