@@ -147,6 +147,46 @@
    "Science"
   ]
  },
+ "Arctic Hysteria: Recharge/Chance for Transference": {
+  "setName": "Arctic Hysteria",
+  "ioName": "Recharge/Chance for Transference",
+  "ppm": 2,
+  "mechanics": "Foe(-End 10%) + Ally near target(+End 10)",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Confuse",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Arctic Hysteria: Recharge/Chance for Transference": {
+  "setName": "Superior Arctic Hysteria",
+  "ioName": "Recharge/Chance for Transference",
+  "ppm": 3,
+  "mechanics": "Foe(-End 10%) + Ally near target(+End 10)",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Confuse",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
  "Chance for Heal Self": {
   "setName": "Call of the Sandman",
   "ioName": "Chance for Heal Self",
@@ -1132,6 +1172,62 @@
    "Science"
   ]
  },
+ "Brain Freeze: Recharge/Chance for Psionic Damage": {
+  "setName": "Brain Freeze",
+  "ioName": "Recharge/Chance for Psionic Damage",
+  "ppm": 3.5,
+  "mechanics": "Damage(Psionic 7 - 72)",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Damage",
+    "value": 6.7,
+    "valueMax": 71.75,
+    "effectType": "Psionic"
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Stun",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Brain Freeze: Recharge/Chance for Psionic Damage": {
+  "setName": "Superior Brain Freeze",
+  "ioName": "Recharge/Chance for Psionic Damage",
+  "ppm": 4.5,
+  "mechanics": "Damage(Psionic 10 - 107)",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Damage",
+    "value": 10,
+    "valueMax": 107.09,
+    "effectType": "Psionic"
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Stun",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
  "Chance for Psionic DoT": {
   "setName": "Neuronic Shutdown",
   "ioName": "Chance for Psionic DoT",
@@ -1646,6 +1742,104 @@
    "Science"
   ]
  },
+ "Whiteout: Recharge/Chance for -Defense": {
+  "setName": "Whiteout",
+  "ioName": "Recharge/Chance for -Defense",
+  "ppm": 3.5,
+  "mechanics": "Foe(-Defense 7.5%) for 10s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Debuff_ToHit",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Whiteout: Recharge/Chance for -Defense": {
+  "setName": "Superior Whiteout",
+  "ioName": "Recharge/Chance for -Defense",
+  "ppm": 4.5,
+  "mechanics": "Foe(-Defense 7.5%) for 10s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Debuff_ToHit",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Polar Vortex: Recharge/Chance for To Hit Debuff": {
+  "setName": "Polar Vortex",
+  "ioName": "Recharge/Chance for To Hit Debuff",
+  "ppm": 3.5,
+  "mechanics": "Foe(-ToHit 7.5%) for 10s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Debuff",
+    "value": -7.5,
+    "effectType": "ToHit",
+    "duration": 10,
+    "target": "foe"
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Slow",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Polar Vortex: Recharge/Chance for To Hit Debuff": {
+  "setName": "Superior Polar Vortex",
+  "ioName": "Recharge/Chance for To Hit Debuff",
+  "ppm": 4.5,
+  "mechanics": "Foe(-ToHit 7.5%) for 10s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Debuff",
+    "value": -7.5,
+    "effectType": "ToHit",
+    "duration": 10,
+    "target": "foe"
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Slow",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
  "Chance for End Drain": {
   "setName": "Tempest",
   "ioName": "Chance for End Drain",
@@ -1817,6 +2011,64 @@
     "duration": 8,
     "target": "foe"
    }
+  ]
+ },
+ "Cold Exposure: Recharge/Chance for Stun": {
+  "setName": "Cold Exposure",
+  "ioName": "Recharge/Chance for Stun",
+  "ppm": 2.5,
+  "mechanics": "Foe(Disorient Mag 2) for 8s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Control",
+    "value": 2,
+    "effectType": "Stun",
+    "duration": 8,
+    "target": "foe"
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Debuff_Defense",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Cold Exposure: Recharge/Chance for Stun": {
+  "setName": "Superior Cold Exposure",
+  "ioName": "Recharge/Chance for Stun",
+  "ppm": 3,
+  "mechanics": "Foe(Disorient Mag 2) for 10s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Control",
+    "value": 2,
+    "effectType": "Stun",
+    "duration": 10,
+    "target": "foe"
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Debuff_Defense",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
   ]
  },
  "Chance for Disorient": {
@@ -3477,6 +3729,64 @@
    }
   ]
  },
+ "Chilling Howl: Recharge/Chance for Fear": {
+  "setName": "Chilling Howl",
+  "ioName": "Recharge/Chance for Fear",
+  "ppm": 2.5,
+  "mechanics": "Foe(Fear Mag 2) for 6s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Control",
+    "value": 2,
+    "effectType": "Fear",
+    "duration": 6,
+    "target": "foe"
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Fear",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Chilling Howl: Recharge/Chance for Fear": {
+  "setName": "Superior Chilling Howl",
+  "ioName": "Recharge/Chance for Fear",
+  "ppm": 3,
+  "mechanics": "Foe(Fear Mag 2) for 7.5s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Control",
+    "value": 2,
+    "effectType": "Fear",
+    "duration": 7.5,
+    "target": "foe"
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Fear",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
  "Unrelenting Fury: Recharge/Chance for +End Discount,+Regeneration": {
   "setName": "Unrelenting Fury",
   "ioName": "Recharge/Chance for +End Discount,+Regeneration",
@@ -3524,6 +3834,70 @@
   "activatePeriod": 10,
   "boostsAllowed": [
    "Damage",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Bear's Slumber: Recharge/Chance for +Regen/+Recovery": {
+  "setName": "Bear's Slumber",
+  "ioName": "Recharge/Chance for +Regen/+Recovery",
+  "ppm": 3,
+  "mechanics": "Buff(+Regen 15%, +Recovery 7.5%) for 10.25s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Recovery",
+    "value": 7.5,
+    "duration": 10.25
+   },
+   {
+    "category": "Regeneration",
+    "value": 15,
+    "duration": 10.25
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Sleep",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Bear's Slumber: Recharge/Chance for +Regen/+Recovery": {
+  "setName": "Superior Bear's Slumber",
+  "ioName": "Recharge/Chance for +Regen/+Recovery",
+  "ppm": 3.75,
+  "mechanics": "Buff(+Regen 20%, +Recovery 10%) for 10.25s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "effects": [
+   {
+    "category": "Recovery",
+    "value": 10,
+    "duration": 10.25
+   },
+   {
+    "category": "Regeneration",
+    "value": 20,
+    "duration": 10.25
+   }
+  ],
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Sleep",
    "Natural",
    "Technology",
    "Magic",
@@ -3792,6 +4166,86 @@
    {
     "category": "Special"
    }
+  ]
+ },
+ "Black Ice: Recharge/Chance for Ice Patch": {
+  "setName": "Black Ice",
+  "ioName": "Recharge/Chance for Ice Patch",
+  "ppm": 2,
+  "mechanics": "Pet(Ice Patch: Foe Slow + Chance for Knockdown) for 5s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Knockback",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Black Ice: Recharge/Chance for Ice Patch": {
+  "setName": "Superior Black Ice",
+  "ioName": "Recharge/Chance for Ice Patch",
+  "ppm": 3,
+  "mechanics": "Pet(Ice Patch: Foe Slow + Chance for Knockdown) for 5s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Knockback",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Boreal Storm: Recharge/Chance for Snow Storm": {
+  "setName": "Boreal Storm",
+  "ioName": "Recharge/Chance for Snow Storm",
+  "ppm": 2,
+  "mechanics": "Pet(Snow Storm: Foe Slow & -Recharge) for 5s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "10--50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Immobilize",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
+  ]
+ },
+ "Superior Boreal Storm: Recharge/Chance for Snow Storm": {
+  "setName": "Superior Boreal Storm",
+  "ioName": "Recharge/Chance for Snow Storm",
+  "ppm": 3,
+  "mechanics": "Pet(Snow Storm: Foe Slow & -Recharge) for 5s",
+  "pvpNotes": "",
+  "type": "Proc",
+  "levelRange": "50",
+  "pool": "Winter",
+  "unique": "Unique",
+  "activatePeriod": 10,
+  "boostsAllowed": [
+   "Immobilize",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
   ]
  },
  "Dominion of Arachnos: Recharge/Chance for -Dam(All)/Chance for Terror": {

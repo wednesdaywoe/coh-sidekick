@@ -3,8 +3,8 @@
   "dataset": "rebirth",
   "inputs": {
     "bundle": "contract/rebirth/bundle.json.gz",
-    "bundleFnv1a64": "e6ca2b22769ea9fb",
-    "bundleBytes": 1712537,
+    "bundleFnv1a64": "d3f3cfe3ca7806ca",
+    "bundleBytes": 1713171,
     "builds": "fixtures/totals/rebirth/synthetic.jsonl",
     "buildsFnv1a64": "b26fb958417481c4",
     "buildsBytes": 124525

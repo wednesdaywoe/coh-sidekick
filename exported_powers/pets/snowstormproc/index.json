@@ -1,0 +1,23 @@
+{
+  "key": "Pets.SnowStormProc",
+  "display_name": "Snow Storm",
+  "help": "-Speed, -Recharge, -Fly",
+  "short_help": "-Speed, -Recharge, -Fly",
+  "icon": "iceslick_set.ico",
+  "powers": [
+    "Pets.SnowStormProc.SnowStormProc"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Snow Storm"
+  ],
+  "power_short_helps": [
+    "Toggle: Ranged (Targeted AoE), Foe -Speed, -Recharge, -Fly"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

@@ -37,7 +37,10 @@ fn ice_arrow_is_the_breadth_case() {
     // can't reach. Its 2.5 and 2 PPM procs stay under the ceiling at 18s.
     let db = load(DatasetId::Homecoming);
     let p = potential(&db, "defender/trick-arrow", "Ice_Arrow");
-    assert_eq!((p.entries.len(), p.at_cap), (11, 9));
+    // GAME CHANGE (Dec-1 2026 winter sets): 11 -> 13 entries, 9 -> 11 at cap — Polar Vortex and
+    // Superior Polar Vortex now land in Ice Arrow's slow slot. Both are at-cap, so the under-
+    // ceiling list below is untouched and the tier holds on the old numbers.
+    assert_eq!((p.entries.len(), p.at_cap), (13, 11));
     assert_eq!(p.area_factor, 1.0);
     assert_eq!(p.purple_sets, ["Unbreakable Constraint"]);
     let mut below: Vec<f64> = p
@@ -77,7 +80,10 @@ fn dark_consumption_caps_everything_despite_its_aoe() {
 fn a_fast_attack_caps_nothing_however_large_its_pool() {
     let db = load(DatasetId::Homecoming);
     let p = potential(&db, "scrapper/dark-melee", "Shadow_Punch");
-    assert_eq!((p.entries.len(), p.at_cap), (16, 0));
+    // GAME CHANGE (Dec-1 2026 winter sets): the pool grew 16 -> 18 with Whiteout and Superior
+    // Whiteout — the patch's new sets land in Shadow Punch's to-hit-debuff slot, and at 1.5s of
+    // base recharge even 4.5 PPM caps nothing. Ruled game-or-bug entry by entry; no old entry moved.
+    assert_eq!((p.entries.len(), p.at_cap), (18, 0));
     assert!(p.entries.iter().all(|e| e.chance < 0.3));
     assert_eq!(p.tier(), ProcTier::Unremarkable);
 }

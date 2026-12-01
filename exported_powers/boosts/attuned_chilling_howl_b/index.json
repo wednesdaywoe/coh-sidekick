@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Chilling_Howl_B",
+  "display_name": "Attuned Chilling Howl B",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Enhances damage by {Boost.Attrib.Damage.Scale}%. Increases fear duration by {Boost.Attrib.Mez.Scale}%.",
+  "short_help": "Set: Chilling Howl",
+  "icon": "e_icon_chilling_howl",
+  "powers": [
+    "Boosts.Attuned_Chilling_Howl_B.Attuned_Chilling_Howl_B"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Chilling Howl: Damage/Fear Duration"
+  ],
+  "power_short_helps": [
+    "+DMG, +Fear"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

@@ -1,0 +1,184 @@
+{
+  "name": "Attuned_Superior_Black_Ice_F",
+  "full_name": "Boosts.Attuned_Superior_Black_Ice_F.Attuned_Superior_Black_Ice_F",
+  "short_name": "Attuned_Superior_Black_Ice_F",
+  "type": "Boost",
+  "display_name": "Superior Black Ice: Recharge/Chance for Ice Patch",
+  "display_fullname": "Boosts Attuned Superior Black Ice F Attuned Superior Black Ice F",
+  "display_help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Gives a small chance to create a patch of ice under your target that slows foes who enter it and may knock them down. This effect will trigger roughly 3 times per minute.",
+  "display_short_help": "+Rech, Chance for Ice Patch",
+  "icon": "e_icon_black_ice",
+  "auto_issue": false,
+  "auto_issue_keeps_level": false,
+  "free": false,
+  "accuracy": 1.0,
+  "effect_area": "SingleTarget",
+  "max_targets_hit": 0,
+  "radius": 0.0,
+  "arc": 0.0,
+  "range": 0.0,
+  "range_secondary": 0.0,
+  "activation_time": 0.0,
+  "recharge_time": 0.0,
+  "activate_period": 10.0,
+  "endurance_cost": 0.0,
+  "interrupt_time": 0.0,
+  "target_type": "Self",
+  "target_type_secondary": "None",
+  "targets_autohit": [
+    "Self"
+  ],
+  "targets_affected": [
+    "Self"
+  ],
+  "boosts_allowed": [
+    "Knockback",
+    "Natural",
+    "Technology",
+    "Magic",
+    "Mutation",
+    "Science"
+  ],
+  "allowed_set_categories": null,
+  "cast_through": [],
+  "toggle_ignore": [],
+  "num_allowed": 1,
+  "requires": [],
+  "activate_requires": [],
+  "target_requires": [],
+  "slot_requires": [
+    "Attuned_Black_Ice_F",
+    "BoostsSlotted>",
+    "0",
+    "<=",
+    "Attuned_Superior_Black_Ice_F",
+    "BoostsSlotted>",
+    "0",
+    "<=",
+    "&&",
+    "level",
+    "char>",
+    "50",
+    "==",
+    "&&"
+  ],
+  "attack_types": [],
+  "effects": [
+    {
+      "chance": 1.0,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [],
+      "tags": [
+        "rechargetime"
+      ],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
+        {
+          "attribs": [
+            "RechargeTime"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Strength",
+          "target": "Self",
+          "table": "Melee_Boosts_33",
+          "scale": 0.5469,
+          "duration": "10.25 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "flags": [
+            "IgnoreStrength",
+            "IgnoreResistance",
+            "Boost"
+          ],
+          "flags_raw": 5168
+        }
+      ]
+    },
+    {
+      "chance": 1.0,
+      "ppm": 3.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [
+        "target.isFriend?",
+        "!",
+        "enttype",
+        "source>",
+        "player",
+        "eq",
+        "&&"
+      ],
+      "tags": [
+        "Boost"
+      ],
+      "flags": [
+        "HitRollSuccess"
+      ],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "INDETERMINATE",
+      "eval_flags": 0,
+      "templates": [
+        {
+          "attribs": [
+            "Create_Entity"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "AnyAffected",
+          "table": "Ranged_Level",
+          "scale": 1.0,
+          "duration": "7.5 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "StackThenIgnore",
+          "stack_limit": 1,
+          "stack_key": "BlackIceProc",
+          "params": {
+            "entity_def": "Pets_IcePatch",
+            "priority_list": "PL_StaticObject",
+            "type": "EntCreate"
+          },
+          "flags": [
+            "CancelOnMiss",
+            "IgnoreStrength",
+            "IgnoreResistance",
+            "IgnoreCombatMods"
+          ],
+          "flags_raw": 116
+        }
+      ]
+    }
+  ],
+  "available_level": 0,
+  "powerset": "Boosts.Attuned_Superior_Black_Ice_F"
+}

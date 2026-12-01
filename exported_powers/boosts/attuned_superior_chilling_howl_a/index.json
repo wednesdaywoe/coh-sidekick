@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Chilling_Howl_A",
+  "display_name": "Attuned Superior Chilling Howl A",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Increases fear duration by {Boost.Attrib.Mez.Scale}%.",
+  "short_help": "Set: Superior Chilling Howl",
+  "icon": "e_icon_chilling_howl",
+  "powers": [
+    "Boosts.Attuned_Superior_Chilling_Howl_A.Attuned_Superior_Chilling_Howl_A"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Chilling Howl: Accuracy/Fear Duration"
+  ],
+  "power_short_helps": [
+    "+ACC, +Fear"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

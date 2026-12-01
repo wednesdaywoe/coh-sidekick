@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Brain_Freeze_E",
+  "display_name": "Attuned Superior Brain Freeze E",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases accuracy by {Boost.Attrib.Accuracy.Scale}%. Enhances damage by {Boost.Attrib.Damage.Scale}%. Reduces endurance cost by {Boost.Attrib.Endurance.Scale}%. Increases stun duration by {Boost.Attrib.Mez.Scale}%.",
+  "short_help": "Set: Superior Brain Freeze",
+  "icon": "e_icon_brain_freeze",
+  "powers": [
+    "Boosts.Attuned_Superior_Brain_Freeze_E.Attuned_Superior_Brain_Freeze_E"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Brain Freeze: Accuracy/Damage/Endurance/Stun Duration"
+  ],
+  "power_short_helps": [
+    "+ACC, +DMG, -End Cost, +Stun"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

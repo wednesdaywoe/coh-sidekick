@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Bears_Slumber_D",
+  "display_name": "Attuned Bears Slumber D",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Enhances damage by {Boost.Attrib.Damage.Scale}%. Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Increases sleep duration by {Boost.Attrib.Mez.Scale}%.",
+  "short_help": "Set: Bear's Slumber",
+  "icon": "e_icon_bears_slumber",
+  "powers": [
+    "Boosts.Attuned_Bears_Slumber_D.Attuned_Bears_Slumber_D"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Bear's Slumber: Damage/Recharge/Sleep Duration"
+  ],
+  "power_short_helps": [
+    "+DMG, +Rech, +Sleep"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

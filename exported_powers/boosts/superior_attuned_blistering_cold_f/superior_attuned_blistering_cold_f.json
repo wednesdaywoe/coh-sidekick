@@ -244,7 +244,7 @@
     },
     {
       "chance": 1.0,
-      "ppm": 3.0,
+      "ppm": 0.0,
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,

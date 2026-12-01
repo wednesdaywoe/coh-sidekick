@@ -354533,6 +354533,215 @@
     }
    ]
   },
+  "Pets_SnowStormProc": {
+   "name": "Pets_SnowStormProc",
+   "displayName": "Snow Storm",
+   "characterClass": "minion_pets",
+   "commandable": false,
+   "copyCreatorMods": true,
+   "canZone": false,
+   "abilities": [
+    {
+     "name": "SnowStormProc",
+     "displayName": "Snow Storm",
+     "type": "Auto",
+     "damage": [],
+     "effects": [
+      {
+       "type": "Slow",
+       "axis": "runSpeed",
+       "scale": 0.5,
+       "table": "Ranged_Slow"
+      },
+      {
+       "type": "Slow",
+       "axis": "flySpeed",
+       "scale": 0.5,
+       "table": "Ranged_Slow"
+      },
+      {
+       "type": "Slow",
+       "axis": "jumpSpeed",
+       "scale": 0.5,
+       "table": "Ranged_Slow"
+      },
+      {
+       "type": "Slow",
+       "axis": "jumpHeight",
+       "scale": 0.5,
+       "table": "Ranged_Slow",
+       "ignoreStrength": true
+      },
+      {
+       "type": "RechargeDebuff",
+       "scale": 0.5,
+       "table": "Ranged_Slow",
+       "ignoreStrength": true
+      },
+      {
+       "type": "MovementCapDebuff",
+       "axis": "runSpeed",
+       "scale": 1,
+       "table": "Ranged_SpeedRunning",
+       "ignoreStrength": true
+      }
+     ],
+     "atoms": [
+      [
+       "Movement",
+       "Run",
+       0.5,
+       1,
+       0.75,
+       "Ranged_Slow",
+       "Cur",
+       "Magnitude",
+       "Target",
+       "Any",
+       true,
+       "Replace",
+       2,
+       null,
+       null,
+       1
+      ],
+      [
+       "Movement",
+       "Fly",
+       0.5,
+       1,
+       0.75,
+       "Ranged_Slow",
+       "Cur",
+       "Magnitude",
+       "Target",
+       "Any",
+       true,
+       "Replace",
+       2,
+       null,
+       null,
+       1
+      ],
+      [
+       "Movement",
+       "Jump",
+       0.5,
+       1,
+       0.75,
+       "Ranged_Slow",
+       "Cur",
+       "Magnitude",
+       "Target",
+       "Any",
+       true,
+       "Replace",
+       2,
+       null,
+       null,
+       1
+      ],
+      [
+       "Movement",
+       "JumpHeight",
+       0.5,
+       1,
+       0.75,
+       "Ranged_Slow",
+       "Str",
+       "Magnitude",
+       "Target",
+       "Any",
+       true,
+       "Replace",
+       2,
+       null,
+       null,
+       1,
+       null,
+       true
+      ],
+      [
+       "RechargeTime",
+       null,
+       0.5,
+       1,
+       0.75,
+       "Ranged_Slow",
+       "Str",
+       "Magnitude",
+       "Target",
+       "Any",
+       true,
+       "Replace",
+       2,
+       null,
+       null,
+       1,
+       null,
+       true
+      ],
+      [
+       "Movement",
+       "FlyMode",
+       -1.6,
+       1,
+       0.75,
+       "Ranged_Ones",
+       "Cur",
+       "Magnitude",
+       "Target",
+       "Any",
+       true,
+       "Replace",
+       2,
+       null,
+       null,
+       1
+      ],
+      [
+       "Movement",
+       "Run",
+       -1,
+       1,
+       0.75,
+       "Ranged_SpeedRunning",
+       "Max",
+       "Magnitude",
+       "Target",
+       "Any",
+       true,
+       "Replace",
+       2,
+       null,
+       null,
+       1,
+       null,
+       true,
+       null,
+       null,
+       null,
+       null,
+       [
+        "enttype",
+        "target>",
+        "critter",
+        "eq"
+       ]
+      ]
+     ],
+     "recharge": 0,
+     "castTime": 0,
+     "activatePeriod": 0.5,
+     "effectArea": "Sphere",
+     "targetsAffected": [
+      "Foe"
+     ],
+     "radius": 25,
+     "maxTargets": 16
+    }
+   ]
+  },
   "Pets_SonicDebuffArrow": {
    "name": "Pets_SonicDebuffArrow",
    "displayName": "Sonic Arrow",

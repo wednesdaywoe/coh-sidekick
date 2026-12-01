@@ -8,15 +8,15 @@
     "sources": [
       {
         "name": "bin.pigg",
-        "bytes": 11351853,
-        "modified": "2026-10-17T15:10:03Z",
-        "sha256": "ae5752be81cc73eeb297c3216633f54c45eec263fb9f5e06e58c9ea103c5d089"
+        "bytes": 11407278,
+        "modified": "2026-12-01T07:22:43Z",
+        "sha256": "c79149bb6856366d3929490bea84c0ab70cca8346671380746ce892586d73d10"
       },
       {
         "name": "bin_fxinfo.pigg",
-        "bytes": 3760714,
-        "modified": "2026-10-17T15:10:03Z",
-        "sha256": "d9613446c7c20bd25a1f685cae6599d431c730c83d50ba38af56f9b87dd5acee"
+        "bytes": 3745389,
+        "modified": "2026-12-01T07:22:43Z",
+        "sha256": "f3167861d7e81539e4875b90e706e6871d3eec59945d8f8b13dcfe93a90434d5"
       },
       {
         "name": "bin_minimap.pigg",
@@ -32,9 +32,9 @@
       },
       {
         "name": "bin_powers.pigg",
-        "bytes": 5372705,
-        "modified": "2026-10-17T15:10:03Z",
-        "sha256": "cdacbd77e1029369c659c4783bc08d37c0c0941917b77074b96ebd86391b3a51"
+        "bytes": 5388206,
+        "modified": "2026-12-01T07:22:43Z",
+        "sha256": "9347e37fca96a16d9ceb49bd82e637a4a1e3dd1288d7380c06c83be6e3f5b79d"
       },
       {
         "name": "bin_sequencers.pigg",
@@ -50,7 +50,7 @@
       }
     ]
   },
-  "content_digest": "ea2cc29385f4492068970d889b73c5f3e87b0517acaec82ecbec8c695e8b43d3",
-  "file_count": 733,
-  "entity_files": 733
+  "content_digest": "c67ebb37b89ae93a9a735a53f7de30b850b4e09d901561b3fea344f6a54799a9",
+  "file_count": 734,
+  "entity_files": 734
 }

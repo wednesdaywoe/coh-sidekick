@@ -51,12 +51,11 @@ fn base(rows: &[(String, f64)], label: &str) -> f64 {
 
 #[test]
 fn envenom_shows_the_main_target_and_the_others() {
-    // dataset-absent: thunderspy — its Envenom is single-target.
-    for dataset in [
-        DatasetId::Homecoming,
-        DatasetId::Rebirth,
-        DatasetId::Brainstorm,
-    ] {
+    for dataset in DatasetId::ALL {
+        // dataset-absent: thunderspy — its Envenom is single-target.
+        if dataset == DatasetId::Thunderspy {
+            continue;
+        }
         let rows = envenom_rows(dataset);
         let main_def = base(&rows, "-Defense");
         let others_def = base(&rows, "-Defense (others)");

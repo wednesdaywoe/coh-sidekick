@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Bears_Slumber_F",
+  "display_name": "Attuned Bears Slumber F",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Gives you a chance to gain a temporary boost to Regeneration and Recovery. This effect will trigger roughly 3.5 times per minute.",
+  "short_help": "Set: Bear's Slumber",
+  "icon": "e_icon_bears_slumber",
+  "powers": [
+    "Boosts.Attuned_Bears_Slumber_F.Attuned_Bears_Slumber_F"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Bear's Slumber: Recharge/Chance for +Regen/+Recovery"
+  ],
+  "power_short_helps": [
+    "+Rech, Chance for +Regen/+Recovery"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

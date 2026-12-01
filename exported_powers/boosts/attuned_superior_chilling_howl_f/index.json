@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Chilling_Howl_F",
+  "display_name": "Attuned Superior Chilling Howl F",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Gives a small chance to terrorize your target. This effect will trigger roughly 2.5 times per minute.",
+  "short_help": "Set: Superior Chilling Howl",
+  "icon": "e_icon_chilling_howl",
+  "powers": [
+    "Boosts.Attuned_Superior_Chilling_Howl_F.Attuned_Superior_Chilling_Howl_F"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Chilling Howl: Recharge/Chance for Fear"
+  ],
+  "power_short_helps": [
+    "+Rech, Chance for +2 Fear"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

@@ -1,0 +1,23 @@
+{
+  "key": "Boosts.Attuned_Superior_Polar_Vortex_F",
+  "display_name": "Attuned Superior Polar Vortex F",
+  "help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Gives a moderate chance to reduce your targets To Hit value. This effect will trigger roughly 4.5 times per minute.",
+  "short_help": "Set: Superior Polar Vortex",
+  "icon": "e_icon_polar_vortex",
+  "powers": [
+    "Boosts.Attuned_Superior_Polar_Vortex_F.Attuned_Superior_Polar_Vortex_F"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Superior Polar Vortex: Recharge/Chance for To Hit Debuff"
+  ],
+  "power_short_helps": [
+    "+Rech, Chance for To Hit Debuff"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

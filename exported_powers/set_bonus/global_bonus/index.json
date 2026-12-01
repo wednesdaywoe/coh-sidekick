@@ -70,9 +70,17 @@
     "Set_Bonus.Global_Bonus.Preventive_Medicine_Proc",
     "Set_Bonus.Global_Bonus.Entomb_Proc",
     "Set_Bonus.Global_Bonus.Superior_Entomb_Proc",
-    "Set_Bonus.Global_Bonus.Experienced_Marksman"
+    "Set_Bonus.Global_Bonus.Experienced_Marksman",
+    "Set_Bonus.Global_Bonus.Bears_Slumber",
+    "Set_Bonus.Global_Bonus.Superior_Bears_Slumber",
+    "Set_Bonus.Global_Bonus.Transference_Proc_Debuff",
+    "Set_Bonus.Global_Bonus.Transference_Proc_Buff"
   ],
   "available_level": [
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
@@ -206,7 +214,11 @@
     "Preventive Medicine",
     "Entomb",
     "Superior Entomb",
-    "Experienced Marksman: Fast Snipe"
+    "Experienced Marksman: Fast Snipe",
+    "Bear's Slumber",
+    "Superior Bear's Slumber",
+    "Heat Loss",
+    "Heat Loss"
   ],
   "power_short_helps": [
     "+DMG, +ACC",
@@ -274,7 +286,11 @@
     "+Absorb",
     "+Absorb",
     "+Absorb",
-    "Experienced Marksman: Fast Snipe"
+    "Experienced Marksman: Fast Snipe",
+    "+Regen/+Recovery",
+    "+Regen/+Recovery",
+    "-End",
+    "+End (Allies)"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

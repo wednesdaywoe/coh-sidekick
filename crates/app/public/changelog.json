@@ -2,10 +2,11 @@
   {
     "date":"2026-12-01",
     "items": [
-      { "id": "slot-move", "type": "feat", "message": "You can move a slot, with the enhancement in it, to another power. On desktop, drag the slot onto the other power. On a phone, tap the slot, choose Move this slot, then tap the power. A power that is full says why; one that can't hold the enhancement takes the slot empty and says the enhancement comes off."},
-      { "id": "drag-by-name", "type": "update", "message": "In the By Level view, you can now grab a power by its name to drag it, not just by its small level number."},
-      { "id": "drag-swap-whole-card", "type": "fix", "message": "In the By Level view, dropping a power anywhere on another power swaps the two again. To insert a power and push the others along, drop it on the line between two powers."},
-      { "id": "drag-preview-levels", "type": "feat", "message": "While you drag a power in the By Level view, every power the drop would move shows the level it will land at, and a label beside the pointer says what letting go will do."}
+      { "id": "winter-enh-expansion", "type": "update", "message": "Added Homecoming's new Winter Sets to the database: Arctic Hysteria (Sleep), Bear's Slumber (Confuse), Black Ice (Knockback), Boreal Storm (Immobilize), Brain Freeze (Stun), Chilling Howl (Fear), Cold Exposure (Def Debuff), Polar Vortex (Slow), Whiteout (ToHit Debuff). All of these have Superior versions as well."},  
+      { "id": "slot-move", "type": "feat", "message": "You can move a slot, with the enhancement in it, to another power. On desktop, drag the slot onto the other power. On a phone, tap the slot, choose Move this slot, then tap the power. The slot will attempt to retain any slotted enhancement if possible, otherwise it will just relocate it as an empty slot."},
+      { "id": "drag-by-name", "type": "update", "message": "Increased the grabbable area for dragging and dropping powers.."},
+      { "id": "drag-swap-whole-card", "type": "fix", "message": "Improved the target area and added some visual aids for drag and drop power swapping. To insert a power and push the others along, drop it on the line between two powers."},
+      { "id": "drag-preview-levels", "type": "feat", "message": "While dragging a power in the By Level view, every power the drop would move shows the level it will land at, and a label beside the pointer explains what will happen."}
     ]
   },
   {
