@@ -860,6 +860,11 @@
       "id": "enhancement-list-headings",
       "date": "2026-11-29",
       "preview": "Each set in the Enhancement List now shows its category."
+    },
+    {
+      "id": "menu-organization",
+      "date": "2026-11-30",
+      "preview": "Made a first pass at simplifying the File menu."
     }
   ]
 }

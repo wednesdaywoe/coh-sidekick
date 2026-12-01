@@ -2,7 +2,7 @@
   {
     "date":"2026-11-30",
     "items": [
-      { "id": "menu-organization", "type": "feat", "message": "Made a first pass at simplifying the File menu."},
+      { "id": "menu-organization", "type": "feat", "message": "Made a first pass at simplifying the File menu."}
     ]
   },    
   {
