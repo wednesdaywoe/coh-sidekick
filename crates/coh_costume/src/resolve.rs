@@ -5,13 +5,14 @@
 //! for both sides), or a short name the body part expands (`Smooth` on gloves is
 //! `GEO_LArmL_Smooth` and `GEO_LArmR_Smooth` in `male_glove.geo`). Collars, brooches and cape
 //! harnesses also take a word from the chest worn (`bin/chestgeolink.bin`). Textures expand the
-//! same way. These rules were recovered from Homecoming's own files, not from the game's code;
+//! same way, and `X_` names through the recipes of `bin/tricks.bin`. These rules were recovered from Homecoming's own files, not from the game's code;
 //! `examples/part_report.rs` measures them against every part.
 
 use std::collections::HashMap;
 
 use crate::costume::Part;
 use crate::parse7::{Parse7, Parse7Error};
+use crate::tricks::{Trick, TrickSlots};
 
 /// One row of `bin/bodyparts.bin`.
 #[derive(Debug, Clone, PartialEq)]
@@ -30,29 +31,29 @@ pub struct BodyPart {
 
 pub fn parse_body_parts(bytes: &[u8]) -> Result<Vec<BodyPart>, Parse7Error> {
     let file = Parse7::open(bytes)?;
-    file.records("body part")
-        .map(|mut r| {
-            let name = r.string()?;
-            r.int()?; // 7 in every row
-            let bones = r.int()?;
-            r.empty()?;
-            let model_base = r.string()?;
-            let texture_stem = r.string()?;
-            let file_stem = r.string()?;
-            // A second bone count, two flags, and bone ids: not needed to find files.
-            for _ in 0..6 {
-                r.int()?;
-            }
-            r.finish()?;
-            Ok(BodyPart {
-                name,
-                model_base,
-                texture_stem,
-                file_stem,
-                bones,
-            })
+    let mut root = file.root("bodyparts.bin");
+    let parts = root.structs("body part", |r| {
+        let name = r.string()?;
+        r.int()?; // 7 in every row
+        let bones = r.int()?;
+        r.empty()?;
+        let model_base = r.string()?;
+        let texture_stem = r.string()?;
+        let file_stem = r.string()?;
+        // A second bone count, two flags, and bone ids: not needed to find files.
+        for _ in 0..6 {
+            r.int()?;
+        }
+        Ok(BodyPart {
+            name,
+            model_base,
+            texture_stem,
+            file_stem,
+            bones,
         })
-        .collect()
+    })?;
+    root.finish()?;
+    Ok(parts)
 }
 
 /// One row of `bin/chestgeolink.bin`: the words a chest category lends to collar, brooch and
@@ -66,15 +67,15 @@ pub struct ChestLink {
 
 pub fn parse_chest_links(bytes: &[u8]) -> Result<Vec<ChestLink>, Parse7Error> {
     let file = Parse7::open(bytes)?;
-    file.records("chest link")
-        .map(|mut r| {
-            let category = r.string()?;
-            let words = r.strings()?;
-            r.string()?; // source file
-            r.finish()?;
-            Ok(ChestLink { category, words })
-        })
-        .collect()
+    let mut root = file.root("chestgeolink.bin");
+    let links = root.structs("chest link", |r| {
+        let category = r.string()?;
+        let words = r.strings()?;
+        r.string()?; // source file
+        Ok(ChestLink { category, words })
+    })?;
+    root.finish()?;
+    Ok(links)
 }
 
 /// How the game names one body type's files. Not in any data file found: the client holds
@@ -118,6 +119,7 @@ const MODEL_BASE_ALIASES: [(&str, &str); 1] = [("Cape", "CapeHarness")];
 pub struct AssetIndex {
     geo: HashMap<String, GeoEntry>,
     textures: HashMap<String, String>,
+    tricks: HashMap<String, Trick>,
 }
 
 #[derive(Debug)]
@@ -170,8 +172,43 @@ impl AssetIndex {
         self.geo.contains_key(&key(file))
     }
 
+    /// The recipes of one `bin/tricks.bin`; as with files, the first of a name wins.
+    pub fn add_tricks(&mut self, tricks: Vec<Trick>) {
+        for trick in tricks {
+            self.tricks.entry(key(&trick.name)).or_insert(trick);
+        }
+    }
+
     fn texture(&self, name: &str) -> Option<&str> {
         self.textures.get(&key(name)).map(String::as_str)
+    }
+
+    /// `None` if no trick has this name; a slot whose texture is not a file is an error.
+    fn effect(&self, name: &str) -> Option<Result<EffectTextures, Unresolved>> {
+        let trick = self.tricks.get(&key(name))?;
+        let slots = trick.slots.try_map(|texture| {
+            let bare = texture.strip_prefix('!').unwrap_or(texture);
+            let bare = bare
+                .strip_suffix(".tga")
+                .or_else(|| bare.strip_suffix(".TGA"))
+                .unwrap_or(bare);
+            match key(bare).as_str() {
+                "swappable" => return Ok(SlotTexture::Swappable),
+                "%dynamic%" => return Ok(SlotTexture::Dynamic),
+                "texture_name" => return Ok(SlotTexture::Placeholder),
+                _ => {}
+            }
+            self.texture(bare)
+                .map(|path| SlotTexture::File(path.to_owned()))
+                .ok_or_else(|| Unresolved::EffectTextureMissing {
+                    effect: trick.name.clone(),
+                    texture: texture.clone(),
+                })
+        });
+        Some(slots.map(|slots| EffectTextures {
+            name: trick.name.clone(),
+            slots,
+        }))
     }
 }
 
@@ -210,8 +247,30 @@ pub enum ResolvedTexture {
     Pattern,
     /// A `.texture` file's path in its bundle.
     File(String),
-    /// An `X_` name: an effect defined in `bin/tricks.bin`, read by a later step.
-    Effect(String),
+    /// A texture recipe from `bin/tricks.bin`, its slots found as files.
+    Effect(Box<EffectTextures>),
+}
+
+/// A trick with each of its slots found.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EffectTextures {
+    pub name: String,
+    pub slots: TrickSlots<SlotTexture>,
+}
+
+/// What a trick's slot holds. Besides texture names, tricks use three words of their own,
+/// counted over Homecoming's 16,506 tricks.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SlotTexture {
+    /// A `.texture` path in its bundle.
+    File(String),
+    /// `Swappable`: filled at runtime; 455 of its 472 uses are the two-colour slots, so likely
+    /// the part's own pattern.
+    Swappable,
+    /// `%DYNAMIC%`: generated at runtime; only ever in the last slot.
+    Dynamic,
+    /// `texture_name`: the authoring tool's unfilled default, in every kind of slot.
+    Placeholder,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -234,8 +293,15 @@ pub enum Unresolved {
         file: String,
         meshes: Vec<String>,
     },
-    /// No texture file by any form of this name. Some are effect names without the `X_`.
+    /// No texture file and no trick by any form of this name.
     TextureMissing(String),
+    /// An `X_` name with no trick in `bin/tricks.bin`.
+    EffectMissing(String),
+    /// A trick names a texture no file holds.
+    EffectTextureMissing {
+        effect: String,
+        texture: String,
+    },
 }
 
 /// Finds the files for `part`, worn on `body_part` by `body`, with a chest of category
@@ -367,7 +433,10 @@ fn resolve_texture(
     let literal = name.strip_prefix('!');
     let bare = literal.unwrap_or(name);
     if bare.len() > 2 && bare[..2].eq_ignore_ascii_case("x_") {
-        return Ok(ResolvedTexture::Effect(bare.to_owned()));
+        return match assets.effect(bare) {
+            Some(effect) => effect.map(|found| ResolvedTexture::Effect(Box::new(found))),
+            None => Err(Unresolved::EffectMissing(bare.to_owned())),
+        };
     }
     let mut candidates = Vec::new();
     if literal.is_none() {
@@ -379,11 +448,14 @@ fn resolve_texture(
         candidates.push(format!("{stem}_{bare}"));
     }
     candidates.push(bare.to_owned());
-    candidates
-        .iter()
-        .find_map(|candidate| assets.texture(candidate))
-        .map(|path| ResolvedTexture::File(path.to_owned()))
-        .ok_or_else(|| Unresolved::TextureMissing(name.to_owned()))
+    if let Some(path) = candidates.iter().find_map(|c| assets.texture(c)) {
+        return Ok(ResolvedTexture::File(path.to_owned()));
+    }
+    // A few recipes lack the `X_` (`Widow_Shader_Emblem`); a file of the name comes first.
+    match assets.effect(bare) {
+        Some(effect) => effect.map(|found| ResolvedTexture::Effect(Box::new(found))),
+        None => Err(Unresolved::TextureMissing(name.to_owned())),
+    }
 }
 
 fn body_part_named<'a>(naming: &'a Naming, name: &str) -> Result<&'a BodyPart, Unresolved> {

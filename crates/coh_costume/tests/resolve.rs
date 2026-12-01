@@ -3,7 +3,7 @@
 
 use coh_costume::{
     resolve_part, AssetIndex, BodyPart, ChestLink, Naming, Part, ResolvedMesh, ResolvedTexture,
-    Unresolved,
+    SlotTexture, Trick, TrickSlots, Unresolved,
 };
 
 fn body_part(
@@ -97,9 +97,42 @@ fn assets() -> AssetIndex {
         "texture_library/PLAYERS/AVATAR/Male/Chest/Chest_Plant_02a.texture",
         "texture_library/PLAYERS/AVATAR/Female/Chest/sf_Chest_Plant_02a.texture",
         "texture_library/V_PLAYERS/Head/Face_V_Ninja_Oni.texture",
+        "texture_library/shaders/shader_white_tintable.texture",
+        "texture_library/eyes/eyes_sweetheart_01_dc.texture",
+        "texture_library/widow/Widow_Emblem_01.texture",
     ] {
         index.add_texture(path);
     }
+    index.add_tricks(vec![
+        Trick {
+            name: "X_Eyes_Sweetheart_01".into(),
+            source_file: String::new(),
+            slots: TrickSlots {
+                base: Some("Shader_White_Tintable.tga".into()),
+                dual_color: Some("Eyes_Sweetheart_01_DC".into()),
+                mask: Some("Swappable".into()),
+                base_2: Some("texture_name".into()),
+                last_slot: Some("%DYNAMIC%".into()),
+                ..TrickSlots::default()
+            },
+        },
+        Trick {
+            name: "Widow_Shader_Emblem".into(),
+            source_file: String::new(),
+            slots: TrickSlots {
+                base: Some("!Widow_Emblem_01".into()),
+                ..TrickSlots::default()
+            },
+        },
+        Trick {
+            name: "X_Broken".into(),
+            source_file: String::new(),
+            slots: TrickSlots {
+                base: Some("No_Such_Texture".into()),
+                ..TrickSlots::default()
+            },
+        },
+    ]);
     index
 }
 
@@ -232,7 +265,7 @@ fn female_textures_prefer_their_own_copy_over_the_male_one() {
 }
 
 #[test]
-fn literal_effect_pattern_and_missing_textures() {
+fn literal_pattern_effect_and_missing_textures() {
     let oni = resolve_part(
         &part(
             "V_MALE_HEAD.GEO/GEO_Head_V_Ninja_Oni",
@@ -248,10 +281,10 @@ fn literal_effect_pattern_and_missing_textures() {
     .expect("resolves");
     assert!(matches!(oni.texture_1, ResolvedTexture::File(_)));
     assert_eq!(oni.texture_2, ResolvedTexture::Pattern);
-    let effect = resolve("none", "!X_Head_FireIce_01", "Male", "Head", "Tight").expect("resolves");
+    // An `X_` name is never looked for as a file: this index has no trick by that name.
     assert_eq!(
-        effect.texture_1,
-        ResolvedTexture::Effect("X_Head_FireIce_01".into())
+        resolve("none", "!X_Head_FireIce_01", "Male", "Head", "Tight"),
+        Err(Unresolved::EffectMissing("X_Head_FireIce_01".into()))
     );
     assert_eq!(
         resolve("none", "Masked", "Male", "Gloves", "Tight"),
@@ -288,4 +321,67 @@ fn a_tag_the_table_carries_and_the_file_does_not_still_matches() {
     )
     .expect("resolves");
     assert_eq!(resolved.meshes[0].mesh, "GEO_Vampire_Broach");
+}
+
+#[test]
+fn an_effect_name_resolves_through_its_trick_slots() {
+    let resolved = resolve(
+        "none",
+        "!X_Eyes_Sweetheart_01",
+        "Female",
+        "EyeDetail",
+        "Tight",
+    );
+    let Ok(ResolvedTexture::Effect(effect)) = resolved.map(|part| part.texture_1) else {
+        panic!("not an effect");
+    };
+    let slots = effect.slots;
+    assert_eq!(
+        slots.base,
+        Some(SlotTexture::File(
+            "texture_library/shaders/shader_white_tintable.texture".into()
+        ))
+    );
+    assert_eq!(
+        slots.dual_color,
+        Some(SlotTexture::File(
+            "texture_library/eyes/eyes_sweetheart_01_dc.texture".into()
+        ))
+    );
+    assert_eq!(slots.mask, Some(SlotTexture::Swappable));
+    assert_eq!(slots.base_2, Some(SlotTexture::Placeholder));
+    assert_eq!(slots.last_slot, Some(SlotTexture::Dynamic));
+    assert_eq!(slots.multiply, None);
+}
+
+#[test]
+fn a_name_without_x_that_is_no_file_is_tried_as_a_trick() {
+    let resolved =
+        resolve("none", "!Widow_Shader_Emblem", "Female", "Chest", "Tight").expect("resolves");
+    assert!(
+        matches!(resolved.texture_1, ResolvedTexture::Effect(effect) if effect.slots.base.is_some())
+    );
+}
+
+#[test]
+fn a_missing_trick_and_a_trick_naming_no_file_are_reported() {
+    assert_eq!(
+        resolve(
+            "none",
+            "X_CustomWeapon_PulseRifle_Vanguard01",
+            "Male",
+            "Chest",
+            "Tight"
+        ),
+        Err(Unresolved::EffectMissing(
+            "X_CustomWeapon_PulseRifle_Vanguard01".into()
+        ))
+    );
+    assert_eq!(
+        resolve("none", "X_Broken", "Male", "Chest", "Tight"),
+        Err(Unresolved::EffectTextureMissing {
+            effect: "X_Broken".into(),
+            texture: "No_Such_Texture".into()
+        })
+    );
 }

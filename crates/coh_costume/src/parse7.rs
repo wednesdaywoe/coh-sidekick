@@ -3,8 +3,11 @@
 //! ```text
 //! [CrypticS 8b][CRC32 4b][u16 len + "Parse7"]      header
 //! [u4 size][NUL-separated strings]                  string table, padded to 4 bytes
-//! [u4 size][u4 count][u4 length + record]...        data block
+//! [u4 size][root record]                            data block
 //! ```
+//!
+//! The root record's fields are usually struct arrays: `costume.bin` has one (the body types),
+//! `tricks.bin` two (texture tricks, then model tricks).
 //!
 //! A record is a fixed sequence of fields, each one of: a 4-byte word (int, float, bool, or a
 //! string as an offset into the table), an array (`u4 count` + that many words), or a struct
@@ -53,7 +56,7 @@ type Result<T> = std::result::Result<T, Parse7Error>;
 /// An opened Parse7 file: its string table and its top-level records.
 pub struct Parse7<'a> {
     strings: &'a [u8],
-    records: Vec<&'a [u8]>,
+    data: &'a [u8],
 }
 
 impl<'a> Parse7<'a> {
@@ -74,32 +77,28 @@ impl<'a> Parse7<'a> {
         let table_size = word(bytes, table_at, what)? as usize;
         let strings = take(bytes, table_at + 4, table_size, what)?;
         let data_at = table_at + 4 + table_size.next_multiple_of(4);
-        let count = word(bytes, data_at + 4, "data block")?;
-        let mut records = Vec::new();
-        let mut at = data_at + 8;
-        for _ in 0..count {
-            let len = word(bytes, at, "data block")? as usize;
-            records.push(take(bytes, at + 4, len, "data block")?);
-            at += 4 + len;
-        }
-        if at != bytes.len() {
+        let data_size = word(bytes, data_at, "data block")? as usize;
+        let data = take(bytes, data_at + 4, data_size, "data block")?;
+        let end = data_at + 4 + data_size;
+        if end != bytes.len() {
             return Err(Parse7Error::LeftOver {
-                what: "data block",
-                left: bytes.len().saturating_sub(at),
+                what: "file after its data block",
+                left: bytes.len().saturating_sub(end),
             });
         }
-        Ok(Self { strings, records })
+        Ok(Self { strings, data })
     }
 
-    /// The top-level records, each read as `what` (the name errors will use).
-    pub fn records(&self, what: &'static str) -> impl Iterator<Item = Record<'a>> + '_ {
-        self.records.iter().map(move |bytes| Record {
-            bytes,
+    /// The root record, read as `what` (the name errors will use). End it with
+    /// [`Record::finish`] so a file with more fields than the reader knows is refused.
+    pub fn root(&self, what: &'static str) -> Record<'a> {
+        Record {
+            bytes: self.data,
             strings: self.strings,
             at: 0,
             field: 0,
             what,
-        })
+        }
     }
 }
 

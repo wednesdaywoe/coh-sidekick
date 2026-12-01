@@ -9,6 +9,7 @@ pub mod geo;
 pub mod messages;
 pub mod parse7;
 pub mod resolve;
+pub mod tricks;
 
 pub use costume::{
     parse_costumes, BodyType, Category, LinkedGroup, Menu, ModelOffset, Origin, Part, Pattern,
@@ -18,6 +19,7 @@ pub use geo::{geo_header_len, geo_mesh_names, parse_geo, GeoError, GeoFile, Mesh
 pub use messages::{parse_message_table, MessageError, MessageTable};
 pub use parse7::Parse7Error;
 pub use resolve::{
-    parse_body_parts, parse_chest_links, resolve_part, AssetIndex, BodyPart, ChestLink, Naming,
-    ResolvedMesh, ResolvedPart, ResolvedTexture, Unresolved,
+    parse_body_parts, parse_chest_links, resolve_part, AssetIndex, BodyPart, ChestLink,
+    EffectTextures, Naming, ResolvedMesh, ResolvedPart, ResolvedTexture, SlotTexture, Unresolved,
 };
+pub use tricks::{parse_tricks, Trick, TrickSlots};

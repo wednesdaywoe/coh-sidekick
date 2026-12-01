@@ -93,7 +93,7 @@ pub struct Menu {
 }
 
 /// A selectable piece: what the player picks from a menu.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct Part {
     pub display_name: String,
     /// A second name key, set on about half of parts.
@@ -142,16 +142,15 @@ pub struct LinkedGroup {
 /// Reads the whole of `costume.bin`.
 pub fn parse_costumes(bytes: &[u8]) -> Result<Vec<BodyType>, Parse7Error> {
     let file = Parse7::open(bytes)?;
-    file.records("body type")
-        .map(|mut record| {
-            let body = BodyType {
-                name: record.string()?,
-                origins: record.structs("origin", read_origin)?,
-            };
-            record.finish()?;
-            Ok(body)
+    let mut root = file.root("costume.bin");
+    let bodies = root.structs("body type", |r| {
+        Ok(BodyType {
+            name: r.string()?,
+            origins: r.structs("origin", read_origin)?,
         })
-        .collect()
+    })?;
+    root.finish()?;
+    Ok(bodies)
 }
 
 fn read_origin(r: &mut Record) -> Result<Origin, Parse7Error> {

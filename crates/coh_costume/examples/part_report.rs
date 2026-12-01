@@ -4,14 +4,15 @@
 //!
 //!   cargo run -q --release -p coh_costume --example part_report -- <Homecoming/assets> [--list]
 //!
-//! `--list` prints every distinct failure (body, body part, name, reason, parts affected).
+//! `--list` prints every distinct failure (body, body part, name, reason, parts affected);
+//! `--effect <name>` prints how one effect texture (`X_Eyes_Sweetheart_01`) resolves.
 
 use std::collections::BTreeMap;
 use std::path::Path;
 
 use coh_costume::{
-    geo_mesh_names, parse_body_parts, parse_chest_links, parse_costumes, resolve_part, AssetIndex,
-    Menu, Naming, ResolvedTexture, Unresolved,
+    geo_mesh_names, parse_body_parts, parse_chest_links, parse_costumes, parse_tricks,
+    resolve_part, AssetIndex, Menu, Naming, Part, ResolvedTexture, Unresolved,
 };
 use coh_pigg::{extract_entry, parse_index};
 
@@ -21,8 +22,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args().skip(1);
     let assets_dir = args
         .next()
-        .ok_or("usage: part_report <Homecoming/assets> [--list]")?;
-    let list = args.next().as_deref() == Some("--list");
+        .ok_or("usage: part_report <Homecoming/assets> [--list | --effect <name>]")?;
+    let flag = args.next();
+    let list = flag.as_deref() == Some("--list");
+    let effect = match flag.as_deref() {
+        Some("--effect") => Some(args.next().ok_or("--effect needs a name")?),
+        _ => None,
+    };
 
     let mut assets = AssetIndex::default();
     let mut bins: BTreeMap<String, Vec<u8>> = BTreeMap::new();
@@ -48,7 +54,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     assets.add_texture(&entry.path);
                 } else if matches!(
                     lower.as_str(),
-                    "bin/costume.bin" | "bin/bodyparts.bin" | "bin/chestgeolink.bin"
+                    "bin/costume.bin"
+                        | "bin/bodyparts.bin"
+                        | "bin/chestgeolink.bin"
+                        | "bin/tricks.bin"
                 ) && !bins.contains_key(&lower)
                 {
                     bins.insert(lower, extract_entry(&entry, stored)?);
@@ -61,6 +70,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         parse_body_parts(bin("bin/bodyparts.bin")?)?,
         parse_chest_links(bin("bin/chestgeolink.bin")?)?,
     );
+    assets.add_tricks(parse_tricks(bin("bin/tricks.bin")?)?);
+    if let Some(name) = effect {
+        let probe = Part {
+            texture_1: name.clone(),
+            ..Part::default()
+        };
+        let resolved = resolve_part(&probe, "Male", "Head", "Tight", &naming, &assets);
+        println!("{name}: {resolved:#?}");
+        return Ok(());
+    }
     let chests: Vec<String> = naming.chest_categories().map(str::to_owned).collect();
     let bodies = parse_costumes(bin("bin/costume.bin")?)?;
 
@@ -153,7 +172,7 @@ fn texture_kind(texture: &ResolvedTexture) -> &'static str {
         ResolvedTexture::None => "none",
         ResolvedTexture::Pattern => "pattern (Mask)",
         ResolvedTexture::File(_) => "file",
-        ResolvedTexture::Effect(_) => "effect (X_, for costume-browser-5)",
+        ResolvedTexture::Effect(_) => "effect (tricks.bin)",
     }
 }
 
@@ -165,6 +184,11 @@ fn describe(error: &Unresolved) -> (&'static str, String) {
         Unresolved::MeshMissing { file, meshes } => (
             "mesh not in its file",
             format!("{file}: {}", meshes.join(" | ")),
+        ),
+        Unresolved::EffectMissing(name) => ("effect name not in tricks.bin", name.clone()),
+        Unresolved::EffectTextureMissing { effect, texture } => (
+            "effect names a texture no file holds",
+            format!("{effect}: {texture}"),
         ),
         Unresolved::TextureMissing(name) => {
             ("no texture file by any form of the name", name.clone())
