@@ -12,17 +12,18 @@
 //! A pick moves by dragging its level badge onto another cell, and WHICH BAND of that cell it is
 //! dropped on decides what happens ([`DropMode`]):
 //!
-//! - the **middle third** of a power's card **swaps** the two levels, leaving every pick between
-//!   them where it is — the beta's drag-and-swap, for when only the two are wrong;
-//! - the **top or bottom third** of the card **inserts before or after** that power: every pick
-//!   between the two slides one cell toward the cell it left, so dropping a level-47 power above
-//!   level 18 pushes level 18 and the powers under it one pick later. That is how a build gets
-//!   re-planned without un-picking and re-slotting everything below the change.
+//! - **most of** a power's card **swaps** the two levels, leaving every pick between them where
+//!   it is — the beta's drag-and-swap, and what a drop "on the power" has always meant;
+//! - a **thin strip at the top or bottom edge** of the card **inserts before or after** that
+//!   power: every pick between the two slides one cell toward the cell it left, so dropping a
+//!   level-47 power above level 18 pushes level 18 and the powers under it one pick later. That
+//!   is how a build gets re-planned without un-picking and re-slotting everything below the change.
 //!
-//! The two bands exist because the gap between cards is 3px (`gap` on `.power-column`), too
-//! small to aim at with a mouse and unusable on touch: the card's edge stands in for "between
-//! this power and the next". Both operations share the same targets, so neither needs a
-//! separate affordance.
+//! The strips widen the 3px gap between cards (`gap` on `.power-column`), which alone is too
+//! small to aim at. They stay thin because insert moves many powers and swap moves two: when the
+//! two were thirds of the card, a slotless ~25px card left swap an ~8px target and users read the
+//! swap as removed. While a drop is aimed, every card it would move shows the level it lands at
+//! ([`arriving_levels`]), and a label at the pointer says what release does.
 //!
 //! Only the stored `level` changes, so slots, enhancements and toggles travel with the
 //! power, and the slot-level solver re-houses any slot the new level can no longer serve.
@@ -193,12 +194,7 @@ enum DropMode {
     Insert,
 }
 
-/// Which third of a card the pointer is in.
-///
-/// Two operations share the same card targets: the middle third swaps with that card, and the
-/// top and bottom thirds insert before or after it. The bands are the card's thirds rather
-/// than only the 3px gap between cards (`gap: 3px` on `.power-column`), because a 3px sliver
-/// cannot be aimed at reliably and is unusable on touch.
+/// Which part of a card the pointer is in: its body (swap) or the strip at either edge (insert).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum CellBand {
     Before,
@@ -206,20 +202,27 @@ enum CellBand {
     After,
 }
 
+/// How tall each insert strip is on a card `height` px tall: a fifth of the card, capped at 8px.
+/// The fifth keeps a slotless ~25px card mostly swap target (5px strips); the cap keeps a
+/// slotted 57px card from growing its strips back toward thirds.
+fn insert_edge_px(height: f64) -> f64 {
+    (height / 5.0).min(8.0)
+}
+
 impl CellBand {
     /// Which band a pointer at `y` inside `top..bottom` falls in.
     ///
-    /// Boundaries belong to the outer bands so aiming at an edge is forgiving; a zero-height
-    /// box before layout lands falls back to `Middle`, which touches at most two picks.
+    /// A zero-height box before layout lands falls back to `Middle`, which touches at most two
+    /// picks.
     fn at(y: f64, top: f64, bottom: f64) -> CellBand {
         let height = bottom - top;
         if height <= 0.0 {
             return CellBand::Middle;
         }
-        let third = height / 3.0;
-        if y <= top + third {
+        let edge = insert_edge_px(height);
+        if y <= top + edge {
             CellBand::Before
-        } else if y >= bottom - third {
+        } else if y >= bottom - edge {
             CellBand::After
         } else {
             CellBand::Middle
@@ -279,47 +282,79 @@ fn carried_cells(len: usize, from: usize, to: usize) -> Vec<usize> {
         .collect()
 }
 
-/// Give every pick the level of the cell it arrives at, for an [`DropMode::Insert`] drop.
-/// Nothing else on any pick changes, so slots, enhancements and toggles travel with the power.
-fn apply_shift(state: &mut CharacterState, cells: &[PickCell], from: usize, to: usize) {
-    for (destination, &source) in shift_sources(cells.len(), from, to).iter().enumerate() {
-        let Some(power) = cells.get(source).and_then(|cell| cell.power.as_ref()) else {
+/// Per cell, the level its power would hold after dropping cell `from` on cell `to` in `mode`,
+/// or `None` where the cell is empty or its power would stay put.
+///
+/// The one answer to "what does this drop do": the mid-drag preview draws it and the release
+/// writes it, so what the cards promise is what the build gets.
+///
+/// - [`DropMode::Swap`] trades levels with the occupant when `to` holds a power, or moves only
+///   `from` to `to`'s level when `to` is unspent. Every other pick keeps its level.
+/// - [`DropMode::Insert`] gives every pick the level of the cell [`shift_sources`] sends it to.
+fn arriving_levels(cells: &[PickCell], from: usize, to: usize, mode: DropMode) -> Vec<Option<u8>> {
+    let mut arriving = vec![None; cells.len()];
+    let power_level = |index: usize| {
+        cells
+            .get(index)
+            .and_then(|cell| cell.power.as_ref())
+            .map(|p| p.level)
+    };
+    let (Some(dragged_level), Some(to_cell)) = (power_level(from), cells.get(to)) else {
+        return arriving;
+    };
+    match mode {
+        DropMode::Swap => {
+            arriving[from] = Some(to_cell.level);
+            if power_level(to).is_some() {
+                arriving[to] = Some(dragged_level);
+            }
+        }
+        DropMode::Insert => {
+            for (destination, &source) in shift_sources(cells.len(), from, to).iter().enumerate() {
+                if power_level(source).is_some() {
+                    arriving[source] = Some(cells[destination].level);
+                }
+            }
+        }
+    }
+    for (index, level) in arriving.iter_mut().enumerate() {
+        if *level == power_level(index) {
+            *level = None;
+        }
+    }
+    arriving
+}
+
+/// Write a drop's [`arriving_levels`] into the build. Only the stored level changes, so slots,
+/// enhancements and toggles travel with the power.
+fn apply_drop(
+    state: &mut CharacterState,
+    cells: &[PickCell],
+    from: usize,
+    to: usize,
+    mode: DropMode,
+) {
+    for (index, level) in arriving_levels(cells, from, to, mode)
+        .into_iter()
+        .enumerate()
+    {
+        let (Some(level), Some(power)) = (level, cells[index].power.as_ref()) else {
             continue;
         };
-        let level = cells[destination].level;
-        if power.level == level {
-            continue;
-        }
         if let Some(power) = pick_mut(state, &PickKey::of(power)) {
             power.level = level;
         }
     }
 }
 
-/// Apply a [`DropMode::Swap`] drop from `from` onto `to`: trade levels with the occupant when
-/// `to` holds a power, or move `from` to `to`'s level when `to` is unspent. Every other pick
-/// keeps its level, so nothing between the two moves.
+/// An [`DropMode::Insert`] drop: the run between the two cells slides one pick along.
+fn apply_shift(state: &mut CharacterState, cells: &[PickCell], from: usize, to: usize) {
+    apply_drop(state, cells, from, to, DropMode::Insert);
+}
+
+/// A [`DropMode::Swap`] drop: only the two ends change level.
 fn apply_swap(state: &mut CharacterState, cells: &[PickCell], from: usize, to: usize) {
-    let Some(dragged) = cells.get(from).and_then(|cell| cell.power.as_ref()) else {
-        return;
-    };
-    let Some(to_cell) = cells.get(to) else {
-        return;
-    };
-    let from_level = dragged.level;
-    let to_level = to_cell.level;
-    if let Some(occupant) = to_cell.power.as_ref() {
-        if occupant.level != from_level {
-            if let Some(power) = pick_mut(state, &PickKey::of(occupant)) {
-                power.level = from_level;
-            }
-        }
-    }
-    if dragged.level != to_level {
-        if let Some(power) = pick_mut(state, &PickKey::of(dragged)) {
-            power.level = to_level;
-        }
-    }
+    apply_drop(state, cells, from, to, DropMode::Swap);
 }
 
 /// Why dropping the pick in cell `from` on cell `to` is refused, or `None` when the shift is
@@ -455,6 +490,9 @@ struct PickDrag {
     rects: Vec<(usize, f64, f64, f64, f64)>,
     /// The cell under the pointer, and which band of it the pointer is in.
     hover: Option<(usize, CellBand)>,
+    /// Where the pointer is now, in viewport coordinates: the label saying what release does
+    /// is pinned here.
+    pointer: (f64, f64),
 }
 
 impl PickDrag {
@@ -567,10 +605,25 @@ pub fn PowersByLevel(database: Db) -> Element {
     let per_column = cells.len().div_ceil(COLUMNS).max(1);
 
     let active = drag().filter(|drag| drag.moved);
-    // What release would do, said under the grid while a drag is live — the one place a refusal
-    // reason can be read mid-gesture.
-    let drag_status = active.as_ref().map(|drag| match drag.hover {
-        None => "Drop on a power's middle to swap levels, or on its top or bottom edge to insert"
+    // Where each power would land if the pointer let go now, for a drop that is legal; empty
+    // otherwise. Each card it names wears its new level, so a swap marks two cards and an insert
+    // marks the whole run it pushes along.
+    let arriving = active
+        .as_ref()
+        .and_then(|drag| {
+            let (cell, band) = drag.hover?;
+            let (target, mode) = band.resolve(drag.from_cell, cell);
+            drag.refusal(target, mode)
+                .is_none()
+                .then(|| arriving_levels(&cells, drag.from_cell, target, mode))
+        })
+        .unwrap_or_default();
+    // What release would do, or why it is refused, in a label pinned beside the pointer: the
+    // eye is on the card being aimed at, not on the panel's foot.
+    let drag_label =
+        active.as_ref().map(|drag| {
+            (drag.pointer, match drag.hover {
+        None => "Drop on a power to swap levels, or on the line between two powers to insert"
             .to_string(),
         Some((cell, band)) => {
             let (target, mode) = band.resolve(drag.from_cell, cell);
@@ -604,7 +657,8 @@ pub fn PowersByLevel(database: Db) -> Element {
                 }
             }
         }
-    });
+    })
+        });
 
     rsx! {
         div { class: "power-columns",
@@ -668,12 +722,15 @@ pub fn PowersByLevel(database: Db) -> Element {
                                     key: "pick-{index}",
                                     class: cell_class,
                                     "data-pick-cell": "{index}",
+                                    if let Some(level) = arriving.get(index).copied().flatten() {
+                                        span { class: "pick-cell__arrives", "→ L{level}" }
+                                    }
                                     if let Some(power) = &cell.power {
                                         PickedPowerCard {
                                             database: database.clone(),
                                             power: power.clone(),
                                             powerset_id: power.powerset.clone(),
-                                            level_badge: rsx! {
+                                            title_handle: rsx! {
                                                 PickGrip {
                                                     database: database.clone(),
                                                     cells: cells.clone(),
@@ -723,8 +780,12 @@ pub fn PowersByLevel(database: Db) -> Element {
                 }
             }
         }
-        if let Some(status) = drag_status {
-            div { class: "pick-drag-status", "{status}" }
+        if let Some(((x, y), label)) = drag_label {
+            div {
+                class: "pick-drag-label",
+                style: "left: {x}px; top: {y}px;",
+                "{label}"
+            }
         }
         if !unplaced.is_empty() {
             div { class: "load-state error",
@@ -735,8 +796,10 @@ pub fn PowersByLevel(database: Db) -> Element {
     }
 }
 
-/// A picked card's level badge in the by-level grid, doubling as the handle that moves the
-/// pick. Press and drag it onto another cell; release commits the move as one undo step.
+/// A picked card's title in the by-level grid — its level and name — doubling as the handle that
+/// moves the pick. The whole title rather than the badge alone, because a 20px `L18` was too
+/// small to find as the thing to grab. Press and drag it onto another cell; release commits the
+/// move as one undo step.
 #[component]
 fn PickGrip(
     database: Db,
@@ -753,8 +816,8 @@ fn PickGrip(
 
     rsx! {
         span {
-            class: "power-level pick-grip",
-            title: "Drag onto another power's middle to swap levels, or onto its top or bottom edge to insert before or after it — everything in between slides one pick along.",
+            class: "pick-grip",
+            title: "Drag to move this power: onto another power to swap levels, or onto the line between two powers to insert it there — everything in between slides one pick along.",
             "data-pick-grip": "{index}",
             onpointerdown: {
                 let database = database.clone();
@@ -796,6 +859,7 @@ fn PickGrip(
                         refusals,
                         rects: Vec::new(),
                         hover: None,
+                        pointer: (coordinates.x, coordinates.y),
                     }));
                     // Returned as a future for Dioxus to drive, not spawned: see `arm_slot_drag`.
                     let pointer_id = evt.pointer_id();
@@ -818,6 +882,7 @@ fn PickGrip(
                         active.moved = true;
                     }
                     active.hover = active.band_at(point.x, point.y);
+                    active.pointer = (point.x, point.y);
                 });
             },
             onpointerup: {
@@ -836,10 +901,7 @@ fn PickGrip(
                     let cells = cells.clone();
                     session.commit(move |state| {
                         // Floors were checked at the press; the move itself needs none.
-                        match mode {
-                            DropMode::Swap => apply_swap(state, &cells, index, target),
-                            DropMode::Insert => apply_shift(state, &cells, index, target),
-                        }
+                        apply_drop(state, &cells, index, target, mode);
                         // A grant gated on a pick's level follows the pick in the same edit.
                         crate::granted_powers::sync(state, &database);
                     });
@@ -847,7 +909,8 @@ fn PickGrip(
             },
             onpointercancel: move |_| drag.set(None),
             onlostpointercapture: move |_| drag.set(None),
-            "L{power.level}"
+            span { class: "power-level", "L{power.level}" }
+            span { class: "power-name", "{display_name(&database, &power)}" }
         }
     }
 }
@@ -1136,17 +1199,25 @@ mod tests {
     }
 
     #[test]
-    fn the_middle_of_a_card_swaps_and_the_edges_insert_before_or_after() {
-        // The two operations share one target and are told apart by where on the card the
-        // pointer is: the middle third swaps, top third inserts before, bottom third inserts
-        // after. The card is 57px in the built app (measured 2026-11-10), so each third is 19px.
+    fn most_of_a_card_swaps_and_only_its_edges_insert() {
+        // A slotted card is 57px in the built app (measured 2026-11-10): its strips cap at 8px,
+        // so swap owns the 41px between them.
         let (top, bottom) = (100.0, 157.0);
-        assert_eq!(CellBand::at(110.0, top, bottom), CellBand::Before);
+        assert_eq!(insert_edge_px(bottom - top), 8.0);
+        assert_eq!(CellBand::at(104.0, top, bottom), CellBand::Before);
+        assert_eq!(CellBand::at(108.0, top, bottom), CellBand::Before);
+        assert_eq!(CellBand::at(110.0, top, bottom), CellBand::Middle);
         assert_eq!(CellBand::at(128.5, top, bottom), CellBand::Middle);
+        assert_eq!(CellBand::at(147.0, top, bottom), CellBand::Middle);
         assert_eq!(CellBand::at(149.0, top, bottom), CellBand::After);
-        // Boundaries belong to the outer bands, so aiming at an edge is forgiving.
-        assert_eq!(CellBand::at(119.0, top, bottom), CellBand::Before);
-        assert_eq!(CellBand::at(138.0, top, bottom), CellBand::After);
+        // A slotless card is ~25px: 5px strips leave swap 15px, three fifths of the card, where
+        // thirds left it ~8px and a user read the swap as removed.
+        let (top, bottom) = (200.0, 225.0);
+        assert_eq!(insert_edge_px(bottom - top), 5.0);
+        assert_eq!(CellBand::at(205.0, top, bottom), CellBand::Before);
+        assert_eq!(CellBand::at(206.0, top, bottom), CellBand::Middle);
+        assert_eq!(CellBand::at(219.0, top, bottom), CellBand::Middle);
+        assert_eq!(CellBand::at(220.0, top, bottom), CellBand::After);
         // A zero-height box before layout lands reads as Middle (touches at most two picks).
         assert_eq!(CellBand::at(100.0, top, top), CellBand::Middle);
 
@@ -1180,9 +1251,40 @@ mod tests {
                 (9, 280.0, 385.0, 530.0, 442.0),
             ],
             hover: None,
+            pointer: (0.0, 0.0),
         };
         assert_eq!(drag.band_at(400.0, 383.5), Some((9, CellBand::Before)));
         assert_eq!(drag.band_at(270.0, 500.0), None);
+    }
+
+    #[test]
+    fn the_preview_names_exactly_the_powers_a_drop_moves_and_where_they_land() {
+        // The cards' mid-drag tags come from `arriving_levels`, and so does the release. Check
+        // the preview against the build after the drop, so a tag can never promise a move the
+        // release does not make, or miss one it does.
+        for mode in [DropMode::Swap, DropMode::Insert] {
+            let state = populated();
+            let (cells, _) = grid(&state);
+            let fly = cell_of(&cells, "Pool", "Fly");
+            let p2 = cell_of(&cells, "Prim", "P2");
+            let preview = arriving_levels(&cells, fly, p2, mode);
+            let mut after = state.clone();
+            apply_drop(&mut after, &cells, fly, p2, mode);
+            for (index, cell) in cells.iter().enumerate() {
+                let Some(power) = cell.power.as_ref() else {
+                    assert_eq!(preview[index], None, "an empty cell has nothing to move");
+                    continue;
+                };
+                let landed = level_of(&after, &power.powerset, &power.internal_name);
+                let expected = (landed != power.level).then_some(landed);
+                assert_eq!(preview[index], expected, "{mode:?} cell {index}");
+            }
+            let moved = preview.iter().flatten().count();
+            match mode {
+                DropMode::Swap => assert_eq!(moved, 2, "a swap moves only the two ends"),
+                DropMode::Insert => assert!(moved > 2, "this insert carries a run along"),
+            }
+        }
     }
 
     #[test]

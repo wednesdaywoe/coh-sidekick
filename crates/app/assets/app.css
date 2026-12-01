@@ -1902,19 +1902,32 @@ button.power-pick--empty {
   background: color-mix(in srgb, var(--action-active) 10%, transparent);
 }
 
-/* Moving a pick (by-level only): the level badge is the handle. Mid-drag the source cell fades,
-   every cell a drop would be legal on wears a dashed outline, the one under the pointer fills,
-   and the refused ones recede. `touch-action:none` keeps a finger-drag from scrolling the panel. */
-.pick-grip { cursor: grab; touch-action: none; user-select: none; }
-.pick-grip:hover { color: var(--action-active); }
+/* Moving a pick (by-level only): the card's title, level and name, is the handle. It takes the
+   row's flexible width the name had, so the layout matches the by-powerset cards. Hovering lights
+   the whole title to say "grab here". Mid-drag the source cell fades, every cell a drop would be
+   legal on wears a dashed outline, the one under the pointer fills, and the refused ones recede.
+   `touch-action:none` keeps a finger-drag from scrolling the panel. */
+.pick-grip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.pick-grip:active { cursor: grabbing; }
+.pick-grip:hover .power-level,
+.pick-grip:hover .power-name { color: var(--action-active); }
 .pick-cell { position: relative; border-radius: 4px; outline: 1px dashed transparent; outline-offset: 1px; }
 .pick-cell--source { opacity: 0.4; }
 .pick-cell--target { outline-color: color-mix(in srgb, var(--action-active) 55%, transparent); }
 .pick-cell--hover { background: color-mix(in srgb, var(--action-active) 14%, transparent); }
 .pick-cell--refused { opacity: 0.55; }
-/* Which of the two operations a release would do, shown on the cell itself: the middle third
-   outlines and fills the card to say "swap with this power", while the top and bottom thirds
-   draw a 2px insertion bar in the 3px seam before or after the card to say "insert between". */
+/* Which of the two operations a release would do, shown on the cell itself: the card's body
+   outlines and fills it to say "swap with this power", while the thin strip at either edge
+   draws a 2px insertion bar in the 3px seam before or after the card to say "insert between". */
 .pick-cell--swap { outline-color: var(--action-active); outline-style: dashed; }
 .pick-cell--insert-before::before,
 .pick-cell--insert-after::after {
@@ -1930,10 +1943,39 @@ button.power-pick--empty {
 }
 .pick-cell--insert-before::before { top: -2.5px; }
 .pick-cell--insert-after::after { bottom: -2.5px; }
-.pick-drag-status {
-  margin-top: 6px;
+.pick-cell__arrives {
+  /* The level this card would land at if the pointer let go now. Absolute, so the tag never
+     reflows the card: the drop targets were measured at the press and must stay put. */
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  z-index: 3;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--action-active);
+  color: var(--surface-panel);
   font-size: 11px;
-  color: var(--text-dim);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+/* What release does, beside the pointer. Above and right of it, so neither a cursor nor a
+   finger covers the text. */
+.pick-drag-label {
+  position: fixed;
+  z-index: 1100;
+  transform: translate(14px, calc(-100% - 10px));
+  width: max-content;
+  max-width: 280px;
+  padding: 4px 8px;
+  border: 1px solid var(--seam-raised);
+  border-radius: 6px;
+  background: var(--surface-panel);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  font-size: 12px;
+  color: var(--text);
+  pointer-events: none;
 }
 
 /* The rail's body: as many set columns as the panel's width can pay for, never a count named

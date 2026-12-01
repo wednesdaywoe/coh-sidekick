@@ -703,10 +703,11 @@ pub const TOPICS: &[Topic] = &[
         body: "The Powers panel has a second arrangement: the same cards laid out over the levels \
                the game grants picks at, rather than grouped by the powerset they came from. It \
                is the view that answers whether a build is playable on the way up rather than \
-               only at the end. The levels come from the dataset's own schedule. Drag a power's \
-               level badge onto another power's middle to swap their levels, or onto its top or \
-               bottom edge to insert before or after it and slide everything in between one pick \
-               along. A drop is refused, and says why, when it would put a power below the level \
+               only at the end. The levels come from the dataset's own schedule. Drag a power by \
+               its name or level onto another power to swap their levels, or onto the line between two \
+               powers to insert it there and slide everything in between one pick along. While \
+               you aim, every power the drop would move shows the level it lands at. A drop is \
+               refused, and says why, when it would put a power below the level \
                it unlocks at.",
         keywords: &[
             "by level",

@@ -3137,8 +3137,9 @@ pub fn PickedPowerCard(
     database: Db,
     power: coh_data::SelectedPower,
     powerset_id: String,
-    /// Stands in for the `L{level}` badge — the by-level grid passes a drag handle here.
-    level_badge: Option<Element>,
+    /// Stands in for the title, the `L{level}` badge and the name together. The by-level grid
+    /// passes a drag handle here, so the power is grabbed by its whole title rather than a badge.
+    title_handle: Option<Element>,
 ) -> Element {
     let session = use_context::<BuildSession>();
     let power_id = power.internal_name.clone();
@@ -3355,12 +3356,14 @@ pub fn PickedPowerCard(
                         title: "{granted_marker_title}",
                         "⌂"
                     }
-                } else if let Some(badge) = level_badge {
-                    {badge}
-                } else {
+                } else if title_handle.is_none() {
                     span { class: "power-level", "L{power.level}" }
                 }
-                span { class: "power-name", "{power_def.map(|p| p.name.as_str()).unwrap_or(&power_id)}" }
+                if let Some(handle) = title_handle.filter(|_| !power.is_locked) {
+                    {handle}
+                } else {
+                    span { class: "power-name", "{power_def.map(|p| p.name.as_str()).unwrap_or(&power_id)}" }
+                }
                 {proc_potential_badge(power_def, &database)}
                 if let Some(reason) = out_of_order.clone() {
                     span {

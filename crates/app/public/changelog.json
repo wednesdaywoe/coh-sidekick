@@ -1,5 +1,13 @@
 [
   {
+    "date":"2026-12-01",
+    "items": [
+      { "id": "drag-by-name", "type": "update", "message": "In the By Level view, you can now grab a power by its name to drag it, not just by its small level number."},
+      { "id": "drag-swap-whole-card", "type": "fix", "message": "In the By Level view, dropping a power anywhere on another power swaps the two again. To insert a power and push the others along, drop it on the line between two powers."},
+      { "id": "drag-preview-levels", "type": "feat", "message": "While you drag a power in the By Level view, every power the drop would move shows the level it will land at, and a label beside the pointer says what letting go will do."}
+    ]
+  },
+  {
     "date":"2026-11-30",
     "items": [
       { "id": "menu-organization", "type": "feat", "message": "Made a first pass at simplifying the File menu."}
