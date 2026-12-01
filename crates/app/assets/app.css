@@ -7122,7 +7122,8 @@ body:has(.modal-backdrop) .grid-root *::-webkit-scrollbar-thumb {
 a.main-menu__item { text-decoration: none; }
 @media (pointer: coarse) {
   .main-menu__item--desktop-download,
-  .main-menu__item--pigg-wrangler { display: none; }
+  .main-menu__item--pigg-wrangler,
+  .main-menu__item--costume-browser { display: none; }
 }
 /* Hidden from the eye, not from the accessibility tree or the keyboard: `display: none` would
    take it out of the tab order and out of the label's activation, which is the whole mechanism

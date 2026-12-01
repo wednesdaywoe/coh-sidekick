@@ -6,7 +6,7 @@
 //! Everything that touches the browser is in the wasm-only modules below.
 
 #[cfg(target_arch = "wasm32")]
-mod browser_files;
+pub(crate) mod browser_files;
 #[cfg(target_arch = "wasm32")]
 mod page;
 #[cfg(target_arch = "wasm32")]
@@ -42,7 +42,7 @@ fn folder_of(path: &str) -> &str {
 /// indices of its bundles. One install holds several sets (Homecoming's assets/live, beta,
 /// experimental…), and mixing them would list the same file name many times over.
 #[cfg(any(target_arch = "wasm32", test))]
-fn group_by_folder(paths: &[String]) -> Vec<(String, Vec<usize>)> {
+pub(crate) fn group_by_folder(paths: &[String]) -> Vec<(String, Vec<usize>)> {
     let mut order: Vec<usize> = (0..paths.len()).collect();
     order.sort_by(|&a, &b| paths[a].to_lowercase().cmp(&paths[b].to_lowercase()));
     let mut groups: Vec<(String, Vec<usize>)> = Vec::new();
@@ -73,7 +73,7 @@ fn default_folder(groups: &[(String, Vec<usize>)]) -> usize {
 
 /// `6696` → `6,696`.
 #[cfg(any(target_arch = "wasm32", test))]
-fn thousands(count: usize) -> String {
+pub(crate) fn thousands(count: usize) -> String {
     let digits = count.to_string();
     let mut out = String::new();
     for (index, digit) in digits.chars().enumerate() {

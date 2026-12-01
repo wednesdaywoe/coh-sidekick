@@ -73,6 +73,7 @@ dependencies = [
  "ab_glyph",
  "base64",
  "chrono",
+ "coh_costume",
  "coh_data",
  "coh_math",
  "coh_pigg",

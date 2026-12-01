@@ -19,6 +19,7 @@ mod cloud;
 mod compare_slotting;
 mod confirm;
 mod controls;
+mod costume_browser;
 mod crash;
 mod damage_metric_store;
 mod data_source;
@@ -296,8 +297,16 @@ fn App() -> Element {
         document::eval(POINTER_CAPTURE_SHIM);
     });
 
-    // Pigg Wrangler's page instead of the planner. Decided once: the page never changes without
-    // a reload. Web only, so the desktop build has no such page.
+    // The Costume Browser's or Pigg Wrangler's page instead of the planner. Decided once: the
+    // page never changes without a reload. Web only, so the desktop build has no such page.
+    #[cfg(target_arch = "wasm32")]
+    if use_hook(costume_browser::is_current_page) {
+        return rsx! {
+            document::Link { rel: "icon", r#type: "image/png", href: TAB_ICON }
+            DocumentAssets {}
+            costume_browser::Page {}
+        };
+    }
     #[cfg(target_arch = "wasm32")]
     if use_hook(pigg_wrangler::is_current_page) {
         return rsx! {

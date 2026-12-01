@@ -118,6 +118,7 @@ fn AboutEntries() -> Element {
         DiscordEntry {}
         DesktopDownloadEntry {}
         PiggWranglerEntry {}
+        CostumeBrowserEntry {}
         DonateEntry {}
     }
 }
@@ -579,6 +580,25 @@ fn PiggWranglerEntry() -> Element {
             span { class: "main-menu__label", "Pigg Wrangler" }
             span { class: "main-menu__hint",
                 "Browse data and save artwork and other assets from your CoH install"
+            }
+        }
+    }
+}
+
+/// The Costume Browser's door, a plain link like Pigg Wrangler's, and hidden on touch screens
+/// the same way (app.css): it needs a computer with the game installed.
+#[component]
+fn CostumeBrowserEntry() -> Element {
+    if cfg!(not(target_arch = "wasm32")) {
+        return rsx! {};
+    }
+    rsx! {
+        a {
+            class: "main-menu__item main-menu__item--costume-browser",
+            href: crate::costume_browser::PATH,
+            span { class: "main-menu__label", "Costume Browser" }
+            span { class: "main-menu__hint",
+                "Search and view every costume part from your game install"
             }
         }
     }

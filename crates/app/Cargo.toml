@@ -143,6 +143,8 @@ js-sys = "0.3"
 # Pigg Wrangler: reads the game's bundles (coh_pigg), from files the browser hands over as JS
 # objects (wasm-bindgen, and -futures for the promises). Versions already in the graph.
 coh_pigg = { path = "../coh_pigg" }
+# The Costume Browser page: reads the game's costume tables and models.
+coh_costume = { path = "../coh_costume" }
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 
