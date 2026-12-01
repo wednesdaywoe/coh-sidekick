@@ -1,0 +1,15 @@
+[package]
+name = "coh_costume"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Reads the game's costume data (menus, parts, models) from bytes the caller supplies; no file access of its own"
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+coh_pigg = { path = "../coh_pigg" }
+
+[lints]
+workspace = true

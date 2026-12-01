@@ -432,7 +432,7 @@ jobs:
       # `--check` rather than a rewrite, on purpose: a gate that edits the tree to pass reports
       # nothing. `npm run fmt:rust` is the rewrite, for a person to run and read the diff of.
       - name: rustfmt --check
-        run: cargo fmt -p coh_data -p coh_math -p coh_pigg -p coh_wasm -p app -- --check
+        run: cargo fmt -p coh_data -p coh_math -p coh_pigg -p coh_costume -p coh_wasm -p app -- --check
       # Comments, counted rather than trusted. Provenance that used to be retold here has a home
       # in `worklog.jsonl` (`main-menu-*`) that a comment can cite and `worklog item` resolves, so
       # what remains may only shrink: `comment-budget.json` is the per-file allowance, and a file
@@ -455,7 +455,7 @@ jobs:
       # `cargo clippy` run by hand gives a person the same answer this step gives, which is the
       # property the hand-run era did not have.
       - name: clippy -D warnings
-        run: cargo clippy --no-deps -p coh_data -p coh_math -p coh_pigg -p coh_wasm -p app --all-targets -- -D warnings
+        run: cargo clippy --no-deps -p coh_data -p coh_math -p coh_pigg -p coh_costume -p coh_wasm -p app --all-targets -- -D warnings
       # `--no-tests=pass` stood here from 2026-09-25 to 2026-09-26 as a stated absence rather
       # than a fix: the workspace had ZERO `#[test]` functions, so nextest exited 4 on "no tests
       # to run" on every push, and a job red on every push hides the first real failure. The
