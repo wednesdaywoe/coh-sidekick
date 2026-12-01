@@ -4048,17 +4048,27 @@ fn EnhancementPickerModal(
     use_drop(move || tip.set(None));
 
     // Record where the user navigated to, for this power. An effect rather than a line in each
-    // handler: there are six controls that move the location and a seventh would forget.
+    // handler: there are six controls that move the location and a seventh would forget. The
+    // opening itself is NOT a navigation ([`crate::picker_memory::record_place`]: an untouched
+    // visit to a filled slot must not leave that piece's rarity on file for the power's next
+    // open), so the first effect run — which sees the opening values — records nothing.
     {
         let address = address.clone();
         let mut memory = memory;
+        let opened = opening.place.clone();
+        let mut moved = use_signal(|| false);
         use_effect(move || {
             let place = crate::picker_memory::PickerLocation {
                 tab: active_tab().token().to_string(),
                 set_type: set_category(),
                 rarity: set_rarity(),
             };
-            memory.write().remember(&address, place);
+            let mut moved_now = *moved.peek();
+            if let Some(place) = crate::picker_memory::record_place(&mut moved_now, &place, &opened)
+            {
+                moved.set(true);
+                memory.write().remember(&address, place);
+            }
         });
     }
 
@@ -4565,6 +4575,51 @@ fn EnhancementPickerModal(
                                     || procs_only()
                                     || tracked_only()
                                     || set_bonus().is_some();
+                                // What the narrowing facets hide in words: an opened narrowing
+                                // (a filled slot's section) reads as the whole catalogue unless
+                                // the list says what is behind it. `all_offered` counts what the
+                                // narrowing facets would leave with the Level-Up gate still on.
+                                let unfiltered = crate::picker_sets::SetFacets {
+                                    sort: facets.sort,
+                                    craftable_at: facets.craftable_at,
+                                    ..Default::default()
+                                };
+                                let all_offered =
+                                    crate::picker_sets::total_offered(&eligible, &unfiltered);
+                                let mut narrowed_to: Vec<String> = Vec::new();
+                                if let Some(category) = set_category() {
+                                    narrowed_to.push(category);
+                                }
+                                if let Some(rarity) = set_rarity() {
+                                    narrowed_to.push(crate::picker_sets::rarity_label(&rarity));
+                                }
+                                if let Some(size) = set_size() {
+                                    narrowed_to.push(format!("{size} pieces"));
+                                }
+                                if procs_only() {
+                                    narrowed_to.push("proc pieces".to_string());
+                                }
+                                if tracked_only() {
+                                    narrowed_to.push("tracked stats".to_string());
+                                }
+                                if let Some(bonus) = set_bonus() {
+                                    let label = crate::panels::stat_registry::ALL
+                                        .iter()
+                                        .find(|stat| stat.id == bonus)
+                                        .map_or(bonus.as_str(), |stat| stat.label);
+                                    narrowed_to.push(format!("bonus to {label}"));
+                                }
+                                // Clear is two buttons (the tail's, the note's) over one list of
+                                // facets, so the list is written once and neither can drift.
+                                // An `EventHandler` because it is Copy and a closure is not.
+                                let clear_all_filters = EventHandler::new(move |_: Event<MouseData>| {
+                                    set_category.set(None);
+                                    set_rarity.set(None);
+                                    set_size.set(None);
+                                    procs_only.set(false);
+                                    tracked_only.set(false);
+                                    set_bonus.set(None);
+                                });
                                 // Every set lands in one category, so the counts add up to
                                 // what "All" would show.
                                 let all_types: usize = type_counts.iter().map(|facet| facet.count).sum();
@@ -4727,20 +4782,31 @@ fn EnhancementPickerModal(
                                                 button {
                                                     class: "picker-filter-clear",
                                                     aria_label: "Clear filters",
-                                                    onclick: move |_| {
-                                                        set_category.set(None);
-                                                        set_rarity.set(None);
-                                                        set_size.set(None);
-                                                        procs_only.set(false);
-                                                        tracked_only.set(false);
-                                                        set_bonus.set(None);
-                                                    },
+                                                    onclick: clear_all_filters,
                                                     "Clear"
                                                 }
                                             }
                                         }
                                     }
                                     div { class: "picker-body",
+                                        // A narrowed list states the narrowing above itself: the
+                                        // lit dropdown alone reads as a label, and sets hidden by
+                                        // an opening the user did not choose are the ones noticed
+                                        // as missing. Only when the narrowing hides something.
+                                        if any_filter && total < all_offered {
+                                            div { class: "picker-filter-note",
+                                                span {
+                                                    "Showing {total} of {all_offered} sets — "
+                                                    {narrowed_to.join(", ")}
+                                                }
+                                                button {
+                                                    class: "picker-filter-note-clear",
+                                                    aria_label: "Clear the filters and show every set",
+                                                    onclick: clear_all_filters,
+                                                    "Show all"
+                                                }
+                                            }
+                                        }
                                         // The old planner filtered by bonus here; this one starts
                                         // from the stats panel, so say so where people look.
                                         if tracked_stats.0.read().is_empty() && !visible.is_empty() {

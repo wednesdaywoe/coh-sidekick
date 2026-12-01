@@ -4605,6 +4605,34 @@ body:has(.modal-backdrop) .grid-root *::-webkit-scrollbar-thumb {
 .picker-empty, .picker-error { padding: 12px; font-size: 12px; line-height: 1.4; }
 .picker-empty { color: var(--text-dim); }
 .picker-hint { padding: 6px 12px; font-size: 11px; line-height: 1.4; color: var(--text-dim); }
+/* A narrowed list says so in words above itself: state rides the accent channel,
+   like every other lit control, and the sentence is the part that cannot be missed. */
+.picker-filter-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 12px 0;
+  padding: 4px 10px;
+  border-left: 3px solid var(--action-active);
+  font-family: var(--font-chrome);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.picker-filter-note-clear {
+  flex-shrink: 0;
+  padding: 1px 10px;
+  border: 1px solid var(--action-active);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--action-active);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.picker-filter-note-clear:hover {
+  background: color-mix(in srgb, var(--action-active) 10%, transparent);
+}
 .picker-error { color: var(--action-danger); }
 
 .picker-footer {

@@ -77,6 +77,23 @@ impl PickerMemory {
     }
 }
 
+/// Whether a visit has moved enough to remember, latching `moved` once it has.
+/// The opening values are a landing, not a navigation: recording a filled slot's
+/// pre-narrowing would leave that piece's rarity on file for the power's next
+/// open, hiding every set of every other rarity. Once `moved` latches, every
+/// change is recorded — after the user has moved, where they end up IS the place.
+pub fn record_place(
+    moved: &mut bool,
+    place: &PickerLocation,
+    opened: &PickerLocation,
+) -> Option<PickerLocation> {
+    if !*moved && place == opened {
+        return None;
+    }
+    *moved = true;
+    Some(place.clone())
+}
+
 /// The tab tokens, as the persisted [`PickerLocation`] spells them. One spelling, used by the
 /// store, the opening rule and the tab buttons, so a rename cannot desynchronise them.
 pub mod tab {
@@ -153,5 +170,55 @@ fn section_for(
                 jump_to_set: Some(set_id.clone()),
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn place(rarity: Option<&str>) -> PickerLocation {
+        PickerLocation {
+            tab: tab::IO_SETS.to_string(),
+            set_type: Some("Defense Sets".to_string()),
+            rarity: rarity.map(str::to_string),
+        }
+    }
+
+    /// A visit that lands on the opening values and leaves untouched records nothing.
+    /// Opened with a filled Luck of the Gambler slot pre-narrowing the picker to
+    /// `rarity = rare`, then closing without touching a facet, must leave the power
+    /// unremembered — the next empty-slot open then hides Karma, Red Fortune,
+    /// Serendipity and Shield Wall, which read as four missing Defense Sets.
+    #[test]
+    fn an_untouched_visit_records_nothing() {
+        let opened = place(Some("rare"));
+        let mut moved = false;
+        assert_eq!(
+            record_place(&mut moved, &place(Some("rare")), &opened),
+            None,
+            "the opening narrowing was recorded as if the user chose it"
+        );
+        assert!(!moved, "a landing latched the visit as moved");
+    }
+
+    /// The first facet the user moves starts the recording, and every change after it is
+    /// kept — including a navigation back to the opening values, because after the user
+    /// has moved, where they end up is the place.
+    #[test]
+    fn a_move_starts_recording_and_keeps_coming_home() {
+        let opened = place(Some("rare"));
+        let mut moved = false;
+        assert_eq!(
+            record_place(&mut moved, &place(None), &opened),
+            Some(place(None)),
+            "the user chose Any rarity and the memory missed it"
+        );
+        assert!(moved);
+        assert_eq!(
+            record_place(&mut moved, &place(Some("rare")), &opened),
+            Some(place(Some("rare"))),
+            "after moving, a return to the opening values must still be the place"
+        );
     }
 }

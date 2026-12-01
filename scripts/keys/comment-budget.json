@@ -598,7 +598,7 @@
    "beta_refs": 0,
    "dates": 9,
    "dead_ids": 24,
-   "lines": 1561
+   "lines": 1575
   },
   "crates/app/src/panels/powers_by_level.rs": {
    "beta_refs": 0,
@@ -676,7 +676,7 @@
    "beta_refs": 0,
    "dates": 1,
    "dead_ids": 0,
-   "lines": 52
+   "lines": 65
   },
   "crates/app/src/picker_queue.rs": {
    "beta_refs": 0,

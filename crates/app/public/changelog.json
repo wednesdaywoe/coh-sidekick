@@ -1,5 +1,11 @@
 [
   {
+    "date":"2026-11-30",
+    "items": [
+      { "id": "menu-organization", "type": "feat", "message": "Made a first pass at simplifying the File menu."},
+    ]
+  },    
+  {
     "date":"2026-11-29",
     "items": [
       { "id": "live-link-restored", "type": "feat", "message": "Restored the Copy Live Link option to the File menu."},
