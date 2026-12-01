@@ -92,6 +92,63 @@ struct Pack {
 }
 
 pub fn parse_geo(bytes: &[u8]) -> Result<GeoFile> {
+    let header = read_header(bytes)?;
+    let packed = Reader::new(bytes, "packed data")
+        .slice(header.packed_at..header.packed_at.saturating_add(header.data_size))?;
+    let ctx = Context {
+        names: &header.names,
+        runs: &header.runs,
+        texture_count: header.texture_names.len(),
+        packed,
+    };
+    let meshes = header
+        .meshes
+        .into_iter()
+        .map(|fields| unpack(fields, &ctx))
+        .collect::<Result<Vec<_>>>()?;
+    Ok(GeoFile {
+        version: header.version,
+        name: header.name,
+        texture_names: header.texture_names,
+        meshes,
+    })
+}
+
+/// Just the names of a file's meshes, from its header alone: enough to know whether a part's
+/// mesh exists without decoding any geometry. Needs only the file's first
+/// [`geo_header_len`] bytes.
+pub fn geo_mesh_names(bytes: &[u8]) -> Result<Vec<String>> {
+    let header = read_header(bytes)?;
+    header
+        .meshes
+        .iter()
+        .map(|fields| mesh_name(&header.names, fields.name_at))
+        .collect()
+}
+
+/// How many bytes from the start of a `.geo` file hold its header, read from its first 16.
+pub fn geo_header_len(first_16: &[u8]) -> Result<usize> {
+    let file = Reader::new(first_16, "file header");
+    Ok(if file.u32_at(4)? == 0 {
+        16 + (file.u32_at(0)? as usize).saturating_sub(12)
+    } else {
+        8 + (file.u32_at(0)? as usize).saturating_sub(4)
+    })
+}
+
+/// Everything before the packed data, with each mesh's fields read but its arrays not unpacked.
+struct Header {
+    version: u32,
+    name: String,
+    texture_names: Vec<String>,
+    names: Vec<u8>,
+    runs: Vec<u8>,
+    meshes: Vec<Fields>,
+    packed_at: usize,
+    data_size: usize,
+}
+
+fn read_header(bytes: &[u8]) -> Result<Header> {
     let file = Reader::new(bytes, "file header");
     let (version, header_len, zipped, packed_at) = if file.u32_at(4)? == 0 {
         let zipped = (file.u32_at(0)? as usize).saturating_sub(12);
@@ -125,31 +182,24 @@ pub fn parse_geo(bytes: &[u8]) -> Result<GeoFile> {
         0
     };
     let texture_names = name_table(h.take(texture_block)?)?;
-    let names = h.take(name_block)?;
-    let runs = h.take(run_block)?;
+    let names = h.take(name_block)?.to_vec();
+    let runs = h.take(run_block)?.to_vec();
     h.take(lod_block)?;
     let model_name = h.take(124)?;
     h.take(4)?;
     h.f32()?;
     h.take(4)?;
     let mesh_count = h.u32()?;
-    let packed = file.slice(packed_at..packed_at + data_size)?;
-    let ctx = Context {
-        names,
-        runs,
-        texture_count: texture_names.len(),
-        packed,
-    };
     let meshes = (0..mesh_count)
         .map(|_| {
             if version < 3 {
-                read_mesh_v2(&mut h, &ctx)
+                read_mesh_v2(&mut h)
             } else {
                 let start = h.at;
                 let size = h.u32()? as usize;
-                let mesh = read_mesh_v3(&mut h, &ctx, version)?;
+                let fields = read_mesh_v3(&mut h, version)?;
                 h.at = start + size;
-                Ok(mesh)
+                Ok(fields)
             }
         })
         .collect::<Result<Vec<_>>>()?;
@@ -161,11 +211,15 @@ pub fn parse_geo(bytes: &[u8]) -> Result<GeoFile> {
     if !rest.is_empty() && !pointer_table {
         return Err(GeoError::LeftOver { left: rest.len() });
     }
-    Ok(GeoFile {
+    Ok(Header {
         version,
         name: c_string(model_name),
         texture_names,
+        names,
+        runs,
         meshes,
+        packed_at,
+        data_size,
     })
 }
 
@@ -195,7 +249,7 @@ struct Fields {
     sts_second: Pack,
 }
 
-fn read_mesh_v2(h: &mut Reader, ctx: &Context) -> Result<Mesh> {
+fn read_mesh_v2(h: &mut Reader) -> Result<Fields> {
     h.u32()?; // flags
     let radius = h.f32()?;
     h.u32()?; // vbo
@@ -234,10 +288,10 @@ fn read_mesh_v2(h: &mut Reader, ctx: &Context) -> Result<Mesh> {
         sts,
         sts_second: Pack::default(),
     };
-    unpack(fields, ctx)
+    Ok(fields)
 }
 
-fn read_mesh_v3(h: &mut Reader, ctx: &Context, version: u32) -> Result<Mesh> {
+fn read_mesh_v3(h: &mut Reader, version: u32) -> Result<Fields> {
     let radius = h.f32()?;
     let texture_count = h.u32()?;
     h.u32()?; // bone info
@@ -284,7 +338,7 @@ fn read_mesh_v3(h: &mut Reader, ctx: &Context, version: u32) -> Result<Mesh> {
         sts,
         sts_second,
     };
-    unpack(fields, ctx)
+    Ok(fields)
 }
 
 fn unpack(f: Fields, ctx: &Context) -> Result<Mesh> {

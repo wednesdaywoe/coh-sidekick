@@ -8,11 +8,16 @@ pub mod costume;
 pub mod geo;
 pub mod messages;
 pub mod parse7;
+pub mod resolve;
 
 pub use costume::{
     parse_costumes, BodyType, Category, LinkedGroup, Menu, ModelOffset, Origin, Part, Pattern,
     Region,
 };
-pub use geo::{parse_geo, GeoError, GeoFile, Mesh, TextureRun};
+pub use geo::{geo_header_len, geo_mesh_names, parse_geo, GeoError, GeoFile, Mesh, TextureRun};
 pub use messages::{parse_message_table, MessageError, MessageTable};
 pub use parse7::Parse7Error;
+pub use resolve::{
+    parse_body_parts, parse_chest_links, resolve_part, AssetIndex, BodyPart, ChestLink, Naming,
+    ResolvedMesh, ResolvedPart, ResolvedTexture, Unresolved,
+};
