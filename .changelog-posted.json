@@ -865,6 +865,31 @@
       "id": "menu-organization",
       "date": "2026-11-30",
       "preview": "Made a first pass at simplifying the File menu."
+    },
+    {
+      "id": "winter-enh-expansion",
+      "date": "2026-12-01",
+      "preview": "Added Homecoming's new Winter Sets to the database: Arctic Hysteria (Sleep), Bea"
+    },
+    {
+      "id": "slot-move",
+      "date": "2026-12-01",
+      "preview": "You can move a slot, with the enhancement in it, to another power. On desktop, d"
+    },
+    {
+      "id": "drag-by-name",
+      "date": "2026-12-01",
+      "preview": "Increased the grabbable area for dragging and dropping powers.."
+    },
+    {
+      "id": "drag-swap-whole-card",
+      "date": "2026-12-01",
+      "preview": "Improved the target area and added some visual aids for drag and drop power swap"
+    },
+    {
+      "id": "drag-preview-levels",
+      "date": "2026-12-01",
+      "preview": "While dragging a power in the By Level view, every power the drop would move sho"
     }
   ]
 }
