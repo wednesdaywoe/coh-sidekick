@@ -9,21 +9,16 @@
 //! per pick the character earns, in ascending order — never a hand-written list of pick
 //! levels (the beta hardcodes three arrays of eight).
 //!
-//! A pick moves by dragging its level badge onto another cell, and WHICH BAND of that cell it is
-//! dropped on decides what happens ([`DropMode`]):
+//! A pick moves by dragging its title onto another cell, and where on that card it is dropped
+//! decides what happens ([`DropMode`]):
 //!
-//! - **most of** a power's card **swaps** the two levels, leaving every pick between them where
-//!   it is — the beta's drag-and-swap, and what a drop "on the power" has always meant;
-//! - a **thin strip at the top or bottom edge** of the card **inserts before or after** that
-//!   power: every pick between the two slides one cell toward the cell it left, so dropping a
-//!   level-47 power above level 18 pushes level 18 and the powers under it one pick later. That
-//!   is how a build gets re-planned without un-picking and re-slotting everything below the change.
+//! - **most of** the card **swaps** the two levels, leaving every pick between them where it is;
+//! - a **thin strip at the top or bottom edge** **inserts before or after** it: every pick between
+//!   slides one cell along, so a build can be re-planned without re-picking everything below.
 //!
-//! The strips widen the 3px gap between cards (`gap` on `.power-column`), which alone is too
-//! small to aim at. They stay thin because insert moves many powers and swap moves two: when the
-//! two were thirds of the card, a slotless ~25px card left swap an ~8px target and users read the
-//! swap as removed. While a drop is aimed, every card it would move shows the level it lands at
-//! ([`arriving_levels`]), and a label at the pointer says what release does.
+//! The strips stay thin because when they were thirds, a slotless card left swap an ~8px target
+//! and users read swap as removed. While a drop is aimed, every card it would move shows the
+//! level it lands at ([`arriving_levels`]), and a label at the pointer says what release does.
 //!
 //! Only the stored `level` changes, so slots, enhancements and toggles travel with the
 //! power, and the slot-level solver re-houses any slot the new level can no longer serve.
@@ -202,9 +197,7 @@ enum CellBand {
     After,
 }
 
-/// How tall each insert strip is on a card `height` px tall: a fifth of the card, capped at 8px.
-/// The fifth keeps a slotless ~25px card mostly swap target (5px strips); the cap keeps a
-/// slotted 57px card from growing its strips back toward thirds.
+/// How tall each insert strip is on a card `height` px tall: a fifth, capped at 8px.
 fn insert_edge_px(height: f64) -> f64 {
     (height / 5.0).min(8.0)
 }
@@ -283,10 +276,8 @@ fn carried_cells(len: usize, from: usize, to: usize) -> Vec<usize> {
 }
 
 /// Per cell, the level its power would hold after dropping cell `from` on cell `to` in `mode`,
-/// or `None` where the cell is empty or its power would stay put.
-///
-/// The one answer to "what does this drop do": the mid-drag preview draws it and the release
-/// writes it, so what the cards promise is what the build gets.
+/// or `None` where the cell is empty or its power would stay put. The preview and the release
+/// both use it, so the cards show what the build gets.
 ///
 /// - [`DropMode::Swap`] trades levels with the occupant when `to` holds a power, or moves only
 ///   `from` to `to`'s level when `to` is unspent. Every other pick keeps its level.
@@ -357,8 +348,7 @@ fn apply_swap(state: &mut CharacterState, cells: &[PickCell], from: usize, to: u
     apply_drop(state, cells, from, to, DropMode::Swap);
 }
 
-/// Why dropping the pick in cell `from` on cell `to` is refused, or `None` when the shift is
-/// legal.
+/// Why dropping the pick in cell `from` on cell `to` is refused, or `None` when it is legal.
 ///
 /// A shift moves every pick between the two cells, so the rules are applied to all of them and
 /// not only to the dragged one. They are the picker's own:
@@ -536,11 +526,9 @@ impl PickDrag {
 
 /// Capture the pointer on the pressed badge and measure every cell of the visible grid.
 ///
-/// Through `eval`, as `arm_slot_drag` does it, so the desktop webview gets the same gesture as
-/// the browser. Capture is what keeps `pointermove`/`pointerup` arriving on the badge once the
-/// pointer leaves it, and on touch it is what stops the finger's drag scrolling the panel. With
-/// the pointer captured no cell sees it pass, so the drop target is found by hit-testing these
-/// boxes. Both layout roots are in the document at once, so only cells that render are kept.
+/// Through `eval`, so desktop and browser behave alike. Capture keeps pointer events coming
+/// and stops a touch drag scrolling the panel; since no cell then sees the pointer, the drop
+/// target is found by hit-testing these boxes. Only cells that render are kept.
 async fn arm_pick_drag(cell: usize, pointer_id: i32) -> Vec<(usize, f64, f64, f64, f64)> {
     let js = format!(
         r#"
@@ -605,9 +593,7 @@ pub fn PowersByLevel(database: Db) -> Element {
     let per_column = cells.len().div_ceil(COLUMNS).max(1);
 
     let active = drag().filter(|drag| drag.moved);
-    // Where each power would land if the pointer let go now, for a drop that is legal; empty
-    // otherwise. Each card it names wears its new level, so a swap marks two cards and an insert
-    // marks the whole run it pushes along.
+    // Where each power would land if released now (empty if refused); those cards show it.
     let arriving = active
         .as_ref()
         .and_then(|drag| {
@@ -796,10 +782,8 @@ pub fn PowersByLevel(database: Db) -> Element {
     }
 }
 
-/// A picked card's title in the by-level grid — its level and name — doubling as the handle that
-/// moves the pick. The whole title rather than the badge alone, because a 20px `L18` was too
-/// small to find as the thing to grab. Press and drag it onto another cell; release commits the
-/// move as one undo step.
+/// A picked card's title (level and name), doubling as the handle that moves the pick: the
+/// badge alone was too small to find. Release commits the move as one undo step.
 #[component]
 fn PickGrip(
     database: Db,
@@ -1259,9 +1243,8 @@ mod tests {
 
     #[test]
     fn the_preview_names_exactly_the_powers_a_drop_moves_and_where_they_land() {
-        // The cards' mid-drag tags come from `arriving_levels`, and so does the release. Check
-        // the preview against the build after the drop, so a tag can never promise a move the
-        // release does not make, or miss one it does.
+        // The mid-drag tags and the release both come from `arriving_levels`; check the
+        // preview against the build after the drop.
         for mode in [DropMode::Swap, DropMode::Insert] {
             let state = populated();
             let (cells, _) = grid(&state);

@@ -1,8 +1,7 @@
 //! Proc potential: the base-recharge proc pool a power could host, and the badge tier it earns.
 //!
-//! The anchors are the beta's `proc-potential.test.ts`, power for power, so a port that drifted
-//! from the beta's join or geometry fails here by name. Both failure modes produce plausible
-//! numbers, which is why the counts are exact.
+//! The anchors are the beta's `proc-potential.test.ts`, power for power. A drifted port still
+//! gives plausible numbers, which is why the counts are exact.
 
 use coh_data::{DatasetId, PowerDatabase};
 use coh_math::proc_potential::{proc_potential, ProcPotential, ProcTier};
@@ -33,13 +32,10 @@ fn capped_in(p: &ProcPotential, category: &str) -> usize {
 
 #[test]
 fn ice_arrow_is_the_breadth_case() {
-    // 18s, single target: the Holds ∪ Slow union pulls in damage procs a pure control power
-    // can't reach. Its 2.5 and 2 PPM procs stay under the ceiling at 18s.
+    // 18s, single target: Holds ∪ Slow pulls in damage procs; its 2.5 and 2 PPM ones stay under.
     let db = load(DatasetId::Homecoming);
     let p = potential(&db, "defender/trick-arrow", "Ice_Arrow");
-    // GAME CHANGE (Dec-1 2026 winter sets): 11 -> 13 entries, 9 -> 11 at cap — Polar Vortex and
-    // Superior Polar Vortex now land in Ice Arrow's slow slot. Both are at-cap, so the under-
-    // ceiling list below is untouched and the tier holds on the old numbers.
+    // Winter 2026 sets added (Superior) Polar Vortex, both at cap: 11 -> 13, 9 -> 11 at cap.
     assert_eq!((p.entries.len(), p.at_cap), (13, 11));
     assert_eq!(p.area_factor, 1.0);
     assert_eq!(p.purple_sets, ["Unbreakable Constraint"]);
@@ -80,9 +76,7 @@ fn dark_consumption_caps_everything_despite_its_aoe() {
 fn a_fast_attack_caps_nothing_however_large_its_pool() {
     let db = load(DatasetId::Homecoming);
     let p = potential(&db, "scrapper/dark-melee", "Shadow_Punch");
-    // GAME CHANGE (Dec-1 2026 winter sets): the pool grew 16 -> 18 with Whiteout and Superior
-    // Whiteout — the patch's new sets land in Shadow Punch's to-hit-debuff slot, and at 1.5s of
-    // base recharge even 4.5 PPM caps nothing. Ruled game-or-bug entry by entry; no old entry moved.
+    // Winter 2026 sets added (Superior) Whiteout: 16 -> 18. At 1.5s even 4.5 PPM caps nothing.
     assert_eq!((p.entries.len(), p.at_cap), (18, 0));
     assert!(p.entries.iter().all(|e| e.chance < 0.3));
     assert_eq!(p.tier(), ProcTier::Unremarkable);

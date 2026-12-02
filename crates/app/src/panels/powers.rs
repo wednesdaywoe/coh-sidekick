@@ -3137,8 +3137,7 @@ pub fn PickedPowerCard(
     database: Db,
     power: coh_data::SelectedPower,
     powerset_id: String,
-    /// Stands in for the title, the `L{level}` badge and the name together. The by-level grid
-    /// passes a drag handle here, so the power is grabbed by its whole title rather than a badge.
+    /// Replaces the whole title (badge and name); the by-level grid passes a drag handle here.
     title_handle: Option<Element>,
 ) -> Element {
     let session = use_context::<BuildSession>();
@@ -3581,13 +3580,8 @@ pub fn PickedPowerCard(
                     }
                     }
 
-                    // The control, held out of the wrapping flow. It is a DRAG handle, and a
-                    // handle that can be re-flowed mid-gesture is not one: with the control in the
-                    // same wrapping row as the cells, each ghost the drag added pushed the handle
-                    // right until it wrapped, at which point it jumped a row down and back to the
-                    // far left — out from under the pointer that was still holding it. The drag
-                    // went on working (the pointer is captured), but every signal a user reads to
-                    // know that had moved somewhere else, which is indistinguishable from broken.
+                    // Kept out of the wrapping row: in it, each added slot pushed the drag handle
+                    // along until it wrapped out from under the pointer.
                     div { class: "slot-capsule__controls",
                     // One stepper, not a `−`/`+` pair: the gesture is a single axis, so the
                     // control is a single ghost cell reading `‹›` and the direction of travel says
@@ -3611,24 +3605,11 @@ pub fn PickedPowerCard(
                     }
                     }
                 }
-                // The power-scoped bulk clear, the one act in the beta's slot context menu with
-                // no road anywhere in this tree (its sibling, Remove All Extra Slots, is the
-                // stepper dragged to its floor). Homed on the card because its scope IS the card:
-                // the beta reached it from a slot but applied it to the power, and a per-power act
-                // triggered from one of six slots is a scope the control cannot state.
+                // Empty every slot on this power (the beta's slot context menu act). On the card
+                // because it acts on the power, and outside the capsule because the capsule frames
+                // the stepper's drag, which this is not part of.
                 //
-                // Outside the capsule, and past the handle. The capsule draws the frame the
-                // stepper's drag acts on — it lights up along the cells being added or taken — so
-                // a button inside that frame reads as part of that gesture, which this is not: it
-                // empties the slots and leaves every one of them standing. Sitting it beyond the
-                // handle also keeps the handle where a drag needs it, immediately against the
-                // cells it re-counts, rather than one control further out.
-                //
-                // No confirm, deliberately. `crate::confirm`'s own rule is that an act committing
-                // through `BuildSession::commit` is one Ctrl+Z away and does not earn a modal —
-                // and the stepper beside it already destroys strictly more (slots AND whatever was
-                // in them) on that footing. A confirm here and none there would be the surface
-                // disagreeing with itself about the same build.
+                // No confirm: it's one Ctrl+Z away, like the stepper beside it, which removes more.
                 if filled_slots >= 1 {
                     button {
                         class: "slot-clear-all",
@@ -3747,10 +3728,8 @@ fn EnhancementSlot(
             }));
         }
     };
-    // Dragging a slot onto another power moves it there (slot-move-2). The press only records
-    // where it started; the move is decided once the pointer has travelled, so a plain click
-    // pays nothing and still opens the picker. The base slot and the game's own trailing slots
-    // never move, which is exactly the band `removable_slot` marks.
+    // Dragging a slot onto another power moves it there. A drag starts only after the pointer
+    // travels, so a plain click still opens the picker.
     let mut moving = use_context::<crate::panels::moving_slot::MovingSlotState>().0;
     let level_up = use_context::<crate::level_control::LevelUpMode>().0;
     let mut swallow_click = use_signal(|| false);
@@ -4270,9 +4249,7 @@ fn EnhancementPickerModal(
     // slotting, so a Compare row's footer never offers to empty a slot that is full only in the
     // build behind it.
     let slot_filled = slots.get(slot_index as usize).is_some_and(Option::is_some);
-    // Whether this slot can go to another power (slot-move-3): a build slot past the free first
-    // one and before the game's own trailing slots — the band a drag may move too. The picker is
-    // the route a phone has, and a keyboard.
+    // Whether this slot can move to another power: the same slots a drag may move.
     let slot_movable = destination == PickerDestination::Build
         && session
             .build

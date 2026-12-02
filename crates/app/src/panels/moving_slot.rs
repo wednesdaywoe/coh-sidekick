@@ -1,11 +1,8 @@
 //! A slot on its way to another power, and how the build shows it.
 //!
-//! Two routes start one: dragging a slot on the desktop grid, or the picker's Move this slot,
-//! which arms the move and waits for a click or tap on a power (the phone route). Either way
-//! every power's verdict is decided once, at the start, through [`crate::slot_move::trial_move`]:
-//! nothing in the build changes until the move lands, and the cards read their outline, dim or
-//! hover from those verdicts. The label at the pointer and the banner the armed route shows
-//! are hosted at the shell root, like the slot tooltip, so no panel clips them.
+//! A move starts by dragging a slot (desktop), or from the picker's Move this slot, which waits
+//! for a tap on a power (phone). Every power's verdict is decided once, at the start, through
+//! [`crate::slot_move::trial_move`], and the cards draw themselves from those verdicts.
 
 use crate::build_session::BuildSession;
 use crate::shell::{Db, PowerRef};
@@ -18,9 +15,8 @@ pub(crate) const SLOT_MOVE_THRESHOLD_PX: f64 = 4.0;
 /// How the move is being made.
 #[derive(Clone, PartialEq, Debug)]
 pub(crate) enum MoveRoute {
-    /// A pointer is holding the slot. `rects` are the power cards' boxes, measured once the
-    /// press's DOM round trip lands; the pointer is captured, so the card under it is found by
-    /// hit-testing these rather than by any event on the card.
+    /// A pointer is holding the slot. `rects` are the power cards' boxes, hit-tested to find the
+    /// card under the captured pointer.
     Dragging {
         origin: (f64, f64),
         moved: bool,
@@ -127,8 +123,7 @@ impl MovingSlot {
     }
 }
 
-/// Commit the move onto `to` if its verdict allows it, returning why not otherwise. The verdict
-/// was decided at the start; the commit re-runs the same function on the build as it is now.
+/// Commit the move onto `to` if its verdict allows it, returning why not otherwise.
 pub(crate) fn land(
     session: BuildSession,
     database: &Db,
@@ -146,20 +141,15 @@ pub(crate) fn land(
     let to = to.clone();
     session.commit(move |state| {
         let leveling = database.leveling_schedule.as_ref();
-        // Decided at the start against this same build; a refusal here would mean the build
-        // changed mid-move, and leaving it untouched is the right answer then too.
+        // Only refused here if the build changed mid-move; leaving it untouched is right then.
         let _ = move_slot(state, &database, leveling, level_up, &from, &to);
     });
     Ok(())
 }
 
 /// Capture the pointer on the pressed slot and keep the drag's card boxes current until it ends.
-///
-/// The boxes are measured at once and again whenever anything scrolls, so a power out of view
-/// can be reached by scrolling mid-drag: a wheel turn moves the cards under a pointer that has
-/// not moved, and boxes measured only at the press would name the wrong power. The script stops
-/// when the slot loses the pointer. A slot off the desktop grid ends the move at once: the
-/// phone layout moves slots through the picker instead.
+/// They're re-measured on every scroll, so scrolling mid-drag still finds the right power.
+/// Off the desktop grid the move ends at once: phones move slots through the picker.
 pub(crate) async fn follow_slot_move(
     slot: SlotRef,
     pointer_id: i32,
@@ -250,8 +240,7 @@ pub(crate) async fn follow_slot_move(
     }
 }
 
-/// The class a power card adds while a move is live, or `""` when none is: each card, desktop or
-/// phone, reads its part from the same verdicts.
+/// The class a power card adds while a move is live, or `""` when none is.
 pub(crate) fn card_move_class(moving: &Option<MovingSlot>, power: &PowerRef) -> &'static str {
     moving
         .as_ref()
@@ -259,9 +248,8 @@ pub(crate) fn card_move_class(moving: &Option<MovingSlot>, power: &PowerRef) -> 
         .map_or("", |m| m.card_class(power))
 }
 
-/// The cover an armed move lays over a power card: a click or tap on it lands the slot on this
-/// power, or says why not and keeps waiting. A tap on the power the slot came from cancels.
-/// Absent unless a move is armed, so the card's own controls work as ever otherwise.
+/// The cover an armed move lays over a power card: a tap lands the slot here, or says why not.
+/// A tap on the slot's own power cancels.
 #[component]
 pub fn MoveSlotCatch(power: PowerRef, database: Db) -> Element {
     let mut moving = use_context::<MovingSlotState>().0;

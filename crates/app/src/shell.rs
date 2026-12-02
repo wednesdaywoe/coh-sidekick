@@ -32,9 +32,8 @@ use coh_data::{build_store as envelope, CharacterState, DatasetId, PowerDatabase
 use dioxus::prelude::*;
 use std::sync::Arc;
 
-/// The Sidekick mark, at the size the header draws it. The 64px cut rather than the 1080px
-/// master (`img/icon_sidekick.png`): a mark this small (see `.brand-mark`) needs no more than
-/// this even at 2x, and the master is 80x the bytes.
+/// The Sidekick mark, as the 64px cut: the 1080px master (`img/icon_sidekick.png`) is 80x the
+/// bytes, and the header draws it at 22px (`.brand-mark`).
 static BRAND_ICON: Asset = asset!("/assets/img/favicon-64x64.png");
 
 /// Document-level shortcuts, skipped while an editable field holds focus so typing keeps its
@@ -238,8 +237,7 @@ pub fn Shell() -> Element {
     // The one ⋮ menu on a picked power, hosted below both layout roots for the same reason.
     let power_menu = use_signal(|| Option::<panels::powers::PowerMenuTarget>::None);
     use_context_provider(|| panels::powers::PowerMenu(power_menu));
-    // A slot on its way to another power: every card reads it, and its label and banner are
-    // hosted below both layout roots for the same reason.
+    // A slot being moved to another power; every card reads it.
     let moving_slot = use_signal(|| Option::<panels::moving_slot::MovingSlot>::None);
     use_context_provider(|| panels::moving_slot::MovingSlotState(moving_slot));
     // The VEAT branch the rail browses, and a switch waiting on its confirm — view state, held
@@ -1463,7 +1461,6 @@ pub fn Shell() -> Element {
             panels::powers::SlotTooltipHost { database: Db(database.clone()) }
         }
 
-        // A slot move's pointer label and armed banner, hosted here for the same reason.
         panels::moving_slot::MovingSlotHost {}
 
         // The floating power card, hosted OUTSIDE both layout roots for the same reason.

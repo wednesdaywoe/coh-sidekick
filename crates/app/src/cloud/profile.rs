@@ -24,12 +24,6 @@
 //! [`update`] validates nothing at all, and every refusal the user reads is the server's own
 //! words arriving through [`super::CloudError::Refused`].
 //!
-//! The asymmetry is what bounds the drift risk. If the server loosened its handle rule tomorrow,
-//! this copy would block a handle the server would have taken — a visible, reportable wrong. If
-//! it tightened one, this copy would wave through a handle the server refuses, and the user reads
-//! the real reason. Neither outcome is a fabricated success, which is the only outcome Rule 1
-//! actually forbids.
-//!
 //! # The cooldown is computed here because the server only reports it on refusal
 //!
 //! `update-profile` answers a handle change inside the window with a 429 carrying the days
@@ -928,19 +922,14 @@ fn ProfileBody() -> Element {
                 }
             }
 
-            // Tucked away from the save actions: a door to deletion that cannot be hit by
-            // accident, reached only through the profile the user just chose to open.
+            // Set apart from the save actions so it can't be hit by accident.
             div { class: "main-menu__hair" }
             DeleteAccountLink {}
         }
     }
 }
 
-/// A link inside the profile modal that opens the existing delete-account confirmation.
-///
-/// Separated from the profile's own save actions by a hairline so it reads as a different
-/// section, and styled as a plain text link rather than a button — the confirmation dialog
-/// is the act, and this is only the door to it.
+/// A plain link in the profile modal that opens the delete-account confirmation.
 #[component]
 fn DeleteAccountLink() -> Element {
     let mut profile_open = use_context::<ProfileOpen>().0;

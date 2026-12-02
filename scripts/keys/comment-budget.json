@@ -220,7 +220,7 @@
    "beta_refs": 13,
    "dates": 3,
    "dead_ids": 4,
-   "lines": 387
+   "lines": 383
   },
   "crates/app/src/cloud/save_build.rs": {
    "beta_refs": 3,
@@ -263,6 +263,18 @@
    "dates": 1,
    "dead_ids": 0,
    "lines": 69
+  },
+  "crates/app/src/costume_browser/mod.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 11
+  },
+  "crates/app/src/costume_browser/page.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 12
   },
   "crates/app/src/crash.rs": {
    "beta_refs": 0,
@@ -582,6 +594,12 @@
    "dead_ids": 2,
    "lines": 54
   },
+  "crates/app/src/panels/moving_slot.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 29
+  },
   "crates/app/src/panels/pool_picker.rs": {
    "beta_refs": 0,
    "dates": 1,
@@ -598,7 +616,7 @@
    "beta_refs": 0,
    "dates": 9,
    "dead_ids": 24,
-   "lines": 1575
+   "lines": 1566
   },
   "crates/app/src/panels/powers_by_level.rs": {
    "beta_refs": 0,
@@ -822,6 +840,12 @@
    "dead_ids": 0,
    "lines": 8
   },
+  "crates/app/src/slot_move.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 43
+  },
   "crates/app/src/stats_store.rs": {
    "beta_refs": 0,
    "dates": 0,
@@ -881,6 +905,102 @@
    "dates": 0,
    "dead_ids": 0,
    "lines": 23
+  },
+  "crates/coh_costume/examples/costume_tree.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 6
+  },
+  "crates/coh_costume/examples/geo_hashes.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 7
+  },
+  "crates/coh_costume/examples/message_dump.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
+  },
+  "crates/coh_costume/examples/part_report.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 8
+  },
+  "crates/coh_costume/src/costume.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 50
+  },
+  "crates/coh_costume/src/geo.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 41
+  },
+  "crates/coh_costume/src/lib.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
+  },
+  "crates/coh_costume/src/messages.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 24
+  },
+  "crates/coh_costume/src/parse7.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 1,
+   "lines": 28
+  },
+  "crates/coh_costume/src/resolve.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 66
+  },
+  "crates/coh_costume/src/tricks.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 25
+  },
+  "crates/coh_costume/tests/costume.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
+  },
+  "crates/coh_costume/tests/geo.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 8
+  },
+  "crates/coh_costume/tests/messages.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
+  },
+  "crates/coh_costume/tests/resolve.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
+  },
+  "crates/coh_costume/tests/tricks.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 6
   },
   "crates/coh_data/examples/atom_confirmation.rs": {
    "beta_refs": 0,
@@ -1241,6 +1361,12 @@
    "dates": 1,
    "dead_ids": 0,
    "lines": 48
+  },
+  "crates/coh_data/tests/live_link.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 20
   },
   "crates/coh_data/tests/mbd_export_ids.rs": {
    "beta_refs": 0,

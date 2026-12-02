@@ -416,9 +416,8 @@ pub fn slot_levels(schedule: &LevelingSchedule, state: &CharacterState) -> SlotL
 }
 
 /// The level a new slot on a power picked at `pick` would be placed at, or `None` when every
-/// grant is already spoken for. A level below `pick` is a respec placement, which level-up mode
-/// refuses. `None` is a real answer: the caller refuses the placement rather than inventing a
-/// level.
+/// grant is already spoken for, and the caller then refuses the placement. A level below `pick`
+/// is a respec placement, which level-up mode refuses.
 pub fn next_grant_level(
     schedule: &LevelingSchedule,
     state: &CharacterState,
@@ -631,9 +630,7 @@ pub fn forget_removed_slot(
     prune(state);
 }
 
-/// Record that one power's slot at `from` now sits at `to`, the slots between sliding one place
-/// to make room, so each entry still addresses the slot it did. Call after the slots themselves
-/// have moved.
+/// Record a slot moving from `from` to `to`, shifting the ones between. Call after the move.
 pub fn reorder_slot(
     state: &mut CharacterState,
     category: SlotCategory,

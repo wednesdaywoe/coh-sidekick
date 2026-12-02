@@ -536,8 +536,7 @@ fn PowerCard(
     let pending = SlotDrag::pending(drag());
     let doomed = doomed_slot_range(count, inherent_slots, pending);
     let capsule_key = format!("{set_id}/{ident}");
-    // A slot on its way to another power (slot-move-3): this card's part in it, and the cover
-    // that takes the tap choosing it.
+    // This card's part in a slot move, and the cover that takes the tap choosing it.
     let moving = use_context::<crate::panels::moving_slot::MovingSlotState>().0;
     let this_power = crate::shell::PowerRef {
         powerset_id: set_id.clone(),
@@ -721,9 +720,8 @@ pub fn PickSheet(level: u8, database: Db) -> Element {
     }
 }
 
-/// The Build Identity sheet's way on: once an archetype and both powersets are chosen on a build
-/// with no powers yet, one button goes straight to the first level's pick sheet — a first visit
-/// should not have to close the form and find the Powers list to take its first step.
+/// Once a powerless build has an archetype and both powersets, one button on the Build Identity
+/// sheet goes straight to the first level's pick sheet.
 #[component]
 pub fn StartPicking(database: Db) -> Element {
     let session = use_context::<BuildSession>();

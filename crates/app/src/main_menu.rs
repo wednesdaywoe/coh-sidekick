@@ -39,7 +39,6 @@ fn FileEntries(
     dataset: Signal<DatasetId>,
 ) -> Element {
     rsx! {
-        // The player: who is signed in, and their profile.
         AccountEntries {}
         div { class: "main-menu__hair" }
 
@@ -48,17 +47,14 @@ fn FileEntries(
         MyBuildsEntry {}
         BrowseBuildsEntry {}
 
-        // Import: the two doors a build arrives through.
         span { class: "main-menu__group-label", "Import" }
         crate::build_io::OpenFileEntry { database: database.clone(), dataset }
         crate::build_io::PasteBuildEntry {}
 
-        // Save: keep the build somewhere.
         span { class: "main-menu__group-label", "Save" }
         crate::build_io::SaveToCloudEntry { database: database.clone() }
         crate::build_io::SaveFileEntry { database: database.clone() }
 
-        // Share: hand a copy to someone else.
         span { class: "main-menu__group-label", "Share" }
         crate::build_io::CopyShortLinkEntry { database: database.clone() }
         crate::build_io::CopyLiveLinkEntry { database: database.clone() }
@@ -585,8 +581,7 @@ fn PiggWranglerEntry() -> Element {
     }
 }
 
-/// The Costume Browser's door, a plain link like Pigg Wrangler's, and hidden on touch screens
-/// the same way (app.css): it needs a computer with the game installed.
+/// Link to the Costume Browser; hidden on touch screens, since it needs the game installed.
 #[component]
 fn CostumeBrowserEntry() -> Element {
     if cfg!(not(target_arch = "wasm32")) {

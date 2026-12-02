@@ -622,9 +622,8 @@ struct Refit {
 /// ([`counterpart`]); anything else the new power cannot hold, or an archetype set with no
 /// counterpart, is taken out and its slot stays, empty.
 ///
-/// No uniqueness check is needed for the converted pieces: the original build was legal, and
-/// each old set maps to a different new one with the piece numbers unchanged, so no new piece can
-/// be held twice.
+/// No uniqueness check is needed: the original was legal and each old set maps to a different
+/// new one, so no new piece can be held twice.
 fn refit_pieces(build: &mut CharacterState, database: &PowerDatabase) -> Refit {
     let mut refit = Refit::default();
     let sets = database.io_sets.as_ref();
@@ -788,7 +787,6 @@ fn counterpart<'a>(
 }
 
 /// Whether `power` accepts `piece`: its enhancement types, set categories and generic IOs.
-/// Shared with [`crate::slot_move`], which refuses a slot move whose piece would not fit.
 pub(crate) fn fits(
     piece: &Enhancement,
     power: &Power,

@@ -1,15 +1,8 @@
-//! Moving a slot, enhancement and all, from one power to another — what Mids users do by
-//! dragging a slot across, and what the beta reached through a slot's right-click menu.
+//! Moving a slot, enhancement and all, from one power to another.
 //!
-//! One function decides every move ([`trial_move`]): it runs the move on a copy of the build and
-//! either hands back the moved build with the level the slot lands at, or names why the game
-//! would not allow it. The drag preview, the picker's Move this slot route and the commit all go
-//! through it, so what the preview promises is what a release writes.
-//!
-//! The slot carries its enhancement, and a destination that cannot hold it still takes the slot
-//! with the enhancement off, named in the description before the release commits it (slot-move-4).
-//! The slot keeps the level it was earned at wherever its new power is taken by then: every
-//! other slot is pinned first, so the grant it leaves is the one it takes up again.
+//! [`trial_move`] decides every move on a copy of the build: the drag preview, the picker's
+//! Move this slot route and the commit all use it, so the preview matches what release writes.
+//! A destination that can't hold the enhancement still takes the slot, with the enhancement off.
 
 use crate::archetype_convert::fits;
 use crate::naming;
@@ -92,14 +85,12 @@ impl fmt::Display for SlotMoveRefusal {
 #[derive(Clone, Debug)]
 pub(crate) struct SlotMove {
     pub build: CharacterState,
-    /// The level the slot is earned at on its new power; `None` without a schedule, or when the
-    /// schedule has no grant left for it (drawn as unplaced, as any such slot is).
+    /// The level the slot is earned at on its new power; `None` if there's no grant left for it.
     pub level: Option<u8>,
     pub to_name: String,
     /// The enhancement's name, when the slot holds one.
     pub piece: Option<String>,
-    /// The piece that comes off because the destination cannot hold it, or already holds that
-    /// set piece; `None` when the slot arrives with whatever it carried.
+    /// The piece that comes off because the destination can't hold it, if any.
     pub dropped: Option<String>,
 }
 
@@ -121,8 +112,7 @@ impl SlotMove {
     }
 }
 
-/// A piece as the move's label names it: a set piece with its set, so "Damage/Recharge" says
-/// which of a dozen sets it is.
+/// A piece as the move's label names it: a set piece with its set's name.
 pub(crate) fn piece_label(piece: &Enhancement) -> String {
     let name = naming::enhancement_name(piece);
     match &piece.kind {
@@ -138,8 +128,7 @@ fn power_name(database: &Db, power: &PowerRef) -> String {
         .map_or_else(|| power.power.clone(), |def| def.name.clone())
 }
 
-/// The slot index a new user slot takes on `power`: the end of the user band, ahead of the
-/// trailing inherent auto-slots — where [`crate::panels::powers::add_slot_to_power`] puts one.
+/// Where a new slot goes on `power`, as [`crate::panels::powers::add_slot_to_power`] puts it.
 fn user_band_end(power: &SelectedPower) -> usize {
     power
         .slots
@@ -148,9 +137,7 @@ fn user_band_end(power: &SelectedPower) -> usize {
         .max(1)
 }
 
-/// Run moving `from` onto `to` against a copy of `state`, returning the moved build or why the
-/// game would not allow it. `level_up` is Level Up mode, which refuses a slot landing before its
-/// destination is taken.
+/// Try moving `from` onto `to` on a copy of `state`: the moved build, or why it's refused.
 pub(crate) fn trial_move(
     state: &CharacterState,
     database: &Db,
@@ -188,8 +175,7 @@ pub(crate) fn trial_move(
     }
 
     let piece = source.slots[from.index].clone();
-    // The destination keeps only what it can hold: a piece it refuses, or a copy of a set
-    // piece it already wears, comes off rather than refusing the move (slot-move-4).
+    // A piece the destination refuses, or already wears, comes off; the move still happens.
     let dropped = piece.as_ref().filter(|piece| {
         to_def.is_some_and(|def| {
             !fits(
@@ -213,9 +199,7 @@ pub(crate) fn trial_move(
     let pick = destination.level;
 
     let mut build = state.clone();
-    // Pin every other slot first, so the move re-houses nothing but the slot that moved: the
-    // grant it leaves behind is then the one it takes up again, so it keeps its level wherever
-    // its new power is taken by then.
+    // Pin every other slot first, so only the moved slot is re-housed and it keeps its level.
     if let Some(schedule) = leveling {
         slot_levels::freeze(schedule, &mut build);
     }
@@ -238,9 +222,7 @@ pub(crate) fn trial_move(
     let level = landed
         .as_ref()
         .and_then(|levels| levels.get(index).copied().flatten());
-    // Appended, the slot sits after every other one; sort it into level order, so a slot earned
-    // at 7 does not read 6, 15, 17, 7 on its new power. Pinned first, so the slide re-houses
-    // nothing.
+    // Sort the appended slot into level order on its new power.
     if let (Some(schedule), Some(levels), Some(level)) = (leveling, &landed, level) {
         let target = (1..index)
             .find(|&slot| levels[slot].is_some_and(|other| other > level))
@@ -269,8 +251,7 @@ pub(crate) fn trial_move(
     })
 }
 
-/// Commit moving `from` onto `to` into `state`, returning the level the slot landed at; a move
-/// the game would not allow leaves `state` untouched and says why.
+/// Commit moving `from` onto `to`, returning the slot's new level; a refused move changes nothing.
 pub(crate) fn move_slot(
     state: &mut CharacterState,
     database: &Db,
@@ -351,10 +332,9 @@ mod tests {
         copy
     }
 
-    // The fixture's facts these tests lean on (read 2026-12-01): Hailstones (taken at 1) holds
-    // six slots earned at 1, 5, 5, 7, 7, 9, filled with Blaster archetype set pieces; Gust (2)
-    // and Tactics (49) hold one slot each; Storm Cell (6) holds five; Chain Lightning holds six,
-    // its cap; Double Jump takes no enhancements.
+    // The fixture: Hailstones (1) has six slots at 1, 5, 5, 7, 7, 9 with Blaster ATO pieces;
+    // Gust (2) and Tactics (49) one each; Storm Cell (6) five; Chain Lightning six (its cap);
+    // Double Jump takes no enhancements.
 
     #[test]
     fn a_moved_slot_takes_its_enhancement_and_its_level() {
@@ -615,9 +595,7 @@ mod tests {
 
     #[test]
     fn level_up_mode_refuses_a_slot_with_no_level_at_or_after_its_new_power() {
-        // Levelling up at 49: Tactics is taken at 49 and no slot grant is left from there up to
-        // the character's level, so the slot has nowhere to land at or after the pick. Snow
-        // Storm (taken at 41) still has a level to take it at.
+        // At 49 no grant is left from Tactics' pick upward; Snow Storm (41) still has one.
         let database = homecoming();
         let leveling = Some(schedule(&database));
         let mut state = sisterachlys(&database);
