@@ -43,6 +43,17 @@ impl ModalSize {
     }
 }
 
+/// Marks `<html>` with `modal-open` while any modal is on the page, for app.css's scroll lock.
+/// A `body:has(.modal-backdrop)` rule did this once, and Safari could keep the lock after the
+/// modal closed, leaving the page unscrollable. Counted from the DOM after the frame's edits
+/// land, so stacked modals can't leave it out of step.
+fn sync_modal_open() {
+    document::eval(
+        "requestAnimationFrame(() => document.documentElement.classList.toggle(\
+           'modal-open', !!document.querySelector('.modal-backdrop')));",
+    );
+}
+
 /// The smallest a resizable card can be dragged to: the picker's controls still fit.
 const MIN_CARD: (f64, f64) = (560.0, 420.0);
 
@@ -81,6 +92,8 @@ pub fn Modal(
     } else {
         ""
     };
+    use_hook(sync_modal_open);
+    use_drop(sync_modal_open);
     rsx! {
         div {
             class: "modal-backdrop",

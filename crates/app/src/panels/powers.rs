@@ -4194,6 +4194,9 @@ fn EnhancementPickerModal(
     let mut presses = use_signal(|| 0u32);
     let mut held = use_signal(|| None::<u32>);
     let mut peeked = use_signal(|| false);
+    // A plain tap on a piece, chosen on release and spent by the click that follows. Closing on
+    // release left that click to land on the page under the closed picker (a slot, a power row).
+    let mut tapped = use_signal(|| None::<crate::picker_queue::QueuedPick>);
     // The set whose bonus ladder is unfolded under its pieces. Opened by the set's name, not by a
     // hover or a long-press on a piece: a name tap reads the same on a finger and a mouse, and
     // the pieces' own press is already the slot-or-drag gesture.
@@ -5188,6 +5191,7 @@ fn EnhancementPickerModal(
                                                                                 // drag. Select mode does: a drag marks a
                                                                                 // range in either mode, and only what the
                                                                                 // single click does differs.
+                                                                                tapped.set(None);
                                                                                 if evt.modifiers().shift() {
                                                                                     return;
                                                                                 }
@@ -5250,9 +5254,6 @@ fn EnhancementPickerModal(
                                                                         onpointerup: {
                                                                             let set_id = offer.id.to_string();
                                                                             let pick = pick.clone();
-                                                                            let database = database.clone();
-                                                                            let powerset_id = powerset_id.clone();
-                                                                            let power_id = power_id.clone();
                                                                             let placeable = placeable.clone();
                                                                             move |evt: Event<PointerData>| {
                                                                                 held.set(None);
@@ -5306,19 +5307,31 @@ fn EnhancementPickerModal(
                                                                                     }
                                                                                     // A plain click still slots one
                                                                                     // piece and closes — the single
-                                                                                    // pick stays one action.
-                                                                                    _ => {
-                                                                                        if let Some(enhancement) = build_queued_pick(
-                                                                                            &database, &pick, defaults, &session,
-                                                                                        ) {
-                                                                                            place_pick(
-                                                                                                session, compare, &database, destination,
-                                                                                                &powerset_id, &power_id,
-                                                                                                slot_index as usize, enhancement,
-                                                                                            );
-                                                                                            on_close.call(());
-                                                                                        }
-                                                                                    }
+                                                                                    // pick stays one action, done by
+                                                                                    // the click below.
+                                                                                    _ => tapped.set(Some(pick.clone())),
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        onclick: {
+                                                                            let pick = pick.clone();
+                                                                            let database = database.clone();
+                                                                            let powerset_id = powerset_id.clone();
+                                                                            let power_id = power_id.clone();
+                                                                            move |_| {
+                                                                                if tapped.peek().as_ref() != Some(&pick) {
+                                                                                    return;
+                                                                                }
+                                                                                tapped.set(None);
+                                                                                if let Some(enhancement) = build_queued_pick(
+                                                                                    &database, &pick, defaults, &session,
+                                                                                ) {
+                                                                                    place_pick(
+                                                                                        session, compare, &database, destination,
+                                                                                        &powerset_id, &power_id,
+                                                                                        slot_index as usize, enhancement,
+                                                                                    );
+                                                                                    on_close.call(());
                                                                                 }
                                                                             }
                                                                         },

@@ -3059,13 +3059,15 @@ button.power-pick--empty {
    as stripes ON it. Blink composites them correctly, which is why the browser never showed
    this and the app always did. */
 html { scrollbar-gutter: stable; }
-body:has(.modal-backdrop) { overflow: hidden; }
-body:has(.modal-backdrop) .grid-root,
-body:has(.modal-backdrop) .grid-root * {
+/* `modal-open` is set by modal.rs rather than read off `body:has(.modal-backdrop)`: Safari could
+   miss the backdrop leaving and keep the page locked. */
+html.modal-open body { overflow: hidden; }
+html.modal-open .grid-root,
+html.modal-open .grid-root * {
   scrollbar-color: transparent transparent;
 }
-body:has(.modal-backdrop) .grid-root::-webkit-scrollbar-thumb,
-body:has(.modal-backdrop) .grid-root *::-webkit-scrollbar-thumb {
+html.modal-open .grid-root::-webkit-scrollbar-thumb,
+html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   background: transparent;
 }
 
