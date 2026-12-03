@@ -324,7 +324,7 @@ pub fn render_to_png(
 
     // Powers, in the order the character took them. Inherents are their own band below, so a
     // power is drawn once — the poster used to draw every inherent in both.
-    let kept = |power: &&SelectedPower| !options.only_slotted || is_slotted(power);
+    let kept = |power: &&SelectedPower| !options.only_slotted || is_slotted(power, database);
     let mut powers: Vec<&SelectedPower> = build
         .all_selected()
         .filter(|power| power.inherent_category.is_none())
@@ -507,9 +507,16 @@ fn wrap_items(items: &[String], size: usize, room: usize) -> Vec<String> {
     lines
 }
 
-/// Whether anything is slotted in the power — what "only slotted powers" keeps.
-fn is_slotted(power: &SelectedPower) -> bool {
+/// Whether anything is slotted in the power — what "only slotted powers" keeps. A power that
+/// can't hold slots (Art of War, Swap Ammo) counts as done, or the poster drops a real pick.
+fn is_slotted(power: &SelectedPower, database: &Db) -> bool {
     power.slots.iter().any(Option::is_some)
+        || crate::view::power_view::resolve_power_def(
+            database,
+            &power.powerset,
+            &power.internal_name,
+        )
+        .is_some_and(|def| !def.takes_slots())
 }
 
 /// The index of the shortest column, for placing the next card under it.
@@ -1581,6 +1588,35 @@ mod tests {
             &PowerArt::default(),
         )
         .expect("renders")
+    }
+
+    /// A Rebirth report: Art of War takes no slots, so "only slotted powers" dropped it.
+    #[test]
+    fn a_power_that_takes_no_slots_stays_on_the_poster() {
+        let path =
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../contract/rebirth/bundle.json.gz");
+        let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {path:?}: {e}"));
+        let database = Db(Arc::new(
+            PowerDatabase::from_gz_bytes(&bytes).expect("bundle loads"),
+        ));
+        // Both picks are pool or epic powers, which live in the partition lists.
+        let set_of = |ident: &str| {
+            database
+                .0
+                .pool_powers
+                .iter()
+                .chain(&database.0.epic_powers)
+                .find(|entry| entry.power.ident() == ident)
+                .map(|entry| entry.set_id.clone())
+                .unwrap_or_else(|| panic!("{ident} is in the Rebirth data"))
+        };
+        let art_of_war = SelectedPower::picked("Art_of_War", set_of("Art_of_War"), 47);
+        let weave = SelectedPower::picked("Weave", set_of("Weave"), 49);
+        assert!(is_slotted(&art_of_war, &database));
+        assert!(
+            !is_slotted(&weave, &database),
+            "an empty slottable pick still drops"
+        );
     }
 
     #[test]

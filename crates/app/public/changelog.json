@@ -2,7 +2,9 @@
   {
     "date":"2026-12-03",
     "items": [
-      { "id": "incarnate-panel-stages", "type": "feat", "message": "Added Destiny and Hybrid incarnate controls to both the build menu and the Incarnate panel."}
+      { "id": "save-image-dropped-powers", "type": "fix", "message": "Fixed an issue where the Save as Image feature could exclude powers that accepted no enhancements.."},      
+      { "id": "epic-name-collision", "type": "fix", "message": "Fixed an issue where an Epic power could be hidden from selection if it's internal name collided with a power you already took."},     
+      { "id": "incarnate-panel-stages", "type": "fix", "message": "Added Destiny and Hybrid incarnate controls to both the build menu and the Incarnate panel."}
     ]
   },
   {

@@ -101,7 +101,7 @@ pub fn routes(
         let Some(categories) = power.allowed_set_categories.as_deref() else {
             continue;
         };
-        if !power.accepts_enhancements() || power.max_slots() == Some(0) {
+        if !power.takes_slots() {
             continue;
         }
         let max_slots = power.max_slots().map_or(DEFAULT_MAX_SLOTS, usize::from);

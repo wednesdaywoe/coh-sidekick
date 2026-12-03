@@ -231,7 +231,7 @@ impl TryFrom<PowerWire> for Power {
                         return Err(PowerDecodeError::ModeVariantWithoutAtoms {
                             power: ident.to_string(),
                             mode: mode.clone(),
-                        })
+                        });
                     }
                     Some(atoms) => serde_json::from_value(atoms.clone()).map_err(|problem| {
                         PowerDecodeError::MalformedModeVariantAtoms {
@@ -282,7 +282,7 @@ impl TryFrom<PowerWire> for Power {
                         return Err(PowerDecodeError::FormVariantWithoutAtoms {
                             power: ident.to_string(),
                             index,
-                        })
+                        });
                     }
                     Some(atoms) => serde_json::from_value(atoms.clone()).map_err(|problem| {
                         PowerDecodeError::MalformedFormVariantAtoms {
@@ -652,6 +652,12 @@ impl Power {
         self.allowed_enhancements
             .as_ref()
             .is_none_or(|allowed| !allowed.is_empty())
+    }
+
+    /// Can this power hold any slots? No when `maxSlots` is 0 (Art of War, Swap Ammo) or
+    /// nothing may be slotted in it (the archetype inherents) — the two halves noted above.
+    pub fn takes_slots(&self) -> bool {
+        self.max_slots() != Some(0) && self.accepts_enhancements()
     }
 
     /// The power's damage-type SET for display (chips) — sorted, distinct.

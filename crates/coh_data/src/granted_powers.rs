@@ -375,7 +375,7 @@ fn stance_owned<'a>(scope: &[&'a Power], owned_by: impl Fn(&Power) -> bool) -> B
 /// 32 of the corpus's 34 lone grants take none; Thunderspy's Hunter's Howl and Pounce say
 /// `maxSlots` 6 and slot like any pick.
 fn grant_slots(power: &Power) -> Vec<Option<crate::Enhancement>> {
-    if power.max_slots() == Some(0) || !power.accepts_enhancements() {
+    if !power.takes_slots() {
         Vec::new()
     } else {
         vec![None]
