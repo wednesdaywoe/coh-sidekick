@@ -900,6 +900,26 @@
       "id": "safari-scroll-lock",
       "date": "2026-12-02",
       "preview": "Fixed an issue where Safari would fail to notice when a modal closed which kept "
+    },
+    {
+      "id": "dot-menu-fix",
+      "date": "2026-12-03",
+      "preview": "Fixed the three-dot on power cards so the menu can no longer catch a tap meant f"
+    },
+    {
+      "id": "save-image-dropped-powers",
+      "date": "2026-12-03",
+      "preview": "Fixed an issue where the Save as Image feature could exclude powers that accepte"
+    },
+    {
+      "id": "epic-name-collision",
+      "date": "2026-12-03",
+      "preview": "Fixed an issue where an Epic power could be hidden from selection if it's intern"
+    },
+    {
+      "id": "incarnate-panel-stages",
+      "date": "2026-12-03",
+      "preview": "Added Destiny and Hybrid incarnate controls to both the build menu and the Incar"
     }
   ]
 }

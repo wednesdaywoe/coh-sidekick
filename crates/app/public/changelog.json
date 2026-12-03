@@ -2,6 +2,7 @@
   {
     "date":"2026-12-03",
     "items": [
+      { "id": "dot-menu-fix", "type": "fix", "message": "Fixed the three-dot on power cards so the menu can no longer catch a tap meant for a slot"},      
       { "id": "save-image-dropped-powers", "type": "fix", "message": "Fixed an issue where the Save as Image feature could exclude powers that accepted no enhancements.."},      
       { "id": "epic-name-collision", "type": "fix", "message": "Fixed an issue where an Epic power could be hidden from selection if it's internal name collided with a power you already took."},     
       { "id": "incarnate-panel-stages", "type": "fix", "message": "Added Destiny and Hybrid incarnate controls to both the build menu and the Incarnate panel."}
