@@ -17,6 +17,8 @@ const SCHEMA_VERSION_JSON: &str = include_str!("../../../contract/schema-version
 pub async fn load(id: DatasetId) -> Result<Arc<PowerDatabase>, String> {
     coh_data::database::assert_schema_version(SCHEMA_VERSION_JSON).map_err(|e| e.to_string())?;
     let bytes = bundle_bytes(id).await?;
+    #[cfg(target_arch = "wasm32")]
+    loading_card_on_screen().await;
     let db = if bytes.starts_with(&[0x1f, 0x8b]) {
         PowerDatabase::from_gz_bytes(&bytes)
     } else {
@@ -24,6 +26,26 @@ pub async fn load(id: DatasetId) -> Result<Arc<PowerDatabase>, String> {
     }
     .map_err(|e| e.to_string())?;
     Ok(Arc::new(db))
+}
+
+/// Parsing freezes the page, so first wait for index.html to lift its boot screen and the
+/// step-2 card to paint. Without this the card is drawn and removed while still hidden.
+#[cfg(target_arch = "wasm32")]
+async fn loading_card_on_screen() {
+    const JS: &str = r#"
+        await new Promise(function (done) {
+            var start = Date.now(), ended = false;
+            function end() { if (!ended) { ended = true; done(); } }
+            (function check() {
+                if (document.documentElement.classList.contains('sk-styled') || Date.now() - start > 25000) {
+                    requestAnimationFrame(function () { requestAnimationFrame(end); });
+                    setTimeout(end, 250); // rAF never fires in a background tab
+                } else setTimeout(check, 50);
+            })();
+        });
+        return true;
+    "#;
+    let _ = dioxus::prelude::document::eval(JS).await;
 }
 
 #[cfg(not(target_arch = "wasm32"))]

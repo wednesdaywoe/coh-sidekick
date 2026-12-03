@@ -128,8 +128,9 @@
             #boot .slot:nth-child(3)::after { animation-delay: .6s; }
             @keyframes sk-fill { 0%, 100% { opacity: .15; transform: scale(.5); } 50% { opacity: .9; transform: scale(1); } }
             #boot .status { margin: 0; font-size: 14px; color: #b5bdc9; }
-            #boot .step { display: block; margin-top: 2px; font-size: 12px; color: #8a92a1; }
-            html.sk-moving #boot .step { display: none; }
+            /* boot- prefix: app.css also has .step (the − / + buttons) and .about, which restyle these once it loads. */
+            #boot .boot-step { display: block; margin-top: 2px; font-size: 12px; color: #8a92a1; }
+            html.sk-moving #boot .boot-step { display: none; }
 
             #load-trouble { display: none; max-width: 480px; background: #1f2937;
                             border: 1px solid #f59e0b; border-left: 4px solid #f59e0b; border-radius: 10px;
@@ -148,7 +149,7 @@
             #boot .feature { font-size: 13px; line-height: 1.5; }
             #boot .feature dt { font-weight: 600; margin-bottom: 4px; }
             #boot .feature dd { margin: 0; color: #b5bdc9; }
-            #boot .about { margin: 0; max-width: 620px; text-align: center; font-size: 12px; color: #8a92a1; line-height: 1.55; }
+            #boot .boot-about { margin: 0; max-width: 620px; text-align: center; font-size: 12px; color: #8a92a1; line-height: 1.55; }
             /* Short windows (a small laptop): a smaller emblem buys back the room. */
             @media (max-height: 760px) {
                 #boot .emblem { width: 88px; height: 88px; }
@@ -187,7 +188,7 @@
                     <p class="status">
                         <span class="loading">Loading the planner&hellip;</span>
                         <span class="moving">Moving to coh-sidekick.com&hellip;</span>
-                        <span class="step">Step 1 of 2</span>
+                        <span class="boot-step">Step 1 of 2</span>
                     </p>
                 </div>
                 <div id="load-trouble" role="alert">
@@ -216,11 +217,11 @@
                         <dd>Choose your incarnate powers and get an interative checklist of every component you need to craft them.</dd>
                     </div>
                 </dl>
-                <p class="about">
+                <p class="boot-about">
                     Sidekick is a free City of Heroes character build planner that supports Homecoming, Rebirth and Thunderspy. It is built in Rust and Dioxus to be cross platform and accessible for everyone.
                 </p>
                 <noscript>
-                    <p class="about">Sidekick requires JavaScript to run. Please enable JavaScript in your browser to use the build planner.</p>
+                    <p class="boot-about">Sidekick requires JavaScript to run. Please enable JavaScript in your browser to use the build planner.</p>
                 </noscript>
             </div>
         </div>
