@@ -294,15 +294,14 @@ fn pool_entries(
         PoolPickerMode::Pool => &database.pool_catalog.pools,
         PoolPickerMode::Epic => &database.pool_catalog.epics,
     };
-    // Powers already picked, by ident, so a second click on one the build owns cannot push a
-    // duplicate — `add_power` appends unconditionally. `picked_powers`, not `all_selected`: a
-    // granted inherent is not a pick, and counting one as picked would make a pool whose powers
-    // the game hands over (Fitness) read "every power is picked" instead of naming the grant
-    // gate that actually closed it.
-    let picked: Vec<&str> = state
-        .picked_powers()
-        .map(|p| p.internal_name.as_str())
-        .collect();
+    // Hide a power already picked out of THIS pool, so a second click can't duplicate it.
+    // Not by name across the build: Energy Aura's Energize is `Conserve_Power` too, and
+    // holding it hid Brute Energy Mastery's Superior Conditioning. Locked = granted, not picked.
+    let picked = |set_id: &str, power: &coh_data::Power| {
+        state
+            .selected_power(set_id, power.ident())
+            .is_some_and(|held| !held.is_locked)
+    };
     let holds = |id: &str| match mode {
         PoolPickerMode::Pool => state.pools.iter().any(|pool| pool.id == id),
         PoolPickerMode::Epic => state.epic_pool.as_ref().is_some_and(|epic| epic.id == id),
@@ -315,7 +314,7 @@ fn pool_entries(
             let idents = reachable_idents(&catalogued, &pool.id, &gated, &database.set_paths);
             let powers: Vec<(coh_data::Power, PickGate)> = catalogued
                 .iter()
-                .filter(|power| !picked.contains(&power.ident()))
+                .filter(|power| !picked(&pool.id, power))
                 .map(|power| {
                     let siblings: Vec<&str> = idents
                         .iter()
@@ -1141,5 +1140,37 @@ mod tests {
     fn a_closed_pool_power_is_refused_in_both_modes() {
         assert!(blocker(&PickGate::Closed, false).is_some());
         assert!(blocker(&PickGate::Closed, true).is_some());
+    }
+
+    // Energize and Superior Conditioning are both `Conserve_Power` in the game files.
+    #[test]
+    fn a_same_named_power_in_another_set_does_not_hide_an_epic_power() {
+        let path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../contract/homecoming/bundle.json.gz");
+        let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {path:?}: {e}"));
+        let database = Db(std::sync::Arc::new(
+            coh_data::PowerDatabase::from_gz_bytes(&bytes).expect("bundle loads"),
+        ));
+        let mut state = coh_data::CharacterState::empty(coh_data::DatasetId::Homecoming);
+        state.archetype.id = Some("brute".into());
+        state.level = 50;
+        state.secondary.id = Some("brute/energy-aura".into());
+        state.secondary.powers.push(coh_data::SelectedPower::picked(
+            "Conserve_Power",
+            "brute/energy-aura",
+            20,
+        ));
+        let entries = pool_entries(&database, PoolPickerMode::Epic, &state);
+        let energy = entries
+            .iter()
+            .find(|entry| entry.id == "energy_mastery_brute")
+            .expect("Brute Energy Mastery is listed");
+        assert!(
+            energy
+                .powers
+                .iter()
+                .any(|(power, _)| power.ident() == "Conserve_Power"),
+            "Superior Conditioning is offered"
+        );
     }
 }

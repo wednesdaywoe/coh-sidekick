@@ -2,7 +2,7 @@
   {
     "date":"2026-12-03",
     "items": [
-      { "id": "incarnate-panel-stages", "type": "feat", "message": "The Incarnate panel now carries the two stage controls from the Combat panel — the Destiny time scrubber and the Melee Hybrid's foe count — as foldable rows under the sockets, so a slot's effectiveness across its stages is readable where the slot is picked. Folding a row is remembered."}
+      { "id": "incarnate-panel-stages", "type": "feat", "message": "Added Destiny and Hybrid incarnate controls to both the build menu and the Incarnate panel."}
     ]
   },
   {
