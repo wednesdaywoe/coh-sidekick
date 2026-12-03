@@ -55,6 +55,12 @@ fn FileEntries(
         crate::build_io::SaveToCloudEntry { database: database.clone() }
         crate::build_io::SaveFileEntry { database: database.clone() }
 
+        // Export: this build as other tools read it — Mids, the game's own menu. A .skif is
+        // "Save to file…" above, so it has no row here.
+        span { class: "main-menu__group-label", "Export" }
+        crate::build_io::ExportMidsEntry { database: database.clone() }
+        crate::build_io::PopmenuEntry { database: database.clone() }
+
         span { class: "main-menu__group-label", "Share" }
         crate::build_io::CopyShortLinkEntry { database: database.clone() }
         crate::build_io::CopyLiveLinkEntry { database: database.clone() }

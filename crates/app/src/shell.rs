@@ -381,6 +381,10 @@ pub fn Shell() -> Element {
     // The save window's open flag; the format and any failure live in the window.
     let save_file_open = use_signal(|| false);
     use_context_provider(|| crate::save_file::SaveFileOpen(save_file_open));
+    // The format a menu row hands the window when it names one (Export → Mids). The plain
+    // save row resets it, so the handoff never outlives the click that set it.
+    let save_file_format = use_signal(|| crate::save_file::Format::Sidekick);
+    use_context_provider(|| crate::save_file::SaveFileFormat(save_file_format));
     // The image-export modal's open flag, owned here for the same reason and owning as little:
     // the poster is derived from the same three things the post is.
     let export_image_open = use_signal(|| false);

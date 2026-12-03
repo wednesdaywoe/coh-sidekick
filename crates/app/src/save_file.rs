@@ -27,8 +27,16 @@ const MIDS_FILE: TextFileKind = TextFileKind {
 #[derive(Clone, Copy)]
 pub struct SaveFileOpen(pub Signal<bool>);
 
+/// The format the window opens on, provided by the shell.
+///
+/// A menu row that already names a format ("Export Mids Reborn") writes this before raising
+/// [`SaveFileOpen`]; the plain "Save to file…" row resets it to Sidekick so a Mids export
+/// earlier in the session doesn't leak into the next save. Read once when the body mounts.
+#[derive(Clone, Copy)]
+pub struct SaveFileFormat(pub Signal<Format>);
+
 #[derive(Clone, Copy, PartialEq)]
-enum Format {
+pub(crate) enum Format {
     Sidekick,
     Mids,
 }
@@ -65,7 +73,10 @@ fn SaveFileBody(database: Option<Db>) -> Element {
     let totals = use_context::<BuildTotals>().0;
     let io_level = use_context::<PickerDefaults>().io_level;
     let mut open = use_context::<SaveFileOpen>().0;
-    let mut format = use_signal(|| Format::Sidekick);
+    // The row that opened this window may have already chosen the format — "Export Mids
+    // Reborn" names it, so the window starts there instead of on the default.
+    let preselect = use_context::<SaveFileFormat>().0();
+    let mut format = use_signal(|| preselect);
     let mut failed = use_signal(|| Option::<String>::None);
 
     let Some(database) = database else {

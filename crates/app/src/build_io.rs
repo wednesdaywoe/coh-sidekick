@@ -710,6 +710,7 @@ fn paste_refusal(error: &LinkError) -> String {
 #[component]
 pub(crate) fn SaveFileEntry(database: Option<Db>) -> Element {
     let mut save = use_context::<crate::save_file::SaveFileOpen>().0;
+    let mut format = use_context::<crate::save_file::SaveFileFormat>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
 
     rsx! {
@@ -718,10 +719,37 @@ pub(crate) fn SaveFileEntry(database: Option<Db>) -> Element {
             r#type: "button",
             disabled: database.is_none(),
             onclick: move |_| {
+                format.set(crate::save_file::Format::Sidekick);
                 save.set(true);
                 menu.set(false);
             },
             span { class: "main-menu__label", "Save to file…" }
+        }
+    }
+}
+
+/// Hand the build to Mids Reborn: the save window with `.mbd` already chosen.
+///
+/// A window rather than a straight write, for the reason [`crate::save_file`] gives: Mids
+/// leaves things out — a server it has no database for, the chance procs it won't count —
+/// and those have to be said before the file exists, not after.
+#[component]
+pub(crate) fn ExportMidsEntry(database: Option<Db>) -> Element {
+    let mut save = use_context::<crate::save_file::SaveFileOpen>().0;
+    let mut format = use_context::<crate::save_file::SaveFileFormat>().0;
+    let mut menu = use_context::<crate::popover::PopoverOpen>().0;
+
+    rsx! {
+        button {
+            class: "main-menu__item",
+            r#type: "button",
+            disabled: database.is_none(),
+            onclick: move |_| {
+                format.set(crate::save_file::Format::Mids);
+                save.set(true);
+                menu.set(false);
+            },
+            span { class: "main-menu__label", "Mids Reborn (.mbd)…" }
         }
     }
 }
@@ -775,7 +803,7 @@ pub(crate) fn PrintEntry(database: Option<Db>) -> Element {
 /// does: the menu needs a name, and what it could not grant has to be shown before the file is
 /// trusted. See [`crate::popmenu_export`].
 #[component]
-fn PopmenuEntry(database: Option<Db>) -> Element {
+pub(crate) fn PopmenuEntry(database: Option<Db>) -> Element {
     let mut popmenu = use_context::<crate::popmenu_export::PopmenuExportOpen>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
 
