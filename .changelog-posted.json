@@ -890,6 +890,16 @@
       "id": "drag-preview-levels",
       "date": "2026-12-01",
       "preview": "While dragging a power in the By Level view, every power the drop would move sho"
+    },
+    {
+      "id": "file-menu-export-options",
+      "date": "2026-12-02",
+      "preview": "Restored Export features to the File Menu. Ooops 😅"
+    },
+    {
+      "id": "safari-scroll-lock",
+      "date": "2026-12-02",
+      "preview": "Fixed an issue where Safari would fail to notice when a modal closed which kept "
     }
   ]
 }

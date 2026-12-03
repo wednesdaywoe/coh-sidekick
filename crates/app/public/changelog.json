@@ -1,5 +1,12 @@
 [
   {
+    "date":"2026-12-02",
+    "items": [
+      { "id": "file-menu-export-options", "type": "fix", "message": "Restored Export features to the File Menu. Ooops 😅"},
+      { "id": "safari-scroll-lock", "type": "fix", "message": "Fixed an issue where Safari would fail to notice when a modal closed which kept scroll locked."}
+    ]
+  },  
+  {
     "date":"2026-12-01",
     "items": [
       { "id": "winter-enh-expansion", "type": "update", "message": "Added Homecoming's new Winter Sets to the database: Arctic Hysteria (Sleep), Bear's Slumber (Confuse), Black Ice (Knockback), Boreal Storm (Immobilize), Brain Freeze (Stun), Chilling Howl (Fear), Cold Exposure (Def Debuff), Polar Vortex (Slow), Whiteout (ToHit Debuff). All of these have Superior versions as well."},  
