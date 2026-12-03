@@ -416,14 +416,36 @@ pub fn PowerMenuHost(database: Db) -> Element {
         .unwrap_or(false);
     let mut hidden_inherents = use_context::<crate::hidden_inherents_store::HiddenInherents>().0;
     let for_hide = target.power_internal_name.clone();
+    // Named on a phone, where the menu is a sheet at the screen's foot rather than hanging off
+    // its card, so the sheet still says which power it would empty.
+    let power_name = crate::view::power_view::resolve_power_def(
+        &database,
+        &target.powerset_id,
+        &target.power_internal_name,
+    )
+    .map_or_else(
+        || target.power_internal_name.clone(),
+        |def| def.name.clone(),
+    );
 
     rsx! {
-        div { class: "popover-backdrop", onclick: move |_| menu.set(None) }
+        // A scroll closes the menu: it is placed in screen pixels, so a page moving under it
+        // left it over another card's slots, where a tap meant for a slot hit Remove all
+        // slots (unfiled-134). While it is open, a scroll can only start on it or here.
+        div {
+            class: "popover-backdrop power-menu-backdrop",
+            onclick: move |_| menu.set(None),
+            onwheel: move |_| menu.set(None),
+            ontouchmove: move |_| menu.set(None),
+        }
         div {
             class: "power-menu main-menu",
             role: "menu",
             tabindex: "-1",
+            "aria-label": "{power_name}",
             style: "left: {target.anchor_x}px; top: {target.anchor_y}px;",
+            onwheel: move |_| menu.set(None),
+            ontouchmove: move |_| menu.set(None),
             onmounted: move |evt| async move {
                 document::eval(KEEP_POWER_MENU_ON_SCREEN);
                 let _ = evt.set_focus(true).await;
@@ -433,6 +455,7 @@ pub fn PowerMenuHost(database: Db) -> Element {
                     menu.set(None);
                 }
             },
+            div { class: "power-menu__title", "aria-hidden": "true", "{power_name}" }
             button {
                 class: "main-menu__item",
                 role: "menuitem",

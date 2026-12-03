@@ -1592,6 +1592,29 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
 }
 .power-menu:focus-visible { outline: none; }
+.power-menu__title { display: none; }
+/* On a phone the menu is a sheet at the screen's foot. Hung off the ⋮ it dropped over the
+   card's own slots, Remove all slots beside the last one (unfiled-134). The `!important`s beat
+   the inline anchor and the on-screen nudge, both of which are for the hanging menu. */
+@media (max-width: 899.98px) {
+  .power-menu-backdrop { background: rgba(0, 0, 0, .45); }
+  .power-menu {
+    left: 0 !important; right: 0; top: auto !important; bottom: 0;
+    width: auto;
+    transform: none !important;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-radius: 12px 12px 0 0;
+    border-bottom: 0;
+  }
+  .power-menu__title {
+    display: block;
+    padding: 8px 12px 10px;
+    font-size: 13px; font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--seam);
+    margin-bottom: 4px;
+  }
+}
 
 .power-card-bottom { display: flex; align-items: center; gap: 6px; }
 
