@@ -1732,7 +1732,11 @@ pub fn IncarnatesPanel(database: Db) -> Element {
 
     rsx! {
         div { class: "powers",
-            crate::panels::incarnate_picker::IncarnateSockets { database }
+            crate::panels::incarnate_picker::IncarnateSockets { database: database.clone() }
+            // The stage scrubs — the Destiny's time and the Hybrid's foes — folded under the
+            // sockets they belong to. They also live in the Combat panel; here is where a
+            // player studying their loadout finds them without being told to look there.
+            crate::panels::incarnate_controls::IncarnateStages { database }
         }
     }
 }

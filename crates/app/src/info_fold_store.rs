@@ -56,6 +56,12 @@ pub mod section {
     /// effect on the numbers the faces show.
     pub const ADJUSTERS: &str = "card:adjusters";
 
+    /// The Incarnate panel's stage scrubs — the Destiny time and the Hybrid's foe count —
+    /// under the `incarnate:` namespace: they belong to neither the card nor a tab, and each
+    /// can sit on two surfaces at once, so the state is one answer for both.
+    pub const INCARNATE_DESTINY_TIME: &str = "incarnate:destiny-time";
+    pub const INCARNATE_HYBRID_FOES: &str = "incarnate:hybrid-foes";
+
     /// The tier-by-tier damage table on the Details tab.
     pub const DAMAGE_TIERS: &str = "details:damage-tiers";
     pub const ENHANCEMENT_DIVERSIFICATION: &str = "details:enhancement-diversification";
@@ -84,10 +90,20 @@ pub mod section {
 /// from memory starts folded (owner, 2026-11-24: most players "are mostly just interested in
 /// seeing the damage meter"). The rest of the card is one click away, and the click sticks.
 ///
+/// The Incarnate panel's two stage controls are the exception the other way (owner,
+/// 2026-12-03): the rows are the answer to "where do I check my Destiny across its stages",
+/// so they open on a fresh profile and fold only when the reader says so.
+///
 /// `Cost and timing` is spelled here rather than derived, and a test pins it to
 /// [`section::execution`] — if the heading's slug ever moves, this list moves with it or
 /// the default card loses a section it promised to show.
-const OPEN_BY_DEFAULT: &[&str] = &[section::DAMAGE, section::EFFECTS, "info:cost-and-timing"];
+const OPEN_BY_DEFAULT: &[&str] = &[
+    section::DAMAGE,
+    section::EFFECTS,
+    "info:cost-and-timing",
+    section::INCARNATE_DESTINY_TIME,
+    section::INCARNATE_HYBRID_FOES,
+];
 
 /// Whether a section is folded when nothing is stored.
 pub fn default_folded(id: &str) -> bool {
@@ -201,6 +217,19 @@ mod tests {
             open,
             vec![section::DAMAGE, section::EFFECTS, "info:cost-and-timing"]
         );
+    }
+
+    /// The Incarnate panel's stage rows open on a fresh profile — they are the answer to
+    /// "where do I check my Destiny across its stages" (owner, 2026-12-03), so folding them
+    /// away by default would hide the thing they exist to show.
+    #[test]
+    fn the_incarnate_stage_rows_default_open() {
+        for id in [
+            section::INCARNATE_DESTINY_TIME,
+            section::INCARNATE_HYBRID_FOES,
+        ] {
+            assert!(!default_folded(id), "{id} must open on a fresh profile");
+        }
     }
 
     /// The description and the adjusters ride OUTSIDE the tab pane — the prose is true on

@@ -30,6 +30,7 @@
 //! under a hundred history entries. Discrete controls commit per click — the correct grain.
 
 use crate::build_session::BuildSession;
+use crate::panels::incarnate_controls::{DestinyTimeRow, HybridFoesRow};
 use crate::shell::Db;
 use coh_data::caster_state::{MechanicToggle, ModeToggle, StanceGroup};
 use coh_data::{CombatContext, ContentMode, Level, PowerDatabase};
@@ -159,13 +160,10 @@ pub fn Combat(database: Option<Db>) -> Element {
         vigilance_team_size,
         hit_points_percent,
         exemplar_level,
-        // No Destiny-time scrubber in this panel yet; the totals default (sustained floor)
-        // stands until one lands. Bound to `_` so a future field still breaks this destructure.
+        // Both scrubs are drawn by [`crate::panels::incarnate_controls`] on this panel and the
+        // Incarnate panel; each row reads the context itself, so the parent binds them to `_`
+        // like the caster-state maps below rather than reading a value it does not draw.
         destiny_time: _,
-        // Same story, same panel: the Melee Hybrid's foe count has a control in the beta and
-        // none here, so the totals read it as zero foes. It rides with `destiny_time` rather
-        // than earning its own exemption — when one incarnate scrub gets a control here, both
-        // should.
         hybrid_targets_hit: _,
         incarnate_level_shift,
         content_mode,
@@ -257,6 +255,10 @@ pub fn Combat(database: Option<Db>) -> Element {
                 })
                 .unwrap_or_default()
         }));
+
+    // The two incarnate scrubs live in [`crate::panels::incarnate_controls`]: this panel
+    // draws them, the Incarnate panel draws them too, and one module keeps the two
+    // surfaces from drifting on when a row exists. Each row derives its own presence.
 
     rsx! {
         div { class: "combat",
@@ -411,6 +413,13 @@ pub fn Combat(database: Option<Db>) -> Element {
                     }
                 }
             }
+
+            // Destiny time and the Hybrid's foes — the two incarnate scrubs, drawn from
+            // [`crate::panels::incarnate_controls`] so the Incarnate panel shows the same
+            // rows beside the sockets it owns. Each row is absent (not inert) when the
+            // equipped powers do not feed it.
+            DestinyTimeRow { database: database.clone() }
+            HybridFoesRow { database: database.clone() }
 
             // Incarnate content — the purple-patch defense-softcap lookup (Pass 8). Beside
             // Level shift on the same criterion: which content the build is being read
@@ -970,6 +979,30 @@ pub fn drift_summary(combat: &CombatContext) -> Vec<String> {
     if combat.target_stacks != default.target_stacks {
         parts.push("Target stacks".to_string());
     }
+    if let Some(time) = combat.destiny_time {
+        parts.push(format!("Destiny @{time}s"));
+    }
+    if let Some(foes) = combat.hybrid_targets_hit {
+        parts.push(format!("{foes} foes"));
+    }
 
     parts
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn drift_summary_reports_the_two_scrubs() {
+        let combat = CombatContext {
+            destiny_time: Some(45.0),
+            hybrid_targets_hit: Some(9),
+            ..Default::default()
+        };
+        let parts = drift_summary(&combat);
+        assert!(parts.contains(&"Destiny @45s".to_string()), "{parts:?}");
+        assert!(parts.contains(&"9 foes".to_string()), "{parts:?}");
+        assert!(drift_summary(&CombatContext::default()).is_empty());
+    }
 }

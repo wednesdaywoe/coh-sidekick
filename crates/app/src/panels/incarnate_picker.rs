@@ -23,9 +23,6 @@
 //!   and the game ships all six pairs as separate recipes now that `baserecipes.bin` is
 //!   decoded, so the cycler is a data walk over
 //!   [`coh_data::IncarnateCrafting::recipes_for`] whenever it lands.
-//! - **The destiny-time slider.** The calc resolves Destiny at its sustained-floor decay
-//!   time (`destinyTime: null`, the beta's default); a slider without the runtime input
-//!   would be a control that moves nothing. It lands with the destiny-time input itself.
 
 use crate::build_session::BuildSession;
 use crate::modal::{Modal, ModalSize};
@@ -418,7 +415,11 @@ fn IncarnatePickerModal(database: Db, initial_slot: String, on_close: EventHandl
                     }
 
                     div { class: "incarnate-picker__main",
-                        NodeDetail { power: detail.cloned() }
+                        NodeDetail {
+                            power: detail.cloned(),
+                            slot_id: slot.id.clone(),
+                            database: database.clone(),
+                        }
                         // The tree as the craft ladder: Very Rare at the top down to the
                         // Common root, each rung five columns wide.
                         div { class: "incarnate-tree",
@@ -484,9 +485,11 @@ fn find_in_tree<'a>(
 
 /// The info strip above the tree: whatever node the pointer is on (or, failing that, the
 /// pick). A fixed-height block rather than one that appears on hover — a strip that
-/// materialises under the pointer would move the tree out from under it.
+/// materialises under the pointer would move the tree out from under it. Below the name
+/// it carries the power's own effect readout ([`super::incarnate_readout`]), which is why
+/// the strip scrolls: a T4 Hybrid's three layers do not fit in two lines.
 #[component]
-fn NodeDetail(power: Option<IncarnateCatalogPower>) -> Element {
+fn NodeDetail(power: Option<IncarnateCatalogPower>, slot_id: String, database: Db) -> Element {
     let Some(power) = power else {
         return rsx! {
             div { class: "incarnate-detail is-empty",
@@ -495,6 +498,17 @@ fn NodeDetail(power: Option<IncarnateCatalogPower>) -> Element {
         };
     };
     let tier = power.tier();
+    let session = use_context::<BuildSession>();
+    let readout = {
+        let build = session.build.read();
+        super::incarnate_readout::incarnate_readout(
+            &slot_id,
+            &power.internal_name,
+            &database.0,
+            build.archetype.id.as_deref(),
+            build.level,
+        )
+    };
 
     rsx! {
         div { class: "incarnate-detail{tier_class(\"incarnate-detail\", Some(tier))}",
@@ -502,6 +516,22 @@ fn NodeDetail(power: Option<IncarnateCatalogPower>) -> Element {
             span { class: "incarnate-detail__tier", "{tier.label()}" }
             if !power.short_help.is_empty() {
                 p { class: "incarnate-detail__help", "{power.short_help}" }
+            }
+            if let Some(readout) = readout.filter(|r| !r.is_empty()) {
+                div { class: "incarnate-detail__effects",
+                    span { class: "incarnate-detail__effects-header", "{readout.header}" }
+                    div { class: "incarnate-detail__rows",
+                        for (index , entry) in readout.rows.into_iter().enumerate() {
+                            div { key: "{index}", class: "incarnate-effect",
+                                span { class: "incarnate-effect__label", "{entry.label}" }
+                                span { class: "incarnate-effect__value", "{entry.value}" }
+                            }
+                        }
+                    }
+                    if let Some(footer) = readout.footer {
+                        span { class: "incarnate-detail__footer", "{footer}" }
+                    }
+                }
             }
         }
     }

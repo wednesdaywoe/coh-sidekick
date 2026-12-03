@@ -1,5 +1,11 @@
 [
   {
+    "date":"2026-12-03",
+    "items": [
+      { "id": "incarnate-panel-stages", "type": "feat", "message": "The Incarnate panel now carries the two stage controls from the Combat panel — the Destiny time scrubber and the Melee Hybrid's foe count — as foldable rows under the sockets, so a slot's effectiveness across its stages is readable where the slot is picked. Folding a row is remembered."}
+    ]
+  },
+  {
     "date":"2026-12-02",
     "items": [
       { "id": "file-menu-export-options", "type": "fix", "message": "Restored Export features to the File Menu. Ooops 😅"},

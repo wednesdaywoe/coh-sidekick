@@ -544,7 +544,7 @@
    "beta_refs": 0,
    "dates": 1,
    "dead_ids": 4,
-   "lines": 202
+   "lines": 216
   },
   "crates/app/src/panels/dashboards.rs": {
    "beta_refs": 0,
@@ -580,7 +580,13 @@
    "beta_refs": 0,
    "dates": 2,
    "dead_ids": 1,
-   "lines": 110
+   "lines": 109
+  },
+  "crates/app/src/panels/incarnate_readout.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 19
   },
   "crates/app/src/panels/info.rs": {
    "beta_refs": 0,

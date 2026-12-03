@@ -3445,6 +3445,12 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
    a row of its own would put the least-used control in the most prominent place in the panel.
    It wraps to its own line when the sockets already fill the width. */
 .incarnates .incarnate-crafting-open { margin-top: 0; align-self: center; }
+/* The stage scrubs under the socket row — the Destiny time and the Hybrid's foes, each a
+   foldable block from the Info card's vocabulary so the fold mark is the one the app already
+   uses. They stack: a folded row still names itself, and the panel keeps its whole height for
+   the sockets when the equipped powers earn neither. */
+.incarnate-stages { display: flex; flex-direction: column; }
+.incarnate-stages .info-block { margin-top: var(--gap-stack); }
 /* Flex-wrap, not a track grid: a socket has one fixed size, so there is nothing for tracks
    to distribute and `auto-fit` would only spread six rings across a wide surface. They pack
    from the left and wrap when the surface is too narrow to hold them. */
@@ -3657,7 +3663,7 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   --tier: var(--seam-raised);
   flex: 0 0 auto;
   display: flex; flex-direction: column; gap: 2px;
-  height: 74px;
+  height: 112px;
   padding: 8px var(--pad-modal);
   overflow-y: auto;
   border-bottom: 1px solid var(--seam);
@@ -3679,6 +3685,30 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 .incarnate-detail__help {
   margin: 2px 0 0;
   font-size: 11.5px; line-height: 1.45; color: var(--text-dim);
+}
+.incarnate-detail__effects {
+  display: flex; flex-direction: column; gap: 1px;
+  margin-top: 2px; padding-top: 3px;
+  border-top: 1px solid var(--seam);
+}
+.incarnate-detail__effects-header {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+/* Label/value rows in two fluid columns — a T4 Hybrid's layers read as a
+   roster at strip width, a one-line Alpha as a single row. */
+.incarnate-detail__rows {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  column-gap: 18px;
+}
+.incarnate-effect {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-size: 11.5px;
+}
+.incarnate-effect__label { color: var(--text-dim); }
+.incarnate-effect__value { color: var(--text); font-variant-numeric: tabular-nums; }
+.incarnate-detail__footer {
+  margin-top: 2px; font-size: 10.5px; color: var(--text-faint);
 }
 
 /* ---- the craft ladder ----
@@ -6257,6 +6287,19 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 /* A stance group's label and its choice strip stack, because a group of four named forms
    does not fit beside its heading at popover width. */
 .combat-row-stack { flex-direction: column; align-items: stretch; gap: 4px; }
+/* Snap stops under an incarnate scrubber: tier expiries for the Destiny time,
+   foe counts for the Hybrid layer. One button per reachable setting. */
+.combat-stops { display: flex; flex-wrap: wrap; gap: 4px; }
+.combat-stop {
+  padding: 1px 7px; font-size: 10.5px;
+  color: var(--text-faint); font-variant-numeric: tabular-nums;
+  background: var(--surface-raised);
+  border: 1px solid var(--seam-raised); border-radius: var(--r);
+  cursor: pointer;
+  transition: border-color var(--ease), color var(--ease);
+}
+.combat-stop:hover { border-color: var(--action-hover); color: var(--text-dim); }
+.combat-stop.is-active { color: var(--action-active); border-color: var(--action-active); }
 .combat-choices { display: flex; flex-wrap: wrap; gap: 4px; }
 .combat-choice {
   padding: 3px 8px;
