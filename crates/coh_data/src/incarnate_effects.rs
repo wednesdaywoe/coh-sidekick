@@ -197,19 +197,39 @@ pub struct GenesisEffects {
     pub exemplar_effect: Option<GenesisExemplarEffect>,
 }
 
+/// One Interface proc: a single effect a damaging attack can apply to the
+/// enemy, with the chance THAT effect fires. The chances are per-effect — a
+/// Reactive Radial Flawless Interface is a 25% resistance debuff and a 75%
+/// Fire DoT, its Core twin the same two procs at 75%/25% — so a single
+/// per-power number reads identically for both variants.
+#[derive(Debug, Clone, Default, PartialEq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct InterfaceProc {
+    /// `"debuff"` (a signed stat debuff), `"dot"` (damage over time) or
+    /// `"mez"` (a control magnitude).
+    pub kind: String,
+    /// Display label: `"-Damage"`, a DoT damage type (`"Fire"`), or a mez
+    /// (`"Confuse"`).
+    pub label: String,
+    /// Debuff strength as a decimal (`0.025` = -2.5%); the mez magnitude for
+    /// `kind == "mez"`.
+    pub magnitude: Option<f64>,
+    /// DoT damage scale, resolved against the AT table for display.
+    pub damage_scale: Option<f64>,
+    /// Seconds the proc lasts, when the effect carries one.
+    pub duration: Option<f64>,
+    /// AT table the DoT scale is read against.
+    pub table_name: Option<String>,
+    /// Chance this proc fires per hit, as a decimal.
+    pub chance: Option<f64>,
+}
+
 /// Interface proc effects — typed for completeness; NO field feeds `GlobalBonuses`
 /// (enemy-debuff procs, not player stats).
 #[derive(Debug, Clone, Default, PartialEq, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct InterfaceEffects {
-    pub debuff_type: Option<String>,
-    pub debuff_magnitude: Option<f64>,
-    pub debuff_duration: Option<f64>,
-    pub dot_type: Option<String>,
-    pub dot_damage: Option<f64>,
-    pub dot_duration: Option<f64>,
-    pub dot_table_name: Option<String>,
-    pub proc_chance: Option<f64>,
+    pub procs: Vec<InterfaceProc>,
 }
 
 /// Judgement click-attack effects — typed for completeness; NO field feeds

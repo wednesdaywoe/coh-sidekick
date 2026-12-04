@@ -4293,6 +4293,10 @@ fn EnhancementPickerModal(
     let level_up = use_context::<crate::level_control::LevelUpMode>().0;
     // The slots a bulk placement would fill, and therefore how many marks can actually land.
     let open_slots = crate::picker_queue::slots_to_fill_from(&slots, slot_index as usize);
+    // What a piece's legality is graded against: the destination as a placement leaves it, with
+    // the opened slot emptied. The piece already in that slot must stay pickable — re-picking it
+    // is how its level, booster or attunement changes.
+    let graded_slots = crate::picker_queue::slots_being_replaced(&slots, slot_index as usize);
 
     // The preview strip: this power's enhancement now, and as the marks plus the hovered item
     // would leave it. Both through a whole recalculation, so they read what the card would.
@@ -4309,6 +4313,7 @@ fn EnhancementPickerModal(
             &database,
             &build,
             destination,
+            (&powerset_id, &power_internal_name),
             &queue.read(),
             hovered.read().as_ref(),
             &slots,
@@ -4341,6 +4346,7 @@ fn EnhancementPickerModal(
                 &database,
                 &build,
                 destination,
+                (&powerset_id, &power_internal_name),
                 &picks,
                 &slots,
                 slot_index as usize,
@@ -4763,6 +4769,7 @@ fn EnhancementPickerModal(
                                     PickerDestination::Build => coh_data::slotting_rules::UniqueScope::Build {
                                         state: &build,
                                         catalog: io_catalog,
+                                        destination: (powerset_id.as_str(), power_internal_name.as_str()),
                                     },
                                     PickerDestination::CompareCopy { .. } => {
                                         coh_data::slotting_rules::UniqueScope::Isolated
@@ -5109,7 +5116,7 @@ fn EnhancementPickerModal(
                                                             let placeable: Vec<bool> = offer.set.pieces
                                                                 .iter()
                                                                 .map(|piece| shown(piece) && coh_data::slotting_rules::piece_slottable_now(
-                                                                    offer.id, piece, &slots, &unique_scope,
+                                                                    offer.id, piece, &graded_slots, &unique_scope,
                                                                 ))
                                                                 .collect();
                                                             let set_icon = crate::view::icons::io_set_icon_url(&offer.set.icon);
@@ -5715,6 +5722,7 @@ fn EnhancementPickerModal(
                                         &database,
                                         &session.build.read(),
                                         destination,
+                                        (&powerset_id, &power_id),
                                         &picks,
                                         &slots,
                                         slot_index as usize,
@@ -6726,6 +6734,7 @@ fn mark_placements(
     database: &coh_data::PowerDatabase,
     build: &coh_data::CharacterState,
     destination: PickerDestination,
+    destination_power: (&str, &str),
     picks: &[crate::picker_queue::QueuedPick],
     slots: &[Option<coh_data::Enhancement>],
     slot_index: usize,
@@ -6734,15 +6743,13 @@ fn mark_placements(
     let open = crate::picker_queue::slots_to_fill_from(slots, slot_index);
     // The opened slot's current piece is being replaced, so it must not count against what the
     // marks may hold.
-    let mut cleared = slots.to_vec();
-    if let Some(opened) = cleared.get_mut(slot_index) {
-        *opened = None;
-    }
+    let cleared = crate::picker_queue::slots_being_replaced(slots, slot_index);
     open.into_iter()
         .zip(placeable_picks(
             database,
             build,
             destination,
+            destination_power,
             picks,
             &cleared,
             make,
@@ -6757,6 +6764,7 @@ fn previewed_slots(
     database: &coh_data::PowerDatabase,
     build: &coh_data::CharacterState,
     destination: PickerDestination,
+    destination_power: (&str, &str),
     picks: &[crate::picker_queue::QueuedPick],
     hovered: Option<&crate::picker_queue::QueuedPick>,
     slots: &[Option<coh_data::Enhancement>],
@@ -6770,6 +6778,7 @@ fn previewed_slots(
         database,
         build,
         destination,
+        destination_power,
         &picks,
         slots,
         slot_index,
@@ -6798,6 +6807,7 @@ fn placeable_picks(
     database: &coh_data::PowerDatabase,
     build: &coh_data::CharacterState,
     destination: PickerDestination,
+    destination_power: (&str, &str),
     picks: &[crate::picker_queue::QueuedPick],
     slots: &[Option<coh_data::Enhancement>],
     make: &dyn Fn(&crate::picker_queue::QueuedPick) -> Option<coh_data::Enhancement>,
@@ -6823,6 +6833,7 @@ fn placeable_picks(
                         PickerDestination::Build => coh_data::slotting_rules::UniqueScope::Build {
                             state: build,
                             catalog,
+                            destination: destination_power,
                         },
                         PickerDestination::CompareCopy { .. } => {
                             coh_data::slotting_rules::UniqueScope::Isolated
@@ -7663,6 +7674,7 @@ mod tests {
                 database,
                 &build,
                 PickerDestination::Build,
+                ("", ""),
                 marks,
                 hovered,
                 slots,

@@ -106,7 +106,7 @@ pub use incarnate_crafting::{
 pub use incarnate_effects::{
     normalize_incarnate_power_id, AlphaEffects, DestinyEffects, DestinyTimelineTier,
     GenesisEffects, GenesisExemplarEffect, HybridEffects, IncarnateEffects, InterfaceEffects,
-    JudgementEffects, LoreEffects,
+    InterfaceProc, JudgementEffects, LoreEffects,
 };
 pub use inherent_aliases::current_inherent_name;
 pub use inherent_grants::{

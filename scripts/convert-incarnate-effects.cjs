@@ -1154,6 +1154,53 @@ const INTERFACE_DOT_MAP = {
   'Psionic_Dmg': 'Psionic', 'Smashing_Dmg': 'Smashing', 'Lethal_Dmg': 'Lethal',
 };
 
+/** Mez attribs a cognitive/spectral proc applies (they ride `child_effects`). */
+const INTERFACE_MEZ_MAP = {
+  'Confused': 'Confuse', 'Held': 'Hold', 'Stunned': 'Stun',
+  'Immobilized': 'Immobilize', 'Sleep': 'Sleep', 'Terrorized': 'Fear',
+};
+
+/** Every template of a silent proc, `child_effects` included (mez lives there). */
+function* interfaceTemplates(data) {
+  const walk = function* (effs) {
+    for (const e of effs || []) {
+      yield* e.templates || [];
+      yield* walk(e.child_effects);
+      yield* walk(e.effects);
+    }
+  };
+  yield* walk(data.effects);
+}
+
+/**
+ * The tags a chance mod carries, normalized to bare lowercase words.
+ *
+ * Scripts spell it as `params.tags` (HC/Thunderspy `EffectFilter`) or as
+ * `params.power_names` (Rebirth `Power`); both name the Interface category the
+ * chance applies to (`InterfaceDoT`, `InterfaceResistance`, …). Any other
+ * shape yields no tag, and the caller falls back to positional pairing.
+ */
+function interfaceChanceTag(t) {
+  const p = t.params || {};
+  const raw = [...(p.tags || []), ...(p.power_names || [])][0];
+  return raw ? raw.toLowerCase().replace(/^interface/, '').replace(/[^a-z]/g, '') : null;
+}
+
+/** Does a chance mod's tag name this granted silent proc? `Resistance_Debuff` ← `InterfaceResistance`. */
+function chanceTagMatchesGrant(tag, grantName) {
+  if (!tag) return false;
+  const g = grantName.toLowerCase().replace(/[^a-z]/g, '');
+  return g.startsWith(tag) || tag.startsWith(g);
+}
+
+/**
+ * Interface procs, one entry per granted silent power (`Interface_Silent.*`),
+ * each carrying ITS OWN chance. The chances are separate Global_Chance_Mod
+ * templates tagged with the category they fire for — a Core and a Radial
+ * variant of the same tree split the same two procs the other way round
+ * (Reactive Radial is 25% resistance debuff / 75% Fire DoT; Core is 75% / 25%),
+ * so collapsing them to one number makes the two read identically.
+ */
 function extractInterface() {
   console.log('\n=== INTERFACE ===');
   const mainDir = path.join(RAW_BASE, 'interface');
@@ -1174,33 +1221,26 @@ function extractInterface() {
     const powerId = f.replace('.json', '');
     const displayName = data.display_name || powerId;
 
-    // Interface powers grant silent proc powers and set Global_Chance_Mod for proc rates.
-    // The grants and chances pair up in order: first grant → first chance, etc.
     const grantedRefs = extractGrantedPowers(data);
-    const chances = [];
+    const chanceMods = [];
     for (const t of walkTemplates(data.effects)) {
       if ((t.attribs || []).includes('Global_Chance_Mod')) {
-        chances.push(t.scale || 0);
+        chanceMods.push({ chance: t.scale || 0, tag: interfaceChanceTag(t) });
       }
     }
 
-    // Resolve each granted proc from silent files
-    let debuffType = null;
-    let debuffMagnitude = 0;
-    let debuffDuration = 0;
-    let dotType = null;
-    let dotDamage = 0;
-    let dotDuration = 0;
-    let dotTableName = '';
-    let procChance = chances[0] || 0;
-
-    for (let i = 0; i < grantedRefs.length; i++) {
-      const silentName = silentRefToFilename(grantedRefs[i]);
+    // Resolve each granted proc from its silent file, keeping the loudest
+    // template of each kind (a silent power repeats its debuff per target).
+    const procs = [];
+    for (const ref of grantedRefs) {
+      const silentName = silentRefToFilename(ref);
       const silentData = silentCache[silentName];
       if (!silentData) continue;
-      const chance = chances[i] || 0;
 
-      for (const t of walkTemplates(silentData.effects)) {
+      let debuff = null;
+      let dot = null;
+      let mez = null;
+      for (const t of interfaceTemplates(silentData)) {
         const attrib = (t.attribs || [])[0];
         const scale = t.scale || 0;
         const aspect = t.aspect || '';
@@ -1210,47 +1250,74 @@ function extractInterface() {
         const durMatch = duration.match(/([\d.]+)\s*seconds?/i);
         const durSec = durMatch ? parseFloat(durMatch[1]) : 0;
 
-        // Classify as debuff or DoT
         if (aspect === 'Absolute' && attrib in INTERFACE_DOT_MAP) {
-          // DoT damage
-          if (!dotType || Math.abs(scale) > Math.abs(dotDamage)) {
-            dotType = INTERFACE_DOT_MAP[attrib];
-            dotDamage = round(Math.abs(scale));
-            dotDuration = durSec;
-            dotTableName = requireTemplateTable(t, `interface_silent/${silentName}`);
+          if (!dot || Math.abs(scale) > Math.abs(dot.damageScale)) {
+            dot = {
+              kind: 'dot',
+              label: INTERFACE_DOT_MAP[attrib],
+              damageScale: round(Math.abs(scale)),
+              duration: durSec,
+              tableName: requireTemplateTable(t, `interface_silent/${silentName}`),
+            };
           }
         } else if (attrib in INTERFACE_DEBUFF_MAP) {
-          // Debuff effect
-          if (!debuffType || Math.abs(scale) > Math.abs(debuffMagnitude)) {
-            debuffType = INTERFACE_DEBUFF_MAP[attrib];
-            // Aspect=Strength means it's a strength debuff (percentage)
-            // Aspect=Current means direct stat modification
-            debuffMagnitude = round(Math.abs(scale));
-            debuffDuration = durSec;
+          if (!debuff || Math.abs(scale) > Math.abs(debuff.magnitude)) {
+            // Aspect=Strength is a strength debuff (percentage), Aspect=Current
+            // a direct stat modification; both print as a signed percent.
+            debuff = {
+              kind: 'debuff',
+              label: INTERFACE_DEBUFF_MAP[attrib],
+              magnitude: round(Math.abs(scale)),
+              duration: durSec,
+            };
           }
+        } else if (attrib in INTERFACE_MEZ_MAP) {
+          // `magnitude` is the mez mag; the template's `scale` is its duration
+          // multiplier, so only the mag is a fact worth emitting here.
+          mez = {
+            kind: 'mez',
+            label: INTERFACE_MEZ_MAP[attrib],
+            magnitude: round(t.magnitude || 0),
+          };
         }
-
-        // Use the highest proc chance
-        if (chance > procChance) procChance = chance;
+      }
+      for (const proc of [debuff, dot, mez]) {
+        if (proc) procs.push({ ...proc, grant: ref });
       }
     }
 
-    results[powerId] = {
-      displayName,
-      debuffType,
-      debuffMagnitude,
-      debuffDuration,
-      dotType,
-      dotDamage,
-      dotDuration,
-      dotTableName,
-      procChance: round(procChance),
-    };
+    // Pair chances by tag, then hand any leftover chance to a proc with none
+    // (Rebirth's own tag spellings, and the Endurance_Drain→InterfaceStatus
+    // proc, name nothing the grant matches).
+    const used = new Set();
+    for (const proc of procs) {
+      const idx = chanceMods.findIndex(
+        (m, i) => !used.has(i) && (proc.kind === 'dot' ? m.tag === 'dot' : chanceTagMatchesGrant(m.tag, proc.grant)),
+      );
+      if (idx >= 0) {
+        proc.chance = round(chanceMods[idx].chance);
+        used.add(idx);
+      }
+    }
+    for (const proc of procs) {
+      if (proc.chance != null) continue;
+      const idx = chanceMods.findIndex((_, i) => !used.has(i));
+      if (idx < 0) continue;
+      proc.chance = round(chanceMods[idx].chance);
+      used.add(idx);
+    }
+    for (const proc of procs) delete proc.grant;
 
-    const parts = [];
-    if (debuffType) parts.push(`${debuffType} ${round(debuffMagnitude * 100, 1)}%`);
-    if (dotType) parts.push(`DoT(${dotType}) scale=${dotDamage}`);
-    console.log(`  ${displayName}: ${parts.join(', ') || 'procs only'} chance=${round(procChance * 100)}%`);
+    if (procs.length === 0) continue;
+    results[powerId] = { procs };
+
+    const parts = procs.map((p) => {
+      const pctChance = `${round(p.chance * 100)}%`;
+      if (p.kind === 'dot') return `DoT(${p.label}) scale=${p.damageScale} ${pctChance}`;
+      if (p.kind === 'mez') return `${p.label} Mag ${p.magnitude} ${pctChance}`;
+      return `${p.label} ${round(p.magnitude * 100, 1)}% ${pctChance}`;
+    });
+    console.log(`  ${displayName}: ${parts.join(', ')}`);
   }
 
   console.log(`  Total: ${Object.keys(results).length} powers`);
@@ -1873,19 +1940,11 @@ function buildData(alpha, destiny, hybrid, iface, judgement, lore, genesis) {
   }
 
   // ---- INTERFACE ----
-  // Proc-based debuffs applied to enemies. For display, not dashboard stats.
+  // Proc-based debuffs applied to enemies, one entry per proc with its own
+  // chance. For display, not dashboard stats.
   data.GENERATED_INTERFACE_EFFECTS = {};
   for (const [id, d] of Object.entries(iface)) {
-    data.GENERATED_INTERFACE_EFFECTS[id] = {
-      debuffType: d.debuffType,
-      debuffMagnitude: d.debuffMagnitude,
-      debuffDuration: d.debuffDuration,
-      dotType: d.dotType,
-      dotDamage: d.dotDamage,
-      dotDuration: d.dotDuration,
-      dotTableName: d.dotTableName,
-      procChance: d.procChance,
-    };
+    data.GENERATED_INTERFACE_EFFECTS[id] = { procs: d.procs };
   }
 
   // ---- JUDGEMENT ----

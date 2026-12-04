@@ -1030,19 +1030,23 @@ fn hydrate_power(
     resolve: Resolve,
 ) -> SelectedPower {
     // A pick that states its own set keeps it; every other pick belongs to the list it is in.
-    let powerset = slim.powerset.unwrap_or_else(|| list_set.to_string());
-    let internal_name = resolver.resolve_power_name(&slim.internal_name, &powerset, resolve);
-    if internal_name.is_none() {
+    let stated_powerset = slim.powerset.unwrap_or_else(|| list_set.to_string());
+    let resolved = resolver.resolve_power(&slim.internal_name, &stated_powerset, resolve);
+    if resolved.is_none() {
         unresolved.push(Unresolved {
-            context: format!("power {}", power_address(&powerset, &slim.internal_name)),
+            context: format!(
+                "power {}",
+                power_address(&stated_powerset, &slim.internal_name)
+            ),
             detail: "this dataset carries no such power; the pick was kept and marked".to_string(),
         });
     }
+    let (powerset, internal_name) = match resolved {
+        Some(found) => (found.powerset, found.internal_name),
+        None => (stated_powerset, slim.internal_name),
+    };
     SelectedPower {
-        // The pick is kept under the name the FILE gave it when nothing resolves (rule 8): a
-        // build that quietly shrinks on import is the worst outcome, because the number that
-        // comes out is confidently wrong.
-        internal_name: internal_name.unwrap_or(slim.internal_name),
+        internal_name,
         powerset,
         level: slim.level,
         slots: slim
@@ -1062,20 +1066,26 @@ fn hydrate_power(
     }
 }
 
-/// The power's name as this dataset spells it, or `None` when it carries no such power.
+/// The power's set and name as this dataset spells it, or `None` when it carries no such power.
 ///
 /// Exact within the named set, then case-insensitive — real Homecoming patch drift renamed
 /// `Tough_Hide` to `Tough_hide`. The v4 display-name fallback is deliberately NOT here: it is
 /// a fuzzy match that can silently bind the wrong power, which is the failure rule 8 exists to
 /// prevent. (`legacy` keeps a scoped version of it, because a v2 file carries no other
 /// identity — see [`legacy::resolve_by_name`] for what makes that one safe.)
+#[derive(Debug, PartialEq, Eq)]
+struct ResolvedPower {
+    powerset: String,
+    internal_name: String,
+}
+
 impl Resolver<'_> {
-    fn resolve_power_name(
+    fn resolve_power(
         &self,
         internal_name: &str,
         powerset: &str,
         resolve: Resolve,
-    ) -> Option<String> {
+    ) -> Option<ResolvedPower> {
         let database = self.database;
         // Eight granted inherents were renamed when they stopped being
         // hand-authored (see [`crate::inherent_aliases`]); a file saved under an
@@ -1091,25 +1101,34 @@ impl Resolver<'_> {
         let scoped: Vec<&str> = std::iter::once(powerset)
             .chain(self.branch_sets.iter().map(String::as_str))
             .collect();
-        let found = |ident: &str| -> Option<&crate::Power> {
+        let found = |ident: &str| -> Option<(&str, &crate::Power)> {
             match resolve {
                 Resolve::Powerset => scoped
                     .iter()
-                    .find_map(|set| database.find_power(set, ident)),
-                Resolve::Partition => database.find_partition_power(powerset, ident),
-                Resolve::Granted => database.find_granted_power(ident),
+                    .find_map(|set| database.find_power(set, ident).map(|power| (*set, power))),
+                Resolve::Partition => database
+                    .find_partition_power(powerset, ident)
+                    .map(|power| (powerset, power)),
+                Resolve::Granted => database
+                    .find_granted_power(ident)
+                    .map(|power| (powerset, power)),
             }
         };
-        if let Some(power) = found(internal_name) {
-            return Some(power.ident().to_string());
+        if let Some((set, power)) = found(internal_name) {
+            return Some(ResolvedPower {
+                powerset: set.to_string(),
+                internal_name: power.ident().to_string(),
+            });
         }
         let wanted = internal_name.to_lowercase();
-        let candidates: Box<dyn Iterator<Item = &crate::Power>> = match resolve {
+        let mut candidates: Box<dyn Iterator<Item = (&str, &crate::Power)>> = match resolve {
             Resolve::Powerset => Box::new(
                 scoped
                     .into_iter()
-                    .filter_map(|set| database.find_powerset(set))
-                    .flat_map(|set| set.powers.iter()),
+                    .filter_map(|set| database.find_powerset(set).map(|powerset| (set, powerset)))
+                    .flat_map(|(set, powerset)| {
+                        powerset.powers.iter().map(move |power| (set, power))
+                    }),
             ),
             Resolve::Partition => Box::new(
                 database
@@ -1117,7 +1136,7 @@ impl Resolver<'_> {
                     .iter()
                     .chain(database.epic_powers.iter())
                     .filter(|entry| entry.set_id == powerset)
-                    .map(|entry| &entry.power),
+                    .map(|entry| (powerset, &entry.power)),
             ),
             // The same three places `find_granted_power` walks, in the same order.
             Resolve::Granted => Box::new(
@@ -1130,13 +1149,16 @@ impl Resolver<'_> {
                             .into_iter()
                             .flat_map(|set| set.powers.iter()),
                     )
-                    .chain(database.pool_powers.iter().map(|entry| &entry.power)),
+                    .chain(database.pool_powers.iter().map(|entry| &entry.power))
+                    .map(|power| (powerset, power)),
             ),
         };
         candidates
-            .filter(|power| power.ident().to_lowercase() == wanted)
-            .map(|power| power.ident().to_string())
-            .next()
+            .find(|(_, power)| power.ident().to_lowercase() == wanted)
+            .map(|(set, power)| ResolvedPower {
+                powerset: set.to_string(),
+                internal_name: power.ident().to_string(),
+            })
     }
 }
 

@@ -622,7 +622,7 @@
    "beta_refs": 0,
    "dates": 9,
    "dead_ids": 24,
-   "lines": 1566
+   "lines": 1580
   },
   "crates/app/src/panels/powers_by_level.rs": {
    "beta_refs": 0,
@@ -706,7 +706,7 @@
    "beta_refs": 0,
    "dates": 1,
    "dead_ids": 0,
-   "lines": 44
+   "lines": 52
   },
   "crates/app/src/picker_sets.rs": {
    "beta_refs": 0,
@@ -1318,7 +1318,7 @@
    "beta_refs": 0,
    "dates": 1,
    "dead_ids": 2,
-   "lines": 53
+   "lines": 61
   },
   "crates/coh_data/src/target_classes.rs": {
    "beta_refs": 0,
@@ -1331,6 +1331,12 @@
    "dates": 0,
    "dead_ids": 0,
    "lines": 20
+  },
+  "crates/coh_data/tests/a_piece_replaces_itself_in_its_own_slot.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 23
   },
   "crates/coh_data/tests/dominator_epic_twins_keep_their_sets.rs": {
    "beta_refs": 0,

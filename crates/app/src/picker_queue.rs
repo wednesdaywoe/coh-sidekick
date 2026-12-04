@@ -105,6 +105,20 @@ pub fn slots_to_fill_from<T>(slots: &[Option<T>], from: usize) -> Vec<usize> {
         .collect()
 }
 
+/// The destination's slots as a placement would leave them: the opened slot emptied.
+///
+/// The first mark — and a single click — REPLACES what the opened slot holds, so that piece must
+/// not count against the placement that displaces it. Otherwise the piece already in a slot is
+/// refused in that slot, and a slotted piece's level, booster or attunement can never be changed:
+/// re-picking the piece is the only way to change them.
+pub fn slots_being_replaced<T: Clone>(slots: &[Option<T>], opened: usize) -> Vec<Option<T>> {
+    let mut slots = slots.to_vec();
+    if let Some(cell) = slots.get_mut(opened) {
+        *cell = None;
+    }
+    slots
+}
+
 /// The piece indices a drag covers, in ascending order regardless of which end it started at.
 pub fn drag_span(start: usize, end: usize) -> std::ops::RangeInclusive<usize> {
     start.min(end)..=start.max(end)
@@ -158,5 +172,25 @@ mod tests {
         let slots = [Some(()), Some(()), None, Some(()), None];
         assert_eq!(slots_to_fill_from(&slots, 1), vec![1, 2, 4]);
         assert_eq!(slots_to_fill_from(&slots, 2), vec![2, 4]);
+    }
+
+    /// What the rows are graded against: the opened slot emptied, everything else kept. A slot
+    /// index past the end changes nothing, so an odd build file cannot empty a slot it lacks.
+    #[test]
+    fn the_opened_slot_is_emptied_before_grading() {
+        let slots = [Some("Res"), None, Some("Res/EndRdx")];
+        assert_eq!(
+            slots_being_replaced(&slots, 0),
+            vec![None, None, Some("Res/EndRdx")],
+            "the piece in the opened slot would refuse itself"
+        );
+        assert_eq!(
+            slots_being_replaced(&slots, 2),
+            vec![Some("Res"), None, None]
+        );
+        assert_eq!(
+            slots_being_replaced(&slots, 9),
+            vec![Some("Res"), None, Some("Res/EndRdx")]
+        );
     }
 }

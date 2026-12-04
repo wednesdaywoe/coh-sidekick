@@ -43,14 +43,43 @@ impl ModalSize {
     }
 }
 
-/// Marks `<html>` with `modal-open` while any modal is on the page, for app.css's scroll lock.
-/// A `body:has(.modal-backdrop)` rule did this once, and Safari could keep the lock after the
-/// modal closed, leaving the page unscrollable. Counted from the DOM after the frame's edits
-/// land, so stacked modals can't leave it out of step.
+/// Keeps `<html>`'s `modal-open` class in step with the DOM for app.css's scroll lock.
+/// A drop callback's animation frame can run before the backdrop leaves the DOM and re-lock
+/// the page. A `MutationObserver` runs after the edit and sees the user's actual state; it is
+/// retained on `window`, so later modals only ask for an immediate sync.
 fn sync_modal_open() {
     document::eval(
-        "requestAnimationFrame(() => document.documentElement.classList.toggle(\
-           'modal-open', !!document.querySelector('.modal-backdrop')));",
+        r#"(function () {
+          var sync = function () {
+            document.documentElement.classList.toggle(
+              'modal-open', !!document.querySelector('.modal-backdrop'));
+          };
+          if (window.__skModalScrollLock) {
+            window.__skModalScrollLock.sync();
+            return;
+          }
+          var touchesModal = function (nodes) {
+            for (var i = 0; i < nodes.length; i++) {
+              var node = nodes[i];
+              if (node.nodeType !== 1) continue;
+              if (node.classList.contains('modal-backdrop') ||
+                  node.querySelector('.modal-backdrop')) return true;
+            }
+            return false;
+          };
+          var observer = new MutationObserver(function (records) {
+            for (var i = 0; i < records.length; i++) {
+              if (touchesModal(records[i].addedNodes) ||
+                  touchesModal(records[i].removedNodes)) {
+                sync();
+                return;
+              }
+            }
+          });
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+          window.__skModalScrollLock = { observer: observer, sync: sync };
+          sync();
+        })();"#,
     );
 }
 
@@ -93,7 +122,6 @@ pub fn Modal(
         ""
     };
     use_hook(sync_modal_open);
-    use_drop(sync_modal_open);
     rsx! {
         div {
             class: "modal-backdrop",

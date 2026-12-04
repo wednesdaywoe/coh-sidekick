@@ -324,24 +324,31 @@ fn interface_readout(
     level: u8,
 ) -> Option<IncarnateReadout> {
     let mut rows = Vec::new();
-    if let Some(kind) = &fx.debuff_type {
-        rows.push(row(
-            kind.clone(),
-            pct(-(fx.debuff_magnitude.unwrap_or(0.0))),
-        ));
-    }
-    if let Some(dot) = &fx.dot_type {
-        let shown = match (&fx.dot_table_name, fx.dot_damage) {
-            (Some(table), Some(scale)) => at_scaled(at, scale, table, level)
-                .map(|d| format!("{d:.1}"))
-                .unwrap_or_else(|| format!("{:.0}% scale", scale * 100.0)),
-            (_, Some(scale)) => format!("{:.0}% scale", scale * 100.0),
-            _ => "proc".into(),
+    for proc in &fx.procs {
+        let (label, shown) = match proc.kind.as_str() {
+            "dot" => {
+                let shown = match (&proc.table_name, proc.damage_scale) {
+                    (Some(table), Some(scale)) => at_scaled(at, scale, table, level)
+                        .map(|d| format!("{d:.1}"))
+                        .unwrap_or_else(|| format!("{:.0}% scale", scale * 100.0)),
+                    (_, Some(scale)) => format!("{:.0}% scale", scale * 100.0),
+                    _ => "proc".into(),
+                };
+                (format!("DoT ({})", proc.label), shown)
+            }
+            "mez" => (
+                proc.label.clone(),
+                format!("Mag {}", proc.magnitude.unwrap_or(0.0)),
+            ),
+            _ => (proc.label.clone(), pct(-(proc.magnitude.unwrap_or(0.0)))),
         };
-        rows.push(row(format!("DoT ({dot})"), shown));
-    }
-    if let Some(chance) = fx.proc_chance {
-        rows.push(row("Proc Chance", format!("{:.0}%", chance * 100.0)));
+        // Each proc carries its own chance: the variants trade the numbers
+        // between the same procs, so one per-power figure says nothing.
+        let value = match proc.chance {
+            Some(chance) => format!("{shown} ({:.0}% chance)", chance * 100.0),
+            None => shown,
+        };
+        rows.push(row(label, value));
     }
     (!rows.is_empty()).then(|| IncarnateReadout {
         header: "Proc Effects".into(),
@@ -478,7 +485,9 @@ pub fn incarnate_readout(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use coh_data::{DestinyEffects, GenesisEffects, HybridEffects, JudgementEffects};
+    use coh_data::{
+        DestinyEffects, GenesisEffects, HybridEffects, InterfaceProc, JudgementEffects,
+    };
     use std::collections::HashMap;
 
     fn value_rows(readout: &IncarnateReadout) -> Vec<(&str, &str)> {
@@ -605,5 +614,56 @@ mod tests {
         let readout = genesis_readout(&fx).unwrap();
         assert_eq!(readout.header, "Enhances Destiny");
         assert_eq!(value_rows(&readout), vec![("Destiny Effects", "+35.0%")]);
+    }
+
+    /// The report: "Core and Radial should proc differently … the stats just
+    /// show 75%". Both variants must state which proc fires how often.
+    #[test]
+    fn interface_states_each_procs_own_chance() {
+        let fx = InterfaceEffects {
+            procs: vec![
+                InterfaceProc {
+                    kind: "debuff".into(),
+                    label: "-Damage".into(),
+                    magnitude: Some(0.025),
+                    chance: Some(0.25),
+                    duration: Some(8.3),
+                    ..Default::default()
+                },
+                InterfaceProc {
+                    kind: "dot".into(),
+                    label: "Fire".into(),
+                    damage_scale: Some(0.125),
+                    table_name: Some("Melee_Tempdamage".into()),
+                    chance: Some(0.75),
+                    duration: Some(4.3),
+                    ..Default::default()
+                },
+            ],
+        };
+        let readout = interface_readout(&fx, &|_, _| None, 50).unwrap();
+        assert_eq!(readout.header, "Proc Effects");
+        assert_eq!(
+            value_rows(&readout),
+            vec![
+                ("-Damage", "-2.5% (25% chance)"),
+                ("DoT (Fire)", "12% scale (75% chance)"),
+            ]
+        );
+    }
+
+    #[test]
+    fn interface_mez_shows_magnitude_not_a_percent() {
+        let fx = InterfaceEffects {
+            procs: vec![InterfaceProc {
+                kind: "mez".into(),
+                label: "Confuse".into(),
+                magnitude: Some(2.0),
+                chance: Some(0.08),
+                ..Default::default()
+            }],
+        };
+        let readout = interface_readout(&fx, &|_, _| None, 50).unwrap();
+        assert_eq!(value_rows(&readout), vec![("Confuse", "Mag 2 (8% chance)")]);
     }
 }

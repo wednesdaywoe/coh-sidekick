@@ -325,3 +325,91 @@ fn an_ordinary_build_states_no_set_on_any_pick() {
     let state = hydrate(build.build, &db);
     assert!(unresolvable(&state, &db).is_empty());
 }
+
+const BASE_SEATED_BRANCH: &str = r#"{
+  "version": 5,
+  "build": {
+    "name": "base-seated branch",
+    "dataset": "homecoming",
+    "archetype": "arachnos-widow",
+    "level": 50,
+    "primary": {
+      "id": "arachnos-widow/widow-training",
+      "powers": [
+        { "internalName": "Poison_Dart", "level": 1, "slots": [] },
+        { "internalName": "Lunge", "level": 2, "slots": [] },
+        { "internalName": "Build_Up", "level": 8, "slots": [] },
+        { "internalName": "Spin", "level": 12, "slots": [] },
+        { "internalName": "NW_Slash", "level": 18, "slots": [] },
+        { "internalName": "NW_Eviscerate", "level": 26, "slots": [] },
+        { "internalName": "Strike", "level": 28, "slots": [] }
+      ]
+    },
+    "secondary": {
+      "id": "arachnos-widow/teamwork",
+      "powers": [
+        { "internalName": "Pain_Tolerance", "level": 1, "slots": [] },
+        { "internalName": "Tactical_Training:_Maneuvers", "level": 4, "slots": [] },
+        { "internalName": "Indomitable_Will", "level": 10, "slots": [] },
+        { "internalName": "NW_Mask_Presence", "level": 20, "slots": [] },
+        { "internalName": "NW_Mind_Link", "level": 24, "slots": [] },
+        { "internalName": "Placate", "level": 30, "slots": [] },
+        { "internalName": "Mental_Training", "level": 32, "slots": [] },
+        { "internalName": "Foresight", "level": 35, "slots": [] }
+      ]
+    }
+  }
+}"#;
+
+fn assert_power_set(build: &CharacterState, db: &PowerDatabase, ident: &str, set: &str) {
+    let pick = build
+        .all_selected()
+        .find(|power| power.internal_name == ident)
+        .unwrap_or_else(|| panic!("{ident} is in the build"));
+    assert_eq!(pick.powerset, set, "{ident} belongs to its own set");
+    assert!(
+        db.find_power(&pick.powerset, &pick.internal_name).is_some(),
+        "{ident} must resolve exactly under {}",
+        pick.powerset
+    );
+}
+
+#[test]
+fn a_base_seated_branch_power_takes_the_set_that_holds_it() {
+    let db = homecoming();
+    let decoded = skif::decode(BASE_SEATED_BRANCH, &db).expect("the file decodes");
+    assert!(decoded.unresolved.is_empty(), "{:?}", decoded.unresolved);
+    for (ident, set) in [
+        ("Build_Up", "arachnos-widow/night-widow-training"),
+        ("NW_Slash", "arachnos-widow/night-widow-training"),
+        ("NW_Eviscerate", "arachnos-widow/night-widow-training"),
+        ("Pain_Tolerance", "arachnos-widow/widow-teamwork"),
+        ("NW_Mask_Presence", "arachnos-widow/widow-teamwork"),
+        ("NW_Mind_Link", "arachnos-widow/widow-teamwork"),
+        ("Placate", "arachnos-widow/widow-teamwork"),
+        ("Mental_Training", "arachnos-widow/widow-teamwork"),
+        ("Poison_Dart", "arachnos-widow/widow-training"),
+        ("Lunge", "arachnos-widow/widow-training"),
+        ("Spin", "arachnos-widow/widow-training"),
+        ("Strike", "arachnos-widow/widow-training"),
+        ("Tactical_Training:_Maneuvers", "arachnos-widow/teamwork"),
+        ("Indomitable_Will", "arachnos-widow/teamwork"),
+        ("Foresight", "arachnos-widow/teamwork"),
+    ] {
+        assert_power_set(&decoded.build, &db, ident, set);
+    }
+    let text = skif::encode(&decoded.build, &db).expect("the build encodes");
+    let again = skif::decode(&text, &db).expect("its own file decodes");
+    for (ident, set) in [
+        ("Build_Up", "arachnos-widow/night-widow-training"),
+        ("NW_Slash", "arachnos-widow/night-widow-training"),
+        ("NW_Eviscerate", "arachnos-widow/night-widow-training"),
+        ("Pain_Tolerance", "arachnos-widow/widow-teamwork"),
+        ("NW_Mask_Presence", "arachnos-widow/widow-teamwork"),
+        ("NW_Mind_Link", "arachnos-widow/widow-teamwork"),
+        ("Placate", "arachnos-widow/widow-teamwork"),
+        ("Mental_Training", "arachnos-widow/widow-teamwork"),
+    ] {
+        assert_power_set(&again.build, &db, ident, set);
+    }
+}

@@ -1,5 +1,13 @@
 [
   {
+    "date":"2026-12-04",
+    "items": [
+      { "id": "repick-slotted-piece", "type": "fix", "message": "Fixed an issue where an enhancement already in a slot could not be picked again for that slot, so a slotted piece's level, booster or attuned state could not be changed without emptying the slot first."},
+      { "id": "widow-branch-icons", "type": "fix", "message": "Fixed Arachnos Widow branch powers showing a question-mark icon when an older build saved them under the base powerset. Night Widow and Fortunata powers now resolve to their own icons, names and set data on load."},
+      { "id": "interface-proc-chances", "type": "fix", "message": "Interface powers now list each proc with its own chance."}
+    ]
+  },
+  {
     "date":"2026-12-03",
     "items": [
       { "id": "dot-menu-fix", "type": "fix", "message": "Fixed the three-dot on power cards so the menu can no longer catch a tap meant for a slot"},      

@@ -28,6 +28,10 @@ pub enum UniqueScope<'a> {
     Build {
         state: &'a CharacterState,
         catalog: &'a IoSetCatalog,
+        /// The power `current_slots` belongs to, as `(set id, internal name)`. The build's
+        /// copy of that power is skipped in the scan: `current_slots` stands for it, so the
+        /// slot being replaced cannot block the piece that replaces it.
+        destination: (&'a str, &'a str),
     },
     /// A standalone arrangement, graded only against its own slots.
     Isolated,
@@ -35,8 +39,10 @@ pub enum UniqueScope<'a> {
 
 /// Whether `piece` of `set_id` may be placed into a power holding `current_slots`.
 ///
-/// `current_slots` is the DESTINATION's slotting — the build's for a normal pick, a Compare row's
-/// for that row — so the two never disagree about which power is being filled.
+/// `current_slots` is the DESTINATION's slotting as the placement would leave it — the build's
+/// for a normal pick, a Compare row's for that row — so the two never disagree about which power
+/// is being filled. The caller empties the slot being replaced, because re-picking the piece
+/// already in it is how that piece's level, booster or attunement changes.
 pub fn piece_slottable_now(
     set_id: &str,
     piece: &IoSetPiece,
@@ -48,8 +54,20 @@ pub fn piece_slottable_now(
     }
     match scope {
         UniqueScope::Isolated => true,
-        UniqueScope::Build { state, catalog } => {
-            !piece.unique || !unique_piece_held(state, catalog, current_slots, set_id, piece.num)
+        UniqueScope::Build {
+            state,
+            catalog,
+            destination,
+        } => {
+            !piece.unique
+                || !unique_piece_held(
+                    state,
+                    catalog,
+                    current_slots,
+                    set_id,
+                    piece.num,
+                    *destination,
+                )
         }
     }
 }
@@ -81,6 +99,7 @@ fn unique_piece_held(
     current_slots: &[Option<Enhancement>],
     set_id: &str,
     num: u8,
+    destination: (&str, &str),
 ) -> bool {
     let mut budget = vec![set_id.to_string()];
     if let Some(counterpart) = counterpart_set_id(catalog, set_id) {
@@ -91,7 +110,14 @@ fn unique_piece_held(
     // slots it has decided to fill but not yet committed. Without it, marking a set's piece 1 AND
     // its Superior twin's piece 1 in one sweep passes both checks against a build that holds
     // neither, and the batch places a pair the game forbids.
-    held(current_slots) || state.all_selected().any(|power| held(&power.slots))
+    //
+    // The destination power is read from `current_slots` alone, never from the build's copy of it,
+    // so a piece already sitting in the slot being replaced is not counted twice against itself.
+    held(current_slots)
+        || state
+            .all_selected()
+            .filter(|power| (power.powerset.as_str(), power.internal_name.as_str()) != destination)
+            .any(|power| held(&power.slots))
 }
 
 /// The set sharing a single-copy budget with this one: a set's Superior twin, or a Superior set's

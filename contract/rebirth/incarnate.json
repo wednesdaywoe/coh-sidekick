@@ -3639,724 +3639,1171 @@
  },
  "GENERATED_INTERFACE_EFFECTS": {
   "cognitive_core_flawless_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Psionic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.2
+    },
+    {
+     "kind": "dot",
+     "label": "Psionic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "cognitive_core_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.12
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.12
+    }
+   ]
   },
   "cognitive_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.08
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.08
+    }
+   ]
   },
   "cognitive_partial_core_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Psionic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.12
+    },
+    {
+     "kind": "dot",
+     "label": "Psionic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "cognitive_partial_radial_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Psionic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.08
+    },
+    {
+     "kind": "dot",
+     "label": "Psionic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.5
+    }
+   ]
   },
   "cognitive_radial_flawless_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Psionic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.1
+    },
+    {
+     "kind": "dot",
+     "label": "Psionic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "cognitive_radial_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Psionic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.08
+    },
+    {
+     "kind": "dot",
+     "label": "Psionic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "cognitive_total_core_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.16
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.16
+    }
+   ]
   },
   "cognitive_total_radial_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Psionic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Confuse",
+     "magnitude": 2,
+     "chance": 0.04
+    },
+    {
+     "kind": "dot",
+     "label": "Psionic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "degenerative_core_flawless_interface": {
-   "debuffType": "-MaxHP",
-   "debuffMagnitude": 0.035,
-   "debuffDuration": 8.3,
-   "dotType": "Toxic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-MaxHP",
+     "magnitude": 0.035,
+     "duration": 8.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "dot",
+     "label": "Toxic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "degenerative_core_interface": {
-   "debuffType": "-MaxHP",
-   "debuffMagnitude": 0.035,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-MaxHP",
+     "magnitude": 0.035,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "degenerative_interface": {
-   "debuffType": "-MaxHP",
-   "debuffMagnitude": 0.035,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-MaxHP",
+     "magnitude": 0.035,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "degenerative_partial_core_conversion": {
-   "debuffType": "-MaxHP",
-   "debuffMagnitude": 0.035,
-   "debuffDuration": 8.3,
-   "dotType": "Toxic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-MaxHP",
+     "magnitude": 0.035,
+     "duration": 8.3,
+     "chance": 0.5
+    },
+    {
+     "kind": "dot",
+     "label": "Toxic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "degenerative_partial_radial_conversion": {
-   "debuffType": "-MaxHP",
-   "debuffMagnitude": 0.035,
-   "debuffDuration": 8.3,
-   "dotType": "Toxic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-MaxHP",
+     "magnitude": 0.035,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Toxic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.5
+    }
+   ]
   },
   "degenerative_radial_flawless_interface": {
-   "debuffType": "-MaxHP",
-   "debuffMagnitude": 0.035,
-   "debuffDuration": 8.3,
-   "dotType": "Toxic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-MaxHP",
+     "magnitude": 0.035,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Toxic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "degenerative_radial_interface": {
-   "debuffType": "-MaxHP",
-   "debuffMagnitude": 0.035,
-   "debuffDuration": 8.3,
-   "dotType": "Toxic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-MaxHP",
+     "magnitude": 0.035,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Toxic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "degenerative_total_core_conversion": {
-   "debuffType": "-MaxHP",
-   "debuffMagnitude": 0.035,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-MaxHP",
+     "magnitude": 0.035,
+     "duration": 8.3,
+     "chance": 0.75
+    }
+   ]
   },
   "degenerative_total_radial_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Toxic",
-   "dotDamage": 0.1,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "dot",
+     "label": "Toxic",
+     "damageScale": 0.1,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "diamagnetic_core_flawless_interface": {
-   "debuffType": "-Regen",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 1
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-ToHit",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 1
+    },
+    {
+     "kind": "debuff",
+     "label": "-Regen",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "diamagnetic_core_interface": {
-   "debuffType": "-ToHit",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-ToHit",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.75
+    }
+   ]
   },
   "diamagnetic_interface": {
-   "debuffType": "-ToHit",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-ToHit",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "diamagnetic_partial_core_conversion": {
-   "debuffType": "-Regen",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-ToHit",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "debuff",
+     "label": "-Regen",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "diamagnetic_partial_radial_conversion": {
-   "debuffType": "-Regen",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-ToHit",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Regen",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.75
+    }
+   ]
   },
   "diamagnetic_radial_flawless_interface": {
-   "debuffType": "-Regen",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 1
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-ToHit",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.5
+    },
+    {
+     "kind": "debuff",
+     "label": "-Regen",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 1
+    }
+   ]
   },
   "diamagnetic_radial_interface": {
-   "debuffType": "-Regen",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Regen",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "diamagnetic_total_core_conversion": {
-   "debuffType": "-ToHit",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 1
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-ToHit",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 1
+    }
+   ]
   },
   "diamagnetic_total_radial_conversion": {
-   "debuffType": "-Regen",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 1
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Regen",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 1
+    }
+   ]
   },
   "gravitic_core_flawless_interface": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "debuff",
+     "label": "-Speed",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "debuff",
+     "label": "-Recovery",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "gravitic_core_interface": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Speed",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "gravitic_interface": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "gravitic_partial_core_conversion": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Speed",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Recovery",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "gravitic_partial_radial_conversion": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Speed",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "mez",
+     "label": "Hold",
+     "magnitude": 1,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Recovery",
+     "magnitude": 0.1,
+     "duration": 8.3
+    }
+   ]
   },
   "gravitic_radial_flawless_interface": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "debuff",
+     "label": "-Speed",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "mez",
+     "label": "Hold",
+     "magnitude": 1,
+     "chance": 0.5
+    },
+    {
+     "kind": "debuff",
+     "label": "-Recovery",
+     "magnitude": 0.1,
+     "duration": 8.3
+    }
+   ]
   },
   "gravitic_radial_interface": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Speed",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "mez",
+     "label": "Hold",
+     "magnitude": 1
+    }
+   ]
   },
   "gravitic_total_core_conversion": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.5
+    },
+    {
+     "kind": "debuff",
+     "label": "-Speed",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "gravitic_total_radial_conversion": {
-   "debuffType": "-Recharge",
-   "debuffMagnitude": 0.1,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Recharge",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.5
+    },
+    {
+     "kind": "debuff",
+     "label": "-Speed",
+     "magnitude": 0.1,
+     "duration": 8.3,
+     "chance": 0.5
+    },
+    {
+     "kind": "mez",
+     "label": "Hold",
+     "magnitude": 1
+    }
+   ]
   },
   "paralytic_core_flawless_interface": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Defense",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "paralytic_core_interface": {
-   "debuffType": "-Defense",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Defense",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "paralytic_interface": {
-   "debuffType": "-Defense",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Defense",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "paralytic_partial_core_conversion": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Defense",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.5
+    },
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "paralytic_partial_radial_conversion": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Defense",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "paralytic_radial_flawless_interface": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Defense",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.75
+    }
+   ]
   },
   "paralytic_radial_interface": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Defense",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "paralytic_total_core_conversion": {
-   "debuffType": "-Defense",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Defense",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.75
+    }
+   ]
   },
   "paralytic_total_radial_conversion": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.05,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.05,
+     "duration": 8.3,
+     "chance": 0.75
+    }
+   ]
   },
   "preemptive_core_flawless_interface": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": "Energy",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "dot",
+     "label": "Energy",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "preemptive_core_interface": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0.5
+    }
+   ]
   },
   "preemptive_interface": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0.25
+    }
+   ]
   },
   "preemptive_partial_core_conversion": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": "Energy",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0.5
+    },
+    {
+     "kind": "dot",
+     "label": "Energy",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "preemptive_partial_radial_conversion": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": "Energy",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Energy",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.5
+    }
+   ]
   },
   "preemptive_radial_flawless_interface": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": "Energy",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Energy",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "preemptive_radial_interface": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": "Energy",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Energy",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "preemptive_total_core_conversion": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0.75
+    }
+   ]
   },
   "preemptive_total_radial_conversion": {
-   "debuffType": "-Endurance",
-   "debuffMagnitude": 0.5,
-   "debuffDuration": 4.3,
-   "dotType": "Energy",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Endurance",
+     "magnitude": 0.5,
+     "duration": 4.3,
+     "chance": 0
+    },
+    {
+     "kind": "dot",
+     "label": "Energy",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "reactive_core_flawless_interface": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": "Fire",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.75
+    },
+    {
+     "kind": "dot",
+     "label": "Fire",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "reactive_core_interface": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.5
+    }
+   ]
   },
   "reactive_interface": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    }
+   ]
   },
   "reactive_partial_core_conversion": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": "Fire",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Fire",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "reactive_partial_radial_conversion": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": "Fire",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Fire",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.5
+    }
+   ]
   },
   "reactive_radial_flawless_interface": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": "Fire",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Fire",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "reactive_radial_interface": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": "Fire",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Fire",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "reactive_total_core_conversion": {
-   "debuffType": "-Damage",
-   "debuffMagnitude": 0.025,
-   "debuffDuration": 8.3,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "debuff",
+     "label": "-Damage",
+     "magnitude": 0.025,
+     "duration": 8.3,
+     "chance": 0.75
+    }
+   ]
   },
   "reactive_total_radial_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Fire",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "dot",
+     "label": "Fire",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "spectral_core_flawless_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Negative",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.25
+    },
+    {
+     "kind": "dot",
+     "label": "Negative",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "spectral_core_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.15
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.15
+    }
+   ]
   },
   "spectral_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.1
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.1
+    }
+   ]
   },
   "spectral_partial_core_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Negative",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.15
+    },
+    {
+     "kind": "dot",
+     "label": "Negative",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "spectral_partial_radial_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Negative",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.5
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.1
+    },
+    {
+     "kind": "dot",
+     "label": "Negative",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.5
+    }
+   ]
   },
   "spectral_radial_flawless_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Negative",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.125
+    },
+    {
+     "kind": "dot",
+     "label": "Negative",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   },
   "spectral_radial_interface": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Negative",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.25
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.1
+    },
+    {
+     "kind": "dot",
+     "label": "Negative",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.25
+    }
+   ]
   },
   "spectral_total_core_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": null,
-   "dotDamage": 0,
-   "dotDuration": 0,
-   "dotTableName": "",
-   "procChance": 0.2
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.2
+    }
+   ]
   },
   "spectral_total_radial_conversion": {
-   "debuffType": null,
-   "debuffMagnitude": 0,
-   "debuffDuration": 0,
-   "dotType": "Negative",
-   "dotDamage": 0.125,
-   "dotDuration": 4.3,
-   "dotTableName": "Melee_TempDamage",
-   "procChance": 0.75
+   "procs": [
+    {
+     "kind": "mez",
+     "label": "Immobilize",
+     "magnitude": 2,
+     "chance": 0.05
+    },
+    {
+     "kind": "dot",
+     "label": "Negative",
+     "damageScale": 0.125,
+     "duration": 4.3,
+     "tableName": "Melee_TempDamage",
+     "chance": 0.75
+    }
+   ]
   }
  },
  "GENERATED_JUDGEMENT_EFFECTS": {
