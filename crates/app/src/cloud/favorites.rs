@@ -324,5 +324,11 @@ pub async fn favorite_builds(
     let filter = in_filter(ids);
     // Through the module that owns the projection, not through a `select` of its own: the
     // columns a list read asks for are named in exactly two places and this is neither (F19).
-    shared_builds::list_rows(cloud, &[("id", filter.as_str())], Some("updated_at.desc")).await
+    // The id tiebreak is the page walk's: offset pages over tied keys tile wrong.
+    shared_builds::list_rows(
+        cloud,
+        &[("id", filter.as_str())],
+        Some("updated_at.desc,id.asc"),
+    )
+    .await
 }

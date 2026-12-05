@@ -624,7 +624,8 @@ MEZ_LABEL = {'Held': 'Hold', 'Stunned': 'Stun', 'Sleep': 'Sleep', 'Confused': 'C
              'Terrorized': 'Fear', 'Immobilized': 'Immobilize', 'Placate': 'Placate'}
 
 
-def resolve_proc_payload(piece: ExportPower, gb_index: dict[str, ExportPower]) -> list[dict]:
+def resolve_proc_payload(piece: ExportPower, gb_index: dict[str, ExportPower],
+                         pidx: dict[str, ExportPower] | None = None) -> list[dict]:
     """Map a non-global proc piece's PAYLOAD (the chance/ppm effect group) to
     structured ProcEffects: self-buffs (Endurance/Heal/Recovery/Regen/Absorb),
     foe debuffs (-Res/-ToHit/-Recharge -> Debuff), mez/knock (-> Control), and
@@ -640,9 +641,21 @@ def resolve_proc_payload(piece: ExportPower, gb_index: dict[str, ExportPower]) -
             # Grant_Power / Null redirects to a Global_Bonus power.
             if a in ('Grant_Power', 'Null') and t.params:
                 names = t.params.get('power_names', [])
-                # Build Up: Boost_Up grants the standard +100% Dam / +15% ToHit, 10s.
+                # Build Up: Boost_Up grants the standard +100% Dam / +15% ToHit. Its
+                # LIFETIME lives on the granted power's own templates (Boost_Up's rows
+                # are 5.25s); the outer Grant_Power template's ~10s duration is only the
+                # trigger dwell and must NOT be read as the buff — the same rule the
+                # generic grant path below follows. Boost_Up is a Set_Bonus.Set_Bonus
+                # power, not a Global_Bonus, so it is reached through pidx, not gb_index.
                 if any('Boost_Up' in p for p in names):
-                    d = round(t.duration, 2) or 10.0
+                    d = None
+                    for tgt in names:
+                        gp = (pidx or {}).get(tgt) or (pidx or {}).get(tgt.split('.')[-1])
+                        if gp:
+                            d = _buff_duration(gp)
+                            if d:
+                                break
+                    d = d or round(t.duration, 2) or 5.0
                     out += [{'category': 'Damage', 'value': 100.0, 'effectType': 'All', 'duration': d},
                             {'category': 'ToHit', 'value': 15.0, 'duration': d}]
                     return out
@@ -1133,7 +1146,7 @@ def main() -> int:
             pp = next((pidx[b] for b in bl.boosts if b in pidx), None)
             if not pp:
                 continue
-            payload = resolve_proc_payload(pp, gb_index)
+            payload = resolve_proc_payload(pp, gb_index, pidx)
             for ef in payload:
                 ck = ef['category'] + (':' + ef['effectType'] if ef.get('effectType') else '')
                 by_key.setdefault(ck, payload)

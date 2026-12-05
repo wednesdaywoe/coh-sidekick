@@ -1,28 +1,23 @@
 //! Which sections of the Info card are open and which are folded, kept across reloads on the
 //! same `localStorage` channel as [`crate::inherent_fold_store`].
 //!
-//! **A preference, not build state** — the same argument [`crate::inherent_fold_store`] makes
-//! for the inherent panels: folding is a statement about the reader, not about the power or
-//! the build. An experienced player who never reads the Accepts chips wants that once, for
-//! every power and every surface, not per card; and putting it on
-//! [`coh_data::CharacterState`] would make one reader's folded sections travel to every other
-//! reader of a shared build.
+//! **A preference, not build state** — as [`crate::inherent_fold_store`] argues for the
+//! inherent panels: folding is a statement about the reader, not the power or the build. On
+//! [`coh_data::CharacterState`] one reader's folds would travel to every other reader of a
+//! shared build.
 //!
-//! **One preference overall, not one per power** (decided 2026-11-24, owner): the sections
-//! repeat across every power on the card — Damage here, Effects there, the same tier tables
-//! on every Details tab — and the question "do I read mez tables?" has one answer. Folding
-//! per power would spend memory re-asking it for every card.
+//! **One preference overall, not one per power**: the sections repeat across every power —
+//! the question "do I read mez tables?" has one answer, and folding per power would spend
+//! memory re-asking it for every card.
 //!
-//! **Seeded with the authored defaults.** A section the store says nothing about keeps the
-//! answer [`default_folded`] gives — Damage, Effects and Cost and timing open, everything
-//! else folded — so a fresh profile opens on the damage-first card the sprawl work asked
-//! for, and the first fold or expand writes the memory.
+//! **Seeded with the authored defaults.** A section the store says nothing about keeps
+//! [`default_folded`]'s answer, so a fresh profile opens on the damage-first card the sprawl
+//! work asked for, and the first fold or expand writes the memory.
 //!
 //! **Keys are authored constants, not derived from prose.** `section` names every foldable
 //! section once; the only derived keys are the execution-group and effect-section ids, which
-//! slugify headings this crate authors ([`section::execution`], [`section::effects`]). A
-//! renamed heading silently resets that one section's memory to the default — a real cost of
-//! derived keys, and the reason the fixed ones are not derived.
+//! slugify headings this crate authors ([`section::execution`], [`section::effects`]) — a
+//! renamed heading silently resets that section's memory, the reason the fixed keys are fixed.
 
 use dioxus::prelude::*;
 
@@ -30,14 +25,11 @@ const KEY_INFO_FOLDS: &str = "sk-info-folds";
 
 /// The stable id of every foldable section of the Info card.
 ///
-/// Namespaced by tab (`info:` / `details:`) because the two tabs carry sections with the
-/// same heading — both say "Damage" — and they are different content: the meter on one, the
-/// tier table on the other. A player who folds one has not said anything about the other.
-///
-/// Sections that ride OUTSIDE the tab pane take a third namespace, `card:`. The description
-/// is true on both faces and the adjusters resolve the numbers on every face, so neither
-/// belongs to a tab — prefixing one `info:` would read as "a section of the Info tab",
-/// which is a claim about the card's structure the fold key has no business making wrong.
+/// Namespaced by tab (`info:` / `details:`) because both tabs carry a "Damage" section with
+/// different content — the meter on one, the tier table on the other — and folding one says
+/// nothing about the other. Sections outside the tab pane take `card:`: the description,
+/// Accepts and adjusters are true on every face, so an `info:` prefix would falsely claim
+/// they are Info-tab sections.
 pub mod section {
     /// The hit: hero number, bar, component rows. A summon's henchmen fold with it — the
     /// roster is that power's damage, drawn where the Damage block sits.
@@ -55,6 +47,8 @@ pub mod section {
     /// The adjuster inputs above the tab strip. Folding hides the controls, never their
     /// effect on the numbers the faces show.
     pub const ADJUSTERS: &str = "card:adjusters";
+    /// Which enhancement sets this power takes. True on both faces, so it rides outside the pane.
+    pub const ACCEPTS: &str = "card:accepts";
 
     /// The Incarnate panel's stage scrubs — the Destiny time and the Hybrid's foe count —
     /// under the `incarnate:` namespace: they belong to neither the card nor a tab, and each
@@ -66,7 +60,6 @@ pub mod section {
     pub const DAMAGE_TIERS: &str = "details:damage-tiers";
     pub const ENHANCEMENT_DIVERSIFICATION: &str = "details:enhancement-diversification";
     pub const ENHANCEMENT_BONUSES: &str = "details:enhancement-bonuses";
-    pub const ACCEPTS: &str = "details:accepts";
 
     /// One of the Info tab's execution groups, keyed by its authored heading
     /// (`Cost and timing`, `Reach`, `Other`).
@@ -86,17 +79,13 @@ pub mod section {
 }
 
 /// The sections a card shows before the reader has touched a fold: the number the power is
-/// picked for, what it does, and what it costs. Everything a veteran of the formulas reads
-/// from memory starts folded (owner, 2026-11-24: most players "are mostly just interested in
-/// seeing the damage meter"). The rest of the card is one click away, and the click sticks.
+/// picked for, what it does, and what it costs. Everything a veteran reads from memory starts
+/// folded (owner, 2026-11-24: most players "are mostly just interested in seeing the damage
+/// meter"); the rest is one click away, and the click sticks.
 ///
-/// The Incarnate panel's two stage controls are the exception the other way (owner,
-/// 2026-12-03): the rows are the answer to "where do I check my Destiny across its stages",
-/// so they open on a fresh profile and fold only when the reader says so.
-///
-/// `Cost and timing` is spelled here rather than derived, and a test pins it to
-/// [`section::execution`] — if the heading's slug ever moves, this list moves with it or
-/// the default card loses a section it promised to show.
+/// The Incarnate stages are the exception (owner, 2026-12-03): they answer "where do I check
+/// my Destiny across its stages" and open on a fresh profile. `Cost and timing` is spelled
+/// here rather than derived; a test pins it so a slug move cannot silently drop a section.
 const OPEN_BY_DEFAULT: &[&str] = &[
     section::DAMAGE,
     section::EFFECTS,
@@ -152,15 +141,12 @@ impl InfoFold {
 /// Persist the map (fire-and-forget, like [`crate::inherent_fold_store::persist`]).
 ///
 /// Written as one JSON object keyed by the section ids. Anything unreadable on the way back
-/// in is treated as nothing stored — the defaults are the honest answer, and a corrupt key
-/// must not fold sections the user left open.
+/// in is treated as nothing stored — a corrupt key must not fold sections the user left open.
 ///
-/// An empty map stores nothing: the map only ever grows (a toggle inserts, nothing deletes),
-/// so empty means the reader has not folded or opened a single section yet — and the start-up
-/// restore, which reads the stored map back into the signal, would otherwise write the
-/// defaults to storage on every fresh profile. A key the app never wrote is worth more than
-/// a key saying `{}`: the first is the authored default, the second is one stale answer away
-/// from overriding a future one.
+/// An empty map stores nothing: the map only ever grows, so empty means no section was
+/// touched yet, and the start-up restore would otherwise write the defaults to storage on
+/// every fresh profile. A key the app never wrote is worth more than a key saying `{}`, one
+/// stale answer away from overriding a future one.
 pub fn persist(folds: &std::collections::BTreeMap<String, bool>) {
     if folds.is_empty() {
         return;
@@ -219,9 +205,9 @@ mod tests {
         );
     }
 
-    /// The Incarnate panel's stage rows open on a fresh profile — they are the answer to
-    /// "where do I check my Destiny across its stages" (owner, 2026-12-03), so folding them
-    /// away by default would hide the thing they exist to show.
+    /// The Incarnate panel's stage rows open on a fresh profile — they answer "where do I
+    /// check my Destiny across its stages", so folding them away by default would hide the
+    /// thing they exist to show.
     #[test]
     fn the_incarnate_stage_rows_default_open() {
         for id in [
@@ -232,13 +218,13 @@ mod tests {
         }
     }
 
-    /// The description and the adjusters ride OUTSIDE the tab pane — the prose is true on
-    /// both faces, the inputs resolve the numbers on every face — so their keys carry the
-    /// `card:` namespace, neither tab's, and both start folded: the fresh card stays
-    /// damage-first (owner, 2026-11-24).
+    /// The description, the adjusters and Accepts ride OUTSIDE the tab pane — the prose is
+    /// true on both faces, the inputs resolve the numbers on every face, the slotting list
+    /// answers on either — so their keys carry the `card:` namespace, no tab's, and all three
+    /// start folded: the fresh card stays damage-first (owner, 2026-11-24).
     #[test]
     fn the_card_sections_are_outside_both_tab_namespaces_and_folded() {
-        for id in [section::DESCRIPTION, section::ADJUSTERS] {
+        for id in [section::DESCRIPTION, section::ADJUSTERS, section::ACCEPTS] {
             assert!(id.starts_with("card:"), "{id} must not claim a tab");
             assert!(default_folded(id), "{id} must start folded");
         }

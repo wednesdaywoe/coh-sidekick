@@ -2,6 +2,8 @@
   {
     "date":"2026-12-04",
     "items": [
+      { "id": "accepts-always-visible", "type": "update", "message": "The Accepts list (which enhancement sets a power takes) now shows on both the Info and Details tabs instead of hiding inside the Details tab. It's folded by default, but open it once and it stays open on every power."},
+      { "id": "my-builds-past-cap", "type": "fix", "message": "Fixed an issue where My Builds only loaded your thousand most recently edited builds, so older builds were missing from the list and from search if you had more than a thousand builds. You know who you are 😋 The tab now pages through all of them."},
       { "id": "repick-slotted-piece", "type": "fix", "message": "Fixed an issue where an enhancement already in a slot could not be picked again for that slot, so a slotted piece's level, booster or attuned state could not be changed without emptying the slot first."},
       { "id": "widow-branch-icons", "type": "fix", "message": "Fixed Arachnos Widow branch powers showing a question-mark icon when an older build saved them under the base powerset. Night Widow and Fortunata powers now resolve to their own icons, names and set data on load."},
       { "id": "interface-proc-chances", "type": "fix", "message": "Interface powers now list each proc with its own chance."}

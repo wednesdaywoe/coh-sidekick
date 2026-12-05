@@ -238,7 +238,7 @@
    "beta_refs": 17,
    "dates": 4,
    "dead_ids": 13,
-   "lines": 492
+   "lines": 549
   },
   "crates/app/src/cloud/tag_vocab.rs": {
    "beta_refs": 1,
@@ -418,7 +418,7 @@
    "beta_refs": 0,
    "dates": 4,
    "dead_ids": 0,
-   "lines": 98
+   "lines": 94
   },
   "crates/app/src/inherent_fold_store.rs": {
    "beta_refs": 0,
@@ -592,7 +592,7 @@
    "beta_refs": 0,
    "dates": 2,
    "dead_ids": 3,
-   "lines": 369
+   "lines": 372
   },
   "crates/app/src/panels/inherents_section.rs": {
    "beta_refs": 0,

@@ -169,10 +169,8 @@ pub fn PowerViewCard(
     let folds = try_use_context::<crate::info_fold_store::InfoFolds>().map(|f| f.0);
     let fold = |id: String| folds.map(|folds| crate::info_fold_store::InfoFold::new(folds, id));
 
-    let has_details = view.damage.is_some()
-        || !view.sections.is_empty()
-        || !view.enhancement_bonuses.is_empty()
-        || !view.allowed_enhancements.is_empty();
+    let has_details =
+        view.damage.is_some() || !view.sections.is_empty() || !view.enhancement_bonuses.is_empty();
 
     // The chosen tab survives a change of power — someone comparing two powers' debuffs should
     // not be dropped back to Info on every click. What it must never do is show a blank pane,
@@ -383,18 +381,22 @@ pub fn PowerViewCard(
                                 }
                             }
                         }
-                        if !view.allowed_enhancements.is_empty() {
-                            FoldedBlock {
-                                title: "Accepts",
-                                fold: fold(crate::info_fold_store::section::ACCEPTS.to_string()),
-                                div { class: "info-tags",
-                                    for allowed in &view.allowed_enhancements {
-                                        span { class: "info-tag", "{allowed}" }
-                                    }
-                                }
-                            }
-                        }
                     },
+                }
+            }
+
+            // Accepts rides outside the pane for the reason Description does: which sets a
+            // power takes is true on both faces, and the slotting decision that reads it is
+            // made while reading either one.
+            if !view.allowed_enhancements.is_empty() {
+                FoldedBlock {
+                    title: "Accepts",
+                    fold: fold(crate::info_fold_store::section::ACCEPTS.to_string()),
+                    div { class: "info-tags",
+                        for allowed in &view.allowed_enhancements {
+                            span { class: "info-tag", "{allowed}" }
+                        }
+                    }
                 }
             }
 

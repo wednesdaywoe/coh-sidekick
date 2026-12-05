@@ -336,8 +336,8 @@ fn search_wire(
         params.push(("name".to_string(), format!("wfts.{query}")));
     }
     let order = match filters.sort_by {
-        SortBy::Newest => Some("created_at.desc"),
-        SortBy::Views => Some("views.desc"),
+        SortBy::Newest => Some("created_at.desc,id.asc"),
+        SortBy::Views => Some("views.desc,id.asc"),
     };
     let from = (filters.page.saturating_sub(1)) * filters.page_size;
     let range = (from, from + filters.page_size.saturating_sub(1));
@@ -367,17 +367,102 @@ async fn list_page(
         .await
 }
 
-/// Every list row matching a filter, unpaged — the vault ([`my_builds`]) and the favourites
-/// list ([`super::favorites::favorite_builds`]). The other half of [`list_page`], and the other
+/// The state a [`list_rows`] walk carries between pages: what it has collected, which ids it
+/// has seen, and how far it has scanned. Pure apart from the pages handed to it, so the stop
+/// rule is gradeable without a server — the truncation this exists to prevent WAS a stop rule.
+#[derive(Default)]
+struct Walk {
+    rows: Vec<SharedBuildSummary>,
+    seen: std::collections::HashSet<String>,
+    scanned: usize,
+}
+
+/// What [`Walk::absorb`] decided after one page arrived.
+#[derive(Debug)]
+enum WalkNext {
+    /// The scan reached the server's own total: the list is complete.
+    Done,
+    /// Rows are still counted ahead; resume at the carried offset.
+    More,
+    /// The server counted rows ahead and handed none back. Ending here would ship a short
+    /// list wearing a complete list's clothes, so the refusal travels instead.
+    Refused(String),
+}
+
+impl Walk {
+    /// Fold one arrived page in and answer what the next step is. Dedupes AS rows arrive: an
+    /// offset walk under a concurrent write re-hands the row the gap shifted onto the boundary,
+    /// and a repeated id is a repeated Dioxus key. Advances by the rows ACTUALLY delivered, not
+    /// by the rows asked for, so a deployment capping below the ask still drains.
+    fn absorb(&mut self, batch: Vec<SharedBuildSummary>, server_total: u64) -> WalkNext {
+        let arrived = batch.len();
+        self.scanned += arrived;
+        for row in batch {
+            if self.seen.insert(row.id.clone()) {
+                self.rows.push(row);
+            }
+        }
+        if self.scanned as u64 >= server_total {
+            return WalkNext::Done;
+        }
+        if arrived == 0 {
+            return WalkNext::Refused(format!(
+                "the list read stopped at {} of {server_total} rows: an empty page arrived with rows still counted ahead",
+                self.scanned
+            ));
+        }
+        WalkNext::More
+    }
+}
+
+/// Every list row matching a filter — the vault ([`my_builds`]) and the favourites list
+/// ([`super::favorites::favorite_builds`]). The other half of [`list_page`], and the other
 /// place the projection is named.
+///
+/// **One request is not "every row".** The server answers any single request with at most its
+/// `db-max-rows` rows (1000 on the deployed project), so an unpaged read arrives silently
+/// truncated for any account past that many builds — the vault once showed "0 of 1000" to an
+/// account whose dark-dark builds all sat past the cut. [`Walk`] holds the stop rule; the loop
+/// here only transports pages and turns its verdict into a result.
 pub(super) async fn list_rows(
     cloud: &Cloud,
     filters: &[(&str, &str)],
     order: Option<&str>,
 ) -> Result<Vec<SharedBuildSummary>, CloudError> {
-    cloud
-        .select::<SharedBuildSummary>(BUILDS_VIEW, LIST_COLUMNS, filters, order)
-        .await
+    /// Rows asked for per step. A server capping lower simply answers with less, and the walk
+    /// keeps going off the total.
+    const WALK_PAGE_ROWS: usize = 1000;
+    /// Hard stop on a walk that cannot finish — a server answering full pages while always
+    /// reporting more rows ahead would otherwise spin the vault's loading state forever.
+    const WALK_MAX_PAGES: usize = 100;
+
+    let mut walk = Walk::default();
+    for _ in 0..WALK_MAX_PAGES {
+        let from = walk.scanned;
+        let (batch, server_total) = cloud
+            .select_counted::<SharedBuildSummary>(
+                BUILDS_VIEW,
+                LIST_COLUMNS,
+                filters,
+                order,
+                Some((from, from.saturating_add(WALK_PAGE_ROWS - 1))),
+            )
+            .await?;
+        match walk.absorb(batch, server_total) {
+            WalkNext::Done => return Ok(walk.rows),
+            WalkNext::More => {}
+            WalkNext::Refused(reason) => {
+                return Err(CloudError::Decode {
+                    detail: reason,
+                    body: String::new(),
+                })
+            }
+        }
+    }
+    Err(CloudError::Decode {
+        detail: format!("the list read did not finish in {WALK_MAX_PAGES} pages"),
+        body: String::new(),
+    })
 }
 
 /// Search public shared builds, paginated. `filters.page` is 1-based, like the beta's.
@@ -414,9 +499,10 @@ pub async fn search(cloud: &Cloud, filters: &SearchFilters) -> Result<SearchResu
 /// The name orders carry an `updated_at.desc` tiebreak: two rows may share a name (quick shares
 /// file under the same generated name — see [`quick_share_name`]), and without a tiebreak
 /// their relative order is whatever the planner says, which is a different order on every
-/// refetch. The date orders carry none: `created_at` is stamped at creation and not rewritten
-/// by an edit, and a microsecond-precision stamp makes two rows collide only when they are
-/// saved in the same microsecond — the same tiebreak-free date order the public browse ships.
+/// refetch. Every order carries `id.asc` as its LAST key for the same reason one size down:
+/// the vault read walks pages ([`list_rows`]), and an offset walk over tied keys can skip or
+/// repeat the rows straddling a boundary between two requests — a total order is what makes
+/// the pages tile instead of overlap.
 ///
 /// `Serialize`/`Deserialize` are here for [`crate::browser_store`], which saves the chosen order
 /// beside the vault's filter: the order is an option the user picks as much as a facet is, and a
@@ -448,14 +534,16 @@ impl VaultSort {
     /// The PostgREST `order` spec this sort reads with. `created_at` and `updated_at` are
     /// ISO-8601, which sort lexicographically the way they sort chronologically, and the spec
     /// is what the server applies — a multi-key spec is comma-joined the way the wire spells
-    /// it.
+    /// it. Every spec ends in `id.asc`: the vault read walks pages ([`list_rows`]), and offset
+    /// pages over tied keys can skip or repeat the rows straddling a boundary between two
+    /// requests, so the order has to be total. `id` is the primary key, which makes it so.
     pub fn order(self) -> &'static str {
         match self {
-            Self::RecentlyEdited => "updated_at.desc",
-            Self::Newest => "created_at.desc",
-            Self::Oldest => "created_at.asc",
-            Self::NameAsc => "name.asc,updated_at.desc",
-            Self::NameDesc => "name.desc,updated_at.desc",
+            Self::RecentlyEdited => "updated_at.desc,id.asc",
+            Self::Newest => "created_at.desc,id.asc",
+            Self::Oldest => "created_at.asc,id.asc",
+            Self::NameAsc => "name.asc,updated_at.desc,id.asc",
+            Self::NameDesc => "name.desc,updated_at.desc,id.asc",
         }
     }
 }
@@ -478,9 +566,13 @@ fn my_builds_wire(user_id: &str, sort: VaultSort) -> (Vec<(String, String)>, &'s
 /// A PostgREST read rather than an edge function, and that is not the shortcut the module doc
 /// bans. The ban is on reading rows an anon policy does not grant; this read is scoped by the
 /// caller's OWN account id and runs under their session's bearer, so RLS answers it with exactly
-/// the rows the server already agrees are theirs. Unlike [`search`] it is unpaged and uncounted,
-/// which mirrors the beta — a personal vault is tens of rows, not thousands, and a pager over it
-/// would be furniture around an empty state.
+/// the rows the server already agrees are theirs.
+///
+/// **No pager UI, but the read itself walks.** [`list_rows`] pages under the server's per-request
+/// row cap, because "tens of rows" turned out to be an assumption and not a fact: an account past
+/// the cap lost everything older than the first thousand, silently, and the beta's identical
+/// unpaged read lost them the same way. What stays mirrored from the beta is the SHAPE — one list
+/// call, no page controls around an empty state — not the single-request transport beneath it.
 ///
 /// `sort` is the order the read comes back in ([`VaultSort`]); the default keeps the beta's
 /// last-edit-first order, and a changed sort is one refetch, which is the cost of the order
@@ -1195,25 +1287,44 @@ pub fn quick_share_name(name: &str, archetype: &str, primary: &str, secondary: &
 mod vault_sort_tests {
     use super::*;
 
-    /// The tab must open exactly as it did before the picker existed: the build touched last
-    /// first, the beta's `getMyBuilds` order. A default that silently switched to publication
-    /// order would refile a user's workspace on an update.
+    /// The tab must open with the build touched last first — the beta's `getMyBuilds` order —
+    /// with the id tiebreak the page walk needs. A default that silently switched to
+    /// publication order would refile a user's workspace on an update.
     #[test]
     fn the_vault_opens_in_the_order_the_beta_ships() {
         assert_eq!(VaultSort::default(), VaultSort::RecentlyEdited);
-        assert_eq!(VaultSort::RecentlyEdited.order(), "updated_at.desc");
+        assert_eq!(VaultSort::RecentlyEdited.order(), "updated_at.desc,id.asc");
     }
 
-    /// Each sort is exactly the spec the server applies. The date orders are the two directions
-    /// of creation, the name orders are the two directions of the name with the edit timestamp
-    /// as the tiebreak — a name order without it leaves same-named rows in the planner's
-    /// arbitrary order, which shuffles on every refetch.
+    /// Each sort is exactly the spec the server applies, and each ends in `id.asc`: the walk
+    /// pages by offset, and a partial order lets the rows tied at a page boundary be skipped
+    /// or handed twice between two requests.
     #[test]
     fn each_sort_is_the_spec_the_server_applies() {
-        assert_eq!(VaultSort::Newest.order(), "created_at.desc");
-        assert_eq!(VaultSort::Oldest.order(), "created_at.asc");
-        assert_eq!(VaultSort::NameAsc.order(), "name.asc,updated_at.desc");
-        assert_eq!(VaultSort::NameDesc.order(), "name.desc,updated_at.desc");
+        assert_eq!(VaultSort::Newest.order(), "created_at.desc,id.asc");
+        assert_eq!(VaultSort::Oldest.order(), "created_at.asc,id.asc");
+        assert_eq!(
+            VaultSort::NameAsc.order(),
+            "name.asc,updated_at.desc,id.asc"
+        );
+        assert_eq!(
+            VaultSort::NameDesc.order(),
+            "name.desc,updated_at.desc,id.asc"
+        );
+        for sort in [
+            VaultSort::RecentlyEdited,
+            VaultSort::Newest,
+            VaultSort::Oldest,
+            VaultSort::NameAsc,
+            VaultSort::NameDesc,
+        ] {
+            assert!(
+                sort.order().ends_with(",id.asc"),
+                "{} lost its tiebreak: {}",
+                sort.order(),
+                sort.order()
+            );
+        }
     }
 
     /// The wire carries the chosen order beside the ownership filter, and the filter is still
@@ -1449,5 +1560,247 @@ mod share_payload_tests {
         );
         let without = share_payload(&input(None), None);
         assert!(without.get("preview_template_version").is_none());
+    }
+}
+
+#[cfg(test)]
+mod vault_walk_tests {
+    use super::*;
+
+    /// One row with only the identity fields set: the walk reads `id` and nothing else.
+    fn summary(id: &str) -> SharedBuildSummary {
+        SharedBuildSummary {
+            id: id.to_string(),
+            name: format!("dark-dark {id}"),
+            description: String::new(),
+            archetype: "tanker".to_string(),
+            archetype_name: "Tanker".to_string(),
+            primary_set: "tanker/dark-armor".to_string(),
+            primary_name: "Dark Armor".to_string(),
+            secondary_set: "tanker/dark-melee".to_string(),
+            secondary_name: "Dark Melee".to_string(),
+            level: 50,
+            author_name: String::new(),
+            server: "Everlasting".to_string(),
+            tags: Vec::new(),
+            created_at: "2026-05-15T00:00:00Z".to_string(),
+            updated_at: "2026-05-15T00:00:00Z".to_string(),
+            views: 0,
+            user_id: Some("account-1".to_string()),
+            visibility: BuildVisibility::Public,
+            preview_image_path: None,
+            preview_template_version: None,
+            author_handle: None,
+            author_display_name: None,
+            author_avatar_url: None,
+        }
+    }
+
+    fn ids(walk: &Walk) -> Vec<String> {
+        walk.rows.iter().map(|row| row.id.clone()).collect()
+    }
+
+    /// A page that falls short of the server's total must continue, not end: ending here is
+    /// exactly the reported defect — the vault drew its first thousand rows and called them
+    /// every build an account owned.
+    #[test]
+    fn a_page_short_of_the_total_continues_rather_than_ends() {
+        let mut walk = Walk::default();
+        assert!(matches!(
+            walk.absorb(vec![summary("a"), summary("b")], 5),
+            WalkNext::More
+        ));
+        assert!(matches!(
+            walk.absorb(vec![summary("c"), summary("d"), summary("e")], 5),
+            WalkNext::Done
+        ));
+        assert_eq!(ids(&walk), ["a", "b", "c", "d", "e"]);
+    }
+
+    /// A row re-handled across a page boundary — what an offset walk sees under a concurrent
+    /// write — is collected once. A repeated id is a repeated Dioxus key, which panics the
+    /// grid; the scan still advances by what ARRIVED, so the offsets stay true to the server.
+    #[test]
+    fn a_re_handled_row_is_collected_once() {
+        let mut walk = Walk::default();
+        walk.absorb(vec![summary("a"), summary("b")], 5);
+        assert!(matches!(
+            walk.absorb(
+                vec![summary("b"), summary("c"), summary("d"), summary("e")],
+                5
+            ),
+            WalkNext::Done
+        ));
+        assert_eq!(ids(&walk), ["a", "b", "c", "d", "e"]);
+        assert_eq!(
+            walk.scanned, 6,
+            "the scan counts arrivals, duplicates included"
+        );
+    }
+
+    /// An empty page under a live total is a refusal, never a finish: stopping there would
+    /// ship a short list wearing a complete list's clothes.
+    #[test]
+    fn an_empty_page_under_a_live_total_is_a_refusal() {
+        let mut walk = Walk::default();
+        match walk.absorb(Vec::new(), 5) {
+            WalkNext::Refused(reason) => {
+                assert!(
+                    reason.contains("stopped at 0 of 5"),
+                    "the refusal must carry the numbers: {reason}"
+                );
+            }
+            other => panic!("an empty page under a live total must refuse, got {other:?}"),
+        }
+    }
+
+    /// An empty page when the total is also reached is the ordinary end of a small vault.
+    #[test]
+    fn an_empty_page_at_a_satisfied_total_is_done() {
+        let mut walk = Walk::default();
+        assert!(matches!(walk.absorb(Vec::new(), 0), WalkNext::Done));
+    }
+}
+
+/// Native-only test module: it binds a real TCP listener and drives `reqwest` over it, which
+/// is the observable the truncation bug lived on. The mock answers like the deployed project
+/// does — `Content-Range` totals beside capped pages — so the walk is graded against the
+/// server's actual behaviour, not a guess of it.
+#[cfg(test)]
+mod vault_walk_socket_tests {
+    use super::*;
+    // `Config` is named nowhere else in this module, and the glob above only carries what the
+    // parent imports — so the test states its own project-config dependency.
+    use crate::cloud::Config;
+    use std::io::{BufRead, BufReader, Write};
+    use std::net::TcpListener;
+
+    /// The rows the mock serves, as the JSON the view answers with: the columns a list read
+    /// asks for and nothing else.
+    fn mock_row(index: usize) -> serde_json::Value {
+        serde_json::json!({
+            "id": format!("build-{index:05}"),
+            "name": format!("dark-dark v{}", index % 8 + 1),
+            "archetype": "tanker",
+            "archetype_name": "Tanker",
+            "primary_set": "tanker/dark-armor",
+            "primary_name": "Dark Armor",
+            "secondary_set": "tanker/dark-melee",
+            "secondary_name": "Dark Melee",
+            "level": 50,
+            "created_at": "2026-05-15T00:00:00Z",
+            "updated_at": "2026-05-15T00:00:00Z",
+            "visibility": "public",
+        })
+    }
+
+    /// Spawn a mock PostgREST: `total` rows exist, every response is capped at `cap` rows no
+    /// matter how wide the ask, and from offset `empty_from` onward the pages come back empty
+    /// while the total still counts rows ahead — the lie the walk must refuse. Returns the
+    /// URL to point a [`Cloud`] at. The thread serves at most 200 connections and then stops,
+    /// so a walk that hangs fails the test instead of freezing the suite.
+    fn spawn_mock(total: usize, cap: usize, empty_from: Option<usize>) -> String {
+        let listener = TcpListener::bind("127.0.0.1:0").expect("bind the mock");
+        let addr = listener.local_addr().expect("mock address");
+        std::thread::spawn(move || {
+            for stream in listener.incoming().take(200) {
+                let Ok(mut stream) = stream else { continue };
+                let mut reader = BufReader::new(stream.try_clone().expect("clone"));
+                let mut range = String::new();
+                loop {
+                    let mut line = String::new();
+                    if reader.read_line(&mut line).unwrap_or(0) == 0 {
+                        break;
+                    }
+                    let trimmed = line.trim().to_string();
+                    if trimmed.is_empty() {
+                        break;
+                    }
+                    if let Some(value) = trimmed
+                        .strip_prefix("Range: ")
+                        .or(trimmed.strip_prefix("range: "))
+                    {
+                        range = value.to_string();
+                    }
+                }
+                let (from, to) = range
+                    .split_once('-')
+                    .map(|(a, b)| (a.parse().unwrap_or(0), b.parse().unwrap_or(0)))
+                    .unwrap_or((0, 0));
+                let body: Vec<serde_json::Value> = if empty_from.is_some_and(|at| from >= at) {
+                    Vec::new()
+                } else {
+                    (from..=to)
+                        .filter(|index| *index < total)
+                        .take(cap)
+                        .map(mock_row)
+                        .collect()
+                };
+                let served_to = from.saturating_add(body.len()).saturating_sub(1);
+                let payload = serde_json::to_vec(&body).expect("mock body");
+                let head = format!(
+                    "HTTP/1.1 206 Partial Content\r\nContent-Type: application/json\r\nContent-Range: {from}-{served_to}/{total}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                    payload.len()
+                );
+                let _ = stream.write_all(head.as_bytes());
+                let _ = stream.write_all(&payload);
+                let _ = stream.flush();
+            }
+        });
+        format!("http://{addr}")
+    }
+
+    fn cloud_at(url: &str) -> Cloud {
+        Cloud::new(Config::new(url, "test-anon-key")).expect("test cloud")
+    }
+
+    /// The reported account: more builds than one response may carry. The walk must drain
+    /// past the server's cap — however far below the ask — and hand back every row, or the
+    /// vault is back to showing "0 of 1000" to an account whose builds sit past the cut.
+    #[test]
+    fn the_vault_read_drains_past_a_server_that_caps_its_pages() {
+        let total = 2500;
+        let url = spawn_mock(total, 400, None);
+        let cloud = cloud_at(&url);
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .expect("test runtime");
+        let rows = runtime
+            .block_on(my_builds(&cloud, "account-1", VaultSort::RecentlyEdited))
+            .expect("the walk must finish");
+        assert_eq!(
+            rows.len(),
+            total,
+            "the vault read stopped at {} of {total} rows: a capped server truncated it",
+            rows.len()
+        );
+        let mut seen: std::collections::HashSet<&str> = std::collections::HashSet::new();
+        for row in &rows {
+            assert!(seen.insert(row.id.as_str()), "row {} arrived twice", row.id);
+        }
+        assert_eq!(rows.first().map(|row| row.id.as_str()), Some("build-00000"));
+        assert_eq!(rows.last().map(|row| row.id.as_str()), Some("build-02499"));
+    }
+
+    /// A server that counts rows ahead and then hands none back must surface as an error,
+    /// never as a quietly short vault. The empty page lands exactly on a page boundary, so
+    /// the refusal's numbers are the ones a reader can check by hand.
+    #[test]
+    fn an_empty_page_under_a_live_total_fails_the_read_loudly() {
+        let url = spawn_mock(2500, 400, Some(1200));
+        let cloud = cloud_at(&url);
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .expect("test runtime");
+        let outcome = runtime.block_on(my_builds(&cloud, "account-1", VaultSort::RecentlyEdited));
+        match outcome {
+            Err(CloudError::Decode { detail, .. }) => assert!(
+                detail.contains("stopped at 1200 of 2500"),
+                "the refusal must carry the numbers: {detail}"
+            ),
+            other => panic!("an empty page under a live total must fail the read, got {other:?}"),
+        }
     }
 }

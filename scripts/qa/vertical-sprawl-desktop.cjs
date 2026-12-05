@@ -212,9 +212,9 @@ run({ build: BUILD, width: 1440, height: 900 }, async (qa) => {
     assert.equal(s.expanded, OPEN_BY_DEFAULT.has(s.title),
       `${s.title} should be ${OPEN_BY_DEFAULT.has(s.title) ? 'open' : 'folded'} on a fresh profile, got ${s.expanded}`);
   }
-  // Description and Adjusters ride the same rail: folded on a fresh profile, and nothing
-  // of theirs is stored yet — their keys live under `card:`, outside the two tabs.
-  for (const title of ['Description', 'Adjusters']) {
+  // Description, Adjusters and Accepts ride the same rail: folded on a fresh profile, and
+  // nothing of theirs is stored yet — their keys live under `card:`, outside the two tabs.
+  for (const title of ['Description', 'Adjusters', 'Accepts']) {
     const s = f.find((x) => x.title === title);
     assert.ok(s, `Soul Drain's card carries a ${title} section, got ${JSON.stringify(f)}`);
     assert.equal(s.expanded, false, `${title} starts folded on a fresh profile`);
@@ -228,9 +228,15 @@ run({ build: BUILD, width: 1440, height: 900 }, async (qa) => {
   await card.locator('h4.is-foldable', { hasText: 'Description' }).click();
   assert.ok(await card.locator('.info-description p, .short-help').first().isVisible(),
     'the prose returns with the fold');
+  // Accepts is card-level now, so it opens on the Info face like the other two. The body's
+  // tags live inside an .info-block, which is what tells them apart from the head's tags.
+  await card.locator('h4.is-foldable', { hasText: 'Accepts' }).click();
+  assert.ok(await card.locator('.info-block .info-tag').first().isVisible(),
+    'the accepted sets return with the fold');
   const cardKeys = await page.evaluate(() => localStorage.getItem('sk-info-folds'));
   assert.match(cardKeys, /"card:description":false/, `the open description persisted, got ${cardKeys}`);
   assert.match(cardKeys, /"card:adjusters":false/, `the open adjusters persisted, got ${cardKeys}`);
+  assert.match(cardKeys, /"card:accepts":false/, `the open accepts persisted, got ${cardKeys}`);
   await qa.shot('07b-description-adjusters-open');
 
   // The Damage section folds its body but keeps its head row.
@@ -248,10 +254,10 @@ run({ build: BUILD, width: 1440, height: 900 }, async (qa) => {
   assert.match(stored, /"info:effects":true/, `fold persisted, got ${stored}`);
   await qa.shot('08-effects-folded');
 
-  // Details tab: everything starts folded; opening Accepts is a preference too. The sweep
-  // is pane-scoped on purpose — Description and Adjusters live OUTSIDE the pane (true on
-  // every face) and are open here, by this walk's own doing; only the pane's own sections
-  // claim "starts folded" when the tab opens.
+  // Details tab: everything in the pane starts folded. The sweep is pane-scoped on purpose —
+  // Description, Adjusters and Accepts live OUTSIDE the pane (true on every face) and are
+  // open here, by this walk's own doing; only the pane's own sections claim "starts folded"
+  // when the tab opens.
   await info.getByRole('tab', { name: 'Details', exact: true }).click();
   f = await folds(card.locator('.info-pane'));
   for (const s of f) assert.equal(s.expanded, false, `Details starts folded, ${s.title} was open`);
@@ -259,9 +265,9 @@ run({ build: BUILD, width: 1440, height: 900 }, async (qa) => {
   for (const s of cardLevel) {
     assert.equal(s.expanded, true, `${s.title} is true on every face — it stayed open across the tab switch`);
   }
+  // Accepts opened above — it is card-level now, so the walk opens it on the Info face. The
+  // locator stays for the reload check below; clicking here would only fold it back shut.
   const accepts = card.locator('h4.is-foldable', { hasText: 'Accepts' });
-  if (await accepts.count()) await accepts.click();
-  else await card.locator('h4.is-foldable').first().click();
   await info.getByRole('tab', { name: 'Info', exact: true }).click();
 
   // Reload: the build is re-opened, the folds come from storage.
@@ -276,18 +282,21 @@ run({ build: BUILD, width: 1440, height: 900 }, async (qa) => {
   await info.getByRole('tab', { name: 'Details', exact: true }).click();
   f = await folds(card);
   if (await accepts.count()) {
-    assert.equal(f.find((s) => s.title === 'Accepts').expanded, true, 'the Details fold survives too');
+    assert.equal(f.find((s) => s.title === 'Accepts').expanded, true,
+      'Accepts is card-level now — it survived the reload and shows on the Details face too');
   }
   await info.getByRole('tab', { name: 'Info', exact: true }).click();
 
   // The card-level opens survived the reload too, on a power this walk never touched:
-  // Cloak of Fear carries both headings, and both come up open from storage.
+  // Cloak of Fear carries all three headings, and all three come up open from storage.
   await available.locator('.power-row', { hasText: 'Cloak of Fear' }).first().hover();
   f = await folds(card);
   assert.equal(f.find((s) => s.title === 'Description').expanded, true,
     'the open description follows to another power, across a reload');
   assert.equal(f.find((s) => s.title === 'Adjusters').expanded, true,
     'the open adjusters follow too');
+  assert.equal(f.find((s) => s.title === 'Accepts').expanded, true,
+    'and so does the open Accepts list');
   assert.ok(await card.locator('.adjuster-row, .adjuster-choice').first().isVisible(),
     'and the inputs are really there, not just the aria state');
 
@@ -301,11 +310,12 @@ run({ build: BUILD, width: 1440, height: 900 }, async (qa) => {
   f = await folds(preview);
   assert.ok(f.length >= 2, 'the preview shows the foldable card');
   for (const s of f) {
-    // Effects: the walk folded it. Description: the walk OPENED it, and the `card:` key
-    // is storage like any other — the preview must honour it too. Everything else is on
-    // the authored default. (Adjusters never appears here: the picker passes no adjusters.)
+    // Effects: the walk folded it. Description and Accepts: the walk OPENED them, and the
+    // `card:` keys are storage like any other — the preview must honour them too. Everything
+    // else is on the authored default. (Adjusters never appears here: the picker passes no
+    // adjusters.)
     const expected = s.title === 'Effects' ? false
-      : s.title === 'Description' ? true
+      : (s.title === 'Description' || s.title === 'Accepts') ? true
       : OPEN_BY_DEFAULT.has(s.title);
     assert.equal(s.expanded, expected, `preview ${s.title}: stored fold must reach the picker (${JSON.stringify(f)})`);
   }

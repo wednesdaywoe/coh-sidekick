@@ -128,9 +128,9 @@ run({ build: BUILD }, async (qa) => {
   }
   await qa.shot('05-phone-sheet-defaults');
 
-  // The two card-level sections are in the same sweep — both must show folded. Say it by
-  // name so a regression points at the section, not at a bare loop count.
-  for (const title of ['Description', 'Adjusters']) {
+  // The card-level sections are in the same sweep — each must show folded. Say it by name
+  // so a regression points at the section, not at a bare loop count.
+  for (const title of ['Description', 'Adjusters', 'Accepts']) {
     const s = f.find((x) => x.title === title);
     if (s) assert.equal(s.expanded, false, `${title} starts folded on a fresh profile`);
   }

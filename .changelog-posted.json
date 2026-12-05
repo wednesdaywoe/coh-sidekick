@@ -920,6 +920,21 @@
       "id": "incarnate-panel-stages",
       "date": "2026-12-03",
       "preview": "Added Destiny and Hybrid incarnate controls to both the build menu and the Incar"
+    },
+    {
+      "id": "repick-slotted-piece",
+      "date": "2026-12-04",
+      "preview": "Fixed an issue where an enhancement already in a slot could not be picked again "
+    },
+    {
+      "id": "widow-branch-icons",
+      "date": "2026-12-04",
+      "preview": "Fixed Arachnos Widow branch powers showing a question-mark icon when an older bu"
+    },
+    {
+      "id": "interface-proc-chances",
+      "date": "2026-12-04",
+      "preview": "Interface powers now list each proc with its own chance."
     }
   ]
 }
