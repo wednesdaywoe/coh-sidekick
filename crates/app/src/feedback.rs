@@ -508,6 +508,13 @@ pub fn FeedbackHost(database: Option<Db>) -> Element {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Stage {
+    Ask,
+    Discord,
+    Form,
+}
+
 #[component]
 fn FeedbackBody(database: Option<Db>) -> Element {
     let account = use_context::<crate::cloud::account::Account>();
@@ -525,6 +532,7 @@ fn FeedbackBody(database: Option<Db>) -> Element {
     let mut sent = use_signal(|| false);
     let mut refusal = use_signal(|| None::<String>);
     let mut copied = use_signal(|| false);
+    let mut stage = use_signal(|| Stage::Ask);
 
     // A memo rather than a line in the body: the body re-runs on every keystroke in the
     // description, and the summary is derived from the build, which no keystroke touches.
@@ -638,28 +646,66 @@ fn FeedbackBody(database: Option<Db>) -> Element {
         };
     }
 
+    if stage() == Stage::Ask {
+        return rsx! {
+            div { class: "feedback",
+                p { class: "feedback__notice",
+                    "Feedback and bugs submitted through this tool are read but cannot be replied to. Do you want or need a reply?"
+                }
+                div { class: "sb-save__choice",
+                    button {
+                        class: "seg",
+                        r#type: "button",
+                        onclick: move |_| stage.set(Stage::Discord),
+                        "Yes — take me to Discord"
+                    }
+                    button {
+                        class: "seg",
+                        r#type: "button",
+                        onclick: move |_| stage.set(Stage::Form),
+                        "No — send a report"
+                    }
+                }
+            }
+        };
+    }
+
+    if stage() == Stage::Discord {
+        return rsx! {
+            div { class: "feedback",
+                p { class: "feedback__notice",
+                    "For a reply, reach "
+                    a {
+                        class: "feedback__link",
+                        href: crate::app_actions::DISCORD_FEEDBACK_DM_URL,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        "WW on Discord"
+                    }
+                    " or join the "
+                    a {
+                        class: "feedback__link",
+                        href: crate::app_actions::DISCORD_INVITE_URL,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        "Sidekick Discord"
+                    }
+                    "."
+                }
+                div { class: "sb-detail__actions",
+                    button {
+                        class: "seg",
+                        r#type: "button",
+                        onclick: move |_| stage.set(Stage::Form),
+                        "Send the report anyway"
+                    }
+                }
+            }
+        };
+    }
+
     rsx! {
         div { class: "feedback",
-            p { class: "feedback__notice",
-                "This form does not include a reply address. If you want a reply, reach "
-                a {
-                    class: "feedback__link",
-                    href: crate::app_actions::DISCORD_FEEDBACK_DM_URL,
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                    "WW on Discord"
-                }
-                " or join the "
-                a {
-                    class: "feedback__link",
-                    href: crate::app_actions::DISCORD_INVITE_URL,
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                    "Sidekick Discord"
-                }
-                " instead."
-            }
-
             label { class: "field-label", "What is this?" }
             div { class: "sb-save__choice",
                 for kind in Topic::ALL {

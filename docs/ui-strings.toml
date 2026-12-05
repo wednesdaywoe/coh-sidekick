@@ -601,7 +601,7 @@ text = "Optional credit"
 
 [feedback.what_you_were_doing_what_happened]
 kind = "placeholder"
-sites = ["feedback.rs:112"]
+sites = ["feedback.rs:115"]
 original = """
 What you were doing, what happened, and what you expected instead.
 
@@ -613,88 +613,94 @@ The build snapshot below includes the build itself. Any other information can go
 
 [feedback.what_problem_would_it_solve_and]
 kind = "placeholder"
-sites = ["feedback.rs:115"]
+sites = ["feedback.rs:119"]
 original = "What problem would it solve, and how would you use it?"
 text = "What problem would it solve, and how would you use it?"
 
 [feedback.send_feedback]
 kind = "tooltip"
-sites = ["feedback.rs:467"]
+sites = ["feedback.rs:503"]
 original = "Send feedback"
 text = "Send feedback"
 
 [feedback.reports_cannot_be_answered_here_for]
 kind = "hint"
-sites = ["feedback.rs:578"]
+sites = ["feedback.rs:635"]
 original = "Reports cannot be answered here. For a reply, reach WW on Discord."
 text = "Reports cannot be answered here. For a reply, reach WW on Discord."
 
 [feedback.this_form_does_not_include_a]
 kind = "hint"
-sites = ["feedback.rs:595"]
-original = "This form does not include a reply address. If you want a reply, reach "
-text = "This form does not include a reply address. If you want a reply, reach "
+sites = ["feedback.rs:653"]
+original = "This form does not include a reply address. Do you want a reply?"
+text = "This form does not include a reply address. Do you want a reply?"
+
+[feedback.for_a_reply_reach]
+kind = "hint"
+sites = ["feedback.rs:677"]
+original = "For a reply, reach "
+text = "For a reply, reach "
 
 [feedback.ww_on_discord]
 kind = "hint"
-sites = ["feedback.rs:601"]
+sites = ["feedback.rs:683"]
 original = "WW on Discord"
 text = "WW on Discord"
 
 [feedback.or_join_the]
 kind = "hint"
-sites = ["feedback.rs:603"]
+sites = ["feedback.rs:685"]
 original = " or join the "
 text = " or join the "
 
 [feedback.sidekick_discord]
 kind = "hint"
-sites = ["feedback.rs:609"]
+sites = ["feedback.rs:691"]
 original = "Sidekick Discord"
 text = "Sidekick Discord"
 
-[feedback.instead]
+[feedback.text]
 kind = "hint"
-sites = ["feedback.rs:611"]
-original = " instead."
-text = " instead."
+sites = ["feedback.rs:693"]
+original = "."
+text = "."
 
 [feedback.topic_placeholder]
 kind = "placeholder"
-sites = ["feedback.rs:632"]
+sites = ["feedback.rs:727"]
 placeholders = ["{topic().placeholder()}"]
 original = "{topic().placeholder()}"
 text = "{topic().placeholder()}"
 
 [feedback.description_min_typed_more_characters_needed]
 kind = "hint"
-sites = ["feedback.rs:637"]
+sites = ["feedback.rs:732"]
 placeholders = ["{DESCRIPTION_MIN - typed}"]
 original = "{DESCRIPTION_MIN - typed} more characters needed."
 text = "{DESCRIPTION_MIN - typed} more characters needed."
 
 [feedback.typed_description_max]
 kind = "hint"
-sites = ["feedback.rs:639"]
+sites = ["feedback.rs:734"]
 placeholders = ["{DESCRIPTION_MAX}", "{typed}"]
 original = "{typed}/{DESCRIPTION_MAX}"
 text = "{typed}/{DESCRIPTION_MAX}"
 
 [feedback.yourname]
 kind = "placeholder"
-sites = ["feedback.rs:647"]
+sites = ["feedback.rs:742"]
 original = "@YourName"
 text = "@YourName"
 
 [feedback.the_whole_build_is_included_report]
 kind = "hint"
-sites = ["feedback.rs:667"]
+sites = ["feedback.rs:762"]
 original = "The whole build is included report; powers, slots, enhancements."
 text = "The whole build is included report; powers, slots, enhancements."
 
 [feedback.of_the_build_only_the_summary]
 kind = "hint"
-sites = ["feedback.rs:669"]
+sites = ["feedback.rs:764"]
 original = "Of the build, only the summary below travels."
 text = "Of the build, only the summary below travels."
 
