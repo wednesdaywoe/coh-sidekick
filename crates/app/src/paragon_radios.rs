@@ -189,6 +189,15 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
         use_callback(move |name: String| {
             let account = account.clone();
             let link = portrait_link.peek().trim().to_string();
+            if is_vault_portrait(&link) {
+                change(&mut |roster| {
+                    roster.set_portrait(&name, Some(link.clone()));
+                    Ok(format!("{name} has a portrait."))
+                });
+                portrait_for.set(None);
+                portrait_link.set(String::new());
+                return;
+            }
             spawn(async move {
                 busy.set(true);
                 let answer = async {
@@ -436,6 +445,9 @@ fn RecruitCard(
                     div { class: "pr-card__portrait-form",
                         label { class: "pr-add__label", r#for: "pr-link-{name}",
                             "Paste the link to this character's page on the Homecoming Vault"
+                        }
+                        p { class: "pr-add__hint",
+                            "Or the portrait picture's own address: on the vault page, right-click the portrait (long-press on a phone) and copy the image address."
                         }
                         input {
                             id: "pr-link-{name}",
