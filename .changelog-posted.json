@@ -935,6 +935,16 @@
       "id": "interface-proc-chances",
       "date": "2026-12-04",
       "preview": "Interface powers now list each proc with its own chance."
+    },
+    {
+      "id": "accepts-always-visible",
+      "date": "2026-12-04",
+      "preview": "The Accepts list (which enhancement sets a power takes) now shows on both the In"
+    },
+    {
+      "id": "my-builds-past-cap",
+      "date": "2026-12-04",
+      "preview": "Fixed an issue where My Builds only loaded your thousand most recently edited bu"
     }
   ]
 }
