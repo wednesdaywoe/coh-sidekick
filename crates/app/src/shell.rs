@@ -423,6 +423,8 @@ pub fn Shell() -> Element {
     // `/builds/<id>` path reader, and rendered by `BrowserHost` below.
     let browser_open = use_signal(|| Option::<crate::cloud::browser::BrowserTarget>::None);
     use_context_provider(|| crate::cloud::browser::BrowserOpen(browser_open));
+    let game_open = use_signal(|| false);
+    use_context_provider(|| crate::paragon_radios::GameOpen(game_open));
     // The save-to-cloud surface's open flag (RB4e). Like the forum and image exports it owns
     // nothing but the flag — the row it writes is derived from the build, and the owner token it
     // keeps goes to `localStorage` rather than into any signal.
@@ -1681,6 +1683,15 @@ pub fn Shell() -> Element {
                 Some(Ok(database)) => Some(Db(database.clone())),
                 _ => None,
             },
+        }
+
+        // Paragon Radios, full screen over the planner.
+        crate::paragon_radios::GameHost {
+            database: match &*db.read() {
+                Some(Ok(database)) => Some(Db(database.clone())),
+                _ => None,
+            },
+            dataset,
         }
 
         // The floating footer cluster. Fixed-position like the hosts above, so it mounts

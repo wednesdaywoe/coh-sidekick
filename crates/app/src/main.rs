@@ -56,6 +56,7 @@ mod naming;
 mod panel_popout;
 mod panel_visibility;
 mod panels;
+mod paragon_radios;
 mod phone_build;
 mod picker_defaults;
 mod picker_memory;

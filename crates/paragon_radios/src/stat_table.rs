@@ -2,12 +2,12 @@
 //! so it is authored in `hand-data/paragon-radios-stats.json`. Keyed by slug, because every
 //! archetype's copy of a set (Tanker or Brute Dark Armor) plays the same role here.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 const BUNDLED: &str = include_str!("../../../hand-data/paragon-radios-stats.json");
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Stat {
     Offense,
@@ -38,7 +38,7 @@ impl Stat {
 }
 
 /// What a set's powers are made of, which an event's special conditions reward or punish.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Theme {
     Fire,
@@ -56,7 +56,7 @@ pub enum Theme {
 
 /// Slowest to fastest. Flight and super jump move at the same speed; flight sorts above it only
 /// so a character with both gets one stable answer.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum TravelStyle {
     Running,

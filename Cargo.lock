@@ -85,6 +85,7 @@ dependencies = [
  "image",
  "include_dir",
  "js-sys",
+ "paragon_radios",
  "png 0.18.1",
  "reqwest",
  "rfd",

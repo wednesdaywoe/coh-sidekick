@@ -119,6 +119,7 @@ fn AboutEntries() -> Element {
         AboutEntry {}
         DiscordEntry {}
         DesktopDownloadEntry {}
+        crate::paragon_radios::GameEntry {}
         PiggWranglerEntry {}
         CostumeBrowserEntry {}
         DonateEntry {}

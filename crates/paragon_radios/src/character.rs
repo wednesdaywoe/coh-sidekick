@@ -5,12 +5,13 @@ use crate::stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme, Travel
 use crate::weights::{archetype_weights, Weights};
 use coh_data::character::{CharacterState, SelectedPower};
 use coh_data::PowerDatabase;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::fmt;
 
 pub const REQUIRED_LEVEL: u8 = 50;
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatLine([u32; 5]);
 
 impl StatLine {
@@ -37,7 +38,7 @@ fn weighted(points: &StatLine, weights: &Weights) -> StatLine {
     stats
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Character {
     pub name: String,
     pub archetype: String,

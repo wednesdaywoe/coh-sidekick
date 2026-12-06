@@ -696,7 +696,7 @@ pub fn PasteBuildHost(database: Option<Db>, dataset: Signal<DatasetId>) -> Eleme
 ///
 /// Anything no document reader claims is tried as a link last, so "not base64" is what most
 /// wrong pastes get, and it means nothing to whoever pasted a forum post.
-fn paste_refusal(error: &LinkError) -> String {
+pub(crate) fn paste_refusal(error: &LinkError) -> String {
     match error {
         LinkError::NotBase64 => "This isn't a build Sidekick can read. A Mids forum post needs \
                                  its data block, the lines between the |MxDz…| header and the \
