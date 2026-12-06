@@ -86,7 +86,7 @@ fn every_complete_build_scores_one_point_per_pick() {
             .filter(|&level| level <= build.level)
             .count() as u32;
         let character = character(&build).unwrap_or_else(|e| panic!("{name}: {e}"));
-        assert_eq!(character.stats.total(), picks, "{name}");
+        assert_eq!(character.points.total(), picks, "{name}");
     }
 }
 
@@ -97,7 +97,7 @@ fn a_kheldian_form_attack_is_not_a_pick() {
     let listed = build.primary.powers.len() + build.secondary.powers.len();
     let character = character(&build).expect("character");
     assert!(listed > 24, "the fixture still lists its form attacks");
-    assert_eq!(character.stats.total(), 24);
+    assert_eq!(character.points.total(), 24);
 }
 
 #[test]
@@ -146,8 +146,11 @@ fn a_vault_build_becomes_a_character() {
     assert_eq!(charnel.archetype, "tanker");
     assert_eq!(charnel.origin.as_deref(), Some("magic"));
     assert_eq!(charnel.themes, BTreeSet::from([Theme::Dark]));
-    assert_eq!(charnel.stats.total(), 24);
-    assert!(charnel.stats.get(Stat::Defense) > charnel.stats.get(Stat::Support));
+    assert_eq!(charnel.points.total(), 24);
+    assert!(
+        charnel.stats.get(Stat::Defense) > charnel.stats.get(Stat::Offense),
+        "a Tanker is a tank first"
+    );
     assert_eq!(
         charnel.portrait_url, None,
         "the roster attaches the portrait"

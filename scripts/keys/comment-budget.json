@@ -2164,7 +2164,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 13
+   "lines": 15
   },
   "crates/paragon_radios/src/lib.rs": {
    "beta_refs": 0,
@@ -2176,7 +2176,13 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 10
+   "lines": 11
+  },
+  "crates/paragon_radios/src/weights.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 4
   },
   "crates/paragon_radios/tests/character.rs": {
    "beta_refs": 0,
@@ -2189,6 +2195,12 @@
    "dates": 0,
    "dead_ids": 0,
    "lines": 3
+  },
+  "crates/paragon_radios/tests/weights.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 2
   }
  }
 }

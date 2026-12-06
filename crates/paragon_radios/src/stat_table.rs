@@ -25,6 +25,16 @@ impl Stat {
         Stat::Support,
         Stat::Control,
     ];
+
+    pub fn index(self) -> usize {
+        match self {
+            Stat::Offense => 0,
+            Stat::Defense => 1,
+            Stat::Mobility => 2,
+            Stat::Support => 3,
+            Stat::Control => 4,
+        }
+    }
 }
 
 /// What a set's powers are made of, which an event's special conditions reward or punish.
@@ -109,6 +119,8 @@ impl PoolEntry {
 #[serde(deny_unknown_fields)]
 pub struct StatTable {
     pub about: String,
+    /// Per stat, the AT modifier tables that weight it; empty means unweighted.
+    pub archetype_weights: BTreeMap<Stat, Vec<String>>,
     pub powersets: BTreeMap<String, PowersetEntry>,
     pub pools: BTreeMap<String, PoolEntry>,
     pub epic_pools: BTreeMap<String, PoolEntry>,

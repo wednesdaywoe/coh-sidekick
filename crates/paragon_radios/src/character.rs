@@ -2,6 +2,7 @@
 //! stat table gives that power, plus the build's themes and its fastest travel power.
 
 use crate::stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme, TravelStyle};
+use crate::weights::{archetype_weights, Weights};
 use coh_data::character::{CharacterState, SelectedPower};
 use coh_data::PowerDatabase;
 use std::collections::BTreeSet;
@@ -14,11 +15,11 @@ pub struct StatLine([u32; 5]);
 
 impl StatLine {
     pub fn get(&self, stat: Stat) -> u32 {
-        self.0[slot(stat)]
+        self.0[stat.index()]
     }
 
     pub fn add(&mut self, stat: Stat, points: u32) {
-        self.0[slot(stat)] += points;
+        self.0[stat.index()] += points;
     }
 
     pub fn total(&self) -> u32 {
@@ -26,13 +27,21 @@ impl StatLine {
     }
 }
 
-fn slot(stat: Stat) -> usize {
-    match stat {
-        Stat::Offense => 0,
-        Stat::Defense => 1,
-        Stat::Mobility => 2,
-        Stat::Support => 3,
-        Stat::Control => 4,
+/// Points times the archetype's weights: what the game plays with.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct StatValues([f64; 5]);
+
+impl StatValues {
+    pub fn get(&self, stat: Stat) -> f64 {
+        self.0[stat.index()]
+    }
+
+    fn weighted(points: &StatLine, weights: &Weights) -> StatValues {
+        let mut values = [0.0; 5];
+        for stat in Stat::ALL {
+            values[stat.index()] = f64::from(points.get(stat)) * weights.get(stat);
+        }
+        StatValues(values)
     }
 }
 
@@ -41,7 +50,9 @@ pub struct Character {
     pub name: String,
     pub archetype: String,
     pub origin: Option<String>,
-    pub stats: StatLine,
+    /// One per pick, before the archetype's weights.
+    pub points: StatLine,
+    pub stats: StatValues,
     pub themes: BTreeSet<Theme>,
     pub travel: TravelStyle,
     /// Set by the roster when the player links a vault character page; a placeholder otherwise.
@@ -56,6 +67,8 @@ pub enum CharacterError {
     UnknownPool { pool_id: String },
     UnknownEpicPool { epic_pool_id: String },
     UnknownPower { powerset_id: String, power: String },
+    NoWeightsFor { stat: Stat },
+    NoModifierTable { archetype: String, table: String },
 }
 
 impl fmt::Display for CharacterError {
@@ -83,6 +96,15 @@ impl fmt::Display for CharacterError {
             }
             CharacterError::UnknownPower { powerset_id, power } => {
                 write!(f, "This server has no power {power} in {powerset_id}.")
+            }
+            CharacterError::NoWeightsFor { stat } => {
+                write!(f, "Paragon Radios has no archetype weights for {stat:?}.")
+            }
+            CharacterError::NoModifierTable { archetype, table } => {
+                write!(
+                    f,
+                    "This server has no {table} table for the {archetype} archetype."
+                )
             }
         }
     }
@@ -154,12 +176,14 @@ pub fn character_from_build(
         held.extend(epic.powers.iter().map(|power| (power, Rules::Pool(entry))));
     }
 
-    let mut stats = StatLine::default();
+    let mut points = StatLine::default();
     for (power, rules) in &held {
         if picked(power, database)? {
-            stats.add(rules.stat_of(&power.internal_name), 1);
+            points.add(rules.stat_of(&power.internal_name), 1);
         }
     }
+    let weights = archetype_weights(table, &database.at_tables, &archetype)?;
+    let stats = StatValues::weighted(&points, &weights);
     // Travel reads every power held, picked or granted: a free Energy Flight still flies.
     let travel = held
         .iter()
@@ -182,6 +206,7 @@ pub fn character_from_build(
         archetype,
         // The vault importer writes "Magic" where the planner writes "magic".
         origin: build.origin.as_deref().map(str::to_ascii_lowercase),
+        points,
         stats,
         themes,
         travel,
