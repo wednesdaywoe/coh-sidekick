@@ -1,5 +1,5 @@
 {
-  "about": "Paragon Radios: which of the five stats each power counts toward, and each powerset's power theme. Game design, not game data: authored here, read by crates/paragon_radios. Keys are the powerset slug (the part of a powerset id after the slash, so dark-armor covers every archetype's Dark Armor), the pool id and the epic pool id. A power counts toward its set's stat unless overrides names it by internal name. Seeded 2026-12-06 from ~/Github/paragon-radios-daily/powerset_tags.json (set stats and themes, owner-approved 2026-12-02) and from each power's in-game summary (overrides, and epic pool stats), pending the owner's review (paragon-radios-5).",
+  "about": "Paragon Radios: which of the five stats each power counts toward, and each powerset's power theme. Game design, not game data: authored here, read by crates/paragon_radios. Keys are the powerset slug (the part of a powerset id after the slash, so dark-armor covers every archetype's Dark Armor), the pool id and the epic pool id. A power counts toward its set's stat unless overrides names it by ident; travel names the powers that set a character's travel style (running when none is taken). Seeded 2026-12-06 from ~/Github/paragon-radios-daily/powerset_tags.json (set stats and themes, owner-approved 2026-12-02) and from each power's in-game summary (overrides, and epic pool stats), pending the owner's review (paragon-radios-5).",
   "powersets": {
     "akimbo-assault": {"stat": "offense", "theme": "weapons"},
     "arachnos-soldier": {"stat": "offense", "theme": "tech", "overrides": {"WS_Wide_Area_Web_Grenade": "control"}},
@@ -88,7 +88,7 @@
     "knights": {"stat": "offense", "theme": "weapons"},
     "light-affinity": {"stat": "support", "theme": "energy", "overrides": {"Blinding_Beam": "control"}},
     "luminous-assault": {"stat": "offense", "theme": "energy"},
-    "luminous-aura": {"stat": "defense", "theme": "energy", "overrides": {"Group_Energy_Flight": "support", "Quantum_Acceleration": "mobility", "Quantum_Flight": "mobility"}},
+    "luminous-aura": {"stat": "defense", "theme": "energy", "overrides": {"Group_Energy_Flight": "support", "Quantum_Acceleration": "mobility", "Quantum_Flight": "mobility"}, "travel": {"Energy_Flight": "flight", "Quantum_Flight": "flight"}},
     "luminous-blast": {"stat": "offense", "theme": "energy", "overrides": {"Glowing_Touch": "support", "Pulsar": "control"}},
     "mace-assault": {"stat": "offense", "theme": "weapons"},
     "marine-affinity": {"stat": "support", "theme": "nature", "overrides": {"Whitecap": "offense"}},
@@ -175,7 +175,7 @@
     "traps": {"stat": "support", "theme": "tech", "overrides": {"Caltrops": "offense", "Detonator": "offense", "Poison_Trap": "control", "Seeker_Drones": "offense", "Time_Bomb": "offense", "Triage_Beacon": "defense", "Trip_Mine": "offense", "Web_Grenade": "control"}},
     "trick-arrow": {"stat": "support", "theme": "weapons", "overrides": {"EMP_Arrow": "control", "Flash_Arrow": "control", "Glue_Arrow": "control", "Ice_Arrow": "control"}},
     "umbral-assault": {"stat": "offense", "theme": "dark"},
-    "umbral-aura": {"stat": "defense", "theme": "dark", "overrides": {"Eclipse": "offense", "Inky_Aspect": "control", "Nebulous_Form": "mobility", "Orbiting_Death": "offense", "Shadow_Slip": "mobility"}},
+    "umbral-aura": {"stat": "defense", "theme": "dark", "overrides": {"Eclipse": "offense", "Inky_Aspect": "control", "Nebulous_Form": "mobility", "Orbiting_Death": "offense", "Shadow_Slip": "mobility"}, "travel": {"Shadow_Step": "teleport"}},
     "umbral-blast": {"stat": "offense", "theme": "dark", "overrides": {"Gravimetric_Snare": "control", "Starless_Step": "mobility"}},
     "war-mace": {"stat": "offense", "theme": "weapons", "overrides": {"Confront": "defense", "Taunt": "defense"}},
     "water-blast": {"stat": "offense", "theme": "nature"},
@@ -186,21 +186,21 @@
     "wind-control": {"stat": "control", "theme": "nature", "overrides": {"Vortex": "offense"}}
   },
   "pools": {
-    "experimentation": {"stat": "mobility", "overrides": {"Adrenal_Booster": "offense", "Corrosive_Vial": "offense", "Experimental_Injection": "support", "Toxic_Dart": "offense"}},
+    "experimentation": {"stat": "mobility", "overrides": {"Adrenal_Booster": "offense", "Corrosive_Vial": "offense", "Experimental_Injection": "support", "Toxic_Dart": "offense"}, "travel": {"Jaunt": "teleport", "Speed_of_Sound": "super-speed"}},
     "fighting": {"stat": "defense", "overrides": {"Boxing": "offense", "Cross_Punch": "offense", "Kick": "offense", "Slam": "offense", "Strike": "offense", "Swirl": "offense"}},
     "fitness": {"stat": "mobility", "overrides": {"Health": "defense"}},
-    "flight": {"stat": "mobility"},
-    "force_of_will": {"stat": "offense", "overrides": {"Mighty_Leap": "mobility", "Unleash_Potential": "defense", "Weaken_Resolve": "support"}},
-    "gadgetry": {"stat": "offense", "overrides": {"Force_Barrier": "defense", "Jetpack": "mobility", "Nano_Net": "control"}},
+    "flight": {"stat": "mobility", "travel": {"Fly": "flight", "Group_Fly": "flight"}},
+    "force_of_will": {"stat": "offense", "overrides": {"Mighty_Leap": "mobility", "Unleash_Potential": "defense", "Weaken_Resolve": "support"}, "travel": {"Mighty_Leap": "super-jump"}},
+    "gadgetry": {"stat": "offense", "overrides": {"Force_Barrier": "defense", "Jetpack": "mobility", "Nano_Net": "control"}, "travel": {"Jetpack": "flight"}},
     "invisibility": {"stat": "defense", "overrides": {"Misdirection": "control"}},
     "leadership": {"stat": "support"},
-    "leaping": {"stat": "mobility", "overrides": {"Jump_Kick": "offense", "Leap": "defense"}},
+    "leaping": {"stat": "mobility", "overrides": {"Jump_Kick": "offense", "Leap": "defense"}, "travel": {"Long_Jump": "super-jump"}},
     "medicine": {"stat": "support"},
     "presence": {"stat": "control", "overrides": {"Provoke": "defense", "Unrelenting": "offense"}},
-    "sorcery": {"stat": "support", "overrides": {"Arcane_Bolt": "offense", "Mystic_Flight": "mobility", "Rune_of_Protection": "defense"}},
-    "speed": {"stat": "mobility", "overrides": {"Flurry": "offense", "Whirlwind": "control"}},
-    "teleportation": {"stat": "mobility"},
-    "utility_belt": {"stat": "mobility", "overrides": {"Bolas": "control", "Flying_Kick": "offense", "Life_Support_System": "support", "Poisoned_Dagger": "offense"}}
+    "sorcery": {"stat": "support", "overrides": {"Arcane_Bolt": "offense", "Mystic_Flight": "mobility", "Rune_of_Protection": "defense"}, "travel": {"Mystic_Flight": "flight", "Translocation": "teleport"}},
+    "speed": {"stat": "mobility", "overrides": {"Flurry": "offense", "Whirlwind": "control"}, "travel": {"Super_Speed": "super-speed"}},
+    "teleportation": {"stat": "mobility", "travel": {"Team_Teleport": "teleport", "Teleport": "teleport"}},
+    "utility_belt": {"stat": "mobility", "overrides": {"Bolas": "control", "Flying_Kick": "offense", "Life_Support_System": "support", "Poisoned_Dagger": "offense"}, "travel": {"Freerunning": "super-jump"}}
   },
   "epic_pools": {
     "arctic_mastery": {"stat": "offense", "overrides": {"Block_of_Ice": "control", "Shiver": "control"}},

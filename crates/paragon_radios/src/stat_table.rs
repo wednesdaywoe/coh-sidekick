@@ -44,6 +44,18 @@ pub enum Theme {
     Tech,
 }
 
+/// Slowest to fastest. Flight and super jump move at the same speed; flight sorts above it only
+/// so a character with both gets one stable answer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum TravelStyle {
+    Running,
+    SuperJump,
+    Flight,
+    SuperSpeed,
+    Teleport,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PowersetEntry {
@@ -52,6 +64,8 @@ pub struct PowersetEntry {
     /// Powers that count toward a different stat than their set's, by [`coh_data::Power::ident`].
     #[serde(default)]
     pub overrides: BTreeMap<String, Stat>,
+    #[serde(default)]
+    pub travel: BTreeMap<String, TravelStyle>,
 }
 
 /// A power pool or epic pool. No theme: a character's themes come from their primary and secondary.
@@ -61,6 +75,8 @@ pub struct PoolEntry {
     pub stat: Stat,
     #[serde(default)]
     pub overrides: BTreeMap<String, Stat>,
+    #[serde(default)]
+    pub travel: BTreeMap<String, TravelStyle>,
 }
 
 impl PowersetEntry {
@@ -70,6 +86,10 @@ impl PowersetEntry {
             .copied()
             .unwrap_or(self.stat)
     }
+
+    pub fn travel_of(&self, power_ident: &str) -> Option<TravelStyle> {
+        self.travel.get(power_ident).copied()
+    }
 }
 
 impl PoolEntry {
@@ -78,6 +98,10 @@ impl PoolEntry {
             .get(power_ident)
             .copied()
             .unwrap_or(self.stat)
+    }
+
+    pub fn travel_of(&self, power_ident: &str) -> Option<TravelStyle> {
+        self.travel.get(power_ident).copied()
     }
 }
 

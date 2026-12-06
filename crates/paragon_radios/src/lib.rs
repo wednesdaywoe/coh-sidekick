@@ -1,6 +1,8 @@
 //! Paragon Radios, a dispatch game played with the player's own builds: pure rules, no UI.
 //! Its plan is `paragon-radios` in `worklog.jsonl`.
 
+pub mod character;
 pub mod stat_table;
 
-pub use stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme};
+pub use character::{character_from_build, Character, CharacterError, StatLine};
+pub use stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme, TravelStyle};

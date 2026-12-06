@@ -138,51 +138,55 @@ fn every_table_entry_is_a_set_some_server_has() {
 }
 
 #[test]
-fn every_override_names_a_power_of_its_set() {
+fn every_override_and_travel_power_names_a_power_of_its_set() {
     let table = table();
     let corpus = corpus();
-    let sections = [
-        (
-            "powerset",
-            table
-                .powersets
-                .iter()
-                .map(|(k, e)| (k, &e.overrides))
-                .collect::<Vec<_>>(),
-            &corpus.powersets,
-        ),
-        (
-            "pool",
-            table.pools.iter().map(|(k, e)| (k, &e.overrides)).collect(),
-            &corpus.pools,
-        ),
-        (
-            "epic pool",
-            table
-                .epic_pools
-                .iter()
-                .map(|(k, e)| (k, &e.overrides))
-                .collect(),
-            &corpus.epic_pools,
-        ),
-    ];
-    let mut unknown = Vec::new();
-    for (kind, entries, held) in sections {
-        for (key, overrides) in entries {
-            let Some(idents) = held.get(key) else {
-                continue;
-            };
-            unknown.extend(
-                overrides
-                    .keys()
-                    .filter(|ident| !idents.contains(*ident))
-                    .map(|ident| format!("{kind} {key}: {ident}")),
-            );
+    let named = |overrides: &BTreeMap<String, paragon_radios::Stat>,
+                 travel: &BTreeMap<String, paragon_radios::TravelStyle>| {
+        overrides
+            .keys()
+            .chain(travel.keys())
+            .cloned()
+            .collect::<Vec<String>>()
+    };
+    let mut entries: Vec<(String, &String, Vec<String>, &BTreeSet<String>)> = Vec::new();
+    for (key, entry) in &table.powersets {
+        if let Some(held) = corpus.powersets.get(key) {
+            entries.push((
+                "powerset".into(),
+                key,
+                named(&entry.overrides, &entry.travel),
+                held,
+            ));
         }
     }
+    for (kind, section, held) in [
+        ("pool", &table.pools, &corpus.pools),
+        ("epic pool", &table.epic_pools, &corpus.epic_pools),
+    ] {
+        for (key, entry) in section {
+            if let Some(idents) = held.get(key) {
+                entries.push((
+                    kind.into(),
+                    key,
+                    named(&entry.overrides, &entry.travel),
+                    idents,
+                ));
+            }
+        }
+    }
+    let unknown: Vec<String> = entries
+        .iter()
+        .flat_map(|(kind, key, names, idents)| {
+            names
+                .iter()
+                .filter(|ident| !idents.contains(*ident))
+                .map(move |ident| format!("{kind} {key}: {ident}"))
+        })
+        .collect();
     assert!(
         unknown.is_empty(),
-        "overrides naming no power of their set:\n  {}",
+        "powers naming nothing in their set:\n  {}",
         unknown.join("\n  ")
     );
 }
