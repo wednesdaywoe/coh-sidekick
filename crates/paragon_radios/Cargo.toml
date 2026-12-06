@@ -1,0 +1,14 @@
+[package]
+name = "paragon_radios"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Paragon Radios, the dispatch game: characters, events and their rules — no UI, no IO"
+
+[dependencies]
+coh_data = { path = "../coh_data" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

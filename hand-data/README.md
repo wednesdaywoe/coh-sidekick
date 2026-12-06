@@ -11,10 +11,10 @@ reproducible — delete `pipeline/` and run the regen. These files are not.
 Two kinds of consumer read this directory, and the difference matters when something moves.
 Most of it is **pipeline** input, read at regen time by a script: the per-fork subdirectories and
 the six shared files — `origins.json`, `purple-patch.json`, `levels.json` and the three `proc-*`
-ones. Two others are
+ones. Three others are
 **compile-time** input — `effect-registry.json` and `set-bonus-stat-vocab.json`, which `coh_math`
-`include_str!`s, so they are baked into the binary and a path typo is a rustc error, not a runtime
-one. That also puts those two in the RC bundle's sparse checkout list (`/hand-data/*.json` in
+`include_str!`s, and `paragon-radios-stats.json`, which `paragon_radios` does, so they are baked
+into the binary and a path typo is a rustc error, not a runtime one. That also puts those three in the RC bundle's sparse checkout list (`/hand-data/*.json` in
 `rc-bundle.yml`) — see the note under the table.
 
 A pipeline reader reads this directory **directly**. Authored data is not copied into
@@ -51,6 +51,7 @@ problem in two directions:
 | `<id>/archetypes.json` | Per fork: the authored half of each archetype — display name, side, description, inherent blurb, the five hand-curated scalars, the primary/secondary roster and the VEAT branches. The binary-derived stats are deliberately absent; see below. | `scripts/convert-archetype-registry.cjs`, which merges in `pipeline/<id>/archetype-stats.json` and writes `pipeline/<id>/archetypes.json`. |
 | `effect-registry.json` | 19 KB. How each power-effect key is interpreted for display and resolution — display unit, which enhancement aspect scales it, which table path resolves it. App glue over the exported data, not derived from it. Its own `_comment` field is the field-by-field spec. | `coh_math/src/effect_registry.rs` (`include_str!`), plus two read-only surveys in `scripts/`. |
 | `set-bonus-stat-vocab.json` | 4.5 KB. The raw→internal stat vocabulary for set bonuses: which engine stat each raw bonus string resolves to, and which stats are paired. | `coh_math/src/set_bonuses.rs` (`include_str!`), and `scripts/emit-set-bonus-fixtures.ts` to name the stat behind a raw string its own oracle drops. |
+| `paragon-radios-stats.json` | Game design for the Paragon Radios dispatch game, not game data: which of five stats (offense, defense, mobility, support, control) each powerset, pool and epic pool counts toward, single-power exceptions, and each powerset's theme. Its `about` field says where the values came from. | `paragon_radios/src/stat_table.rs` (`include_str!`); `crates/paragon_radios/tests/stat_table.rs` fails when a server's set has no entry. |
 | `origins.json` | The five character origins. Shared by every fork, and the whole of what the pipeline ever read off `src/data/enhancements.ts`. | `scripts/emit-contract.cjs`, through `handJson`. It rides the contract's `enhancements` section as `origins`. |
 | `purple-patch.json` | Combat level-difference scaling: five tables of numbers and one constant. Shared by every fork, all four of which hold the same values today. Its `_comment` is the spec — the signed-`levelDiff` convention, the table lengths, and what a fork that retunes them does. | `scripts/emit-contract.cjs`, through `handJson`. It IS the contract's `purple-patch` section, minus the `_comment`. |
 | `levels.json` | Level-progression rules the export does not carry — the level cap, the slot cap, the enhancement-type availability table, the epic-tier requirements, the incarnate level and slot table — plus the authored half of the four inherent Fitness powers. Shared by every fork, because only Homecoming ever authored a `levels.ts`. Its `_comment` is the spec. | `scripts/emit-contract.cjs`, through `handJson`. It is most of the contract's `levels` section; the emitter splices each Fitness power's atoms off the fork's own `fitness` pool and adds the two inherent lists and the seven schedule constants. |

@@ -3669,6 +3669,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "paragon_radios"
+version = "1.2.2"
+dependencies = [
+ "coh_data",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "parking_lot"
 version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"

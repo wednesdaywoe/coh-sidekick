@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/coh_data", "crates/coh_math", "crates/coh_pigg", "crates/coh_costume", "crates/coh_wasm", "crates/app", "vendor/dioxus-asset-resolver"]
+members = ["crates/coh_data", "crates/coh_math", "crates/coh_pigg", "crates/coh_costume", "crates/coh_wasm", "crates/paragon_radios", "crates/app", "vendor/dioxus-asset-resolver"]
 
 # F86 (and the upstream half of F81). `dioxus-asset-resolver` serves any path
 # that already exists on the filesystem, because it consults the bundle root only when the literal
