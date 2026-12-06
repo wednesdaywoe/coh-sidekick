@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html
+  lang="en"
+  x-data="{
+    mobileMenuOpen: false,
+    desktopSidebarOpen: localStorage.getItem('desktopSidebarOpen') !== 'false'
+  }"
+  x-init="$watch('desktopSidebarOpen', value => localStorage.setItem('desktopSidebarOpen', value))"
+  :class="{ 'overflow-hidden': mobileMenuOpen }"
+>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    window.vaultAppearanceAccount = {"saved":null,"canSave":false,"csrfToken":""};
+  </script>
+  <script src="/js/appearance.js"></script>
+  <title>Character: Charnel</title>
+  
+  <meta name="description" content="Charnel, a Level 50 character on Excelsior.">
+  
+  
+  <link rel="canonical" href="https://hcvault.cityofheroes.dev/character/excelsior:F35TGG6QIH-P0bzlj">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Charnel - Level 50">
+  <meta property="og:description" content="Charnel, a Level 50 character on Excelsior.">
+  <meta property="og:url" content="https://hcvault.cityofheroes.dev/character/excelsior:F35TGG6QIH-P0bzlj">
+  <meta property="og:image" content="https://images-costumes.homecomingservers.com/ba47dc28926b7d5d67215a25df65dd056359a0bd39aeec78e02e8dfe40a82e6a.png">
+  <meta property="og:image:alt" content="Current portrait of Charnel">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Charnel - Level 50">
+  <meta name="twitter:description" content="Charnel, a Level 50 character on Excelsior.">
+  <meta name="twitter:image" content="https://images-costumes.homecomingservers.com/ba47dc28926b7d5d67215a25df65dd056359a0bd39aeec78e02e8dfe40a82e6a.png">
+  <meta name="twitter:image:alt" content="Current portrait of Charnel">
+  <link href="/css/theme.css" rel="stylesheet">
+  <link href="/css/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/default.css">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/guided-tour.css">
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <script defer src="/vendor/lucide/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+
+</head>
+<body>
