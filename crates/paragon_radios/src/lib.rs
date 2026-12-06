@@ -5,6 +5,6 @@ pub mod character;
 pub mod stat_table;
 pub mod weights;
 
-pub use character::{character_from_build, Character, CharacterError, StatLine, StatValues};
+pub use character::{character_from_build, Character, CharacterError, StatLine};
 pub use stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme, TravelStyle};
 pub use weights::{archetype_weights, Weights};

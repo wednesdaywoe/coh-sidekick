@@ -4,7 +4,8 @@
 use coh_data::character::CharacterState;
 use coh_data::{client_build, game_import, import_link, skif, DatasetId, PowerDatabase};
 use paragon_radios::{
-    character_from_build, Character, CharacterError, Stat, StatTable, Theme, TravelStyle,
+    archetype_weights, character_from_build, Character, CharacterError, Stat, StatTable, Theme,
+    TravelStyle,
 };
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -87,6 +88,30 @@ fn every_complete_build_scores_one_point_per_pick() {
             .count() as u32;
         let character = character(&build).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert_eq!(character.points.total(), picks, "{name}");
+    }
+}
+
+#[test]
+fn stats_are_weighted_points_rounded_to_the_nearest_whole_number() {
+    let table = StatTable::bundled().expect("table parses");
+    let mut builds: Vec<CharacterState> = COMPLETE.iter().map(|name| skif_build(name)).collect();
+    builds.push(vault_build(
+        &repo().join("crates/paragon_radios/tests/fixtures/charnel.frag"),
+    ));
+    for build in builds {
+        let database = load(build.dataset);
+        let character = character_from_build(&build, &database, &table).expect("character");
+        let weights =
+            archetype_weights(&table, &database.at_tables, &character.archetype).expect("weights");
+        for stat in Stat::ALL {
+            let exact = f64::from(character.points.get(stat)) * weights.get(stat);
+            let rounded = f64::from(character.stats.get(stat));
+            assert!(
+                (rounded - exact).abs() <= 0.5,
+                "{} {stat:?}: {exact} became {rounded}",
+                character.name
+            );
+        }
     }
 }
 

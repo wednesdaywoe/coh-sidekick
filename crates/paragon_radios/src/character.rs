@@ -27,32 +27,24 @@ impl StatLine {
     }
 }
 
-/// Points times the archetype's weights: what the game plays with.
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub struct StatValues([f64; 5]);
-
-impl StatValues {
-    pub fn get(&self, stat: Stat) -> f64 {
-        self.0[stat.index()]
+/// Points times the archetype's weights, rounded so the game plays with whole numbers.
+fn weighted(points: &StatLine, weights: &Weights) -> StatLine {
+    let mut stats = StatLine::default();
+    for stat in Stat::ALL {
+        let value = (f64::from(points.get(stat)) * weights.get(stat)).round();
+        stats.add(stat, value as u32);
     }
-
-    fn weighted(points: &StatLine, weights: &Weights) -> StatValues {
-        let mut values = [0.0; 5];
-        for stat in Stat::ALL {
-            values[stat.index()] = f64::from(points.get(stat)) * weights.get(stat);
-        }
-        StatValues(values)
-    }
+    stats
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Character {
     pub name: String,
     pub archetype: String,
     pub origin: Option<String>,
     /// One per pick, before the archetype's weights.
     pub points: StatLine,
-    pub stats: StatValues,
+    pub stats: StatLine,
     pub themes: BTreeSet<Theme>,
     pub travel: TravelStyle,
     /// Set by the roster when the player links a vault character page; a placeholder otherwise.
@@ -183,7 +175,7 @@ pub fn character_from_build(
         }
     }
     let weights = archetype_weights(table, &database.at_tables, &archetype)?;
-    let stats = StatValues::weighted(&points, &weights);
+    let stats = weighted(&points, &weights);
     // Travel reads every power held, picked or granted: a free Energy Flight still flies.
     let travel = held
         .iter()
