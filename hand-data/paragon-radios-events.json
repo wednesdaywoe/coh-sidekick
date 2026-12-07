@@ -284,6 +284,68 @@
    ]
   },
   {
+   "id": "skulls-recruiting",
+   "name": "Skulls Recruiting",
+   "threat": 2,
+   "duration_seconds": 240,
+   "districts": [
+    "kings-row"
+   ],
+   "requirements": {
+    "offense": 6,
+    "defense": 4,
+    "mobility": 4,
+    "support": 10,
+    "control": 6
+   },
+   "story": "The Skulls are holding a party in a Kings Row car park, and half the guests are kids from the high school. Free food, loud music and a sales pitch about never being scared again.",
+   "escalation": {
+    "story": "The new recruits are being driven off for their initiation.",
+    "add": {
+     "support": 3,
+     "control": 3
+    }
+   },
+   "conditions": [
+    {
+     "theme": "dark",
+     "effect": "penalty",
+     "reason": "Shadowy powers only make the Skulls' pitch look cooler."
+    }
+   ]
+  },
+  {
+   "id": "lost-in-perez-park",
+   "name": "Lost in Perez Park",
+   "threat": 2,
+   "duration_seconds": 240,
+   "districts": [
+    "perez-park"
+   ],
+   "requirements": {
+    "offense": 4,
+    "defense": 6,
+    "mobility": 10,
+    "support": 8,
+    "control": 2
+   },
+   "story": "A young hero went into the Perez Park woods after a purse snatcher yesterday and hasn't come out. Their radio went quiet near the lake. Find them and bring them home.",
+   "escalation": {
+    "story": "Night is falling, and the Circle of Thorns are out among the trees.",
+    "add": {
+     "defense": 3,
+     "offense": 3
+    }
+   },
+   "conditions": [
+    {
+     "theme": "nature",
+     "effect": "bonus",
+     "reason": "The woods give up their secrets to someone who knows them."
+    }
+   ]
+  },
+  {
    "id": "paladin-on-the-loose",
    "name": "Paladin on the Loose",
    "threat": 3,
@@ -457,6 +519,43 @@
      "theme": "martial",
      "effect": "bonus",
      "reason": "Malta gear is built to stop powers, not fists."
+    }
+   ]
+  },
+  {
+   "id": "circle-ritual",
+   "name": "Circle of Thorns Ritual",
+   "threat": 3,
+   "duration_seconds": 300,
+   "districts": [
+    "eastgate"
+   ],
+   "requirements": {
+    "offense": 14,
+    "defense": 10,
+    "mobility": 6,
+    "support": 8,
+    "control": 12
+   },
+   "story": "Robed figures are chanting in a ring of standing stones that weren't in the Hollows last week. The Circle of Thorns are opening a way for something that should stay buried.",
+   "escalation": {
+    "story": "The ritual is complete, and something old is stepping out of the circle.",
+    "add": {
+     "offense": 4,
+     "defense": 2,
+     "support": 2
+    }
+   },
+   "conditions": [
+    {
+     "theme": "dark",
+     "effect": "penalty",
+     "reason": "The Circle's spirits drink in shadow power."
+    },
+    {
+     "theme": "weapons",
+     "effect": "bonus",
+     "reason": "Cold iron breaks a spell's hold."
     }
    ]
   },
