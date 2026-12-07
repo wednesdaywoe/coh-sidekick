@@ -18,6 +18,7 @@ fn call(duration_ms: u64) -> LiveEvent {
         spawned_at: 10_000,
         duration_ms,
         settled: None,
+        engaged_at: None,
     }
 }
 

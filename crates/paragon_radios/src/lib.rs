@@ -13,8 +13,9 @@ pub mod travel;
 pub mod weights;
 
 pub use board::{
-    event_state_at, Board, EventState, LiveEvent, Outcome, PlayClock, ESCALATES_AT, LIVE_LIMIT,
-    NEW_FOR_MS, SPAWN_EVERY_MS,
+    availability_at, event_state_at, Board, Dispatch, DispatchError, EventState, LiveEvent,
+    Outcome, PlayClock, ESCALATES_AT, LIVE_LIMIT, MISSION_MS, NEW_FOR_MS, RECOVER_FAILED_MS,
+    RECOVER_MS, SPAWN_EVERY_MS, TEAM_LIMIT,
 };
 pub use character::{character_from_build, Character, CharacterError, StatLine};
 pub use events::{Condition, Effect, Escalation, EventBook, EventTemplate};

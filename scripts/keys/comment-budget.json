@@ -2170,7 +2170,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 18
+   "lines": 27
   },
   "crates/paragon_radios/src/character.rs": {
    "beta_refs": 0,
@@ -2243,6 +2243,12 @@
    "dates": 0,
    "dead_ids": 0,
    "lines": 6
+  },
+  "crates/paragon_radios/tests/dispatch.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
   },
   "crates/paragon_radios/tests/events.rs": {
    "beta_refs": 0,

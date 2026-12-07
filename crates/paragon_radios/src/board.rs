@@ -2,9 +2,14 @@
 //! from frames counted, so a stalled screen (the owner plays through RustDesk) catches up instead
 //! of drifting. Times are milliseconds: wall time since 1970, play time since the board began.
 
+use crate::character::Character;
 use crate::events::{EventBook, EventTemplate};
 use crate::map::CityMap;
+use crate::odds::success_chance;
+use crate::roster::Availability;
+use crate::travel::Trip;
 use serde::{Deserialize, Serialize};
+use std::fmt;
 
 /// How often the radio may bring in a new call, in play time.
 pub const SPAWN_EVERY_MS: u64 = 45_000;
@@ -15,6 +20,11 @@ pub const NEW_FOR_MS: u64 = 5_000;
 pub const ESCALATES_AT: f64 = 0.3;
 /// Finished calls are kept this long for the record, then dropped.
 const KEEP_FINISHED_MS: u64 = 10 * 60_000;
+pub const TEAM_LIMIT: usize = 4;
+/// From the whole team on the scene to the call settled.
+pub const MISSION_MS: u64 = 30_000;
+pub const RECOVER_MS: u64 = 60_000;
+pub const RECOVER_FAILED_MS: u64 = 90_000;
 
 /// Play time: wall time with the pauses taken out.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -92,11 +102,18 @@ pub struct LiveEvent {
     pub duration_ms: u64,
     /// Play time it was settled, and how.
     pub settled: Option<(Outcome, u64)>,
+    /// Play time a team was all on the scene; its countdown stops there.
+    #[serde(default)]
+    pub engaged_at: Option<u64>,
 }
 
 impl LiveEvent {
+    fn clock(&self, play: u64) -> u64 {
+        self.engaged_at.map_or(play, |at| play.min(at))
+    }
+
     pub fn remaining_ms(&self, play: u64) -> u64 {
-        (self.spawned_at + self.duration_ms).saturating_sub(play)
+        (self.spawned_at + self.duration_ms).saturating_sub(self.clock(play))
     }
 
     pub fn share_left(&self, play: u64) -> f64 {
@@ -123,7 +140,7 @@ pub fn event_state_at(event: &LiveEvent, play: u64) -> EventState {
             };
         }
     }
-    let elapsed = play.saturating_sub(event.spawned_at);
+    let elapsed = event.clock(play).saturating_sub(event.spawned_at);
     if elapsed >= event.duration_ms {
         EventState::Expired
     } else if event.share_left(play) <= ESCALATES_AT {
@@ -135,7 +152,75 @@ pub fn event_state_at(event: &LiveEvent, play: u64) -> EventState {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+/// A team sent to a call. Everything about it, the outcome included, is settled when it is sent,
+/// so the board stays a function of the clock.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Dispatch {
+    pub call: u64,
+    /// Each hero by roster name, with their trip from the base.
+    pub heroes: Vec<(String, Trip)>,
+    pub engaged_at: u64,
+    pub ends_at: u64,
+    pub outcome: Outcome,
+}
+
+impl Dispatch {
+    pub fn free_at(&self) -> u64 {
+        self.ends_at
+            + match self.outcome {
+                Outcome::Resolved => RECOVER_MS,
+                Outcome::Failed => RECOVER_FAILED_MS,
+            }
+    }
+}
+
+/// Where a hero is in the cycle at play time `play`.
+pub fn availability_at(dispatches: &[Dispatch], hero: &str, play: u64) -> Availability {
+    for dispatch in dispatches {
+        let Some((_, trip)) = dispatch.heroes.iter().find(|(name, _)| name == hero) else {
+            continue;
+        };
+        if play < trip.departed_at || play >= dispatch.free_at() {
+            continue;
+        }
+        return if play < trip.arrives_at() {
+            Availability::Traveling
+        } else if play < dispatch.ends_at {
+            Availability::OnMission
+        } else {
+            Availability::Recovering
+        };
+    }
+    Availability::Available
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum DispatchError {
+    NoTeam,
+    TooMany,
+    NoSuchCall,
+    AlreadySent,
+    Busy(String),
+    /// The slowest hero would arrive after the call runs out.
+    TooLate,
+}
+
+impl fmt::Display for DispatchError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            DispatchError::NoTeam => write!(f, "Pick at least one hero to send."),
+            DispatchError::TooMany => write!(f, "A team is at most {TEAM_LIMIT} heroes."),
+            DispatchError::NoSuchCall => write!(f, "That call is over."),
+            DispatchError::AlreadySent => write!(f, "A team is already on that call."),
+            DispatchError::Busy(name) => write!(f, "{name} is busy."),
+            DispatchError::TooLate => {
+                write!(f, "This team can't get there before the call runs out.")
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Board {
     seed: u64,
     clock: PlayClock,
@@ -144,6 +229,8 @@ pub struct Board {
     next_tick: u64,
     next_id: u64,
     events: Vec<LiveEvent>,
+    #[serde(default)]
+    dispatches: Vec<Dispatch>,
 }
 
 impl Board {
@@ -155,6 +242,7 @@ impl Board {
             next_tick: 0,
             next_id: 1,
             events: Vec::new(),
+            dispatches: Vec::new(),
         }
     }
 
@@ -219,10 +307,108 @@ impl Board {
             changed |= self.spawn_at(at, book, map);
             self.next_tick += 1;
         }
-        let before = self.events.len();
+        let before = (self.events.len(), self.dispatches.len());
         self.events
             .retain(|event| event.finished_at() + KEEP_FINISHED_MS > play);
-        changed || self.events.len() != before
+        self.dispatches
+            .retain(|dispatch| dispatch.free_at() + KEEP_FINISHED_MS > play);
+        changed || (self.events.len(), self.dispatches.len()) != before
+    }
+
+    pub fn dispatches(&self) -> &[Dispatch] {
+        &self.dispatches
+    }
+
+    pub fn availability(&self, hero: &str, now: u64) -> Availability {
+        availability_at(&self.dispatches, hero, self.play_ms(now))
+    }
+
+    /// Sends a team from the base. The odds are taken for the state the call will be in when
+    /// the last hero arrives, and rolled now.
+    pub fn dispatch(
+        &mut self,
+        call: u64,
+        team: &[&Character],
+        now: u64,
+        book: &EventBook,
+        map: &CityMap,
+    ) -> Result<&Dispatch, DispatchError> {
+        if team.is_empty() {
+            return Err(DispatchError::NoTeam);
+        }
+        if team.len() > TEAM_LIMIT {
+            return Err(DispatchError::TooMany);
+        }
+        self.advance(now, book, map);
+        let play = self.play_ms(now);
+        let Some(index) = self
+            .events
+            .iter()
+            .position(|event| event.id == call && event_state_at(event, play).is_live())
+        else {
+            return Err(DispatchError::NoSuchCall);
+        };
+        if self.events[index].engaged_at.is_some() {
+            return Err(DispatchError::AlreadySent);
+        }
+        for (i, hero) in team.iter().enumerate() {
+            if team[..i].iter().any(|other| other.name == hero.name) {
+                return Err(DispatchError::Busy(hero.name.clone()));
+            }
+        }
+        if let Some(hero) = team.iter().find(|hero| {
+            availability_at(&self.dispatches, &hero.name, play) != Availability::Available
+        }) {
+            return Err(DispatchError::Busy(hero.name.clone()));
+        }
+        let event = &self.events[index];
+        let (Some(template), Some(district)) = (
+            book.events.iter().find(|t| t.id == event.template),
+            map.district(&event.district),
+        ) else {
+            return Err(DispatchError::NoSuchCall);
+        };
+        let heroes: Vec<(String, Trip)> = team
+            .iter()
+            .map(|hero| {
+                let trip = Trip {
+                    style: hero.travel,
+                    from: map.base.at,
+                    to: district.pin,
+                    departed_at: play,
+                };
+                (hero.name.clone(), trip)
+            })
+            .collect();
+        let engaged_at = heroes
+            .iter()
+            .map(|(_, trip)| trip.arrives_at())
+            .max()
+            .unwrap_or(play);
+        if engaged_at >= event.spawned_at + event.duration_ms {
+            return Err(DispatchError::TooLate);
+        }
+        let escalated = event.share_left(engaged_at) <= ESCALATES_AT;
+        let chance = success_chance(team, template, escalated).chance;
+        let roll =
+            (mix(self.seed ^ call.rotate_left(32) ^ 0x5EED) >> 11) as f64 / (1u64 << 53) as f64;
+        let outcome = if roll < chance {
+            Outcome::Resolved
+        } else {
+            Outcome::Failed
+        };
+        let ends_at = engaged_at + MISSION_MS;
+        let event = &mut self.events[index];
+        event.engaged_at = Some(engaged_at);
+        event.settled = Some((outcome, ends_at));
+        self.dispatches.push(Dispatch {
+            call,
+            heroes,
+            engaged_at,
+            ends_at,
+            outcome,
+        });
+        Ok(&self.dispatches[self.dispatches.len() - 1])
     }
 
     /// Records how a call ended; false when it is not live then.
@@ -281,6 +467,7 @@ impl Board {
             spawned_at: at,
             duration_ms: u64::from(template.duration_seconds) * 1000,
             settled: None,
+            engaged_at: None,
         });
         self.next_id += 1;
         true

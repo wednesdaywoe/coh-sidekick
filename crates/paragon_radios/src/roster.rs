@@ -29,11 +29,6 @@ impl Recruit {
             progress: Progress::default(),
         }
     }
-
-    /// Nothing can send a hero anywhere yet, so every hero is free.
-    pub fn availability(&self) -> Availability {
-        Availability::Available
-    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

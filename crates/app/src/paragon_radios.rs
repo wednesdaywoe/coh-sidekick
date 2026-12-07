@@ -10,9 +10,9 @@ use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
-    character_from_build, is_vault_portrait, portrait_frame, Board, Character, CityMap, EventBook,
-    EventState, PortraitFrame, Recruit, Roster, Stat, StatLine, StatTable, TravelStyle, LIVE_LIMIT,
-    PORTRAIT_HOST, ROSTER_SIZE,
+    character_from_build, is_vault_portrait, portrait_frame, Availability, Board, Character,
+    CityMap, EventBook, EventState, PortraitFrame, Recruit, Roster, Stat, StatLine, StatTable,
+    TravelStyle, LIVE_LIMIT, PORTRAIT_HOST, ROSTER_SIZE,
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
@@ -353,6 +353,12 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
         .unwrap_or(0)
         .max(10);
     let at = now();
+    let free = |name: &str| {
+        board
+            .read()
+            .as_ref()
+            .map_or(Availability::Available, |b| b.availability(name, at))
+    };
     let (calls, radio_line, paused) = match (board(), book.as_deref(), city.as_deref()) {
         (Some(current), Some(book), Some(city)) => {
             let play = current.play_ms(at);
@@ -473,6 +479,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                     for recruit in current.recruits().iter().cloned() {
                         RosterCard {
                             key: "{recruit.character.name}",
+                            availability: free(&recruit.character.name),
                             recruit: recruit.clone(),
                             scale,
                             on_open: move |name: String| {
@@ -488,6 +495,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
 
             if let Some(recruit) = shown {
                 StatusPanel {
+                    availability: free(&recruit.character.name),
                     recruit,
                     scale,
                     notice: notice(),
@@ -611,9 +619,13 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
 }
 
 #[component]
-fn RosterCard(recruit: Recruit, scale: u32, on_open: EventHandler<String>) -> Element {
+fn RosterCard(
+    recruit: Recruit,
+    availability: Availability,
+    scale: u32,
+    on_open: EventHandler<String>,
+) -> Element {
     let name = recruit.character.name.clone();
-    let availability = recruit.availability();
     rsx! {
         button {
             class: "pr-tile",
@@ -745,6 +757,7 @@ fn StatRadar(stats: StatLine, scale: u32, size: u32, labels: bool) -> Element {
 #[allow(clippy::too_many_arguments)]
 fn StatusPanel(
     recruit: Recruit,
+    availability: Availability,
     scale: u32,
     notice: Option<Notice>,
     editing: bool,
@@ -758,7 +771,6 @@ fn StatusPanel(
 ) -> Element {
     let character = recruit.character.clone();
     let name = character.name.clone();
-    let availability = recruit.availability();
     let identity = match character.origin.as_deref() {
         Some(origin) => format!("{} · {}", title(&character.archetype), title(origin)),
         None => title(&character.archetype),
