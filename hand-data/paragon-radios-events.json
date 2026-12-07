@@ -6,12 +6,31 @@
    "name": "Hellion Arson",
    "threat": 1,
    "duration_seconds": 180,
-   "districts": ["atlas-park", "galaxy-city"],
-   "requirements": {"offense": 6, "defense": 3, "mobility": 3, "support": 2, "control": 1},
+   "districts": [
+    "atlas-park",
+    "galaxy-city"
+   ],
+   "requirements": {
+    "offense": 6,
+    "defense": 3,
+    "mobility": 3,
+    "support": 2,
+    "control": 1
+   },
    "story": "Hellions have set a warehouse alight and are cheering from the roof. The fire crews can't get close until somebody clears them off.",
-   "escalation": {"story": "The fire has jumped to the building next door, and there are people inside.", "add": {"offense": 2, "support": 2}},
+   "escalation": {
+    "story": "The fire has jumped to the building next door, and there are people inside.",
+    "add": {
+     "offense": 2,
+     "support": 2
+    }
+   },
    "conditions": [
-    {"theme": "ice", "effect": "bonus", "reason": "Frost knocks the fire down while the team works."}
+    {
+     "theme": "ice",
+     "effect": "bonus",
+     "reason": "Frost knocks the fire down while the team works."
+    }
    ]
   },
   {
@@ -19,10 +38,25 @@
    "name": "Skulls Shakedown",
    "threat": 1,
    "duration_seconds": 180,
-   "districts": ["perez-park", "kings-row"],
-   "requirements": {"offense": 7, "defense": 3, "mobility": 2, "support": 0, "control": 3},
+   "districts": [
+    "perez-park",
+    "kings-row"
+   ],
+   "requirements": {
+    "offense": 7,
+    "defense": 3,
+    "mobility": 2,
+    "support": 0,
+    "control": 3
+   },
    "story": "A Skulls crew is going shop to shop collecting protection money. The owners are too scared to call it in themselves.",
-   "escalation": {"story": "One shopkeeper said no. The Skulls are smashing the place up.", "add": {"offense": 2, "control": 2}},
+   "escalation": {
+    "story": "One shopkeeper said no. The Skulls are smashing the place up.",
+    "add": {
+     "offense": 2,
+     "control": 2
+    }
+   },
    "conditions": []
   },
   {
@@ -30,12 +64,31 @@
    "name": "Clockwork Scavengers",
    "threat": 1,
    "duration_seconds": 180,
-   "districts": ["galaxy-city", "skyway-city"],
-   "requirements": {"offense": 6, "defense": 2, "mobility": 4, "support": 0, "control": 3},
+   "districts": [
+    "galaxy-city",
+    "skyway-city"
+   ],
+   "requirements": {
+    "offense": 6,
+    "defense": 2,
+    "mobility": 4,
+    "support": 0,
+    "control": 3
+   },
    "story": "Clockwork came out after dark and are stripping the copper from a substation. Half the block has already lost power.",
-   "escalation": {"story": "They've finished the substation and are scattering with the parts.", "add": {"offense": 2, "mobility": 2}},
+   "escalation": {
+    "story": "They've finished the substation and are scattering with the parts.",
+    "add": {
+     "offense": 2,
+     "mobility": 2
+    }
+   },
    "conditions": [
-    {"theme": "electric", "effect": "bonus", "reason": "A jolt in the right place stops a Clockwork cold."}
+    {
+     "theme": "electric",
+     "effect": "bonus",
+     "reason": "A jolt in the right place stops a Clockwork cold."
+    }
    ]
   },
   {
@@ -43,12 +96,30 @@
    "name": "Sally Sighting",
    "threat": 1,
    "duration_seconds": 180,
-   "districts": ["croatoa"],
-   "requirements": {"offense": 0, "defense": 2, "mobility": 8, "support": 3, "control": 2},
+   "districts": [
+    "croatoa"
+   ],
+   "requirements": {
+    "offense": 0,
+    "defense": 2,
+    "mobility": 8,
+    "support": 3,
+    "control": 2
+   },
    "story": "Campers swear they saw Sally at the edge of the lake. Nobody is to harm her: find her and steer her gently away from the campsite.",
-   "escalation": {"story": "A tour group has heard the news and is heading into the woods with cameras.", "add": {"mobility": 3, "control": 1}},
+   "escalation": {
+    "story": "A tour group has heard the news and is heading into the woods with cameras.",
+    "add": {
+     "mobility": 3,
+     "control": 1
+    }
+   },
    "conditions": [
-    {"theme": "nature", "effect": "bonus", "reason": "The forest is easier to read for someone who belongs in it."}
+    {
+     "theme": "nature",
+     "effect": "bonus",
+     "reason": "The forest is easier to read for someone who belongs in it."
+    }
    ]
   },
   {
@@ -56,12 +127,30 @@
    "name": "Outcasts at the Canal",
    "threat": 2,
    "duration_seconds": 240,
-   "districts": ["steel-canyon"],
-   "requirements": {"offense": 12, "defense": 6, "mobility": 6, "support": 3, "control": 3},
+   "districts": [
+    "steel-canyon"
+   ],
+   "requirements": {
+    "offense": 12,
+    "defense": 6,
+    "mobility": 6,
+    "support": 3,
+    "control": 3
+   },
    "story": "Two Outcast gangs are fighting it out along the Baumton Canal, and their elemental powers are tearing up the towpath. Commuters are trapped on the footbridge.",
-   "escalation": {"story": "The footbridge is starting to give way.", "add": {"offense": 3, "defense": 3}},
+   "escalation": {
+    "story": "The footbridge is starting to give way.",
+    "add": {
+     "offense": 3,
+     "defense": 3
+    }
+   },
    "conditions": [
-    {"theme": "electric", "effect": "penalty", "reason": "Half the fight is knee-deep in canal water."}
+    {
+     "theme": "electric",
+     "effect": "penalty",
+     "reason": "Half the fight is knee-deep in canal water."
+    }
    ]
   },
   {
@@ -69,12 +158,31 @@
    "name": "Troll Rampage",
    "threat": 2,
    "duration_seconds": 240,
-   "districts": ["skyway-city", "brickstown"],
-   "requirements": {"offense": 10, "defense": 12, "mobility": 2, "support": 4, "control": 2},
+   "districts": [
+    "skyway-city",
+    "brickstown"
+   ],
+   "requirements": {
+    "offense": 10,
+    "defense": 12,
+    "mobility": 2,
+    "support": 4,
+    "control": 2
+   },
    "story": "A pack of Trolls high on Superadine is throwing cars off the overpass. Trolls are rough at the best of times, and this isn't one.",
-   "escalation": {"story": "Another dose has gone round. They're bigger now.", "add": {"defense": 4, "offense": 2}},
+   "escalation": {
+    "story": "Another dose has gone round. They're bigger now.",
+    "add": {
+     "defense": 4,
+     "offense": 2
+    }
+   },
    "conditions": [
-    {"theme": "psionic", "effect": "penalty", "reason": "Superadine leaves little mind for psionics to grip."}
+    {
+     "theme": "psionic",
+     "effect": "penalty",
+     "reason": "Superadine leaves little mind for psionics to grip."
+    }
    ]
   },
   {
@@ -82,12 +190,30 @@
    "name": "The Family on the Docks",
    "threat": 2,
    "duration_seconds": 240,
-   "districts": ["independence-port"],
-   "requirements": {"offense": 8, "defense": 5, "mobility": 7, "support": 2, "control": 8},
+   "districts": [
+    "independence-port"
+   ],
+   "requirements": {
+    "offense": 8,
+    "defense": 5,
+    "mobility": 7,
+    "support": 2,
+    "control": 8
+   },
    "story": "The Family control the docks, and tonight a container is coming off a ship with no paperwork at all. Stop it before it reaches the trucks.",
-   "escalation": {"story": "The trucks are loaded and pulling out of the yard.", "add": {"mobility": 3, "control": 3}},
+   "escalation": {
+    "story": "The trucks are loaded and pulling out of the yard.",
+    "add": {
+     "mobility": 3,
+     "control": 3
+    }
+   },
    "conditions": [
-    {"theme": "tech", "effect": "bonus", "reason": "Someone who can follow the container's tracking tag knows which truck to stop."}
+    {
+     "theme": "tech",
+     "effect": "bonus",
+     "reason": "Someone who can follow the container's tracking tag knows which truck to stop."
+    }
    ]
   },
   {
@@ -95,13 +221,35 @@
    "name": "Unexploded Ordnance",
    "threat": 2,
    "duration_seconds": 240,
-   "districts": ["baumtown"],
-   "requirements": {"offense": 2, "defense": 8, "mobility": 4, "support": 8, "control": 8},
+   "districts": [
+    "baumtown"
+   ],
+   "requirements": {
+    "offense": 2,
+    "defense": 8,
+    "mobility": 4,
+    "support": 8,
+    "control": 8
+   },
    "story": "Workers clearing rubble in Baumtown have found a cache of shells from before the bombings. The area needs holding while the bomb squad gets there.",
-   "escalation": {"story": "Scavengers have heard there's metal to be had and are moving in.", "add": {"support": 3, "defense": 3}},
+   "escalation": {
+    "story": "Scavengers have heard there's metal to be had and are moving in.",
+    "add": {
+     "support": 3,
+     "defense": 3
+    }
+   },
    "conditions": [
-    {"theme": "electric", "effect": "penalty", "reason": "One spark near old munitions is one too many."},
-    {"theme": "earth", "effect": "bonus", "reason": "Stone walls around the cache contain any blast."}
+    {
+     "theme": "electric",
+     "effect": "penalty",
+     "reason": "One spark near old munitions is one too many."
+    },
+    {
+     "theme": "earth",
+     "effect": "bonus",
+     "reason": "Stone walls around the cache contain any blast."
+    }
    ]
   },
   {
@@ -109,12 +257,30 @@
    "name": "Hellions Hold the Hollows",
    "threat": 2,
    "duration_seconds": 240,
-   "districts": ["eastgate"],
-   "requirements": {"offense": 12, "defense": 6, "mobility": 4, "support": 3, "control": 5},
+   "districts": [
+    "eastgate"
+   ],
+   "requirements": {
+    "offense": 12,
+    "defense": 6,
+    "mobility": 4,
+    "support": 3,
+    "control": 5
+   },
    "story": "Hellions have taken over a street in the Hollows and painted a summoning circle in the middle of it. Break it up before they finish the chant.",
-   "escalation": {"story": "The circle has started to glow.", "add": {"offense": 3, "control": 3}},
+   "escalation": {
+    "story": "The circle has started to glow.",
+    "add": {
+     "offense": 3,
+     "control": 3
+    }
+   },
    "conditions": [
-    {"theme": "fire", "effect": "penalty", "reason": "Whatever they're calling up feeds on flame."}
+    {
+     "theme": "fire",
+     "effect": "penalty",
+     "reason": "Whatever they're calling up feeds on flame."
+    }
    ]
   },
   {
@@ -122,13 +288,36 @@
    "name": "Paladin on the Loose",
    "threat": 3,
    "duration_seconds": 300,
-   "districts": ["kings-row"],
-   "requirements": {"offense": 14, "defense": 14, "mobility": 4, "support": 6, "control": 12},
+   "districts": [
+    "kings-row"
+   ],
+   "requirements": {
+    "offense": 14,
+    "defense": 14,
+    "mobility": 4,
+    "support": 6,
+    "control": 12
+   },
    "story": "The giant construction robot at the Kings Row site has woken up on its own and is walking toward the high street. Its crew can't shut it down.",
-   "escalation": {"story": "The Skulls have climbed aboard and are steering it.", "add": {"defense": 4, "control": 4, "offense": 2}},
+   "escalation": {
+    "story": "The Skulls have climbed aboard and are steering it.",
+    "add": {
+     "defense": 4,
+     "control": 4,
+     "offense": 2
+    }
+   },
    "conditions": [
-    {"theme": "electric", "effect": "bonus", "reason": "Overloading its circuits is the quickest way to stop it."},
-    {"theme": "psionic", "effect": "penalty", "reason": "There's no mind in there to reach."}
+    {
+     "theme": "electric",
+     "effect": "bonus",
+     "reason": "Overloading its circuits is the quickest way to stop it."
+    },
+    {
+     "theme": "psionic",
+     "effect": "penalty",
+     "reason": "There's no mind in there to reach."
+    }
    ]
   },
   {
@@ -136,12 +325,30 @@
    "name": "Tsoo Battling the Warriors",
    "threat": 3,
    "duration_seconds": 300,
-   "districts": ["talos-island"],
-   "requirements": {"offense": 16, "defense": 8, "mobility": 6, "support": 6, "control": 14},
+   "districts": [
+    "talos-island"
+   ],
+   "requirements": {
+    "offense": 16,
+    "defense": 8,
+    "mobility": 6,
+    "support": 6,
+    "control": 14
+   },
    "story": "The Tsoo and the Warriors are settling an old score in the middle of Talos Island. Neither side will stop until someone makes them.",
-   "escalation": {"story": "Both gangs have called in reinforcements.", "add": {"control": 5, "offense": 3}},
+   "escalation": {
+    "story": "Both gangs have called in reinforcements.",
+    "add": {
+     "control": 5,
+     "offense": 3
+    }
+   },
    "conditions": [
-    {"theme": "martial", "effect": "bonus", "reason": "Both gangs respect a trained fighter."}
+    {
+     "theme": "martial",
+     "effect": "bonus",
+     "reason": "Both gangs respect a trained fighter."
+    }
    ]
   },
   {
@@ -149,13 +356,35 @@
    "name": "The Lighthouse That Isn't There",
    "threat": 3,
    "duration_seconds": 300,
-   "districts": ["independence-port"],
-   "requirements": {"offense": 8, "defense": 8, "mobility": 8, "support": 14, "control": 12},
+   "districts": [
+    "independence-port"
+   ],
+   "requirements": {
+    "offense": 8,
+    "defense": 8,
+    "mobility": 8,
+    "support": 14,
+    "control": 12
+   },
    "story": "A lighthouse has appeared off Liberty Harbor where there has never been one, and a ghost ship is following its light toward the piers. Sailors on the night shift won't go near the water.",
-   "escalation": {"story": "The ghost ship has reached the first pier.", "add": {"support": 4, "control": 4}},
+   "escalation": {
+    "story": "The ghost ship has reached the first pier.",
+    "add": {
+     "support": 4,
+     "control": 4
+    }
+   },
    "conditions": [
-    {"theme": "psionic", "effect": "bonus", "reason": "Spirits can be spoken to, mind to mind."},
-    {"theme": "weapons", "effect": "penalty", "reason": "Blades pass straight through the crew."}
+    {
+     "theme": "psionic",
+     "effect": "bonus",
+     "reason": "Spirits can be spoken to, mind to mind."
+    },
+    {
+     "theme": "weapons",
+     "effect": "penalty",
+     "reason": "Blades pass straight through the crew."
+    }
    ]
   },
   {
@@ -163,13 +392,72 @@
    "name": "Strange Happenings at the Cemetery",
    "threat": 3,
    "duration_seconds": 300,
-   "districts": ["astoria"],
-   "requirements": {"offense": 14, "defense": 12, "mobility": 4, "support": 10, "control": 10},
+   "districts": [
+    "astoria"
+   ],
+   "requirements": {
+    "offense": 14,
+    "defense": 12,
+    "mobility": 4,
+    "support": 10,
+    "control": 10
+   },
    "story": "Mourners at the Astoria cemetery say the graves are moving. The Banished Pantheon are raising the dead to march on the town.",
-   "escalation": {"story": "The dead have reached the cemetery gates.", "add": {"offense": 3, "defense": 3, "support": 2}},
+   "escalation": {
+    "story": "The dead have reached the cemetery gates.",
+    "add": {
+     "offense": 3,
+     "defense": 3,
+     "support": 2
+    }
+   },
    "conditions": [
-    {"theme": "fire", "effect": "bonus", "reason": "The dead burn."},
-    {"theme": "dark", "effect": "penalty", "reason": "The Pantheon draw strength from the shadow."}
+    {
+     "theme": "fire",
+     "effect": "bonus",
+     "reason": "The dead burn."
+    },
+    {
+     "theme": "dark",
+     "effect": "penalty",
+     "reason": "The Pantheon draw strength from the shadow."
+    }
+   ]
+  },
+  {
+   "id": "malta-kidnapping",
+   "name": "Malta Kidnapping",
+   "threat": 3,
+   "duration_seconds": 300,
+   "districts": [
+    "atlas-park"
+   ],
+   "requirements": {
+    "offense": 14,
+    "defense": 10,
+    "mobility": 12,
+    "support": 6,
+    "control": 8
+   },
+   "story": "New heroes fresh from the Atlas Park training grounds are going missing. Witnesses saw an unmarked van and men in grey body armour: Malta, hunting rookies before they learn to fight back.",
+   "escalation": {
+    "story": "The van with the captured rookies is heading for the city limits.",
+    "add": {
+     "mobility": 5,
+     "control": 3
+    }
+   },
+   "conditions": [
+    {
+     "theme": "energy",
+     "effect": "penalty",
+     "reason": "Malta sappers drain energy powers dry."
+    },
+    {
+     "theme": "martial",
+     "effect": "bonus",
+     "reason": "Malta gear is built to stop powers, not fists."
+    }
    ]
   },
   {
@@ -177,14 +465,40 @@
    "name": "Hostages on the Oil Tanker",
    "threat": 4,
    "duration_seconds": 420,
-   "districts": ["independence-port"],
-   "requirements": {"offense": 12, "defense": 14, "mobility": 10, "support": 16, "control": 18},
+   "districts": [
+    "independence-port"
+   ],
+   "requirements": {
+    "offense": 12,
+    "defense": 14,
+    "mobility": 10,
+    "support": 16,
+    "control": 18
+   },
    "story": "Gunmen have taken the crew of an oil tanker hostage in the harbor and are demanding a helicopter. The hold is full of crude, so this has to be done quietly.",
-   "escalation": {"story": "The deadline has passed and the gunmen are moving the hostages onto the deck.", "add": {"control": 5, "support": 5}},
+   "escalation": {
+    "story": "The deadline has passed and the gunmen are moving the hostages onto the deck.",
+    "add": {
+     "control": 5,
+     "support": 5
+    }
+   },
    "conditions": [
-    {"theme": "fire", "effect": "penalty", "reason": "A hold full of crude oil."},
-    {"theme": "electric", "effect": "penalty", "reason": "A hold full of crude oil and its fumes."},
-    {"theme": "psionic", "effect": "bonus", "reason": "Talking the gunmen down beats fighting them on a powder keg."}
+    {
+     "theme": "fire",
+     "effect": "penalty",
+     "reason": "A hold full of crude oil."
+    },
+    {
+     "theme": "electric",
+     "effect": "penalty",
+     "reason": "A hold full of crude oil and its fumes."
+    },
+    {
+     "theme": "psionic",
+     "effect": "bonus",
+     "reason": "Talking the gunmen down beats fighting them on a powder keg."
+    }
    ]
   },
   {
@@ -192,13 +506,36 @@
    "name": "Arachnos at the Dam",
    "threat": 4,
    "duration_seconds": 420,
-   "districts": ["overbrook"],
-   "requirements": {"offense": 18, "defense": 14, "mobility": 12, "support": 8, "control": 18},
+   "districts": [
+    "overbrook"
+   ],
+   "requirements": {
+    "offense": 18,
+    "defense": 14,
+    "mobility": 12,
+    "support": 8,
+    "control": 18
+   },
    "story": "Arachnos agents have been spotted on the Overbrook dam, planting charges along the spillway. If it goes, the valley floods.",
-   "escalation": {"story": "The first charge has gone off and the dam wall is cracking.", "add": {"mobility": 5, "control": 5, "offense": 2}},
+   "escalation": {
+    "story": "The first charge has gone off and the dam wall is cracking.",
+    "add": {
+     "mobility": 5,
+     "control": 5,
+     "offense": 2
+    }
+   },
    "conditions": [
-    {"theme": "earth", "effect": "bonus", "reason": "Stone can shore up a cracked dam."},
-    {"theme": "fire", "effect": "penalty", "reason": "Fighting among live charges."}
+    {
+     "theme": "earth",
+     "effect": "bonus",
+     "reason": "Stone can shore up a cracked dam."
+    },
+    {
+     "theme": "fire",
+     "effect": "penalty",
+     "reason": "Fighting among live charges."
+    }
    ]
   },
   {
@@ -206,13 +543,35 @@
    "name": "Hamidon Sighting",
    "threat": 4,
    "duration_seconds": 420,
-   "districts": ["woodvale"],
-   "requirements": {"offense": 16, "defense": 18, "mobility": 6, "support": 18, "control": 12},
+   "districts": [
+    "woodvale"
+   ],
+   "requirements": {
+    "offense": 16,
+    "defense": 18,
+    "mobility": 6,
+    "support": 18,
+    "control": 12
+   },
    "story": "Something enormous is moving under the ground in Woodvale, and the plants above it are dying in a spreading ring. Devouring Earth are pouring out of the cracks.",
-   "escalation": {"story": "The ring has reached the houses at the edge of town.", "add": {"defense": 5, "support": 5}},
+   "escalation": {
+    "story": "The ring has reached the houses at the edge of town.",
+    "add": {
+     "defense": 5,
+     "support": 5
+    }
+   },
    "conditions": [
-    {"theme": "nature", "effect": "penalty", "reason": "The Hamidon devours living power first."},
-    {"theme": "fire", "effect": "bonus", "reason": "Fire burns back the creeping growth."}
+    {
+     "theme": "nature",
+     "effect": "penalty",
+     "reason": "The Hamidon devours living power first."
+    },
+    {
+     "theme": "fire",
+     "effect": "bonus",
+     "reason": "Fire burns back the creeping growth."
+    }
    ]
   },
   {
@@ -220,12 +579,67 @@
    "name": "Raid on the Crash Site",
    "threat": 4,
    "duration_seconds": 420,
-   "districts": ["white-plains"],
-   "requirements": {"offense": 20, "defense": 16, "mobility": 10, "support": 10, "control": 14},
+   "districts": [
+    "white-plains"
+   ],
+   "requirements": {
+    "offense": 20,
+    "defense": 16,
+    "mobility": 10,
+    "support": 10,
+    "control": 14
+   },
    "story": "Rikti have come back for the wreck at White Plains, and they're carrying alien technology out under the noses of the guards. Expanded control zone: be careful.",
-   "escalation": {"story": "A Rikti drop ship is coming down to collect what they've taken.", "add": {"offense": 5, "defense": 5}},
+   "escalation": {
+    "story": "A Rikti drop ship is coming down to collect what they've taken.",
+    "add": {
+     "offense": 5,
+     "defense": 5
+    }
+   },
    "conditions": [
-    {"theme": "tech", "effect": "bonus", "reason": "Someone who understands the machines knows which ones to wreck first."}
+    {
+     "theme": "tech",
+     "effect": "bonus",
+     "reason": "Someone who understands the machines knows which ones to wreck first."
+    }
+   ]
+  },
+  {
+   "id": "zig-breach",
+   "name": "Arachnos Breach at the Zig",
+   "threat": 4,
+   "duration_seconds": 420,
+   "districts": [
+    "brickstown"
+   ],
+   "requirements": {
+    "offense": 18,
+    "defense": 14,
+    "mobility": 10,
+    "support": 10,
+    "control": 18
+   },
+   "story": "Arachnos have blown a hole in the wall of Ziggursky prison to spring one of their own. The guards are holding the main gate, but the containment fields are flickering.",
+   "escalation": {
+    "story": "The cell blocks are open, and every inmate in the Zig is pouring into the yard.",
+    "add": {
+     "control": 5,
+     "offense": 4,
+     "defense": 1
+    }
+   },
+   "conditions": [
+    {
+     "theme": "tech",
+     "effect": "bonus",
+     "reason": "Someone who can bring the containment fields back up ends this fast."
+    },
+    {
+     "theme": "dark",
+     "effect": "penalty",
+     "reason": "Night Widows see best in the dark."
+    }
    ]
   },
   {
@@ -233,27 +647,73 @@
    "name": "Portal Corp Breach",
    "threat": 5,
    "duration_seconds": 540,
-   "districts": ["peregrine-island"],
-   "requirements": {"offense": 26, "defense": 20, "mobility": 12, "support": 18, "control": 19},
+   "districts": [
+    "peregrine-island"
+   ],
+   "requirements": {
+    "offense": 26,
+    "defense": 20,
+    "mobility": 12,
+    "support": 18,
+    "control": 19
+   },
    "story": "An experimental portal at Portal Corp's Peregrine Island research center has opened on its own, and something is coming through. The staff are barricaded in the labs.",
-   "escalation": {"story": "The portal is widening, and the things coming through are getting bigger.", "add": {"offense": 6, "defense": 6, "control": 4}},
+   "escalation": {
+    "story": "The portal is widening, and the things coming through are getting bigger.",
+    "add": {
+     "offense": 6,
+     "defense": 6,
+     "control": 4
+    }
+   },
    "conditions": [
-    {"theme": "energy", "effect": "bonus", "reason": "Raw energy fed back into the portal can collapse it."},
-    {"theme": "psionic", "effect": "penalty", "reason": "Rikti mentalists turn psychic power back on its owner."}
+    {
+     "theme": "energy",
+     "effect": "bonus",
+     "reason": "Raw energy fed back into the portal can collapse it."
+    },
+    {
+     "theme": "psionic",
+     "effect": "penalty",
+     "reason": "Rikti mentalists turn psychic power back on its owner."
+    }
    ]
   },
   {
-   "id": "adamastor",
-   "name": "What Is Adamastor?",
+   "id": "nemesis-plot",
+   "name": "A Nemesis Plot",
    "threat": 5,
    "duration_seconds": 540,
-   "districts": ["founders-falls"],
-   "requirements": {"offense": 28, "defense": 24, "mobility": 8, "support": 18, "control": 17},
-   "story": "Mysterious creatures were only the start. A giant made of rock and root has risen from the river below Founders' Falls, and the Devouring Earth are calling it Adamastor.",
-   "escalation": {"story": "Adamastor has reached the riverbank and is heading for the town square.", "add": {"defense": 6, "offense": 6, "support": 4}},
+   "districts": [
+    "founders-falls"
+   ],
+   "requirements": {
+    "offense": 20,
+    "defense": 18,
+    "mobility": 12,
+    "support": 18,
+    "control": 27
+   },
+   "story": "The mayor of Founders' Falls has started speaking in perfect, ticking sentences, and three city councillors have stopped blinking altogether. It has the hallmarks of a Nemesis plot. Then again, so does everything.",
+   "escalation": {
+    "story": "The mayor was the decoy. The councillors were the decoy. The real plot is the one you just walked into.",
+    "add": {
+     "mobility": 6,
+     "control": 6,
+     "offense": 4
+    }
+   },
    "conditions": [
-    {"theme": "nature", "effect": "penalty", "reason": "The Devouring Earth swallow plant power whole."},
-    {"theme": "ice", "effect": "bonus", "reason": "Freezing the river around its feet slows it down."}
+    {
+     "theme": "psionic",
+     "effect": "bonus",
+     "reason": "A mind can tell when the person in front of it is clockwork."
+    },
+    {
+     "theme": "tech",
+     "effect": "penalty",
+     "reason": "Nemesis built it first. Every gadget you bring is already part of his plan."
+    }
    ]
   }
  ]
