@@ -2194,7 +2194,13 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 4
+   "lines": 5
+  },
+  "crates/paragon_radios/src/odds.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 12
   },
   "crates/paragon_radios/src/portrait.rs": {
    "beta_refs": 0,
@@ -2209,6 +2215,12 @@
    "lines": 7
   },
   "crates/paragon_radios/src/stat_table.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 11
+  },
+  "crates/paragon_radios/src/travel.rs": {
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
@@ -2244,6 +2256,12 @@
    "dead_ids": 0,
    "lines": 3
   },
+  "crates/paragon_radios/tests/odds.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
+  },
   "crates/paragon_radios/tests/portrait.rs": {
    "beta_refs": 0,
    "dates": 0,
@@ -2261,6 +2279,12 @@
    "dates": 0,
    "dead_ids": 0,
    "lines": 3
+  },
+  "crates/paragon_radios/tests/travel.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
   },
   "crates/paragon_radios/tests/weights.rs": {
    "beta_refs": 0,

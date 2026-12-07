@@ -985,6 +985,22 @@ fn CityMapView(calls: Vec<CallMarker>, paused: bool) -> Element {
                         }
                     }
                 }
+                {
+                    let (x, y) = map.share(map.base.at);
+                    rsx! {
+                        div {
+                            class: "pr-base",
+                            style: "left: {x * 100.0}%; top: {y * 100.0}%;",
+                            role: "img",
+                            title: "Base: heroes set out from here",
+                            "aria-label": "Base: heroes set out from here",
+                            svg { width: "22", height: "22", view_box: "0 0 22 22",
+                                path { class: "pr-base__shape", d: "M11 2 L20 9 V20 H2 V9 Z" }
+                                rect { class: "pr-base__door", x: "8.5", y: "13", width: "5", height: "7" }
+                            }
+                        }
+                    }
+                }
                 for call in calls.iter() {
                     {
                         let ring = std::f64::consts::TAU * 16.0;

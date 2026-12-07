@@ -9388,6 +9388,10 @@ button.picker-set-name:hover { color: var(--text-dim); }
 }
 .pr-map__toggle { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--text-dim); }
 .pr-radio { max-width: 1100px; margin: -8px auto 8px; font-size: 13px; color: var(--text-dim); }
+.pr-base { position: absolute; width: 0; height: 0; z-index: 1; }
+.pr-base svg { position: absolute; left: -11px; top: -13px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55)); }
+.pr-base__shape { fill: #1f6feb; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.pr-base__door { fill: #fff; }
 .pr-call { position: absolute; width: 0; height: 0; z-index: 2; }
 .pr-call svg { position: absolute; left: -18px; top: -18px; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55)); }
 .pr-call__face { fill: #1b2638; stroke: #fff; stroke-width: 1.5; }
@@ -9399,7 +9403,7 @@ button.picker-set-name:hover { color: var(--text-dim); }
 .pr-call--new svg { animation: pr-pop .4s ease-out; }
 @keyframes pr-pulse { 50% { transform: scale(1.15); } }
 @keyframes pr-pop { from { transform: scale(0); } to { transform: scale(1); } }
-.pr-map--paused .pr-map__art, .pr-map--paused .pr-pin, .pr-map--paused .pr-call { filter: grayscale(.7) brightness(.8); }
+.pr-map--paused .pr-map__art, .pr-map--paused .pr-pin, .pr-map--paused .pr-base, .pr-map--paused .pr-call { filter: grayscale(.7) brightness(.8); }
 .pr-map__paused {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
   padding: 6px 16px; border-radius: 999px; background: rgba(10, 20, 35, .85); color: #fff; font-weight: 700;

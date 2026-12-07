@@ -16,7 +16,15 @@ pub struct District {
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct Base {
+    pub district: String,
+    pub at: [f64; 2],
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct CityMap {
+    /// Where heroes set out from.
+    pub base: Base,
     pub width: f64,
     pub height: f64,
     pub districts: Vec<District>,
@@ -40,6 +48,10 @@ impl CityMap {
 
     /// A pin as a share of the map's width and height, for placing it over the art at any size.
     pub fn place(&self, district: &District) -> (f64, f64) {
-        (district.pin[0] / self.width, district.pin[1] / self.height)
+        self.share(district.pin)
+    }
+
+    pub fn share(&self, at: [f64; 2]) -> (f64, f64) {
+        (at[0] / self.width, at[1] / self.height)
     }
 }

@@ -1,5 +1,5 @@
-//! Every district's pin lands inside that district's outline on the map art, and not inside a
-//! smaller one nested in it (Terra Volta sits within Independence Port).
+//! Every district's pin, and the heroes' base, lands inside its own district's outline on the
+//! map art, and not inside a smaller one nested in it (Terra Volta sits within Independence Port).
 
 use paragon_radios::CityMap;
 use std::collections::BTreeSet;
@@ -98,13 +98,17 @@ fn every_pin_lands_in_its_own_district() {
         "no district listed twice"
     );
 
-    for district in &map.districts {
-        let pin = (district.pin[0], district.pin[1]);
+    let base = (map.base.district.as_str(), "the base", map.base.at);
+    let pins = map
+        .districts
+        .iter()
+        .map(|d| (d.id.as_str(), d.name.as_str(), d.pin));
+    for (id, name, [x, y]) in pins.chain([base]) {
         let smallest = outlines
             .iter()
-            .filter(|outline| contains(&outline.corners, pin))
+            .filter(|outline| contains(&outline.corners, (x, y)))
             .min_by(|a, b| area(&a.corners).total_cmp(&area(&b.corners)))
-            .unwrap_or_else(|| panic!("{}'s pin is in no district", district.name));
-        assert_eq!(smallest.district, district.id, "{}'s pin", district.name);
+            .unwrap_or_else(|| panic!("{name}'s pin is in no district"));
+        assert_eq!(smallest.district, id, "{name}'s pin");
     }
 }

@@ -1,5 +1,6 @@
 {
- "about": "Paragon Radios districts: canonical names (the owner's choice, 2026-12-06), the name the game shows where it differs, and each one's pin on crates/app/assets/img/paragon-radios-map.svg, in the map's own units. The map's outlines carry the same ids as data-district.",
+ "about": "Paragon Radios districts: canonical names (the owner's choice, 2026-12-06), the name the game shows where it differs, and each one's pin on crates/app/assets/img/paragon-radios-map.svg, in the map's own units. The map's outlines carry the same ids as data-district. Heroes set out from the base (agent's choice, 2026-12-07: Atlas Park, away from its pin so a call there is still a short trip).",
+ "base": {"district": "atlas-park", "at": [980, 650]},
  "width": 1524,
  "height": 1314,
  "districts": [

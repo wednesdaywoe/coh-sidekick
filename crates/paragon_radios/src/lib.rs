@@ -9,6 +9,7 @@ pub mod odds;
 pub mod portrait;
 pub mod roster;
 pub mod stat_table;
+pub mod travel;
 pub mod weights;
 
 pub use board::{
@@ -17,7 +18,7 @@ pub use board::{
 };
 pub use character::{character_from_build, Character, CharacterError, StatLine};
 pub use events::{Condition, Effect, Escalation, EventBook, EventTemplate};
-pub use map::{CityMap, District};
+pub use map::{Base, CityMap, District};
 pub use odds::{success_chance, Odds, BONUS_CLOSES, CAP, FLOOR, PENALTY_KEEPS};
 pub use portrait::{portrait_frame, PortraitFrame, FRAME_ASPECT};
 pub use roster::{
@@ -25,4 +26,5 @@ pub use roster::{
     ROSTER_SIZE,
 };
 pub use stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme, TravelStyle};
+pub use travel::{speed, travel_path, Trip, BLOCK, HOP, RUN_SPEED};
 pub use weights::{archetype_weights, Weights};
