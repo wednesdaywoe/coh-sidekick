@@ -308,3 +308,25 @@ fn a_failed_call_takes_longer_to_recover_from() {
     }
     assert_eq!(seen.len(), 2, "both outcomes came up");
 }
+
+#[test]
+fn a_plan_is_what_sending_would_do() {
+    let (book, map) = data();
+    let (mut board, call) = board(5);
+    let team = [
+        hero("P", TravelStyle::Flight, 5),
+        hero("Q", TravelStyle::Running, 5),
+    ];
+    let refs: Vec<&Character> = team.iter().collect();
+    let before = board.clone();
+    let plan = board
+        .plan(call, &refs, START + 500, &book, &map)
+        .expect("plan");
+    assert_eq!(board, before, "planning changes nothing");
+    let sent = board
+        .dispatch(call, &refs, START + 500, &book, &map)
+        .expect("sent")
+        .clone();
+    assert_eq!(plan.heroes, sent.heroes);
+    assert_eq!(plan.engaged_at, sent.engaged_at);
+}

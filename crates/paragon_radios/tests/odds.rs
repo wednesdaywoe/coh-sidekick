@@ -2,7 +2,8 @@
 //! always hurts. Checked over many random teams on every bundled call.
 
 use paragon_radios::{
-    success_chance, Character, Effect, EventBook, Stat, StatLine, Theme, TravelStyle, CAP, FLOOR,
+    best_additions, success_chance, Character, Effect, EventBook, Stat, StatLine, Theme,
+    TravelStyle, CAP, FLOOR,
 };
 use std::collections::BTreeSet;
 
@@ -144,4 +145,32 @@ fn a_named_theme_moves_the_odds_and_is_reported() {
         "a hindered hero's stats count for nothing"
     );
     assert!((hurt.chance - helped.chance * 0.75).abs() < 1e-12);
+}
+
+#[test]
+fn suggestions_rank_by_the_odds_they_give() {
+    let book = EventBook::bundled().expect("events");
+    let mut dice = Dice(3);
+    for round in 0..2000 {
+        let event = &book.events[dice.roll(book.events.len() as u64) as usize];
+        let team: Vec<Character> = (0..dice.roll(3))
+            .map(|n| random_hero(&mut dice, n))
+            .collect();
+        let pool: Vec<Character> = (0..6).map(|n| random_hero(&mut dice, 10 + n)).collect();
+        let team: Vec<&Character> = team.iter().collect();
+        let pool: Vec<&Character> = pool.iter().collect();
+        let ranked = best_additions(&team, &pool, event, false);
+        assert_eq!(ranked.len(), pool.len());
+        assert!(ranked.windows(2).all(|w| w[0].1 >= w[1].1), "round {round}");
+        let hurts = |i: usize| {
+            event
+                .conditions
+                .iter()
+                .any(|c| c.effect == Effect::Penalty && pool[i].themes.contains(&c.theme))
+        };
+        let first_hurt = ranked.iter().position(|(i, _)| hurts(*i));
+        if let Some(at) = first_hurt {
+            assert!(ranked[at..].iter().all(|(i, _)| hurts(*i)), "round {round}");
+        }
+    }
 }

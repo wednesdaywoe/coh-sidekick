@@ -83,3 +83,24 @@ pub fn success_chance(team: &[&Character], event: &EventTemplate, escalated: boo
         hindered,
     }
 }
+
+/// The candidates in the order they would most raise the team's odds, each with the odds the
+/// team would then have. A hero a penalty names always sorts below every hero who doesn't.
+pub fn best_additions(
+    team: &[&Character],
+    candidates: &[&Character],
+    event: &EventTemplate,
+    escalated: bool,
+) -> Vec<(usize, f64)> {
+    let mut ranked: Vec<(usize, f64)> = candidates
+        .iter()
+        .enumerate()
+        .map(|(i, hero)| {
+            let mut with = team.to_vec();
+            with.push(hero);
+            (i, success_chance(&with, event, escalated).chance)
+        })
+        .collect();
+    ranked.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
+    ranked
+}

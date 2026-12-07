@@ -10,13 +10,17 @@ use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
-    character_from_build, is_vault_portrait, portrait_frame, Availability, Board, Character,
-    CityMap, EventBook, EventState, PortraitFrame, Recruit, Roster, Stat, StatLine, StatTable,
-    TravelStyle, LIVE_LIMIT, PORTRAIT_HOST, ROSTER_SIZE,
+    character_from_build, event_state_at, is_vault_portrait, portrait_frame, Availability, Board,
+    Character, CityMap, EventBook, EventState, PortraitFrame, Recruit, Roster, Stat, StatLine,
+    StatTable, TravelStyle, LIVE_LIMIT, PORTRAIT_HOST, ROSTER_SIZE, TEAM_LIMIT,
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
 use std::sync::Arc;
+
+mod dispatch;
+
+use dispatch::DispatchPanel;
 
 static CITY_MAP_ART: Asset = asset!("/assets/img/paragon-radios-map.svg");
 const KEY_ROSTER: &str = "sk-paragon-radios-roster";
@@ -91,6 +95,8 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let mut portrait_for = use_signal(|| Option::<String>::None);
     let mut portrait_link = use_signal(String::new);
     let mut viewing = use_signal(|| Option::<String>::None);
+    let mut dispatching = use_signal(|| Option::<u64>::None);
+    let mut team = use_signal(Vec::<String>::new);
     let mut measured = use_signal(BTreeSet::<String>::new);
     let book = use_hook(|| EventBook::bundled().ok().map(Arc::new));
     let city = use_hook(|| CityMap::bundled().ok().map(Arc::new));
@@ -353,58 +359,118 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
         .unwrap_or(0)
         .max(10);
     let at = now();
+    let current_roster = current.recruits().to_vec();
     let free = |name: &str| {
         board
             .read()
             .as_ref()
             .map_or(Availability::Available, |b| b.availability(name, at))
     };
-    let (calls, radio_line, paused) = match (board(), book.as_deref(), city.as_deref()) {
+    let (calls, tokens, radio_line, paused) = match (board(), book.as_deref(), city.as_deref()) {
         (Some(current), Some(book), Some(city)) => {
             let play = current.play_ms(at);
+            let mut live = 0;
             let calls: Vec<CallMarker> = current
-                .live(at)
-                .into_iter()
-                .filter_map(|(event, state)| {
+                .events()
+                .iter()
+                .filter_map(|event| {
+                    let state = event_state_at(event, play);
+                    let finished = match event.settled {
+                        Some((_, at)) => at,
+                        None => event.spawned_at + event.duration_ms,
+                    };
+                    if !state.is_live() && play >= finished + RESULT_FOR_MS {
+                        return None;
+                    }
+                    live += usize::from(state.is_live());
                     let template = book.events.iter().find(|t| t.id == event.template)?;
                     let district = city.district(&event.district)?;
                     let (x, y) = city.place(district);
+                    let team = current
+                        .dispatches()
+                        .iter()
+                        .find(|d| d.call == event.id)
+                        .filter(|_| state.is_live())
+                        .map(|d| {
+                            if play < d.engaged_at {
+                                "team on the way"
+                            } else {
+                                "team on the scene"
+                            }
+                        });
+                    let status = match state {
+                        EventState::Resolved => "resolved".to_string(),
+                        EventState::Failed => "failed".to_string(),
+                        EventState::Expired => "ran out".to_string(),
+                        _ => format!(
+                            "{} left{}{}",
+                            clock_text(event.remaining_ms(play)),
+                            if state == EventState::Escalated {
+                                ", escalated"
+                            } else {
+                                ""
+                            },
+                            team.map(|t| format!(", {t}")).unwrap_or_default()
+                        ),
+                    };
                     Some(CallMarker {
                         id: event.id,
                         x,
                         y,
                         threat: template.threat,
                         label: format!(
-                            "{}, {}: threat {}, {} left{}",
-                            template.name,
-                            district.name,
-                            template.threat,
-                            clock_text(event.remaining_ms(play)),
-                            if state == EventState::Escalated {
-                                ", escalated"
-                            } else {
-                                ""
-                            }
+                            "{}, {}: threat {}, {status}",
+                            template.name, district.name, template.threat
                         ),
                         share_left: event.share_left(play),
                         state,
+                        engaged: team.is_some(),
+                    })
+                })
+                .collect();
+            let tokens: Vec<HeroToken> = current
+                .dispatches()
+                .iter()
+                .filter(|d| play < d.ends_at)
+                .flat_map(|d| d.heroes.iter().enumerate())
+                .filter_map(|(slot, (name, trip))| {
+                    let character = current_roster
+                        .iter()
+                        .find(|r| &r.character.name == name)?
+                        .character
+                        .clone();
+                    let (x, y) = city.share(trip.position(play));
+                    let there = play >= trip.arrives_at();
+                    let route = (!there).then(|| {
+                        trip.path()
+                            .iter()
+                            .map(|p| format!("{:.0},{:.0}", p[0], p[1]))
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                    });
+                    Some(HeroToken {
+                        character,
+                        x,
+                        y,
+                        slot,
+                        there,
+                        route,
                     })
                 })
                 .collect();
             let line = if current.is_held() {
                 "Paused. The city waits until you resume.".to_string()
-            } else if calls.len() >= LIVE_LIMIT {
-                format!("{} calls on the radio.", calls.len())
+            } else if live >= LIVE_LIMIT {
+                format!("{live} calls on the radio.")
             } else {
                 format!(
-                    "{} of {LIVE_LIMIT} calls on the radio · next call in {}",
-                    calls.len(),
+                    "{live} of {LIVE_LIMIT} calls on the radio · next call in {}",
                     clock_text(current.next_call_in(at))
                 )
             };
-            (calls, line, current.is_held())
+            (calls, tokens, line, current.is_held())
         }
-        _ => (Vec::new(), "Tuning in…".to_string(), false),
+        _ => (Vec::new(), Vec::new(), "Tuning in…".to_string(), false),
     };
     let shown = viewing().and_then(|name| {
         current
@@ -461,7 +527,16 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
 
             p { class: "pr-radio", role: "status", "{radio_line}" }
 
-            CityMapView { calls: calls.clone(), paused }
+            CityMapView {
+                calls: calls.clone(),
+                tokens,
+                paused,
+                on_call: move |id: u64| {
+                    notice.set(None);
+                    team.set(Vec::new());
+                    dispatching.set(Some(id));
+                },
+            }
 
             if let Some(notice) = notice() {
                 match notice {
@@ -518,6 +593,61 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                             roster.remove(&name);
                             Ok(format!("{name} left the roster."))
                         })
+                    },
+                }
+            }
+
+            if let (Some(call), Some(shown_board), Some(book), Some(city)) =
+                (dispatching(), board(), book.clone(), city.clone())
+            {
+                DispatchPanel {
+                    call,
+                    board: shown_board,
+                    recruits: current_roster.clone(),
+                    team: team(),
+                    at,
+                    book: book.clone(),
+                    city: city.clone(),
+                    on_add: move |name: String| {
+                        let mut next = team();
+                        if next.len() < TEAM_LIMIT && !next.contains(&name) {
+                            next.push(name);
+                            team.set(next);
+                        }
+                    },
+                    on_drop: move |name: String| team.write().retain(|n| n != &name),
+                    on_send: {
+                        let (book, city) = (book.clone(), city.clone());
+                        let recruits = current_roster.clone();
+                        move |_| {
+                            let Some(mut next) = board.peek().clone() else { return };
+                            let names = team();
+                            let chosen: Vec<&Character> = names
+                                .iter()
+                                .filter_map(|n| recruits.iter().find(|r| &r.character.name == n))
+                                .map(|r| &r.character)
+                                .collect();
+                            let at = now_ms();
+                            match next.dispatch(call, &chosen, at, &book, &city) {
+                                Ok(sent) => {
+                                    let wait = sent.engaged_at.saturating_sub(next.play_ms(at));
+                                    notice.set(Some(Notice::Done(format!(
+                                        "Team sent: all on the scene in {}.",
+                                        clock_text(wait)
+                                    ))));
+                                    save_board(&next);
+                                    board.set(Some(next));
+                                    now.set(at);
+                                    team.set(Vec::new());
+                                    dispatching.set(None);
+                                }
+                                Err(error) => notice.set(Some(Notice::Refused(error.to_string()))),
+                            }
+                        }
+                    },
+                    on_close: move |_| {
+                        dispatching.set(None);
+                        team.set(Vec::new());
                     },
                 }
             }
@@ -680,7 +810,14 @@ fn Portrait(character: Character, class: String) -> Element {
 }
 
 #[component]
-fn StatRadar(stats: StatLine, scale: u32, size: u32, labels: bool) -> Element {
+fn StatRadar(
+    stats: StatLine,
+    scale: u32,
+    size: u32,
+    labels: bool,
+    /// What a call asks, drawn as an outline behind the stats.
+    target: Option<StatLine>,
+) -> Element {
     let centre = f64::from(size) / 2.0;
     let radius = centre * if labels { 0.5 } else { 0.9 };
     // A pentagon reaches further up than down, so the labelled chart sits high and short.
@@ -705,19 +842,31 @@ fn StatRadar(stats: StatLine, scale: u32, size: u32, labels: bool) -> Element {
             .collect::<Vec<_>>()
             .join(" ")
     };
-    let shape = Stat::ALL
-        .iter()
-        .enumerate()
-        .map(|(i, stat)| {
-            let share = (f64::from(stats.get(*stat)) / f64::from(scale)).min(1.0);
-            let (x, y) = corner(i, share);
-            format!("{x:.1},{y:.1}")
-        })
-        .collect::<Vec<_>>()
-        .join(" ");
+    let outline = |line: StatLine| {
+        Stat::ALL
+            .iter()
+            .enumerate()
+            .map(|(i, stat)| {
+                let share = (f64::from(line.get(*stat)) / f64::from(scale)).min(1.0);
+                let (x, y) = corner(i, share);
+                format!("{x:.1},{y:.1}")
+            })
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    let shape = outline(stats);
+    let value = |stat: Stat| match target {
+        Some(target) => format!(
+            "{} {}/{}",
+            stat_label(stat),
+            stats.get(stat),
+            target.get(stat)
+        ),
+        None => format!("{} {}", stat_label(stat), stats.get(stat)),
+    };
     let summary = Stat::ALL
         .iter()
-        .map(|stat| format!("{} {}", stat_label(*stat), stats.get(*stat)))
+        .map(|stat| value(*stat))
         .collect::<Vec<_>>()
         .join(", ");
     rsx! {
@@ -736,6 +885,9 @@ fn StatRadar(stats: StatLine, scale: u32, size: u32, labels: bool) -> Element {
                     rsx! { line { class: "pr-radar__axis", x1: "{centre}", y1: "{middle}", x2: "{x:.1}", y2: "{y:.1}" } }
                 }
             }
+            if let Some(target) = target {
+                polygon { class: "pr-radar__target", points: "{outline(target)}" }
+            }
             polygon { class: "pr-radar__shape", points: "{shape}" }
             if labels {
                 for (i, stat) in Stat::ALL.iter().enumerate() {
@@ -743,7 +895,7 @@ fn StatRadar(stats: StatLine, scale: u32, size: u32, labels: bool) -> Element {
                         let (x, y) = corner(i, 1.35);
                         rsx! {
                             text { class: "pr-radar__label", x: "{x:.1}", y: "{y + 4.0:.1}", text_anchor: "middle",
-                                "{stat_label(*stat)} {stats.get(*stat)}"
+                                "{value(*stat)}"
                             }
                         }
                     }
@@ -964,10 +1116,32 @@ struct CallMarker {
     label: String,
     share_left: f64,
     state: EventState,
+    engaged: bool,
 }
 
+/// A sent hero on the map, until their mission ends.
+#[derive(Clone, PartialEq)]
+struct HeroToken {
+    character: Character,
+    x: f64,
+    y: f64,
+    /// Their place in the team, so heroes on the scene stand apart.
+    slot: usize,
+    there: bool,
+    /// The route still to run, in the map's units, while travelling.
+    route: Option<String>,
+}
+
+/// How long a finished call stays on the map showing how it ended.
+const RESULT_FOR_MS: u64 = 15_000;
+
 #[component]
-fn CityMapView(calls: Vec<CallMarker>, paused: bool) -> Element {
+fn CityMapView(
+    calls: Vec<CallMarker>,
+    tokens: Vec<HeroToken>,
+    paused: bool,
+    on_call: EventHandler<u64>,
+) -> Element {
     let map = use_hook(|| CityMap::bundled().ok());
     let mut names = use_signal(|| false);
     let Some(map) = map else {
@@ -1013,37 +1187,69 @@ fn CityMapView(calls: Vec<CallMarker>, paused: bool) -> Element {
                         }
                     }
                 }
+                svg {
+                    class: "pr-routes",
+                    view_box: "0 0 {map.width} {map.height}",
+                    preserve_aspect_ratio: "none",
+                    for (i, token) in tokens.iter().enumerate() {
+                        if let Some(route) = &token.route {
+                            polyline { key: "route-{i}", class: "pr-route", points: "{route}" }
+                        }
+                    }
+                }
                 for call in calls.iter() {
                     {
                         let ring = std::f64::consts::TAU * 16.0;
                         let filled = ring * call.share_left.clamp(0.0, 1.0);
-                        let state = match call.state {
-                            EventState::Spawned => "new",
-                            EventState::Escalated => "escalated",
-                            _ => "active",
+                        let (state, mark, caption) = match call.state {
+                            EventState::Spawned => ("new", None, None),
+                            EventState::Escalated => ("escalated", None, None),
+                            EventState::Resolved => ("resolved", Some("✓"), Some("Resolved")),
+                            EventState::Failed => ("failed", Some("✗"), Some("Failed")),
+                            EventState::Expired => ("expired", Some("✗"), Some("Ran out")),
+                            EventState::Active => ("active", None, None),
                         };
+                        let engaged = if call.engaged { " pr-call--engaged" } else { "" };
+                        let id = call.id;
                         rsx! {
-                            div {
+                            button {
                                 key: "call-{call.id}",
-                                class: "pr-call pr-call--{state}",
+                                class: "pr-call pr-call--{state}{engaged}",
+                                r#type: "button",
                                 style: "left: {call.x * 100.0}%; top: {call.y * 100.0}%;",
-                                role: "img",
                                 title: "{call.label}",
                                 "aria-label": "{call.label}",
+                                onclick: move |_| on_call.call(id),
                                 svg { width: "36", height: "36", view_box: "0 0 36 36",
                                     circle { class: "pr-call__face", cx: "18", cy: "18", r: "13" }
-                                    circle {
-                                        class: "pr-call__ring",
-                                        cx: "18",
-                                        cy: "18",
-                                        r: "16",
-                                        stroke_dasharray: "{filled:.1} {ring:.1}",
-                                        transform: "rotate(-90 18 18)",
+                                    if mark.is_none() {
+                                        circle {
+                                            class: "pr-call__ring",
+                                            cx: "18",
+                                            cy: "18",
+                                            r: "16",
+                                            stroke_dasharray: "{filled:.1} {ring:.1}",
+                                            transform: "rotate(-90 18 18)",
+                                        }
                                     }
-                                    text { class: "pr-call__threat", x: "18", y: "22.5", text_anchor: "middle", "{call.threat}" }
+                                    text { class: "pr-call__threat", x: "18", y: "22.5", text_anchor: "middle",
+                                        "{mark.map(str::to_string).unwrap_or_else(|| call.threat.to_string())}"
+                                    }
+                                }
+                                if let Some(caption) = caption {
+                                    span { class: "pr-call__caption", "{caption}" }
                                 }
                             }
                         }
+                    }
+                }
+                for token in tokens.iter() {
+                    div {
+                        key: "hero-{token.character.name}",
+                        class: if token.there { "pr-token pr-token--there pr-token--slot{token.slot}" } else { "pr-token pr-token--{token.character.travel:?}" },
+                        style: "left: {token.x * 100.0}%; top: {token.y * 100.0}%;",
+                        title: "{token.character.name}",
+                        Portrait { character: token.character.clone(), class: "pr-token__face" }
                     }
                 }
                 if paused {

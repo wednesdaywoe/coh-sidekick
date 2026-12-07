@@ -5,7 +5,7 @@
 use crate::character::Character;
 use crate::events::{EventBook, EventTemplate};
 use crate::map::CityMap;
-use crate::odds::success_chance;
+use crate::odds::{success_chance, Odds};
 use crate::roster::Availability;
 use crate::travel::Trip;
 use serde::{Deserialize, Serialize};
@@ -194,6 +194,15 @@ pub fn availability_at(dispatches: &[Dispatch], hero: &str, play: u64) -> Availa
     Availability::Available
 }
 
+/// A team not yet sent: when it would all be on the scene, and its odds then.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Plan {
+    pub heroes: Vec<(String, Trip)>,
+    pub engaged_at: u64,
+    pub escalated: bool,
+    pub odds: Odds,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DispatchError {
     NoTeam,
@@ -323,32 +332,31 @@ impl Board {
         availability_at(&self.dispatches, hero, self.play_ms(now))
     }
 
-    /// Sends a team from the base. The odds are taken for the state the call will be in when
-    /// the last hero arrives, and rolled now.
-    pub fn dispatch(
-        &mut self,
+    /// What sending this team now would mean, without sending it: the same checks and odds
+    /// `dispatch` uses.
+    pub fn plan(
+        &self,
         call: u64,
         team: &[&Character],
         now: u64,
         book: &EventBook,
         map: &CityMap,
-    ) -> Result<&Dispatch, DispatchError> {
+    ) -> Result<Plan, DispatchError> {
         if team.is_empty() {
             return Err(DispatchError::NoTeam);
         }
         if team.len() > TEAM_LIMIT {
             return Err(DispatchError::TooMany);
         }
-        self.advance(now, book, map);
         let play = self.play_ms(now);
-        let Some(index) = self
+        let Some(event) = self
             .events
             .iter()
-            .position(|event| event.id == call && event_state_at(event, play).is_live())
+            .find(|event| event.id == call && event_state_at(event, play).is_live())
         else {
             return Err(DispatchError::NoSuchCall);
         };
-        if self.events[index].engaged_at.is_some() {
+        if event.engaged_at.is_some() {
             return Err(DispatchError::AlreadySent);
         }
         for (i, hero) in team.iter().enumerate() {
@@ -361,7 +369,6 @@ impl Board {
         }) {
             return Err(DispatchError::Busy(hero.name.clone()));
         }
-        let event = &self.events[index];
         let (Some(template), Some(district)) = (
             book.events.iter().find(|t| t.id == event.template),
             map.district(&event.district),
@@ -389,22 +396,42 @@ impl Board {
             return Err(DispatchError::TooLate);
         }
         let escalated = event.share_left(engaged_at) <= ESCALATES_AT;
-        let chance = success_chance(team, template, escalated).chance;
+        Ok(Plan {
+            heroes,
+            engaged_at,
+            escalated,
+            odds: success_chance(team, template, escalated),
+        })
+    }
+
+    /// Sends a team from the base. The odds are taken for the state the call will be in when
+    /// the last hero arrives, and rolled now.
+    pub fn dispatch(
+        &mut self,
+        call: u64,
+        team: &[&Character],
+        now: u64,
+        book: &EventBook,
+        map: &CityMap,
+    ) -> Result<&Dispatch, DispatchError> {
+        self.advance(now, book, map);
+        let plan = self.plan(call, team, now, book, map)?;
         let roll =
             (mix(self.seed ^ call.rotate_left(32) ^ 0x5EED) >> 11) as f64 / (1u64 << 53) as f64;
-        let outcome = if roll < chance {
+        let outcome = if roll < plan.odds.chance {
             Outcome::Resolved
         } else {
             Outcome::Failed
         };
-        let ends_at = engaged_at + MISSION_MS;
-        let event = &mut self.events[index];
-        event.engaged_at = Some(engaged_at);
-        event.settled = Some((outcome, ends_at));
+        let ends_at = plan.engaged_at + MISSION_MS;
+        if let Some(event) = self.events.iter_mut().find(|event| event.id == call) {
+            event.engaged_at = Some(plan.engaged_at);
+            event.settled = Some((outcome, ends_at));
+        }
         self.dispatches.push(Dispatch {
             call,
-            heroes,
-            engaged_at,
+            heroes: plan.heroes,
+            engaged_at: plan.engaged_at,
             ends_at,
             outcome,
         });
