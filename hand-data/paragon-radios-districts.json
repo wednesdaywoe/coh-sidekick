@@ -1,0 +1,31 @@
+{
+ "about": "Paragon Radios districts: canonical names (the owner's choice, 2026-12-06), the name the game shows where it differs, and each one's pin on crates/app/assets/img/paragon-radios-map.svg, in the map's own units. The map's outlines carry the same ids as data-district.",
+ "width": 1524,
+ "height": 1314,
+ "districts": [
+  {"id": "atlas-park", "name": "Atlas Park", "pin": [940, 616]},
+  {"id": "galaxy-city", "name": "Galaxy City", "pin": [708, 589]},
+  {"id": "kings-row", "name": "Kings Row", "pin": [738, 717]},
+  {"id": "perez-park", "name": "Perez Park", "pin": [814, 633]},
+  {"id": "steel-canyon", "name": "Steel Canyon", "pin": [826, 464]},
+  {"id": "skyway-city", "name": "Skyway City", "pin": [925, 764]},
+  {"id": "baumtown", "name": "Baumtown", "pin": [795, 198], "in_game": "Boomtown"},
+  {"id": "overbrook", "name": "Overbrook", "pin": [907, 1024], "in_game": "Faultline"},
+  {"id": "talos-island", "name": "Talos Island", "pin": [1160, 860]},
+  {"id": "independence-port", "name": "Independence Port", "pin": [468, 408]},
+  {"id": "astoria", "name": "Astoria", "pin": [1395, 930], "in_game": "Dark Astoria"},
+  {"id": "terra-volta", "name": "Terra Volta", "pin": [503, 753]},
+  {"id": "founders-falls", "name": "Founders' Falls", "pin": [1186, 1032]},
+  {"id": "brickstown", "name": "Brickstown", "pin": [736, 913]},
+  {"id": "venice", "name": "Venice", "pin": [356, 980], "in_game": "Crey's Folly"},
+  {"id": "woodvale", "name": "Woodvale", "pin": [1002, 1209], "in_game": "Eden"},
+  {"id": "the-hive", "name": "The Hive", "pin": [808, 1163]},
+  {"id": "white-plains", "name": "White Plains", "pin": [95, 694], "in_game": "Rikti War Zone"},
+  {"id": "eastgate", "name": "Eastgate", "pin": [1027, 677], "in_game": "The Hollows"},
+  {"id": "peregrine-island", "name": "Peregrine Island", "pin": [1150, 530]},
+  {"id": "striga-isle", "name": "Striga Isle", "pin": [1400, 150]},
+  {"id": "croatoa", "name": "Croatoa", "pin": [290, 205]},
+  {"id": "sirens-call", "name": "Siren's Call", "pin": [940, 487]},
+  {"id": "kallisti-wharf", "name": "Kallisti Wharf", "pin": [703, 435]}
+ ]
+}

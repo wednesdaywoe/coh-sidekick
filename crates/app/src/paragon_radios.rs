@@ -10,12 +10,13 @@ use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
-    character_from_build, is_vault_portrait, Character, Recruit, Roster, Stat, StatTable,
+    character_from_build, is_vault_portrait, Character, CityMap, Recruit, Roster, Stat, StatTable,
     TravelStyle, PORTRAIT_HOST, ROSTER_SIZE,
 };
 use serde::Deserialize;
 use std::sync::Arc;
 
+static CITY_MAP_ART: Asset = asset!("/assets/img/paragon-radios-map.svg");
 const KEY_ROSTER: &str = "sk-paragon-radios-roster";
 const ADD_ACCEPT: &str = ".skif,.mbd,.mxd,.txt,application/json,text/plain";
 const VAULT_PAGE: &str = "https://hcvault.cityofheroes.dev/character/";
@@ -270,6 +271,8 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                     "Back to the planner"
                 }
             }
+
+            CityMapView {}
 
             if let Some(notice) = notice() {
                 match notice {
@@ -597,4 +600,48 @@ fn title(id: &str) -> String {
         })
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+#[component]
+fn CityMapView() -> Element {
+    let map = use_hook(|| CityMap::bundled().ok());
+    let mut names = use_signal(|| false);
+    let Some(map) = map else {
+        return rsx! { p { class: "pr-screen__status", "The city map could not be read." } };
+    };
+    rsx! {
+        section { class: "pr-map-wrap",
+            div {
+                class: "pr-map",
+                style: "aspect-ratio: {map.width} / {map.height};",
+                img { class: "pr-map__art", src: CITY_MAP_ART, alt: "Map of Paragon City" }
+                for district in map.districts.iter() {
+                    {
+                        let (x, y) = map.place(district);
+                        rsx! {
+                            div {
+                                key: "{district.id}",
+                                class: "pr-pin",
+                                "data-district": "{district.id}",
+                                title: CityMap::label(district),
+                                style: "left: {x * 100.0}%; top: {y * 100.0}%;",
+                                span { class: "pr-pin__dot" }
+                                if names() {
+                                    span { class: "pr-pin__name", "{district.name}" }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            label { class: "pr-map__toggle",
+                input {
+                    r#type: "checkbox",
+                    checked: names(),
+                    onchange: move |e| names.set(e.checked()),
+                }
+                "Show district names"
+            }
+        }
+    }
 }

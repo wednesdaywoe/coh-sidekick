@@ -9342,3 +9342,18 @@ button.picker-set-name:hover { color: var(--text-dim); }
 @media (max-width: 480px) {
   .pr-roster { grid-template-columns: 1fr; }
 }
+.pr-map-wrap { max-width: 1100px; margin: 0 auto 16px; }
+/* Fits the window's height on a wide screen; 1.16 is the art's width over its height. */
+.pr-map { position: relative; width: min(100%, calc((100dvh - 150px) * 1.16)); margin: 0 auto; border-radius: 8px; overflow: hidden; background: #3289bf; }
+.pr-map__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pr-pin { position: absolute; width: 0; height: 0; }
+.pr-pin__dot {
+  position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%;
+  background: #c2185b; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35);
+}
+.pr-pin__name {
+  position: absolute; top: 9px; left: 0; transform: translateX(-50%); white-space: nowrap;
+  font-size: 11px; font-weight: 600; color: #fff; background: rgba(10, 20, 35, .78);
+  padding: 1px 5px; border-radius: 4px;
+}
+.pr-map__toggle { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--text-dim); }

@@ -2,11 +2,13 @@
 //! Its plan is `paragon-radios` in `worklog.jsonl`.
 
 pub mod character;
+pub mod map;
 pub mod roster;
 pub mod stat_table;
 pub mod weights;
 
 pub use character::{character_from_build, Character, CharacterError, StatLine};
+pub use map::{CityMap, District};
 pub use roster::{is_vault_portrait, Recruit, Roster, RosterError, PORTRAIT_HOST, ROSTER_SIZE};
 pub use stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme, TravelStyle};
 pub use weights::{archetype_weights, Weights};
