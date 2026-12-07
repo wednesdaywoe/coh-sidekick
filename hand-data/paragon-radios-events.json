@@ -560,6 +560,37 @@
    ]
   },
   {
+   "id": "the-witness",
+   "name": "The Witness",
+   "threat": 3,
+   "duration_seconds": 300,
+   "districts": [
+    "steel-canyon"
+   ],
+   "requirements": {
+    "offense": 8,
+    "defense": 14,
+    "mobility": 6,
+    "support": 12,
+    "control": 10
+   },
+   "story": "A Family bookkeeper has turned informant and testifies at the Steel Canyon courthouse this morning. The Family have hired the Knives of Artemis to make sure she never reaches the stand. Get her there alive.",
+   "escalation": {
+    "story": "The Knives are on the courthouse roof, and the witness's car has stopped answering the radio.",
+    "add": {
+     "defense": 4,
+     "support": 4
+    }
+   },
+   "conditions": [
+    {
+     "theme": "psionic",
+     "effect": "bonus",
+     "reason": "A mind can feel an assassin waiting out of sight."
+    }
+   ]
+  },
+  {
    "id": "tanker-hostages",
    "name": "Hostages on the Oil Tanker",
    "threat": 4,
