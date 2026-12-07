@@ -159,18 +159,54 @@ pub struct Dispatch {
     pub call: u64,
     /// Each hero by roster name, with their trip from the base.
     pub heroes: Vec<(String, Trip)>,
+    /// The whole team on the scene; for a team too late, the call running out.
     pub engaged_at: u64,
+    /// The mission over; for a team too late, the moment they turn back.
     pub ends_at: u64,
-    pub outcome: Outcome,
+    /// None for a team too late: the call ran out before they were all there.
+    pub outcome: Option<Outcome>,
 }
 
 impl Dispatch {
-    pub fn free_at(&self) -> u64 {
-        self.ends_at
-            + match self.outcome {
-                Outcome::Resolved => RECOVER_MS,
-                Outcome::Failed => RECOVER_FAILED_MS,
-            }
+    pub fn turned_back(&self) -> bool {
+        self.outcome.is_none()
+    }
+
+    /// A team too late heads home from wherever each hero is when the call runs out.
+    pub fn way_home(&self, trip: &Trip) -> Option<Trip> {
+        self.turned_back().then(|| Trip {
+            style: trip.style,
+            from: trip.position(self.ends_at),
+            to: trip.from,
+            departed_at: self.ends_at,
+        })
+    }
+
+    /// When this hero can be sent again. A team that turned back never fought, so it doesn't recover.
+    pub fn free_at(&self, trip: &Trip) -> u64 {
+        match self.outcome {
+            Some(Outcome::Resolved) => self.ends_at + RECOVER_MS,
+            Some(Outcome::Failed) => self.ends_at + RECOVER_FAILED_MS,
+            None => self
+                .way_home(trip)
+                .map_or(self.ends_at, |home| home.arrives_at()),
+        }
+    }
+
+    fn all_free_at(&self) -> u64 {
+        self.heroes
+            .iter()
+            .map(|(_, trip)| self.free_at(trip))
+            .max()
+            .unwrap_or(self.ends_at)
+    }
+
+    /// The trip this hero is on at `play`, out or home; None once they are off the map.
+    pub fn leg(&self, trip: &Trip, play: u64) -> Option<Trip> {
+        if play < self.ends_at {
+            return Some(*trip);
+        }
+        self.way_home(trip).filter(|home| play < home.arrives_at())
     }
 }
 
@@ -180,10 +216,12 @@ pub fn availability_at(dispatches: &[Dispatch], hero: &str, play: u64) -> Availa
         let Some((_, trip)) = dispatch.heroes.iter().find(|(name, _)| name == hero) else {
             continue;
         };
-        if play < trip.departed_at || play >= dispatch.free_at() {
+        if play < trip.departed_at || play >= dispatch.free_at(trip) {
             continue;
         }
-        return if play < trip.arrives_at() {
+        return if dispatch.turned_back() && play >= dispatch.ends_at {
+            Availability::Returning
+        } else if play < trip.arrives_at() {
             Availability::Traveling
         } else if play < dispatch.ends_at {
             Availability::OnMission
@@ -199,6 +237,9 @@ pub fn availability_at(dispatches: &[Dispatch], hero: &str, play: u64) -> Availa
 pub struct Plan {
     pub heroes: Vec<(String, Trip)>,
     pub engaged_at: u64,
+    pub runs_out_at: u64,
+    /// False when the call runs out first; the team can still go, and turns back then.
+    pub in_time: bool,
     pub escalated: bool,
     pub odds: Odds,
 }
@@ -210,8 +251,6 @@ pub enum DispatchError {
     NoSuchCall,
     AlreadySent,
     Busy(String),
-    /// The slowest hero would arrive after the call runs out.
-    TooLate,
 }
 
 impl fmt::Display for DispatchError {
@@ -222,9 +261,6 @@ impl fmt::Display for DispatchError {
             DispatchError::NoSuchCall => write!(f, "That call is over."),
             DispatchError::AlreadySent => write!(f, "A team is already on that call."),
             DispatchError::Busy(name) => write!(f, "{name} is busy."),
-            DispatchError::TooLate => {
-                write!(f, "This team can't get there before the call runs out.")
-            }
         }
     }
 }
@@ -320,7 +356,7 @@ impl Board {
         self.events
             .retain(|event| event.finished_at() + KEEP_FINISHED_MS > play);
         self.dispatches
-            .retain(|dispatch| dispatch.free_at() + KEEP_FINISHED_MS > play);
+            .retain(|dispatch| dispatch.all_free_at() + KEEP_FINISHED_MS > play);
         changed || (self.events.len(), self.dispatches.len()) != before
     }
 
@@ -356,7 +392,7 @@ impl Board {
         else {
             return Err(DispatchError::NoSuchCall);
         };
-        if event.engaged_at.is_some() {
+        if self.dispatches.iter().any(|dispatch| dispatch.call == call) {
             return Err(DispatchError::AlreadySent);
         }
         for (i, hero) in team.iter().enumerate() {
@@ -392,20 +428,21 @@ impl Board {
             .map(|(_, trip)| trip.arrives_at())
             .max()
             .unwrap_or(play);
-        if engaged_at >= event.spawned_at + event.duration_ms {
-            return Err(DispatchError::TooLate);
-        }
+        let runs_out_at = event.spawned_at + event.duration_ms;
+        let in_time = engaged_at < runs_out_at;
         let escalated = event.share_left(engaged_at) <= ESCALATES_AT;
         Ok(Plan {
             heroes,
             engaged_at,
+            runs_out_at,
+            in_time,
             escalated,
             odds: success_chance(team, template, escalated),
         })
     }
 
     /// Sends a team from the base. The odds are taken for the state the call will be in when
-    /// the last hero arrives, and rolled now.
+    /// the last hero arrives, and rolled now. A team too late still goes, and turns back.
     pub fn dispatch(
         &mut self,
         call: u64,
@@ -416,6 +453,16 @@ impl Board {
     ) -> Result<&Dispatch, DispatchError> {
         self.advance(now, book, map);
         let plan = self.plan(call, team, now, book, map)?;
+        if !plan.in_time {
+            self.dispatches.push(Dispatch {
+                call,
+                heroes: plan.heroes,
+                engaged_at: plan.runs_out_at,
+                ends_at: plan.runs_out_at,
+                outcome: None,
+            });
+            return Ok(&self.dispatches[self.dispatches.len() - 1]);
+        }
         let roll =
             (mix(self.seed ^ call.rotate_left(32) ^ 0x5EED) >> 11) as f64 / (1u64 << 53) as f64;
         let outcome = if roll < plan.odds.chance {
@@ -433,7 +480,7 @@ impl Board {
             heroes: plan.heroes,
             engaged_at: plan.engaged_at,
             ends_at,
-            outcome,
+            outcome: Some(outcome),
         });
         Ok(&self.dispatches[self.dispatches.len() - 1])
     }

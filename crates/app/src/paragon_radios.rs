@@ -392,7 +392,9 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                         .find(|d| d.call == event.id)
                         .filter(|_| state.is_live())
                         .map(|d| {
-                            if play < d.engaged_at {
+                            if d.turned_back() {
+                                "a team on the way that won't make it"
+                            } else if play < d.engaged_at {
                                 "team on the way"
                             } else {
                                 "team on the scene"
@@ -431,18 +433,23 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
             let tokens: Vec<HeroToken> = current
                 .dispatches()
                 .iter()
-                .filter(|d| play < d.ends_at)
-                .flat_map(|d| d.heroes.iter().enumerate())
-                .filter_map(|(slot, (name, trip))| {
+                .flat_map(|d| {
+                    d.heroes
+                        .iter()
+                        .enumerate()
+                        .map(move |(slot, hero)| (d, slot, hero))
+                })
+                .filter_map(|(d, slot, (name, trip))| {
+                    let leg = d.leg(trip, play)?;
                     let character = current_roster
                         .iter()
                         .find(|r| &r.character.name == name)?
                         .character
                         .clone();
-                    let (x, y) = city.share(trip.position(play));
-                    let there = play >= trip.arrives_at();
+                    let (x, y) = city.share(leg.position(play));
+                    let there = leg == *trip && play >= trip.arrives_at();
                     let route = (!there).then(|| {
-                        trip.path()
+                        leg.path()
                             .iter()
                             .map(|p| format!("{:.0},{:.0}", p[0], p[1]))
                             .collect::<Vec<_>>()
@@ -630,11 +637,17 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                             let at = now_ms();
                             match next.dispatch(call, &chosen, at, &book, &city) {
                                 Ok(sent) => {
+                                    let late = sent.turned_back();
                                     let wait = sent.engaged_at.saturating_sub(next.play_ms(at));
-                                    notice.set(Some(Notice::Done(format!(
-                                        "Team sent: all on the scene in {}.",
-                                        clock_text(wait)
-                                    ))));
+                                    let text = if late {
+                                        format!(
+                                            "Team sent, but the call runs out in {} before they're all there. They'll turn back then.",
+                                            clock_text(wait)
+                                        )
+                                    } else {
+                                        format!("Team sent: all on the scene in {}.", clock_text(wait))
+                                    };
+                                    notice.set(Some(Notice::Done(text)));
                                     save_board(&next);
                                     board.set(Some(next));
                                     now.set(at);

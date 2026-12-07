@@ -9312,7 +9312,7 @@ button.picker-set-name:hover { color: var(--text-dim); }
 .pr-portrait--empty { display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text-faint); }
 .pr-chip { display: inline-block; padding: 1px 8px; border: 1px solid; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .pr-chip--Available { color: var(--ok-signal); }
-.pr-chip--Traveling, .pr-chip--OnMission { color: #f0b429; }
+.pr-chip--Traveling, .pr-chip--OnMission, .pr-chip--Returning { color: #f0b429; }
 .pr-chip--Recovering { color: var(--text-dim); }
 .pr-radar { display: block; overflow: visible; }
 .pr-radar__grid, .pr-radar__axis { fill: none; stroke: var(--seam-raised); stroke-width: 1; }

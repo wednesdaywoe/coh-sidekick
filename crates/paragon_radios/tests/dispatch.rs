@@ -70,8 +70,9 @@ fn availability_at_walks_the_whole_cycle() {
     );
     assert_eq!(sent.ends_at, runner_in + MISSION_MS);
     let rest = match sent.outcome {
-        Outcome::Resolved => RECOVER_MS,
-        Outcome::Failed => RECOVER_FAILED_MS,
+        Some(Outcome::Resolved) => RECOVER_MS,
+        Some(Outcome::Failed) => RECOVER_FAILED_MS,
+        None => panic!("sent in time"),
     };
 
     let at = |name: &str, play: u64| availability_at(board.dispatches(), name, play);
@@ -130,7 +131,8 @@ fn a_busy_hero_cannot_join_a_team() {
             break event.id;
         }
     };
-    let free = START + sent.free_at();
+    let ace_trip = sent.heroes.iter().find(|(n, _)| n == "Ace").expect("Ace").1;
+    let free = START + sent.free_at(&ace_trip);
     assert!(now < free, "the second call came while Ace was busy");
     assert_eq!(
         board.dispatch(other, &[&pal, &ace], now, &book, &map).err(),
@@ -173,8 +175,9 @@ fn a_call_with_a_team_on_it_stops_counting_down() {
     );
     assert!(event_state_at(&event, sent.ends_at - 1).is_live());
     let settled = match sent.outcome {
-        Outcome::Resolved => EventState::Resolved,
-        Outcome::Failed => EventState::Failed,
+        Some(Outcome::Resolved) => EventState::Resolved,
+        Some(Outcome::Failed) => EventState::Failed,
+        None => panic!("sent in time"),
     };
     assert_eq!(event_state_at(&event, sent.ends_at), settled);
     assert_eq!(
@@ -185,17 +188,60 @@ fn a_call_with_a_team_on_it_stops_counting_down() {
 }
 
 #[test]
-fn a_team_that_would_arrive_too_late_is_refused() {
+fn a_team_too_late_turns_back_when_the_call_runs_out() {
     let (book, map) = data();
-    let (mut board, call) = board(4);
-    let event = board.live(START)[0].0.clone();
-    let slow = hero("Slow", TravelStyle::Running, 30);
-    let late = START + event.duration_ms - 1000;
-    assert_eq!(
-        board.dispatch(call, &[&slow], late, &book, &map).err(),
-        Some(DispatchError::TooLate)
-    );
-    assert_eq!(board.availability("Slow", late), Availability::Available);
+    for seed in 0..40 {
+        let (mut board, call) = board(seed);
+        let event = board.live(START)[0].0.clone();
+        let runs_out = event.spawned_at + event.duration_ms;
+        let fast = hero("Fast", TravelStyle::Teleport, 30);
+        let slow = hero("Slow", TravelStyle::Running, 30);
+        // Late enough that the runner can't make it, early enough that the teleporter can.
+        let sent_at = runs_out - 3_000;
+        let plan = board
+            .plan(call, &[&fast, &slow], START + sent_at, &book, &map)
+            .expect("a late team can still go");
+        let fast_trip = plan.heroes[0].1;
+        let slow_trip = plan.heroes[1].1;
+        if fast_trip.arrives_at() >= runs_out || slow_trip.arrives_at() <= runs_out {
+            continue;
+        }
+        assert!(!plan.in_time, "seed {seed}");
+        let sent = board
+            .dispatch(call, &[&fast, &slow], START + sent_at, &book, &map)
+            .expect("sent")
+            .clone();
+        assert!(sent.turned_back());
+        assert_eq!(sent.ends_at, runs_out);
+
+        let at = |name: &str, play: u64| availability_at(board.dispatches(), name, play);
+        assert_eq!(at("Slow", runs_out - 1), Availability::Traveling);
+        assert_eq!(
+            at("Fast", runs_out - 1),
+            Availability::OnMission,
+            "waiting there"
+        );
+        assert_eq!(at("Slow", runs_out), Availability::Returning);
+        assert_eq!(at("Fast", runs_out), Availability::Returning);
+        assert_eq!(
+            event_state_at(&board.events()[0], runs_out),
+            EventState::Expired,
+            "the call runs out with the team still on the road"
+        );
+
+        for (name, trip) in [("Fast", fast_trip), ("Slow", slow_trip)] {
+            let home = sent.way_home(&trip).expect("heading home");
+            assert_eq!(home.from, trip.position(runs_out), "turns back where it is");
+            assert_eq!(home.to, map.base.at);
+            assert_eq!(sent.free_at(&trip), home.arrives_at(), "no recovery");
+            assert_eq!(at(name, home.arrives_at() - 1), Availability::Returning);
+            assert_eq!(at(name, home.arrives_at()), Availability::Available);
+            assert_eq!(sent.leg(&trip, home.arrives_at() - 1), Some(home));
+            assert_eq!(sent.leg(&trip, home.arrives_at()), None, "off the map");
+        }
+        return;
+    }
+    panic!("no seed gave a call where one hero makes it and one doesn't");
 }
 
 #[test]
@@ -265,7 +311,7 @@ fn teams_win_about_as_often_as_their_odds() {
         };
         let escalated = event.share_left(dispatch.engaged_at) <= paragon_radios::ESCALATES_AT;
         expected += success_chance(&refs, template, escalated).chance;
-        won += u32::from(dispatch.outcome == Outcome::Resolved);
+        won += u32::from(dispatch.outcome == Some(Outcome::Resolved));
         sent += 1;
     }
     let rate = f64::from(won) / f64::from(sent);
@@ -290,8 +336,9 @@ fn a_failed_call_takes_longer_to_recover_from() {
             .expect("sent")
             .clone();
         let rest = match sent.outcome {
-            Outcome::Resolved => RECOVER_MS,
-            Outcome::Failed => RECOVER_FAILED_MS,
+            Some(Outcome::Resolved) => RECOVER_MS,
+            Some(Outcome::Failed) => RECOVER_FAILED_MS,
+            None => panic!("sent in time"),
         };
         let at = |play| availability_at(board.dispatches(), "Even", play);
         assert_eq!(

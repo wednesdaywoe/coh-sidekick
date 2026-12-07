@@ -2176,7 +2176,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 30
+   "lines": 36
   },
   "crates/paragon_radios/src/character.rs": {
    "beta_refs": 0,
@@ -2254,7 +2254,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 5
+   "lines": 6
   },
   "crates/paragon_radios/tests/events.rs": {
    "beta_refs": 0,

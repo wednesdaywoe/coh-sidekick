@@ -50,10 +50,14 @@ pub(super) fn DispatchPanel(
     let place = CityMap::label(&district);
     let hero = |name: &str| recruits.iter().find(|r| r.character.name == name);
 
+    let sent = board.dispatches().iter().find(|d| d.call == call);
     if !state.is_live() {
         let ending = match state {
             EventState::Resolved => "The team resolved it.",
             EventState::Failed => "The team failed.",
+            _ if sent.is_some() => {
+                "The team didn't get there in time, and the call ran out. They're heading back to base."
+            }
             _ => "Nobody answered in time, and it ran out.",
         };
         return rsx! {
@@ -65,8 +69,13 @@ pub(super) fn DispatchPanel(
     }
 
     // A team is already on it.
-    if let Some(sent) = board.dispatches().iter().find(|d| d.call == call) {
-        let line = if play < sent.engaged_at {
+    if let Some(sent) = sent {
+        let line = if sent.turned_back() {
+            format!(
+                "This team won't make it: the call runs out in {}, before they're all there. They'll turn back then.",
+                clock_text(sent.ends_at.saturating_sub(play))
+            )
+        } else if play < sent.engaged_at {
             format!(
                 "All on the scene in {}.",
                 clock_text(sent.engaged_at - play)
@@ -202,6 +211,11 @@ pub(super) fn DispatchPanel(
             div { class: "pr-dispatch__odds", role: "status",
                 if chosen.is_empty() {
                     p { class: "pr-dispatch__odds-line", "Pick heroes below to see the odds." }
+                } else if let Some(plan) = plan.as_ref().ok().filter(|p| !p.in_time) {
+                    p { class: "pr-dispatch__chance pr-cond--Penalty", "Too late" }
+                    p { class: "pr-dispatch__odds-line",
+                        "The call runs out in {clock_text(plan.runs_out_at - play)}, and this team needs {clock_text(plan.engaged_at - play)} to all get there. You can still send them; they'll turn back when it runs out."
+                    }
                 } else {
                     p { class: "pr-dispatch__chance", "{percent}% chance of success" }
                     if let Ok(plan) = &plan {
@@ -241,14 +255,20 @@ pub(super) fn DispatchPanel(
                     {
                         let pick = free[index];
                         let gain = chance - odds.chance;
-                        let suggested = rank < SUGGESTED && (chosen.is_empty() || gain > 0.0);
+                        let mut with = chosen.clone();
+                        with.push(pick);
+                        let late = board
+                            .plan(call, &with, at, &book, &city)
+                            .is_ok_and(|p| !p.in_time);
+                        let suggested =
+                            !late && rank < SUGGESTED && (chosen.is_empty() || gain > 0.0);
                         rsx! {
                             li { key: "{pick.name}",
                                 button {
                                     class: "pr-pick",
                                     r#type: "button",
                                     disabled: full,
-                                    "aria-label": "Add {pick.name}: {(chance * 100.0).round()}% with them",
+                                    "aria-label": if late { "Add {pick.name}: too far to get there in time" } else { "Add {pick.name}: {(chance * 100.0).round()}% with them" },
                                     onclick: {
                                         let name = pick.name.clone();
                                         move |_| on_add.call(name.clone())
@@ -261,8 +281,13 @@ pub(super) fn DispatchPanel(
                                         if suggested {
                                             span { class: "pr-pick__suggested", "Suggested" }
                                         }
+                                        if late {
+                                            span { class: "pr-badge pr-cond--Penalty", "Too far" }
+                                        }
                                     }
-                                    span { class: "pr-pick__odds", "→ {(chance * 100.0).round()}%" }
+                                    span { class: "pr-pick__odds",
+                                        if late { "→ late" } else { "→ {(chance * 100.0).round()}%" }
+                                    }
                                 }
                             }
                         }

@@ -52,6 +52,8 @@ pub enum Availability {
     Traveling,
     OnMission,
     Recovering,
+    /// Heading back to base from a call that ran out first.
+    Returning,
 }
 
 impl Availability {
@@ -61,6 +63,7 @@ impl Availability {
             Availability::Traveling => "Traveling",
             Availability::OnMission => "On a mission",
             Availability::Recovering => "Recovering",
+            Availability::Returning => "Returning",
         }
     }
 }
