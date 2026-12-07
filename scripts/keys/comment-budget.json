@@ -2172,6 +2172,12 @@
    "dead_ids": 0,
    "lines": 16
   },
+  "crates/paragon_radios/src/events.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 5
+  },
   "crates/paragon_radios/src/lib.rs": {
    "beta_refs": 0,
    "dates": 0,
@@ -2213,6 +2219,12 @@
    "dates": 0,
    "dead_ids": 0,
    "lines": 6
+  },
+  "crates/paragon_radios/tests/events.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 2
   },
   "crates/paragon_radios/tests/map.rs": {
    "beta_refs": 0,
