@@ -8,7 +8,7 @@ use std::fmt;
 pub const ROSTER_SIZE: usize = 8;
 
 /// Where the vault serves portraits. Ends in `/` so `host@elsewhere` can't pass.
-const PORTRAIT_HOST: &str = "https://images-costumes.homecomingservers.com/";
+pub const PORTRAIT_HOST: &str = "https://images-costumes.homecomingservers.com/";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Recruit {

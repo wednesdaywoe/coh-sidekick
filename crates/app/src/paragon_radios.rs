@@ -11,13 +11,15 @@ use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
     character_from_build, is_vault_portrait, Character, Recruit, Roster, Stat, StatTable,
-    TravelStyle, ROSTER_SIZE,
+    TravelStyle, PORTRAIT_HOST, ROSTER_SIZE,
 };
 use serde::Deserialize;
 use std::sync::Arc;
 
 const KEY_ROSTER: &str = "sk-paragon-radios-roster";
 const ADD_ACCEPT: &str = ".skif,.mbd,.mxd,.txt,application/json,text/plain";
+const VAULT_PAGE: &str = "https://hcvault.cityofheroes.dev/character/";
+const LOOKUP_UNAVAILABLE: &str = "Sidekick can't look up a portrait from a vault page yet. Paste the portrait picture's own address instead.";
 
 /// Whether the game is on screen. Provided by the shell, raised by the menu row.
 #[derive(Clone, Copy)]
@@ -198,6 +200,18 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                 portrait_link.set(String::new());
                 return;
             }
+            if !link.starts_with(VAULT_PAGE) {
+                let host = link
+                    .split_once("://")
+                    .map_or(link.as_str(), |(_, rest)| rest)
+                    .split('/')
+                    .next()
+                    .unwrap_or_default();
+                notice.set(Some(Notice::Refused(format!(
+                    "That address is on {host}. Paste a link to a vault character page, or a portrait address starting with {PORTRAIT_HOST}."
+                ))));
+                return;
+            }
             spawn(async move {
                 busy.set(true);
                 let answer = async {
@@ -226,10 +240,10 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                     Ok(_) => notice.set(Some(Notice::Refused(
                         "That character has no public portrait on the vault.".into(),
                     ))),
-                    Err(CloudError::Refused { message, .. }) => {
+                    Err(CloudError::Refused { message, body, .. }) if body.contains("\"code\"") => {
                         notice.set(Some(Notice::Refused(message)))
                     }
-                    Err(error) => notice.set(Some(Notice::Refused(error.to_string()))),
+                    Err(_) => notice.set(Some(Notice::Refused(LOOKUP_UNAVAILABLE.into()))),
                 }
             });
         })
