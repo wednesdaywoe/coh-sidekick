@@ -10,8 +10,8 @@ use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
-    character_from_build, is_vault_portrait, Character, CityMap, Recruit, Roster, Stat, StatTable,
-    TravelStyle, PORTRAIT_HOST, ROSTER_SIZE,
+    character_from_build, is_vault_portrait, Character, CityMap, Recruit, Roster, Stat, StatLine,
+    StatTable, TravelStyle, PORTRAIT_HOST, ROSTER_SIZE,
 };
 use serde::Deserialize;
 use std::sync::Arc;
@@ -87,6 +87,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let mut saved = use_signal(|| Option::<SavedList>::None);
     let mut portrait_for = use_signal(|| Option::<String>::None);
     let mut portrait_link = use_signal(String::new);
+    let mut viewing = use_signal(|| Option::<String>::None);
 
     use_future(move || async move {
         let (loaded, lost) = load().await;
@@ -256,6 +257,20 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
         };
     };
     let count = current.recruits().len();
+    let scale = current
+        .recruits()
+        .iter()
+        .flat_map(|recruit| Stat::ALL.map(|stat| recruit.character.stats.get(stat)))
+        .max()
+        .unwrap_or(0)
+        .max(10);
+    let shown = viewing().and_then(|name| {
+        current
+            .recruits()
+            .iter()
+            .find(|recruit| recruit.character.name == name)
+            .cloned()
+    });
 
     rsx! {
         div { class: "pr-screen",
@@ -285,27 +300,49 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                 p { class: "pr-screen__status", "No characters yet. Add up to {ROSTER_SIZE} of your level 50 characters below." }
             }
 
-            div { class: "pr-roster",
-                for recruit in current.recruits().iter().cloned() {
-                    RecruitCard {
-                        key: "{recruit.character.name}",
-                        character: recruit.character.clone(),
-                        editing: portrait_for().as_deref() == Some(recruit.character.name.as_str()),
-                        busy: busy(),
-                        link: portrait_link(),
-                        on_edit: move |name: Option<String>| {
-                            portrait_link.set(String::new());
-                            portrait_for.set(name);
-                        },
-                        on_link: move |text: String| portrait_link.set(text),
-                        on_attach: move |name: String| attach_portrait.call(name),
-                        on_remove: move |name: String| {
-                            change(&mut |roster| {
-                                roster.remove(&name);
-                                Ok(format!("{name} left the roster."))
-                            })
-                        },
+            if count > 0 {
+                div { class: "pr-row",
+                    for recruit in current.recruits().iter().cloned() {
+                        RosterCard {
+                            key: "{recruit.character.name}",
+                            recruit: recruit.clone(),
+                            scale,
+                            on_open: move |name: String| {
+                                notice.set(None);
+                                portrait_for.set(None);
+                                portrait_link.set(String::new());
+                                viewing.set(Some(name));
+                            },
+                        }
                     }
+                }
+            }
+
+            if let Some(recruit) = shown {
+                StatusPanel {
+                    recruit,
+                    scale,
+                    notice: notice(),
+                    editing: portrait_for().is_some(),
+                    busy: busy(),
+                    link: portrait_link(),
+                    on_close: move |_| {
+                        viewing.set(None);
+                        portrait_for.set(None);
+                    },
+                    on_edit: move |name: Option<String>| {
+                        portrait_link.set(String::new());
+                        portrait_for.set(name);
+                    },
+                    on_link: move |text: String| portrait_link.set(text),
+                    on_attach: move |name: String| attach_portrait.call(name),
+                    on_remove: move |name: String| {
+                        viewing.set(None);
+                        change(&mut |roster| {
+                            roster.remove(&name);
+                            Ok(format!("{name} left the roster."))
+                        })
+                    },
                 }
             }
 
@@ -406,27 +443,137 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
 }
 
 #[component]
-fn RecruitCard(
-    character: Character,
-    editing: bool,
-    busy: bool,
-    link: String,
-    on_edit: EventHandler<Option<String>>,
-    on_link: EventHandler<String>,
-    on_attach: EventHandler<String>,
-    on_remove: EventHandler<String>,
-) -> Element {
-    let name = character.name.clone();
+fn RosterCard(recruit: Recruit, scale: u32, on_open: EventHandler<String>) -> Element {
+    let name = recruit.character.name.clone();
+    let availability = recruit.availability();
+    rsx! {
+        button {
+            class: "pr-tile",
+            r#type: "button",
+            "aria-label": "{name}, {availability.label()}. Open details",
+            onclick: move |_| on_open.call(name.clone()),
+            Portrait { character: recruit.character.clone(), class: "pr-tile__portrait" }
+            span { class: "pr-tile__name", "{recruit.character.name}" }
+            StatRadar { stats: recruit.character.stats, scale, size: 72, labels: false }
+            span { class: "pr-chip pr-chip--{availability:?}", "{availability.label()}" }
+        }
+    }
+}
+
+#[component]
+fn Portrait(character: Character, class: String) -> Element {
     let portrait = character
         .portrait_url
         .clone()
         .filter(|url| is_vault_portrait(url));
-    let initial = name
+    let initial = character
+        .name
         .chars()
         .next()
         .unwrap_or('?')
         .to_uppercase()
         .to_string();
+    rsx! {
+        if let Some(url) = portrait {
+            img { class: "{class}", src: "{url}", alt: "" }
+        } else {
+            span { class: "{class} pr-portrait--empty", "{initial}" }
+        }
+    }
+}
+
+#[component]
+fn StatRadar(stats: StatLine, scale: u32, size: u32, labels: bool) -> Element {
+    let centre = f64::from(size) / 2.0;
+    let radius = centre * if labels { 0.5 } else { 0.9 };
+    // A pentagon reaches further up than down, so the labelled chart sits high and short.
+    let (middle, height) = if labels {
+        (f64::from(size) * 0.4, f64::from(size) * 0.73)
+    } else {
+        (centre, f64::from(size))
+    };
+    let corner = |index: usize, share: f64| {
+        let angle = std::f64::consts::TAU * index as f64 / 5.0 - std::f64::consts::FRAC_PI_2;
+        (
+            centre + radius * share * angle.cos(),
+            middle + radius * share * angle.sin(),
+        )
+    };
+    let ring = |share: f64| {
+        (0..5)
+            .map(|i| {
+                let (x, y) = corner(i, share);
+                format!("{x:.1},{y:.1}")
+            })
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    let shape = Stat::ALL
+        .iter()
+        .enumerate()
+        .map(|(i, stat)| {
+            let share = (f64::from(stats.get(*stat)) / f64::from(scale)).min(1.0);
+            let (x, y) = corner(i, share);
+            format!("{x:.1},{y:.1}")
+        })
+        .collect::<Vec<_>>()
+        .join(" ");
+    let summary = Stat::ALL
+        .iter()
+        .map(|stat| format!("{} {}", stat_label(*stat), stats.get(*stat)))
+        .collect::<Vec<_>>()
+        .join(", ");
+    rsx! {
+        svg {
+            class: "pr-radar",
+            width: "{size}",
+            height: "{height:.0}",
+            view_box: "0 0 {size} {height:.0}",
+            role: "img",
+            "aria-label": "{summary}",
+            polygon { class: "pr-radar__grid", points: "{ring(1.0)}" }
+            polygon { class: "pr-radar__grid", points: "{ring(0.5)}" }
+            for i in 0..5 {
+                {
+                    let (x, y) = corner(i, 1.0);
+                    rsx! { line { class: "pr-radar__axis", x1: "{centre}", y1: "{middle}", x2: "{x:.1}", y2: "{y:.1}" } }
+                }
+            }
+            polygon { class: "pr-radar__shape", points: "{shape}" }
+            if labels {
+                for (i, stat) in Stat::ALL.iter().enumerate() {
+                    {
+                        let (x, y) = corner(i, 1.35);
+                        rsx! {
+                            text { class: "pr-radar__label", x: "{x:.1}", y: "{y + 4.0:.1}", text_anchor: "middle",
+                                "{stat_label(*stat)} {stats.get(*stat)}"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[component]
+#[allow(clippy::too_many_arguments)]
+fn StatusPanel(
+    recruit: Recruit,
+    scale: u32,
+    notice: Option<Notice>,
+    editing: bool,
+    busy: bool,
+    link: String,
+    on_close: EventHandler<()>,
+    on_edit: EventHandler<Option<String>>,
+    on_link: EventHandler<String>,
+    on_attach: EventHandler<String>,
+    on_remove: EventHandler<String>,
+) -> Element {
+    let character = recruit.character.clone();
+    let name = character.name.clone();
+    let availability = recruit.availability();
     let identity = match character.origin.as_deref() {
         Some(origin) => format!("{} · {}", title(&character.archetype), title(origin)),
         None => title(&character.archetype),
@@ -439,35 +586,46 @@ fn RecruitCard(
         .join(", ");
 
     rsx! {
-        article { class: "pr-card",
-            if let Some(url) = portrait {
-                img { class: "pr-card__portrait", src: "{url}", alt: "{name}" }
-            } else {
-                div { class: "pr-card__portrait pr-card__portrait--empty", "{initial}" }
-            }
-            div { class: "pr-card__body",
-                h3 { class: "pr-card__name", "{name}" }
-                p { class: "pr-card__line", "{identity}" }
-                dl { class: "pr-card__stats",
-                    for stat in Stat::ALL {
-                        div { class: "pr-card__stat",
-                            dt { "{stat_label(stat)}" }
-                            dd { "{character.stats.get(stat)}" }
-                        }
+        div { class: "pr-backdrop", onclick: move |_| on_close.call(()),
+            div {
+                class: "pr-panel",
+                role: "dialog",
+                "aria-modal": "true",
+                "aria-label": "{name}",
+                onclick: move |e| e.stop_propagation(),
+                header { class: "pr-panel__head",
+                    h2 { class: "pr-panel__name", "{name}" }
+                    button { class: "seg", r#type: "button", onclick: move |_| on_close.call(()), "Close" }
+                }
+                if let Some(notice) = notice {
+                    match notice {
+                        Notice::Done(text) => rsx! { p { class: "pr-notice", role: "status", "{text}" } },
+                        Notice::Refused(text) => rsx! { p { class: "pr-notice pr-notice--refused", role: "alert", "{text}" } },
                     }
                 }
-                p { class: "pr-card__line", "Themes: {themes}" }
-                p { class: "pr-card__line", "Travel: {travel_label(character.travel)}" }
+                div { class: "pr-panel__body",
+                    Portrait { character: character.clone(), class: "pr-panel__portrait" }
+                    div { class: "pr-panel__facts",
+                        p { class: "pr-card__line", "{identity}" }
+                        p { class: "pr-panel__status",
+                            span { class: "pr-chip pr-chip--{availability:?}", "{availability.label()}" }
+                            " Level {recruit.progress.level} · {recruit.progress.experience} experience"
+                        }
+                        StatRadar { stats: character.stats, scale, size: 220, labels: true }
+                        p { class: "pr-card__line", "Themes: {themes}" }
+                        p { class: "pr-card__line", "Travel: {travel_label(character.travel)}" }
+                    }
+                }
                 if editing {
                     div { class: "pr-card__portrait-form",
-                        label { class: "pr-add__label", r#for: "pr-link-{name}",
+                        label { class: "pr-add__label", r#for: "pr-link",
                             "Paste the link to this character's page on the Homecoming Vault"
                         }
                         p { class: "pr-add__hint",
                             "Or the portrait picture's own address: on the vault page, right-click the portrait (long-press on a phone) and copy the image address."
                         }
                         input {
-                            id: "pr-link-{name}",
+                            id: "pr-link",
                             r#type: "url",
                             value: "{link}",
                             placeholder: "https://hcvault.cityofheroes.dev/character/…",
@@ -514,8 +672,6 @@ fn RecruitCard(
     }
 }
 
-/// A pasted link, a share link, a file's text or a My Builds row, made into a recruit. Read
-/// against the server the build names, loading it when the planner holds another.
 async fn recruit_from(
     text: &str,
     loaded: Option<Db>,
@@ -540,7 +696,7 @@ async fn recruit_from(
     let character =
         character_from_build(&build, &database, &table).map_err(|error| error.to_string())?;
     let build = skif::encode(&build, &database).map_err(|error| format!("{error:?}"))?;
-    Ok(Recruit { character, build })
+    Ok(Recruit::new(character, build))
 }
 
 /// The saved roster, and whether one was there but unreadable.

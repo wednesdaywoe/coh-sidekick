@@ -2188,7 +2188,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 5
+   "lines": 7
   },
   "crates/paragon_radios/src/stat_table.rs": {
    "beta_refs": 0,

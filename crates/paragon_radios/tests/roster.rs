@@ -7,8 +7,8 @@ use std::collections::BTreeSet;
 const PORTRAIT: &str = "https://images-costumes.homecomingservers.com/costumes/abc.png";
 
 fn recruit(name: &str) -> Recruit {
-    Recruit {
-        character: Character {
+    Recruit::new(
+        Character {
             name: name.to_owned(),
             archetype: "tanker".to_owned(),
             origin: Some("magic".to_owned()),
@@ -18,8 +18,8 @@ fn recruit(name: &str) -> Recruit {
             travel: TravelStyle::Running,
             portrait_url: None,
         },
-        build: "{}".to_owned(),
-    }
+        "{}".to_owned(),
+    )
 }
 
 fn full() -> Roster {
@@ -103,4 +103,18 @@ fn a_stored_roster_this_code_would_not_write_is_refused() {
     );
     assert_eq!(Roster::decode(&stored(vec![foreign])), None);
     assert_eq!(Roster::decode("not json"), None);
+}
+
+#[test]
+fn a_roster_saved_before_levels_loads_with_every_hero_at_level_one() {
+    let mut roster = Roster::default();
+    roster.add(recruit("Charnel")).expect("room");
+    let mut stored: serde_json::Value = serde_json::from_str(&roster.encode()).expect("json");
+    let recruits = stored["V1"]["recruits"].as_array_mut().expect("recruits");
+    for recruit in recruits {
+        recruit.as_object_mut().expect("object").remove("progress");
+    }
+    let reloaded = Roster::decode(&stored.to_string()).expect("an older roster still loads");
+    let progress = reloaded.recruits()[0].progress;
+    assert_eq!((progress.level, progress.experience), (1, 0));
 }

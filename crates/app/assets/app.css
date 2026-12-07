@@ -9284,31 +9284,58 @@ button.picker-set-name:hover { color: var(--text-dim); }
   border: 1px solid var(--ok-signal); border-radius: var(--r);
 }
 .pr-notice--refused { border-color: var(--action-danger); }
-.pr-roster {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;
-  max-width: 1100px; margin: 0 auto;
+.pr-card__line { margin: 4px 0; font-size: 12px; color: var(--text-dim); }
+.pr-row {
+  display: flex; gap: 10px; overflow-x: auto; max-width: 1100px; margin: 0 auto 16px;
+  padding: 2px 2px 8px; scroll-snap-type: x proximity;
 }
-.pr-card {
-  display: flex; gap: 12px; padding: 12px;
-  background: var(--surface-raised); border: 1px solid var(--seam-raised); border-radius: 8px;
+.pr-tile {
+  flex: none; display: grid; grid-template-columns: 44px 72px; grid-template-areas: "p n" "p r" "c c";
+  gap: 4px 8px; padding: 8px; scroll-snap-align: start; cursor: pointer; text-align: left;
+  font: inherit; color: inherit; background: var(--surface-raised);
+  border: 1px solid var(--seam-raised); border-radius: 8px;
 }
-.pr-card__portrait {
-  flex: none; width: 72px; height: 144px; object-fit: contain; object-position: top;
+.pr-tile:hover, .pr-tile:focus-visible { border-color: var(--action-active); }
+.pr-tile__portrait {
+  grid-area: p; width: 44px; height: 88px; object-fit: contain; object-position: top;
   border-radius: var(--r); background: var(--surface-panel);
 }
-.pr-card__portrait--empty {
-  display: flex; align-items: center; justify-content: center;
-  font-size: 28px; color: var(--text-faint);
+.pr-tile__name {
+  grid-area: n; max-width: 72px; font-size: 13px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.pr-card__body { flex: 1; min-width: 0; }
-.pr-card__name { margin: 0 0 2px; font-size: 16px; overflow-wrap: anywhere; }
-.pr-card__line { margin: 4px 0; font-size: 12px; color: var(--text-dim); }
-.pr-card__stats {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0;
+.pr-tile .pr-radar { grid-area: r; }
+.pr-tile .pr-chip { grid-area: c; justify-self: start; }
+.pr-portrait--empty { display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text-faint); }
+.pr-chip { display: inline-block; padding: 1px 8px; border: 1px solid; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pr-chip--Available { color: var(--ok-signal); }
+.pr-chip--Traveling, .pr-chip--OnMission { color: #f0b429; }
+.pr-chip--Recovering { color: var(--text-dim); }
+.pr-radar { display: block; overflow: visible; }
+.pr-radar__grid, .pr-radar__axis { fill: none; stroke: var(--seam-raised); stroke-width: 1; }
+.pr-radar__shape { fill: rgba(194, 24, 91, .35); stroke: #e0457f; stroke-width: 1.5; stroke-linejoin: round; }
+.pr-radar__label { fill: var(--text-dim); font-size: 11px; }
+.pr-backdrop {
+  position: fixed; inset: 0; z-index: 960; display: flex; align-items: center; justify-content: center;
+  padding: 16px; box-sizing: border-box; background: rgba(5, 10, 20, .6);
 }
-.pr-card__stat { text-align: center; }
-.pr-card__stat dt { font-size: 10px; color: var(--text-faint); text-transform: uppercase; }
-.pr-card__stat dd { margin: 0; font-size: 16px; font-family: var(--font-data); }
+.pr-panel {
+  width: min(560px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; padding: 16px;
+  background: var(--surface-app); border: 1px solid var(--seam-raised); border-radius: 10px;
+}
+.pr-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.pr-panel__name { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.pr-panel__body { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+.pr-panel__portrait {
+  flex: none; width: 110px; height: 220px; object-fit: contain; object-position: top;
+  border-radius: var(--r); background: var(--surface-panel);
+}
+.pr-panel__facts { min-width: 0; }
+.pr-panel__status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; font-size: 13px; color: var(--text-dim); }
+@media (max-width: 480px) {
+  .pr-panel__body { flex-direction: column; align-items: center; }
+  .pr-panel__portrait { width: 90px; height: 180px; }
+}
 .pr-card__portrait-form input {
   width: 100%; box-sizing: border-box; margin: 4px 0; padding: 6px 8px;
   background: var(--surface-app); color: var(--text);
@@ -9343,8 +9370,8 @@ button.picker-set-name:hover { color: var(--text-dim); }
   .pr-roster { grid-template-columns: 1fr; }
 }
 .pr-map-wrap { max-width: 1100px; margin: 0 auto 16px; }
-/* Fits the window's height on a wide screen; 1.16 is the art's width over its height. */
-.pr-map { position: relative; width: min(100%, calc((100dvh - 150px) * 1.16)); margin: 0 auto; border-radius: 8px; overflow: hidden; background: #3289bf; }
+/* Leaves room under it for the card row; 1.16 is the art's width over its height. */
+.pr-map { position: relative; width: min(100%, calc((100dvh - 330px) * 1.16)); margin: 0 auto; border-radius: 8px; overflow: hidden; background: #3289bf; }
 .pr-map__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .pr-pin { position: absolute; width: 0; height: 0; }
 .pr-pin__dot {

@@ -15,6 +15,58 @@ pub struct Recruit {
     pub character: Character,
     /// The build as `.skif` text, so a later stat table can score it again.
     pub build: String,
+    /// Absent from rosters saved before heroes had levels; those start fresh.
+    #[serde(default)]
+    pub progress: Progress,
+}
+
+impl Recruit {
+    pub fn new(character: Character, build: String) -> Recruit {
+        Recruit {
+            character,
+            build,
+            progress: Progress::default(),
+        }
+    }
+
+    /// Nothing can send a hero anywhere yet, so every hero is free.
+    pub fn availability(&self) -> Availability {
+        Availability::Available
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Progress {
+    pub level: u32,
+    pub experience: u32,
+}
+
+impl Default for Progress {
+    fn default() -> Progress {
+        Progress {
+            level: 1,
+            experience: 0,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Availability {
+    Available,
+    Traveling,
+    OnMission,
+    Recovering,
+}
+
+impl Availability {
+    pub fn label(self) -> &'static str {
+        match self {
+            Availability::Available => "Available",
+            Availability::Traveling => "Traveling",
+            Availability::OnMission => "On a mission",
+            Availability::Recovering => "Recovering",
+        }
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
