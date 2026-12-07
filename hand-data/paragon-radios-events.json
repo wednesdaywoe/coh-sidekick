@@ -5,7 +5,7 @@
    "id": "hellion-arson",
    "name": "Hellion Arson",
    "threat": 1,
-   "duration_seconds": 180,
+   "duration_seconds": 120,
    "districts": [
     "atlas-park",
     "galaxy-city"
@@ -37,7 +37,7 @@
    "id": "skulls-shakedown",
    "name": "Skulls Shakedown",
    "threat": 1,
-   "duration_seconds": 180,
+   "duration_seconds": 120,
    "districts": [
     "perez-park",
     "kings-row"
@@ -63,7 +63,7 @@
    "id": "clockwork-scavengers",
    "name": "Clockwork Scavengers",
    "threat": 1,
-   "duration_seconds": 180,
+   "duration_seconds": 120,
    "districts": [
     "galaxy-city",
     "skyway-city"
@@ -95,7 +95,7 @@
    "id": "sally-sighting",
    "name": "Sally Sighting",
    "threat": 1,
-   "duration_seconds": 180,
+   "duration_seconds": 120,
    "districts": [
     "croatoa"
    ],
@@ -126,7 +126,7 @@
    "id": "outcasts-at-the-canal",
    "name": "Outcasts at the Canal",
    "threat": 2,
-   "duration_seconds": 240,
+   "duration_seconds": 150,
    "districts": [
     "steel-canyon"
    ],
@@ -157,7 +157,7 @@
    "id": "troll-rampage",
    "name": "Troll Rampage",
    "threat": 2,
-   "duration_seconds": 240,
+   "duration_seconds": 150,
    "districts": [
     "skyway-city",
     "brickstown"
@@ -189,7 +189,7 @@
    "id": "family-on-the-docks",
    "name": "The Family on the Docks",
    "threat": 2,
-   "duration_seconds": 240,
+   "duration_seconds": 150,
    "districts": [
     "independence-port"
    ],
@@ -220,7 +220,7 @@
    "id": "unexploded-ordnance",
    "name": "Unexploded Ordnance",
    "threat": 2,
-   "duration_seconds": 240,
+   "duration_seconds": 150,
    "districts": [
     "baumtown"
    ],
@@ -256,7 +256,7 @@
    "id": "hellions-hold-the-hollows",
    "name": "Hellions Hold the Hollows",
    "threat": 2,
-   "duration_seconds": 240,
+   "duration_seconds": 150,
    "districts": [
     "eastgate"
    ],
@@ -287,7 +287,7 @@
    "id": "skulls-recruiting",
    "name": "Skulls Recruiting",
    "threat": 2,
-   "duration_seconds": 240,
+   "duration_seconds": 150,
    "districts": [
     "kings-row"
    ],
@@ -318,7 +318,7 @@
    "id": "lost-in-perez-park",
    "name": "Lost in Perez Park",
    "threat": 2,
-   "duration_seconds": 240,
+   "duration_seconds": 150,
    "districts": [
     "perez-park"
    ],
@@ -349,7 +349,7 @@
    "id": "paladin-on-the-loose",
    "name": "Paladin on the Loose",
    "threat": 3,
-   "duration_seconds": 300,
+   "duration_seconds": 180,
    "districts": [
     "kings-row"
    ],
@@ -386,7 +386,7 @@
    "id": "tsoo-and-warriors",
    "name": "Tsoo Battling the Warriors",
    "threat": 3,
-   "duration_seconds": 300,
+   "duration_seconds": 180,
    "districts": [
     "talos-island"
    ],
@@ -417,7 +417,7 @@
    "id": "the-lighthouse",
    "name": "The Lighthouse That Isn't There",
    "threat": 3,
-   "duration_seconds": 300,
+   "duration_seconds": 180,
    "districts": [
     "independence-port"
    ],
@@ -453,7 +453,7 @@
    "id": "cemetery-disturbance",
    "name": "Strange Happenings at the Cemetery",
    "threat": 3,
-   "duration_seconds": 300,
+   "duration_seconds": 180,
    "districts": [
     "astoria"
    ],
@@ -490,7 +490,7 @@
    "id": "malta-kidnapping",
    "name": "Malta Kidnapping",
    "threat": 3,
-   "duration_seconds": 300,
+   "duration_seconds": 180,
    "districts": [
     "atlas-park"
    ],
@@ -526,7 +526,7 @@
    "id": "circle-ritual",
    "name": "Circle of Thorns Ritual",
    "threat": 3,
-   "duration_seconds": 300,
+   "duration_seconds": 180,
    "districts": [
     "eastgate"
    ],
@@ -563,7 +563,7 @@
    "id": "the-witness",
    "name": "The Witness",
    "threat": 3,
-   "duration_seconds": 300,
+   "duration_seconds": 180,
    "districts": [
     "steel-canyon"
    ],
@@ -594,7 +594,7 @@
    "id": "tanker-hostages",
    "name": "Hostages on the Oil Tanker",
    "threat": 4,
-   "duration_seconds": 420,
+   "duration_seconds": 240,
    "districts": [
     "independence-port"
    ],
@@ -635,7 +635,7 @@
    "id": "arachnos-at-the-dam",
    "name": "Arachnos at the Dam",
    "threat": 4,
-   "duration_seconds": 420,
+   "duration_seconds": 240,
    "districts": [
     "overbrook"
    ],
@@ -672,7 +672,7 @@
    "id": "hamidon-sighting",
    "name": "Hamidon Sighting",
    "threat": 4,
-   "duration_seconds": 420,
+   "duration_seconds": 240,
    "districts": [
     "woodvale"
    ],
@@ -708,7 +708,7 @@
    "id": "rikti-crash-site",
    "name": "Raid on the Crash Site",
    "threat": 4,
-   "duration_seconds": 420,
+   "duration_seconds": 240,
    "districts": [
     "white-plains"
    ],
@@ -739,7 +739,7 @@
    "id": "zig-breach",
    "name": "Arachnos Breach at the Zig",
    "threat": 4,
-   "duration_seconds": 420,
+   "duration_seconds": 240,
    "districts": [
     "brickstown"
    ],
@@ -776,7 +776,7 @@
    "id": "portal-breach",
    "name": "Portal Corp Breach",
    "threat": 5,
-   "duration_seconds": 540,
+   "duration_seconds": 300,
    "districts": [
     "peregrine-island"
    ],
@@ -813,7 +813,7 @@
    "id": "nemesis-plot",
    "name": "A Nemesis Plot",
    "threat": 5,
-   "duration_seconds": 540,
+   "duration_seconds": 300,
    "districts": [
     "founders-falls"
    ],

@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use std::fmt;
 
 /// How often the radio may bring in a new call, in play time.
-pub const SPAWN_EVERY_MS: u64 = 45_000;
+pub const SPAWN_EVERY_MS: u64 = 30_000;
 pub const LIVE_LIMIT: usize = 3;
 /// How long a new call counts as just in.
 pub const NEW_FOR_MS: u64 = 5_000;
