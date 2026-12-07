@@ -1,6 +1,7 @@
 //! Paragon Radios, a dispatch game played with the player's own builds: pure rules, no UI.
 //! Its plan is `paragon-radios` in `worklog.jsonl`.
 
+pub mod board;
 pub mod character;
 pub mod events;
 pub mod map;
@@ -9,6 +10,10 @@ pub mod roster;
 pub mod stat_table;
 pub mod weights;
 
+pub use board::{
+    event_state_at, Board, EventState, LiveEvent, Outcome, PlayClock, ESCALATES_AT, LIVE_LIMIT,
+    NEW_FOR_MS, SPAWN_EVERY_MS,
+};
 pub use character::{character_from_build, Character, CharacterError, StatLine};
 pub use events::{Condition, Effect, Escalation, EventBook, EventTemplate};
 pub use map::{CityMap, District};

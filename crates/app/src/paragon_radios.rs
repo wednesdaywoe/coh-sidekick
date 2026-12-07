@@ -10,8 +10,9 @@ use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
-    character_from_build, is_vault_portrait, portrait_frame, Character, CityMap, PortraitFrame,
-    Recruit, Roster, Stat, StatLine, StatTable, TravelStyle, PORTRAIT_HOST, ROSTER_SIZE,
+    character_from_build, is_vault_portrait, portrait_frame, Board, Character, CityMap, EventBook,
+    EventState, PortraitFrame, Recruit, Roster, Stat, StatLine, StatTable, TravelStyle, LIVE_LIMIT,
+    PORTRAIT_HOST, ROSTER_SIZE,
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
@@ -19,6 +20,7 @@ use std::sync::Arc;
 
 static CITY_MAP_ART: Asset = asset!("/assets/img/paragon-radios-map.svg");
 const KEY_ROSTER: &str = "sk-paragon-radios-roster";
+const KEY_BOARD: &str = "sk-paragon-radios-board";
 const ADD_ACCEPT: &str = ".skif,.mbd,.mxd,.txt,application/json,text/plain";
 const VAULT_PAGE: &str = "https://hcvault.cityofheroes.dev/character/";
 const LOOKUP_UNAVAILABLE: &str = "Sidekick can't look up a portrait from a vault page yet. Paste the portrait picture's own address instead.";
@@ -90,6 +92,60 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let mut portrait_link = use_signal(String::new);
     let mut viewing = use_signal(|| Option::<String>::None);
     let mut measured = use_signal(BTreeSet::<String>::new);
+    let book = use_hook(|| EventBook::bundled().ok().map(Arc::new));
+    let city = use_hook(|| CityMap::bundled().ok().map(Arc::new));
+    let mut board = use_signal(|| Option::<Board>::None);
+    let mut now = use_signal(now_ms);
+
+    // The radio. Ticks once a second on the wall clock and waits while the page is hidden.
+    use_future({
+        let (book, city) = (book.clone(), city.clone());
+        move || {
+            let (book, city) = (book.clone(), city.clone());
+            async move {
+                let (Some(book), Some(city)) = (book, city) else {
+                    return;
+                };
+                let at = now_ms();
+                let mut loaded = load_board().await.unwrap_or_else(|| Board::new(at, at));
+                loaded.come_back(at);
+                loaded.advance(at, &book, &city);
+                save_board(&loaded);
+                board.set(Some(loaded));
+                let mut eval = document::eval(
+                    "if (window.__prTick) {\
+                       clearInterval(window.__prTick);\
+                       document.removeEventListener('visibilitychange', window.__prSeen);\
+                     }\
+                     window.__prSeen = () => dioxus.send(document.hidden ? 'hidden' : 'visible');\
+                     document.addEventListener('visibilitychange', window.__prSeen);\
+                     window.__prTick = setInterval(() => dioxus.send('tick'), 1000);",
+                );
+                while let Ok(message) = eval.recv::<String>().await {
+                    let at = now_ms();
+                    now.set(at);
+                    let Some(mut next) = board.peek().clone() else {
+                        continue;
+                    };
+                    let seen = match message.as_str() {
+                        "hidden" => {
+                            next.step_away(at);
+                            true
+                        }
+                        "visible" => {
+                            next.come_back(at);
+                            true
+                        }
+                        _ => false,
+                    };
+                    if next.advance(at, &book, &city) || seen {
+                        save_board(&next);
+                        board.set(Some(next));
+                    }
+                }
+            }
+        }
+    });
 
     use_future(move || async move {
         let (loaded, lost) = load().await;
@@ -296,6 +352,54 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
         .max()
         .unwrap_or(0)
         .max(10);
+    let at = now();
+    let (calls, radio_line, paused) = match (board(), book.as_deref(), city.as_deref()) {
+        (Some(current), Some(book), Some(city)) => {
+            let play = current.play_ms(at);
+            let calls: Vec<CallMarker> = current
+                .live(at)
+                .into_iter()
+                .filter_map(|(event, state)| {
+                    let template = book.events.iter().find(|t| t.id == event.template)?;
+                    let district = city.district(&event.district)?;
+                    let (x, y) = city.place(district);
+                    Some(CallMarker {
+                        id: event.id,
+                        x,
+                        y,
+                        threat: template.threat,
+                        label: format!(
+                            "{}, {}: threat {}, {} left{}",
+                            template.name,
+                            district.name,
+                            template.threat,
+                            clock_text(event.remaining_ms(play)),
+                            if state == EventState::Escalated {
+                                ", escalated"
+                            } else {
+                                ""
+                            }
+                        ),
+                        share_left: event.share_left(play),
+                        state,
+                    })
+                })
+                .collect();
+            let line = if current.is_held() {
+                "Paused. The city waits until you resume.".to_string()
+            } else if calls.len() >= LIVE_LIMIT {
+                format!("{} calls on the radio.", calls.len())
+            } else {
+                format!(
+                    "{} of {LIVE_LIMIT} calls on the radio · next call in {}",
+                    calls.len(),
+                    clock_text(current.next_call_in(at))
+                )
+            };
+            (calls, line, current.is_held())
+        }
+        _ => (Vec::new(), "Tuning in…".to_string(), false),
+    };
     let shown = viewing().and_then(|name| {
         current
             .recruits()
@@ -311,15 +415,47 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                     h1 { class: "pr-screen__title", "Paragon Radios" }
                     p { class: "pr-screen__sub", "Your roster: {count} of {ROSTER_SIZE} characters" }
                 }
-                button {
-                    class: "seg",
-                    r#type: "button",
-                    onclick: move |_| open.set(false),
-                    "Back to the planner"
+                div { class: "pr-add__row",
+                    if let Some(held) = board().map(|current| current.is_held()) {
+                        button {
+                            class: "seg",
+                            r#type: "button",
+                            onclick: move |_| {
+                                let at = now_ms();
+                                let Some(mut next) = board.peek().clone() else { return };
+                                if next.is_held() {
+                                    next.release(at);
+                                } else {
+                                    next.hold(at);
+                                }
+                                save_board(&next);
+                                board.set(Some(next));
+                            },
+                            if held { "Resume" } else { "Pause" }
+                        }
+                    }
+                    button {
+                        class: "seg",
+                        r#type: "button",
+                        onclick: move |_| {
+                            if let Some(mut next) = board.peek().clone() {
+                                next.step_away(now_ms());
+                                save_board(&next);
+                            }
+                            document::eval(
+                                "clearInterval(window.__prTick);\
+                                 document.removeEventListener('visibilitychange', window.__prSeen);",
+                            );
+                            open.set(false);
+                        },
+                        "Back to the planner"
+                    }
                 }
             }
 
-            CityMapView {}
+            p { class: "pr-radio", role: "status", "{radio_line}" }
+
+            CityMapView { calls: calls.clone(), paused }
 
             if let Some(notice) = notice() {
                 match notice {
@@ -807,8 +943,19 @@ fn title(id: &str) -> String {
         .join(" ")
 }
 
+#[derive(Clone, PartialEq)]
+struct CallMarker {
+    id: u64,
+    x: f64,
+    y: f64,
+    threat: u8,
+    label: String,
+    share_left: f64,
+    state: EventState,
+}
+
 #[component]
-fn CityMapView() -> Element {
+fn CityMapView(calls: Vec<CallMarker>, paused: bool) -> Element {
     let map = use_hook(|| CityMap::bundled().ok());
     let mut names = use_signal(|| false);
     let Some(map) = map else {
@@ -817,7 +964,7 @@ fn CityMapView() -> Element {
     rsx! {
         section { class: "pr-map-wrap",
             div {
-                class: "pr-map",
+                class: if paused { "pr-map pr-map--paused" } else { "pr-map" },
                 style: "aspect-ratio: {map.width} / {map.height};",
                 img { class: "pr-map__art", src: CITY_MAP_ART, alt: "Map of Paragon City" }
                 for district in map.districts.iter() {
@@ -837,6 +984,42 @@ fn CityMapView() -> Element {
                             }
                         }
                     }
+                }
+                for call in calls.iter() {
+                    {
+                        let ring = std::f64::consts::TAU * 16.0;
+                        let filled = ring * call.share_left.clamp(0.0, 1.0);
+                        let state = match call.state {
+                            EventState::Spawned => "new",
+                            EventState::Escalated => "escalated",
+                            _ => "active",
+                        };
+                        rsx! {
+                            div {
+                                key: "call-{call.id}",
+                                class: "pr-call pr-call--{state}",
+                                style: "left: {call.x * 100.0}%; top: {call.y * 100.0}%;",
+                                role: "img",
+                                title: "{call.label}",
+                                "aria-label": "{call.label}",
+                                svg { width: "36", height: "36", view_box: "0 0 36 36",
+                                    circle { class: "pr-call__face", cx: "18", cy: "18", r: "13" }
+                                    circle {
+                                        class: "pr-call__ring",
+                                        cx: "18",
+                                        cy: "18",
+                                        r: "16",
+                                        stroke_dasharray: "{filled:.1} {ring:.1}",
+                                        transform: "rotate(-90 18 18)",
+                                    }
+                                    text { class: "pr-call__threat", x: "18", y: "22.5", text_anchor: "middle", "{call.threat}" }
+                                }
+                            }
+                        }
+                    }
+                }
+                if paused {
+                    span { class: "pr-map__paused", "Paused" }
                 }
             }
             label { class: "pr-map__toggle",
@@ -886,4 +1069,32 @@ img.src = {url};"#
     let grid = grid?;
     let opaque: Vec<bool> = grid.cells.bytes().map(|cell| cell == b'1').collect();
     portrait_frame(&opaque, grid.columns)
+}
+
+fn now_ms() -> u64 {
+    web_time::SystemTime::now()
+        .duration_since(web_time::UNIX_EPOCH)
+        .map_or(0, |since| since.as_millis() as u64)
+}
+
+fn clock_text(ms: u64) -> String {
+    let seconds = ms.div_ceil(1000);
+    format!("{}:{:02}", seconds / 60, seconds % 60)
+}
+
+async fn load_board() -> Option<Board> {
+    let js = format!(
+        "try {{ return localStorage.getItem({KEY_BOARD:?}); }} catch (_) {{ return null; }}"
+    );
+    let value = document::eval(&js).await.ok()?;
+    serde_json::from_str(value.as_str()?).ok()
+}
+
+fn save_board(board: &Board) {
+    let Ok(json) = serde_json::to_string(board) else {
+        return;
+    };
+    crate::storage::commit(format!(
+        "try {{ localStorage.setItem({KEY_BOARD:?}, {json:?}); }} catch (_) {{}}"
+    ));
 }
