@@ -1,6 +1,7 @@
 //! A game character made from a level 50 build: one point per power taken, toward the stat the
 //! stat table gives that power, plus the build's themes and its fastest travel power.
 
+use crate::portrait::PortraitFrame;
 use crate::stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme, TravelStyle};
 use crate::weights::{archetype_weights, Weights};
 use coh_data::character::{CharacterState, SelectedPower};
@@ -50,6 +51,9 @@ pub struct Character {
     pub travel: TravelStyle,
     /// Set by the roster when the player links a vault character page; a placeholder otherwise.
     pub portrait_url: Option<String>,
+    /// Where the head and shoulders are in that portrait, once the app has measured it.
+    #[serde(default)]
+    pub portrait_frame: Option<PortraitFrame>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -204,6 +208,7 @@ pub fn character_from_build(
         themes,
         travel,
         portrait_url: None,
+        portrait_frame: None,
     })
 }
 

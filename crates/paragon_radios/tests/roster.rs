@@ -17,6 +17,7 @@ fn recruit(name: &str) -> Recruit {
             themes: BTreeSet::new(),
             travel: TravelStyle::Running,
             portrait_url: None,
+            portrait_frame: None,
         },
         "{}".to_owned(),
     )

@@ -3,12 +3,14 @@
 
 pub mod character;
 pub mod map;
+pub mod portrait;
 pub mod roster;
 pub mod stat_table;
 pub mod weights;
 
 pub use character::{character_from_build, Character, CharacterError, StatLine};
 pub use map::{CityMap, District};
+pub use portrait::{portrait_frame, PortraitFrame, FRAME_ASPECT};
 pub use roster::{
     is_vault_portrait, Availability, Progress, Recruit, Roster, RosterError, PORTRAIT_HOST,
     ROSTER_SIZE,

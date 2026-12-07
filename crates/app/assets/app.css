@@ -9290,14 +9290,14 @@ button.picker-set-name:hover { color: var(--text-dim); }
   padding: 2px 2px 8px; scroll-snap-type: x proximity;
 }
 .pr-tile {
-  flex: none; display: grid; grid-template-columns: 44px 72px; grid-template-areas: "p n" "p r" "c c";
+  flex: none; display: grid; grid-template-columns: 56px 72px; grid-template-areas: "p n" "p r" "c c";
   gap: 4px 8px; padding: 8px; scroll-snap-align: start; cursor: pointer; text-align: left;
   font: inherit; color: inherit; background: var(--surface-raised);
   border: 1px solid var(--seam-raised); border-radius: 8px;
 }
 .pr-tile:hover, .pr-tile:focus-visible { border-color: var(--action-active); }
 .pr-tile__portrait {
-  grid-area: p; width: 44px; height: 88px; object-fit: contain; object-position: top;
+  grid-area: p; width: 56px; height: 70px; object-fit: contain; object-position: top;
   border-radius: var(--r); background: var(--surface-panel);
 }
 .pr-tile__name {
@@ -9306,6 +9306,9 @@ button.picker-set-name:hover { color: var(--text-dim); }
 }
 .pr-tile .pr-radar { grid-area: r; }
 .pr-tile .pr-chip { grid-area: c; justify-self: start; }
+/* A head-and-shoulders window onto the full-length vault picture; 4:5 matches FRAME_ASPECT. */
+.pr-face { display: block; position: relative; overflow: hidden; }
+.pr-face__img { position: absolute; max-width: none; height: auto; }
 .pr-portrait--empty { display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text-faint); }
 .pr-chip { display: inline-block; padding: 1px 8px; border: 1px solid; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .pr-chip--Available { color: var(--ok-signal); }
@@ -9327,14 +9330,14 @@ button.picker-set-name:hover { color: var(--text-dim); }
 .pr-panel__name { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
 .pr-panel__body { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
 .pr-panel__portrait {
-  flex: none; width: 110px; height: 220px; object-fit: contain; object-position: top;
+  flex: none; width: 160px; height: 200px; object-fit: contain; object-position: top;
   border-radius: var(--r); background: var(--surface-panel);
 }
 .pr-panel__facts { min-width: 0; }
 .pr-panel__status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; font-size: 13px; color: var(--text-dim); }
 @media (max-width: 480px) {
   .pr-panel__body { flex-direction: column; align-items: center; }
-  .pr-panel__portrait { width: 90px; height: 180px; }
+  .pr-panel__portrait { width: 128px; height: 160px; }
 }
 .pr-card__portrait-form input {
   width: 100%; box-sizing: border-box; margin: 4px 0; padding: 6px 8px;

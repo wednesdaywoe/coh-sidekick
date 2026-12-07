@@ -688,7 +688,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 8
+   "lines": 9
   },
   "crates/app/src/phone_build.rs": {
    "beta_refs": 0,
@@ -2170,7 +2170,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 15
+   "lines": 16
   },
   "crates/paragon_radios/src/lib.rs": {
    "beta_refs": 0,
@@ -2183,6 +2183,12 @@
    "dates": 0,
    "dead_ids": 0,
    "lines": 4
+  },
+  "crates/paragon_radios/src/portrait.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 7
   },
   "crates/paragon_radios/src/roster.rs": {
    "beta_refs": 0,
@@ -2209,6 +2215,12 @@
    "lines": 6
   },
   "crates/paragon_radios/tests/map.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 3
+  },
+  "crates/paragon_radios/tests/portrait.rs": {
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,

@@ -2,6 +2,7 @@
 //! versioned JSON value. A stored roster this code would not have written is refused whole.
 
 use crate::character::Character;
+use crate::portrait::PortraitFrame;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
@@ -139,9 +140,18 @@ impl Roster {
         for recruit in &mut self.recruits {
             if same_name(&recruit.character.name, name) {
                 recruit.character.portrait_url = url.clone();
+                recruit.character.portrait_frame = None;
             }
         }
         true
+    }
+
+    pub fn set_portrait_frame(&mut self, name: &str, frame: PortraitFrame) {
+        for recruit in &mut self.recruits {
+            if same_name(&recruit.character.name, name) {
+                recruit.character.portrait_frame = Some(frame);
+            }
+        }
     }
 
     pub fn encode(&self) -> String {

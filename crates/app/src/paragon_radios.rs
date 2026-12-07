@@ -10,10 +10,11 @@ use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
-    character_from_build, is_vault_portrait, Character, CityMap, Recruit, Roster, Stat, StatLine,
-    StatTable, TravelStyle, PORTRAIT_HOST, ROSTER_SIZE,
+    character_from_build, is_vault_portrait, portrait_frame, Character, CityMap, PortraitFrame,
+    Recruit, Roster, Stat, StatLine, StatTable, TravelStyle, PORTRAIT_HOST, ROSTER_SIZE,
 };
 use serde::Deserialize;
+use std::collections::BTreeSet;
 use std::sync::Arc;
 
 static CITY_MAP_ART: Asset = asset!("/assets/img/paragon-radios-map.svg");
@@ -88,6 +89,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let mut portrait_for = use_signal(|| Option::<String>::None);
     let mut portrait_link = use_signal(String::new);
     let mut viewing = use_signal(|| Option::<String>::None);
+    let mut measured = use_signal(BTreeSet::<String>::new);
 
     use_future(move || async move {
         let (loaded, lost) = load().await;
@@ -97,6 +99,36 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
             )));
         }
         roster.set(Some(loaded));
+    });
+
+    // Frames each portrait once, including ones attached before frames existed.
+    use_effect(move || {
+        let Some(current) = roster() else { return };
+        for character in current.recruits().iter().map(|recruit| &recruit.character) {
+            let Some(url) = character.portrait_url.clone() else {
+                continue;
+            };
+            if character.portrait_frame.is_some() || measured.peek().contains(&url) {
+                continue;
+            }
+            measured.write().insert(url.clone());
+            let name = character.name.clone();
+            spawn(async move {
+                let Some(frame) = measure_portrait(&url).await else {
+                    return;
+                };
+                let mut next = roster.peek().clone().unwrap_or_default();
+                let unchanged = next.recruits().iter().any(|recruit| {
+                    recruit.character.name == name
+                        && recruit.character.portrait_url.as_deref() == Some(url.as_str())
+                });
+                if unchanged {
+                    next.set_portrait_frame(&name, frame);
+                    save(&next);
+                    roster.set(Some(next));
+                }
+            });
+        }
     });
 
     let mut change = move |edit: &mut dyn FnMut(&mut Roster) -> Result<String, String>| {
@@ -473,11 +505,28 @@ fn Portrait(character: Character, class: String) -> Element {
         .unwrap_or('?')
         .to_uppercase()
         .to_string();
+    let framed = character
+        .portrait_frame
+        .filter(|frame| frame.width > 0 && frame.height > 0);
     rsx! {
-        if let Some(url) = portrait {
-            img { class: "{class}", src: "{url}", alt: "" }
-        } else {
-            span { class: "{class} pr-portrait--empty", "{initial}" }
+        match (portrait, framed) {
+            (Some(url), Some(frame)) => {
+                let width = 1_000_000.0 / f64::from(frame.width);
+                let left = 100.0 * f64::from(frame.left) / f64::from(frame.width);
+                let top = 100.0 * f64::from(frame.top) / f64::from(frame.height);
+                rsx! {
+                    span { class: "{class} pr-face",
+                        img {
+                            class: "pr-face__img",
+                            src: "{url}",
+                            alt: "",
+                            style: "width: {width:.2}%; left: -{left:.2}%; top: -{top:.2}%;",
+                        }
+                    }
+                }
+            }
+            (Some(url), None) => rsx! { img { class: "{class}", src: "{url}", alt: "" } },
+            (None, _) => rsx! { span { class: "{class} pr-portrait--empty", "{initial}" } },
         }
     }
 }
@@ -800,4 +849,41 @@ fn CityMapView() -> Element {
             }
         }
     }
+}
+
+#[derive(Deserialize)]
+struct OpaqueGrid {
+    columns: usize,
+    cells: String,
+}
+
+/// Which cells of the portrait, shrunk to a quarter, are see-through. The vault lets any site read them.
+async fn measure_portrait(url: &str) -> Option<PortraitFrame> {
+    let url = serde_json::to_string(url).ok()?;
+    let js = format!(
+        r#"const img = new Image();
+img.crossOrigin = 'anonymous';
+img.onload = () => {{
+  try {{
+    const w = Math.max(1, Math.floor(img.naturalWidth / 4));
+    const h = Math.max(1, Math.floor(img.naturalHeight / 4));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const g = canvas.getContext('2d');
+    g.drawImage(img, 0, 0, w, h);
+    const data = g.getImageData(0, 0, w, h).data;
+    let cells = '';
+    for (let i = 3; i < data.length; i += 4) cells += data[i] > 25 ? '1' : '0';
+    dioxus.send({{ columns: w, cells }});
+  }} catch (_) {{ dioxus.send(null); }}
+}};
+img.onerror = () => dioxus.send(null);
+img.src = {url};"#
+    );
+    let mut eval = document::eval(&js);
+    let grid: Option<OpaqueGrid> = eval.recv().await.ok()?;
+    let grid = grid?;
+    let opaque: Vec<bool> = grid.cells.bytes().map(|cell| cell == b'1').collect();
+    portrait_frame(&opaque, grid.columns)
 }
