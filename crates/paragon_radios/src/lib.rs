@@ -5,6 +5,7 @@ pub mod board;
 pub mod character;
 pub mod events;
 pub mod map;
+pub mod odds;
 pub mod portrait;
 pub mod roster;
 pub mod stat_table;
@@ -17,6 +18,7 @@ pub use board::{
 pub use character::{character_from_build, Character, CharacterError, StatLine};
 pub use events::{Condition, Effect, Escalation, EventBook, EventTemplate};
 pub use map::{CityMap, District};
+pub use odds::{success_chance, Odds, BONUS_CLOSES, CAP, FLOOR, PENALTY_KEEPS};
 pub use portrait::{portrait_frame, PortraitFrame, FRAME_ASPECT};
 pub use roster::{
     is_vault_portrait, Availability, Progress, Recruit, Roster, RosterError, PORTRAIT_HOST,
