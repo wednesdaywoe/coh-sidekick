@@ -1908,10 +1908,15 @@ impl<'a, 'b> WalkCtx<'a, 'b> {
                 // and is certainly a different change from this one, so they keep
                 // the answer they have. MOVEMAP-1.
                 let paired = axis_counts.get(axis).copied().unwrap_or(0) > 1;
+                //
+                // +Strength buffs (Afterburner, Power Boost) scale the axis they name, and,
+                // unlike the enhancement above, honour `IgnoreStrength` on lone entries too.
                 let multiplier = if movement.ignore_strength && paired {
                     1.0
-                } else {
+                } else if movement.ignore_strength {
                     1.0 + self.enh.get(aspect)
+                } else {
+                    1.0 + self.enh.get(aspect) + self.strength.movement_axes.get(stat)
                 };
                 movement_contribs.push(MovementContribution {
                     stat,

@@ -29,6 +29,7 @@
 //! carry-over that blocks deleting the bag); recorded here as the seam.
 
 use crate::gather::ActivePower;
+use crate::movement::MovementStat;
 use crate::scaled::resolve_scaled_effect;
 use crate::stacking::{adjust_for_stacking, StackFamily};
 use crate::totals::CalcError;
@@ -48,6 +49,39 @@ pub struct StrengthBuffs {
     pub end_mod: f64,
     pub movement: f64,
     pub mez: f64,
+    /// `movement` split by the axis each atom names, which is what the apply pass multiplies
+    /// travel buffs by. Afterburner strengthens fly only; Power Boost run and fly, never
+    /// jump. The scalar above stays as the beta's one-key view, which the totals gate grades.
+    pub movement_axes: MovementStrength,
+}
+
+/// +Strength per travel axis, as fractions.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct MovementStrength {
+    pub run_speed: f64,
+    pub fly_speed: f64,
+    pub jump_speed: f64,
+    pub jump_height: f64,
+}
+
+impl MovementStrength {
+    pub fn get(&self, stat: MovementStat) -> f64 {
+        match stat {
+            MovementStat::RunSpeed => self.run_speed,
+            MovementStat::FlySpeed => self.fly_speed,
+            MovementStat::JumpSpeed => self.jump_speed,
+            MovementStat::JumpHeight => self.jump_height,
+        }
+    }
+
+    fn add(&mut self, stat: MovementStat, fraction: f64) {
+        match stat {
+            MovementStat::RunSpeed => self.run_speed += fraction,
+            MovementStat::FlySpeed => self.fly_speed += fraction,
+            MovementStat::JumpSpeed => self.jump_speed += fraction,
+            MovementStat::JumpHeight => self.jump_height += fraction,
+        }
+    }
 }
 
 /// specialBuff keys that are defense Strength (all positions + all types + `defense`
@@ -144,6 +178,37 @@ fn special_buff_map(power: &Power) -> Option<HashMap<&'static str, (f64, Option<
     }
 }
 
+/// A power's movement +Strength per axis: `axis → (scale, table)`, last-write-wins as in
+/// [`special_buff_map`]. A suppressible one (Afterburner's) is off in combat, the same rule
+/// travel buffs and cap raises follow.
+fn movement_strength_map(power: &Power, in_combat: bool) -> Vec<(MovementStat, f64, Option<&str>)> {
+    let mut axes: Vec<(MovementStat, f64, Option<&str>)> = Vec::new();
+    for atom in &power.atoms {
+        if atom.gated == Some(true)
+            || atom.aspect != Some(Aspect::Str)
+            || atom.effect_type != Some(EffectType::Movement)
+            || !reaches_caster(atom, power)
+            || (in_combat && atom.suppressible == Some(true))
+        {
+            continue;
+        }
+        let stat = match atom.sub_type {
+            Some(SubType::Run) => MovementStat::RunSpeed,
+            Some(SubType::Fly) => MovementStat::FlySpeed,
+            Some(SubType::Jump) => MovementStat::JumpSpeed,
+            Some(SubType::JumpHeight) => MovementStat::JumpHeight,
+            _ => continue,
+        };
+        let Some(scale) = atom.scale else { continue };
+        let entry = (stat, scale.abs(), atom.modifier_table.as_deref());
+        match axes.iter_mut().find(|(s, _, _)| *s == stat) {
+            Some(slot) => *slot = entry,
+            None => axes.push(entry),
+        }
+    }
+    axes
+}
+
 /// Collect the build's active +Strength self-buffs into per-aspect fractions. `powers` is
 /// the mode-resolved active list ([`crate::gather::gather_active_powers`]); `archetype`
 /// and `level` drive the AT-table resolution of each scaled `specialBuff` value.
@@ -156,6 +221,7 @@ pub fn collect_strength_buffs(
     powers: &[ActivePower],
     archetype: &str,
     level: i32,
+    in_combat: bool,
     db: &PowerDatabase,
     errors: &mut Vec<CalcError>,
 ) -> StrengthBuffs {
@@ -167,20 +233,13 @@ pub fn collect_strength_buffs(
         // credits a build with another archetype's inherent (AT-FORK-1).
         let narrowed = active.def.for_caster_class(caster_class);
         let power: &Power = &narrowed;
-        let Some(map) = special_buff_map(power) else {
-            continue;
-        };
         // The beta runs the specialBuff value through adjustForStacking (character-totals.ts:882)
         // before resolving it: a Build Up-class power stacks its +Strength fraction with the
-        // cast. Read off the same `aspect: Str` atoms the map above is built from, so source and
+        // cast. Read off the same `aspect: Str` atoms the maps below are built from, so source and
         // stacking metadata now come from one place (ATOM-BAG-2) rather than the map from atoms
         // and its multiplier from the bag's `stacksLinear`.
         let stack_cap = StackFamily::SpecialBuff.cap(power);
-        // Within one power the defense (and mez) sub-keys are uniform, so take the
-        // representative (max) rather than summing the ~12 enumerated keys.
-        let mut defense_max = 0.0_f64;
-        let mut mez_max = 0.0_f64;
-        for (key, (scale, table)) in map {
+        let mut resolve = |scale: f64, table: Option<&str>| {
             let stacked = adjust_for_stacking(
                 &Scaled {
                     scale,
@@ -192,14 +251,30 @@ pub fn collect_strength_buffs(
                 stack_cap,
                 crate::stacking::target_count(power),
             );
-            let fraction = resolve_scaled_effect(
+            resolve_scaled_effect(
                 stacked.scale,
                 stacked.table.as_deref(),
                 archetype,
                 level,
                 db,
                 errors,
-            );
+            )
+        };
+        for (stat, scale, table) in movement_strength_map(power, in_combat) {
+            let fraction = resolve(scale, table);
+            if fraction > 0.0 {
+                strength_buffs.movement_axes.add(stat, fraction);
+            }
+        }
+        let Some(map) = special_buff_map(power) else {
+            continue;
+        };
+        // Within one power the defense (and mez) sub-keys are uniform, so take the
+        // representative (max) rather than summing the ~12 enumerated keys.
+        let mut defense_max = 0.0_f64;
+        let mut mez_max = 0.0_f64;
+        for (key, (scale, table)) in map {
+            let fraction = resolve(scale, table);
             if fraction <= 0.0 {
                 continue;
             }

@@ -156,7 +156,14 @@ pub fn recalculate_in_cast_context(
     let archetype = state.archetype.id.as_deref().unwrap_or("");
     let level = state.level as i32;
 
-    let sb = strength::collect_strength_buffs(&powers, archetype, level, db, &mut g.errors);
+    let sb = strength::collect_strength_buffs(
+        &powers,
+        archetype,
+        level,
+        state.combat.in_combat,
+        db,
+        &mut g.errors,
+    );
     g.strength_defense = sb.defense;
     g.strength_to_hit = sb.to_hit;
     g.strength_heal = sb.heal;
