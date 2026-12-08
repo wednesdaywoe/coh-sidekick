@@ -23,8 +23,8 @@ pub use map::{Base, CityMap, District};
 pub use odds::{best_additions, success_chance, Odds, BONUS_CLOSES, CAP, FLOOR, PENALTY_KEEPS};
 pub use portrait::{portrait_frame, PortraitFrame, FRAME_ASPECT};
 pub use roster::{
-    is_vault_portrait, Availability, Progress, Recruit, Roster, RosterError, PORTRAIT_HOST,
-    ROSTER_SIZE,
+    experience_for, is_vault_portrait, Availability, Progress, Recruit, Roster, RosterError,
+    EXPERIENCE_PER_THREAT, LEVEL_STEP, MAX_LEVEL, PORTRAIT_HOST, ROSTER_SIZE,
 };
 pub use stat_table::{PoolEntry, PowersetEntry, Stat, StatTable, Theme, TravelStyle};
 pub use travel::{speed, travel_path, Trip, BLOCK, HOP, RUN_SPEED};

@@ -6,7 +6,7 @@ use crate::character::Character;
 use crate::events::{EventBook, EventTemplate};
 use crate::map::CityMap;
 use crate::odds::{success_chance, Odds};
-use crate::roster::Availability;
+use crate::roster::{experience_for, Availability};
 use crate::travel::Trip;
 use serde::{Deserialize, Serialize};
 use std::fmt;
@@ -165,6 +165,11 @@ pub struct Dispatch {
     pub ends_at: u64,
     /// None for a team too late: the call ran out before they were all there.
     pub outcome: Option<Outcome>,
+    #[serde(default)]
+    pub threat: u8,
+    /// Whether the heroes have had their experience for it.
+    #[serde(default)]
+    pub credited: bool,
 }
 
 impl Dispatch {
@@ -240,6 +245,7 @@ pub struct Plan {
     pub runs_out_at: u64,
     /// False when the call runs out first; the team can still go, and turns back then.
     pub in_time: bool,
+    pub threat: u8,
     pub escalated: bool,
     pub odds: Odds,
 }
@@ -355,8 +361,9 @@ impl Board {
         let before = (self.events.len(), self.dispatches.len());
         self.events
             .retain(|event| event.finished_at() + KEEP_FINISHED_MS > play);
-        self.dispatches
-            .retain(|dispatch| dispatch.all_free_at() + KEEP_FINISHED_MS > play);
+        self.dispatches.retain(|dispatch| {
+            !dispatch.credited || dispatch.all_free_at() + KEEP_FINISHED_MS > play
+        });
         changed || (self.events.len(), self.dispatches.len()) != before
     }
 
@@ -436,6 +443,7 @@ impl Board {
             engaged_at,
             runs_out_at,
             in_time,
+            threat: template.threat,
             escalated,
             odds: success_chance(team, template, escalated),
         })
@@ -460,6 +468,8 @@ impl Board {
                 engaged_at: plan.runs_out_at,
                 ends_at: plan.runs_out_at,
                 outcome: None,
+                threat: plan.threat,
+                credited: false,
             });
             return Ok(&self.dispatches[self.dispatches.len() - 1]);
         }
@@ -481,8 +491,33 @@ impl Board {
             engaged_at: plan.engaged_at,
             ends_at,
             outcome: Some(outcome),
+            threat: plan.threat,
+            credited: false,
         });
         Ok(&self.dispatches[self.dispatches.len() - 1])
+    }
+
+    /// Experience for each hero on every mission over and not yet paid, so each pays once. A team
+    /// that turned back earns nothing.
+    pub fn collect_experience(&mut self, now: u64) -> Vec<(String, u32)> {
+        let play = self.play_ms(now);
+        let mut earned = Vec::new();
+        for dispatch in self.dispatches.iter_mut() {
+            if dispatch.credited || play < dispatch.ends_at {
+                continue;
+            }
+            dispatch.credited = true;
+            if let Some(outcome) = dispatch.outcome {
+                let amount = experience_for(dispatch.threat, outcome);
+                earned.extend(
+                    dispatch
+                        .heroes
+                        .iter()
+                        .map(|(name, _)| (name.clone(), amount)),
+                );
+            }
+        }
+        earned
     }
 
     /// Records how a call ended; false when it is not live then.

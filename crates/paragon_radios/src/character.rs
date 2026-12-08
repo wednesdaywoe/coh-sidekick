@@ -27,6 +27,18 @@ impl StatLine {
     pub fn total(&self) -> u32 {
         self.0.iter().sum()
     }
+
+    /// Takes points off a stat; false, and nothing taken, when it has fewer.
+    pub fn take(&mut self, stat: Stat, points: u32) -> bool {
+        let value = &mut self.0[stat.index()];
+        match value.checked_sub(points) {
+            Some(left) => {
+                *value = left;
+                true
+            }
+            None => false,
+        }
+    }
 }
 
 /// Points times the archetype's weights, rounded so the game plays with whole numbers.

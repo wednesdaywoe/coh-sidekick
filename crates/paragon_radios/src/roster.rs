@@ -1,12 +1,19 @@
 //! The player's roster: up to eight characters, each with the build it came from, saved as one
 //! versioned JSON value. A stored roster this code would not have written is refused whole.
 
-use crate::character::Character;
+use crate::board::Outcome;
+use crate::character::{Character, StatLine};
 use crate::portrait::PortraitFrame;
+use crate::stat_table::Stat;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
 pub const ROSTER_SIZE: usize = 8;
+pub const MAX_LEVEL: u32 = 10;
+/// Level n to n + 1 takes n times this much experience.
+pub const LEVEL_STEP: u32 = 200;
+/// A resolved call pays this for each level of its threat; a failed one a quarter.
+pub const EXPERIENCE_PER_THREAT: u32 = 100;
 
 /// Where the vault serves portraits. Ends in `/` so `host@elsewhere` can't pass.
 pub const PORTRAIT_HOST: &str = "https://images-costumes.homecomingservers.com/";
@@ -29,12 +36,25 @@ impl Recruit {
             progress: Progress::default(),
         }
     }
+
+    /// The character as sent out: their own stats plus the points the player placed.
+    pub fn hero(&self) -> Character {
+        let mut hero = self.character.clone();
+        for stat in Stat::ALL {
+            hero.stats.add(stat, self.progress.spent.get(stat));
+        }
+        hero
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Progress {
     pub level: u32,
+    /// All of it, across levels.
     pub experience: u32,
+    /// One point for each level past the first, placed by the player, who can move them back.
+    #[serde(default)]
+    pub spent: StatLine,
 }
 
 impl Default for Progress {
@@ -42,7 +62,33 @@ impl Default for Progress {
         Progress {
             level: 1,
             experience: 0,
+            spent: StatLine::default(),
         }
+    }
+}
+
+impl Progress {
+    /// The experience it takes, from nothing, to reach `level`.
+    pub fn needed_for(level: u32) -> u32 {
+        LEVEL_STEP * level * level.saturating_sub(1) / 2
+    }
+
+    pub fn unspent(&self) -> u32 {
+        self.level
+            .saturating_sub(1)
+            .saturating_sub(self.spent.total())
+    }
+
+    fn possible(&self) -> bool {
+        (1..=MAX_LEVEL).contains(&self.level) && self.spent.total() < self.level
+    }
+}
+
+pub fn experience_for(threat: u8, outcome: Outcome) -> u32 {
+    let full = EXPERIENCE_PER_THREAT * u32::from(threat);
+    match outcome {
+        Outcome::Resolved => full,
+        Outcome::Failed => full / 4,
     }
 }
 
@@ -152,6 +198,45 @@ impl Roster {
         }
     }
 
+    /// Adds experience and every level it reaches; returns how many levels that was.
+    pub fn gain_experience(&mut self, name: &str, amount: u32) -> u32 {
+        let Some(progress) = self.progress_of(name) else {
+            return 0;
+        };
+        progress.experience = progress.experience.saturating_add(amount);
+        let before = progress.level;
+        while progress.level < MAX_LEVEL
+            && progress.experience >= Progress::needed_for(progress.level + 1)
+        {
+            progress.level += 1;
+        }
+        progress.level - before
+    }
+
+    /// Places one of the hero's unspent points; false when they have none.
+    pub fn spend_stat_point(&mut self, name: &str, stat: Stat) -> bool {
+        match self.progress_of(name) {
+            Some(progress) if progress.unspent() > 0 => {
+                progress.spent.add(stat, 1);
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// Takes back a point the player placed; false when that stat has none.
+    pub fn return_stat_point(&mut self, name: &str, stat: Stat) -> bool {
+        self.progress_of(name)
+            .is_some_and(|progress| progress.spent.take(stat, 1))
+    }
+
+    fn progress_of(&mut self, name: &str) -> Option<&mut Progress> {
+        self.recruits
+            .iter_mut()
+            .find(|recruit| same_name(&recruit.character.name, name))
+            .map(|recruit| &mut recruit.progress)
+    }
+
     pub fn encode(&self) -> String {
         serde_json::to_string(&Stored::V1 {
             recruits: self.recruits.clone(),
@@ -164,7 +249,7 @@ impl Roster {
         let mut roster = Roster::default();
         for recruit in recruits {
             let portrait = recruit.character.portrait_url.as_deref();
-            if portrait.is_some_and(|url| !is_vault_portrait(url)) {
+            if portrait.is_some_and(|url| !is_vault_portrait(url)) || !recruit.progress.possible() {
                 return None;
             }
             roster.add(recruit).ok()?;

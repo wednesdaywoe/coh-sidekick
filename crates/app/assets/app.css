@@ -9305,7 +9305,19 @@ button.picker-set-name:hover { color: var(--text-dim); }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .pr-tile .pr-radar { grid-area: r; }
-.pr-tile .pr-chip { grid-area: c; justify-self: start; }
+.pr-tile__foot { grid-area: c; display: flex; gap: 6px; align-items: center; }
+.pr-tile__points {
+  padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  color: var(--surface-app); background: #f0b429;
+}
+.pr-points { margin: 0 0 12px; padding: 10px 12px; background: var(--surface-raised); border-radius: 8px; }
+.pr-points__head { margin: 0 0 6px; font-size: 13px; }
+.pr-points__head strong { color: #f0b429; }
+.pr-points__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pr-points__row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center; font-size: 13px; }
+.pr-points__value { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.pr-points__extra { color: #f0b429; }
+.pr-points__btn { min-width: 2.2em; justify-content: center; }
 /* A head-and-shoulders window onto the full-length vault picture; 4:5 matches FRAME_ASPECT. */
 .pr-face { display: block; position: relative; overflow: hidden; }
 .pr-face__img { position: absolute; max-width: none; height: auto; }

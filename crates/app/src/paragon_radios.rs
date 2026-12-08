@@ -11,8 +11,9 @@ use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
     character_from_build, event_state_at, is_vault_portrait, portrait_frame, Availability, Board,
-    Character, CityMap, EventBook, EventState, PortraitFrame, Recruit, Roster, Stat, StatLine,
-    StatTable, TravelStyle, LIVE_LIMIT, PORTRAIT_HOST, ROSTER_SIZE, TEAM_LIMIT,
+    Character, CityMap, EventBook, EventState, PortraitFrame, Progress, Recruit, Roster, Stat,
+    StatLine, StatTable, TravelStyle, LIVE_LIMIT, MAX_LEVEL, PORTRAIT_HOST, ROSTER_SIZE,
+    TEAM_LIMIT,
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
@@ -144,7 +145,29 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                         }
                         _ => false,
                     };
-                    if next.advance(at, &book, &city) || seen {
+                    let mut changed = next.advance(at, &book, &city) || seen;
+                    // Experience waits on the board until the roster has loaded.
+                    let loaded_roster = roster.peek().clone();
+                    if let Some(mut people) = loaded_roster {
+                        let earned = next.collect_experience(at);
+                        if !earned.is_empty() {
+                            let risen: Vec<String> = earned
+                                .iter()
+                                .filter(|(name, amount)| people.gain_experience(name, *amount) > 0)
+                                .map(|(name, _)| name.clone())
+                                .collect();
+                            save(&people);
+                            roster.set(Some(people));
+                            if !risen.is_empty() {
+                                notice.set(Some(Notice::Done(format!(
+                                    "{} reached a new level. Open their card to place a stat point.",
+                                    risen.join(" and ")
+                                ))));
+                            }
+                            changed = true;
+                        }
+                    }
+                    if changed {
                         save_board(&next);
                         board.set(Some(next));
                     }
@@ -354,7 +377,10 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let scale = current
         .recruits()
         .iter()
-        .flat_map(|recruit| Stat::ALL.map(|stat| recruit.character.stats.get(stat)))
+        .flat_map(|recruit| {
+            let stats = recruit.hero().stats;
+            Stat::ALL.map(|stat| stats.get(stat))
+        })
         .max()
         .unwrap_or(0)
         .max(10);
@@ -594,6 +620,20 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                     },
                     on_link: move |text: String| portrait_link.set(text),
                     on_attach: move |name: String| attach_portrait.call(name),
+                    on_spend: move |(name, stat): (String, Stat)| {
+                        let mut next = roster.peek().clone().unwrap_or_default();
+                        if next.spend_stat_point(&name, stat) {
+                            save(&next);
+                            roster.set(Some(next));
+                        }
+                    },
+                    on_return: move |(name, stat): (String, Stat)| {
+                        let mut next = roster.peek().clone().unwrap_or_default();
+                        if next.return_stat_point(&name, stat) {
+                            save(&next);
+                            roster.set(Some(next));
+                        }
+                    },
                     on_remove: move |name: String| {
                         viewing.set(None);
                         change(&mut |roster| {
@@ -629,11 +669,12 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                         move |_| {
                             let Some(mut next) = board.peek().clone() else { return };
                             let names = team();
-                            let chosen: Vec<&Character> = names
+                            let heroes: Vec<Character> = names
                                 .iter()
                                 .filter_map(|n| recruits.iter().find(|r| &r.character.name == n))
-                                .map(|r| &r.character)
+                                .map(Recruit::hero)
                                 .collect();
+                            let chosen: Vec<&Character> = heroes.iter().collect();
                             let at = now_ms();
                             match next.dispatch(call, &chosen, at, &book, &city) {
                                 Ok(sent) => {
@@ -769,6 +810,7 @@ fn RosterCard(
     on_open: EventHandler<String>,
 ) -> Element {
     let name = recruit.character.name.clone();
+    let points = recruit.progress.unspent();
     rsx! {
         button {
             class: "pr-tile",
@@ -777,8 +819,13 @@ fn RosterCard(
             onclick: move |_| on_open.call(name.clone()),
             Portrait { character: recruit.character.clone(), class: "pr-tile__portrait" }
             span { class: "pr-tile__name", "{recruit.character.name}" }
-            StatRadar { stats: recruit.character.stats, scale, size: 72, labels: false }
-            span { class: "pr-chip pr-chip--{availability:?}", "{availability.label()}" }
+            StatRadar { stats: recruit.hero().stats, scale, size: 72, labels: false }
+            span { class: "pr-tile__foot",
+                span { class: "pr-chip pr-chip--{availability:?}", "{availability.label()}" }
+                if points > 0 {
+                    span { class: "pr-tile__points", title: "Stat points to place", "+{points}" }
+                }
+            }
         }
     }
 }
@@ -932,9 +979,23 @@ fn StatusPanel(
     on_edit: EventHandler<Option<String>>,
     on_link: EventHandler<String>,
     on_attach: EventHandler<String>,
+    on_spend: EventHandler<(String, Stat)>,
+    on_return: EventHandler<(String, Stat)>,
     on_remove: EventHandler<String>,
 ) -> Element {
     let character = recruit.character.clone();
+    let progress = recruit.progress;
+    let hero = recruit.hero();
+    let experience = if progress.level >= MAX_LEVEL {
+        format!("top level · {} experience", progress.experience)
+    } else {
+        format!(
+            "{} / {} experience to level {}",
+            progress.experience,
+            Progress::needed_for(progress.level + 1),
+            progress.level + 1
+        )
+    };
     let name = character.name.clone();
     let identity = match character.origin.as_deref() {
         Some(origin) => format!("{} · {}", title(&character.archetype), title(origin)),
@@ -971,11 +1032,60 @@ fn StatusPanel(
                         p { class: "pr-card__line", "{identity}" }
                         p { class: "pr-panel__status",
                             span { class: "pr-chip pr-chip--{availability:?}", "{availability.label()}" }
-                            " Level {recruit.progress.level} · {recruit.progress.experience} experience"
+                            " Level {progress.level} · {experience}"
                         }
-                        StatRadar { stats: character.stats, scale, size: 220, labels: true }
+                        StatRadar { stats: hero.stats, scale, size: 220, labels: true }
                         p { class: "pr-card__line", "Themes: {themes}" }
                         p { class: "pr-card__line", "Travel: {travel_label(character.travel)}" }
+                    }
+                }
+                section { class: "pr-points", "aria-label": "Stat points",
+                    if progress.level <= 1 {
+                        p { class: "pr-card__line", "Each new level gives a stat point to place. Missions earn experience." }
+                    } else {
+                        p { class: "pr-points__head",
+                            if progress.unspent() > 0 {
+                                strong { "{progress.unspent()} to place" }
+                            } else {
+                                "All placed"
+                            }
+                            span { class: "pr-card__line", " · you can move them any time" }
+                        }
+                        ul { class: "pr-points__list",
+                            for stat in Stat::ALL {
+                                li { key: "{stat:?}", class: "pr-points__row",
+                                    span { class: "pr-points__stat", "{stat_label(stat)}" }
+                                    span { class: "pr-points__value",
+                                        "{hero.stats.get(stat)}"
+                                        if progress.spent.get(stat) > 0 {
+                                            span { class: "pr-points__extra", " (+{progress.spent.get(stat)})" }
+                                        }
+                                    }
+                                    button {
+                                        class: "seg pr-points__btn",
+                                        r#type: "button",
+                                        "aria-label": "Take a point out of {stat_label(stat)}",
+                                        disabled: progress.spent.get(stat) == 0,
+                                        onclick: {
+                                            let name = name.clone();
+                                            move |_| on_return.call((name.clone(), stat))
+                                        },
+                                        "−"
+                                    }
+                                    button {
+                                        class: "seg pr-points__btn",
+                                        r#type: "button",
+                                        "aria-label": "Put a point into {stat_label(stat)}",
+                                        disabled: progress.unspent() == 0,
+                                        onclick: {
+                                            let name = name.clone();
+                                            move |_| on_spend.call((name.clone(), stat))
+                                        },
+                                        "+"
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 if editing {

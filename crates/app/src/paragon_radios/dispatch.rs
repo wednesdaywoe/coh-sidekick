@@ -48,7 +48,8 @@ pub(super) fn DispatchPanel(
     let state = event_state_at(&event, play);
     let heading = format!("{} · threat {}", template.name, template.threat);
     let place = CityMap::label(&district);
-    let hero = |name: &str| recruits.iter().find(|r| r.character.name == name);
+    let heroes: Vec<Character> = recruits.iter().map(Recruit::hero).collect();
+    let hero = |name: &str| heroes.iter().find(|h| h.name == name);
 
     let sent = board.dispatches().iter().find(|d| d.call == call);
     if !state.is_live() {
@@ -109,10 +110,7 @@ pub(super) fn DispatchPanel(
     }
 
     let escalated_now = state == EventState::Escalated;
-    let chosen: Vec<&Character> = team
-        .iter()
-        .filter_map(|name| hero(name).map(|r| &r.character))
-        .collect();
+    let chosen: Vec<&Character> = team.iter().filter_map(|name| hero(name)).collect();
     let plan = board.plan(call, &chosen, at, &book, &city);
     let (odds, escalated, error) = match &plan {
         Ok(plan) => (plan.odds.clone(), plan.escalated, None),
@@ -130,17 +128,16 @@ pub(super) fn DispatchPanel(
     let left = event.remaining_ms(play);
 
     // The roster, best picks first; busy heroes after, greyed.
-    let free: Vec<&Character> = recruits
+    let free: Vec<&Character> = heroes
         .iter()
-        .map(|r| &r.character)
         .filter(|c| !team.contains(&c.name))
         .filter(|c| board.availability(&c.name, at) == Availability::Available)
         .collect();
     let ranked = best_additions(&chosen, &free, &template, escalated);
     let full = chosen.len() >= TEAM_LIMIT;
-    let busy: Vec<(&Character, Availability)> = recruits
+    let busy: Vec<(&Character, Availability)> = heroes
         .iter()
-        .map(|r| (&r.character, board.availability(&r.character.name, at)))
+        .map(|c| (c, board.availability(&c.name, at)))
         .filter(|(c, a)| *a != Availability::Available && !team.contains(&c.name))
         .collect();
 
