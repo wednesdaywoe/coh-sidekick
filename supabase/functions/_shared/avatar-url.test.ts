@@ -14,6 +14,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { storableAvatarUrl, AVATAR_HOST } from './avatar-url';
+import { PORTRAIT_HOST } from './vault-portrait';
 
 const real = 'https://cdn.discordapp.com/avatars/123456789/a1b2c3d4.png';
 
@@ -151,7 +152,7 @@ describe('every writer and every renderer applies it', () => {
     expect(raw.length).toBe(wrapped.length);
   });
 
-  it('the desktop CSP names the same one image host', () => {
+  it('the desktop CSP names only the avatar and vault portrait hosts', () => {
     // `https://*.supabase.co` lived in the beta's CSP and admitted any Supabase
     // project on the internet - an attacker-controllable origin class inside the
     // directive that decides where a stranger's avatar_url can send a viewer's
@@ -162,6 +163,6 @@ describe('every writer and every renderer applies it', () => {
     expect(directive, 'no img-src directive found in desktop-csp.txt').not.toBeNull();
     const hosts = directive![1].split(/\s+/).filter((source) => source.startsWith('https://'));
     const own = hosts.filter((source) => !source.endsWith('.index.html'));
-    expect(own).toEqual([`https://${AVATAR_HOST}`]);
+    expect(own).toEqual([`https://${AVATAR_HOST}`, `https://${PORTRAIT_HOST}`]);
   });
 });
