@@ -4,6 +4,7 @@
 
 use super::account::Account;
 use super::CloudError;
+use crate::app_actions::open_external;
 use dioxus::prelude::*;
 use paragon_radios::portrait_frame;
 pub use paragon_radios::{is_vault_portrait, PortraitFrame, PORTRAIT_HOST};
@@ -12,6 +13,7 @@ use std::collections::BTreeMap;
 use std::sync::Mutex;
 
 pub const VAULT_PAGE: &str = "https://hcvault.cityofheroes.dev/character/";
+const VAULT_HOME: &str = "https://hcvault.cityofheroes.dev/";
 const LOOKUP_UNAVAILABLE: &str = "Sidekick can't look up a portrait from a vault page right now. Paste the portrait picture's own address instead.";
 
 /// What a pasted text is, before any network.
@@ -151,8 +153,11 @@ pub fn crop_style(frame: &PortraitFrame) -> String {
 }
 
 /// Every portrait measured since the app started, so a card drawn again, or the same portrait on
-/// another card, is not looked at twice.
+/// another card, is not looked at twice. One that did not load is left out: the vault may draw it.
 static MEASURED: Mutex<BTreeMap<String, Measured>> = Mutex::new(BTreeMap::new());
+
+/// Bumped when a portrait the vault had not drawn turns up, so every face on screen looks again.
+static REDRAWN: GlobalSignal<u32> = Signal::global(|| 0);
 
 fn remembered(url: &str) -> Option<Measured> {
     MEASURED.lock().ok()?.get(url).copied()
@@ -167,13 +172,16 @@ pub fn FramedPortrait(url: String, class: String) -> Element {
         let url = url.clone();
         move || {
             let url = url.clone();
+            let _ = REDRAWN();
             async move {
                 if let Some(known) = remembered(&url) {
                     return known;
                 }
                 let found = measure_portrait(&url).await;
-                if let Ok(mut all) = MEASURED.lock() {
-                    all.insert(url, found);
+                if found != Measured::Missing {
+                    if let Ok(mut all) = MEASURED.lock() {
+                        all.insert(url, found);
+                    }
                 }
                 found
             }
@@ -205,7 +213,9 @@ pub fn FramedPortrait(url: String, class: String) -> Element {
 /// The portrait box: the picture, a field to paste a vault link into, Add/Change and Remove.
 /// It only finds a portrait; `on_pick` decides what picking one means (the Save Build dialog
 /// holds it for the save, a build's own page saves it at once). `busy` and `error` are that
-/// owner's: a save in flight, and why one failed.
+/// owner's: a save in flight, and why one failed. A picture the vault has not drawn yet shows as an
+/// empty frame with what to do about it (Michiyo: it draws one only after the character page is
+/// opened, and that can take 10 seconds or more).
 #[component]
 pub fn PortraitBox(
     portrait: Option<String>,
@@ -217,6 +227,10 @@ pub fn PortraitBox(
     let mut paste = use_signal(String::new);
     let mut finding = use_signal(|| false);
     let mut refusal = use_signal(|| None::<String>);
+    // The portrait whose picture did not load, and the vault page a portrait was found from.
+    let mut missing = use_signal(|| None::<String>);
+    let mut found_on = use_signal(|| None::<(String, String)>);
+    let mut retried = use_signal(|| false);
 
     let find = move || {
         let account = account.clone();
@@ -230,6 +244,9 @@ pub fn PortraitBox(
             match find_portrait(&account, &text).await {
                 Ok(url) => {
                     paste.set(String::new());
+                    if let Pasted::VaultPage(page) = read_paste(&text) {
+                        found_on.set(Some((url.clone(), page)));
+                    }
                     on_pick.call(Some(url));
                 }
                 Err(reason) => refusal.set(Some(reason)),
@@ -239,11 +256,28 @@ pub fn PortraitBox(
     };
     let has = portrait.is_some();
     let working = finding() || busy;
+    let undrawn = portrait.is_some() && missing() == portrait;
+    let page = found_on()
+        .filter(|(url, _)| Some(url) == portrait.as_ref())
+        .map(|(_, page)| page);
 
     rsx! {
         div { class: "sb-portrait",
-            if let Some(url) = &portrait {
-                img { class: "sb-portrait__img", src: "{url}", alt: "This build's portrait" }
+            if undrawn {
+                div { class: "sb-portrait__img sb-portrait__img--missing", "aria-hidden": "true" }
+            } else if let Some(url) = portrait.clone() {
+                img {
+                    class: "sb-portrait__img",
+                    src: "{url}",
+                    alt: "This build's portrait",
+                    onerror: move |_| missing.set(Some(url.clone())),
+                    onload: move |_| {
+                        if *retried.peek() {
+                            retried.set(false);
+                            *REDRAWN.write() += 1;
+                        }
+                    },
+                }
             }
             div { class: "sb-portrait__side",
                 div { class: "sb-portrait__find",
@@ -295,6 +329,40 @@ pub fn PortraitBox(
                 }
                 if let Some(reason) = refusal().or(error) {
                     p { class: "sb-save__error", "{reason}" }
+                }
+                if undrawn {
+                    div { class: "sb-portrait__wait", role: "status",
+                        p {
+                            "The vault hasn't drawn this portrait yet. It draws one only after the character's page is opened, and that can take 10 seconds or more."
+                        }
+                        p {
+                            "Open the character's page on the vault, wait about 10 seconds, then press Try again. The portrait stays with the build either way."
+                        }
+                        div { class: "sb-portrait__find",
+                            button {
+                                class: "seg",
+                                r#type: "button",
+                                onclick: {
+                                    let page = page.clone();
+                                    move |_| open_external(page.as_deref().unwrap_or(VAULT_HOME))
+                                },
+                                if page.is_some() {
+                                    "Open the character's page"
+                                } else {
+                                    "Open the Homecoming Vault"
+                                }
+                            }
+                            button {
+                                class: "seg",
+                                r#type: "button",
+                                onclick: move |_| {
+                                    retried.set(true);
+                                    missing.set(None);
+                                },
+                                "Try again"
+                            }
+                        }
+                    }
                 }
             }
         }
