@@ -3,8 +3,8 @@
   "dataset": "thunderspy",
   "inputs": {
     "bundle": "contract/thunderspy/bundle.json.gz",
-    "bundleFnv1a64": "f50d3a332d6458c7",
-    "bundleBytes": 1640677,
+    "bundleFnv1a64": "ed18d56e134b782a",
+    "bundleBytes": 1640778,
     "builds": "fixtures/totals/thunderspy/synthetic.jsonl",
     "buildsFnv1a64": "16e01d3a8859956a",
     "buildsBytes": 124215

@@ -3,7 +3,7 @@
   "setName": "Decimation",
   "ioName": "Chance for Build Up",
   "ppm": 1,
-  "mechanics": "Buff(Build up (15% ToHit 100% Dam)) for 10s",
+  "mechanics": "Buff(Build up (15% ToHit 100% Dam)) for 5s",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "25--40",
@@ -14,12 +14,12 @@
     "category": "Damage",
     "value": 100,
     "effectType": "All",
-    "duration": 10
+    "duration": 5.25
    },
    {
     "category": "ToHit",
     "value": 15,
-    "duration": 10
+    "duration": 5.25
    }
   ],
   "activatePeriod": 10,
@@ -36,7 +36,7 @@
   "setName": "Gaussian's Synchronized Fire-Control",
   "ioName": "Chance for Build Up",
   "ppm": 1,
-  "mechanics": "Buff(Build up (15% ToHit 100% Dam)) for 10s",
+  "mechanics": "Buff(Build up (15% ToHit 100% Dam)) for 5s",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "21--50",
@@ -47,12 +47,12 @@
     "category": "Damage",
     "value": 100,
     "effectType": "All",
-    "duration": 10
+    "duration": 5.25
    },
    {
     "category": "ToHit",
     "value": 15,
-    "duration": 10
+    "duration": 5.25
    }
   ],
   "activatePeriod": 10,
@@ -525,7 +525,7 @@
   "setName": "Soulbound Allegiance",
   "ioName": "Chance for Build Up",
   "ppm": 3,
-  "mechanics": "Buff(Pet Build up (15% ToHit 100% Dam)) for 10s",
+  "mechanics": "Buff(Pet Build up (15% ToHit 100% Dam)) for 5s",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "50",
@@ -536,13 +536,13 @@
     "category": "Damage",
     "value": 100,
     "effectType": "All",
-    "duration": 10,
+    "duration": 5.25,
     "target": "pets"
    },
    {
     "category": "ToHit",
     "value": 15,
-    "duration": 10,
+    "duration": 5.25,
     "target": "pets"
    }
   ],
