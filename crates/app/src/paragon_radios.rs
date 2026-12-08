@@ -38,6 +38,8 @@ const LOOKUP_UNAVAILABLE: &str = "Sidekick can't look up a portrait from a vault
 #[derive(Clone, Copy)]
 pub struct GameOpen(pub Signal<bool>);
 
+pub const ENABLED: bool = false;
+
 #[derive(Clone, PartialEq)]
 enum Notice {
     Done(String),
@@ -59,6 +61,9 @@ struct VaultPortrait {
 
 #[component]
 pub fn GameEntry() -> Element {
+    if !ENABLED {
+        return rsx! {};
+    }
     let mut open = use_context::<GameOpen>().0;
     let mut menu = use_context::<crate::popover::PopoverOpen>().0;
     rsx! {
@@ -78,7 +83,7 @@ pub fn GameEntry() -> Element {
 #[component]
 pub fn GameHost(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let open = use_context::<GameOpen>().0;
-    if !open() {
+    if !ENABLED || !open() {
         return rsx! {};
     }
     rsx! {

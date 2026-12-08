@@ -10,13 +10,15 @@ pub use page::Page;
 
 /// The page's address. The host answers any unknown path with `index.html` (wrangler.toml).
 pub const PATH: &str = "/costume-browser";
+pub const ENABLED: bool = false;
 
 /// Whether the browser opened on this page. Read once, before the first render.
 #[cfg(target_arch = "wasm32")]
 pub fn is_current_page() -> bool {
-    web_sys::window()
-        .and_then(|window| window.location().pathname().ok())
-        .is_some_and(|pathname| is_page_path(&pathname))
+    ENABLED
+        && web_sys::window()
+            .and_then(|window| window.location().pathname().ok())
+            .is_some_and(|pathname| is_page_path(&pathname))
 }
 
 #[cfg(any(target_arch = "wasm32", test))]

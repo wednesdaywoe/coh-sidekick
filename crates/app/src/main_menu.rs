@@ -591,7 +591,7 @@ fn PiggWranglerEntry() -> Element {
 /// Link to the Costume Browser; hidden on touch screens, since it needs the game installed.
 #[component]
 fn CostumeBrowserEntry() -> Element {
-    if cfg!(not(target_arch = "wasm32")) {
+    if cfg!(not(target_arch = "wasm32")) || !crate::costume_browser::ENABLED {
         return rsx! {};
     }
     rsx! {
