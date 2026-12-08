@@ -184,7 +184,8 @@ fn main() {
 /// is webview-specific and getting it wrong would take the app's own fonts and icons with it.
 /// Three fixed literals cost nothing — no host by those names is reachable.
 ///
-/// `img-src` names the one host `cloud::avatar::avatar_src` allows, for the same reason it does;
+/// `img-src` names the one host `cloud::avatar::avatar_src` allows, for the same reason it does,
+/// and the Homecoming Vault's portrait server (`cloud::portrait`, which only takes its addresses);
 /// `blob:` and `data:` are the app's own (`build_file.rs:410` and `:1039` hand a download an
 /// object URL, `export_image.rs:1258` renders a preview as `data:image/png`).
 ///

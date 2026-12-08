@@ -49,9 +49,9 @@ const policy = [
   `script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' ${inlineScriptHashes().join(' ')}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  // The one avatar host cloud::avatar::avatar_src allows; data:/blob: are the app's own
-  // previews and downloads.
-  "img-src 'self' data: blob: https://cdn.discordapp.com",
+  // The one avatar host cloud::avatar::avatar_src allows, and the Homecoming Vault's portrait
+  // server (Paragon Radios, build portraits); data:/blob: are the app's own previews and downloads.
+  "img-src 'self' data: blob: https://cdn.discordapp.com https://images-costumes.homecomingservers.com",
   ['connect-src', "'self'", supabase, sentry, FEEDBACK].filter(Boolean).join(' '),
   // coh-sidekick.com is the handoff frame index.html opens on next.coh-sidekick.com; the rest
   // is the in-app donation widget.
