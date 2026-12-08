@@ -86,8 +86,8 @@ pub enum BuildVisibility {
 /// keeps it honest is in the tests, and it reads this constant rather than a copy of it.
 pub const LIST_COLUMNS: &str = "id,name,description,archetype,archetype_name,primary_set,\
 primary_name,secondary_set,secondary_name,level,author_name,server,tags,created_at,updated_at,\
-views,user_id,visibility,preview_image_path,preview_template_version,author_handle,\
-author_display_name,author_avatar_url";
+views,user_id,visibility,preview_image_path,preview_template_version,portrait_url,\
+author_handle,author_display_name,author_avatar_url";
 
 /// A row of the `shared_builds_with_author` view as a LIST read returns it — one shared build
 /// with its author's profile columns joined in, and without the build document itself. The
@@ -154,6 +154,9 @@ pub struct SharedBuildSummary {
     /// [`CURRENT_PREVIEW_TEMPLATE_VERSION`] means the image is stale, not missing.
     #[serde(default)]
     pub preview_template_version: Option<u32>,
+    /// A Homecoming Vault portrait address, or `None` (plan build-portraits).
+    #[serde(default)]
+    pub portrait_url: Option<String>,
     #[serde(default)]
     pub author_handle: Option<String>,
     #[serde(default)]
@@ -1387,6 +1390,7 @@ mod vault_filter_tests {
             visibility,
             preview_image_path: None,
             preview_template_version: None,
+            portrait_url: None,
             author_handle: None,
             author_display_name: None,
             author_avatar_url: None,
@@ -1590,6 +1594,7 @@ mod vault_walk_tests {
             visibility: BuildVisibility::Public,
             preview_image_path: None,
             preview_template_version: None,
+            portrait_url: None,
             author_handle: None,
             author_display_name: None,
             author_avatar_url: None,
@@ -1802,5 +1807,44 @@ mod vault_walk_socket_tests {
             ),
             other => panic!("an empty page under a live total must fail the read, got {other:?}"),
         }
+    }
+}
+
+#[cfg(test)]
+mod list_columns_tests {
+    use super::LIST_COLUMNS;
+
+    /// The columns of the last `CREATE VIEW shared_builds_with_author` in the server's schema.
+    fn view_columns() -> Vec<String> {
+        let schema = include_str!("../../../../supabase/schema.sql");
+        let start = schema
+            .rfind("CREATE VIEW shared_builds_with_author")
+            .expect("the view is in schema.sql");
+        let view = &schema[start..];
+        let select =
+            &view[view.find("SELECT").unwrap() + 6..view.find("FROM shared_builds b").unwrap()];
+        select
+            .split(',')
+            .map(|column| {
+                column
+                    .split_whitespace()
+                    .last()
+                    .unwrap()
+                    .trim_start_matches("b.")
+                    .to_string()
+            })
+            .collect()
+    }
+
+    /// Asking for a column the view lacks fails every list read; leaving one out means no card
+    /// ever sees it. Only the build itself stays off the list.
+    #[test]
+    fn the_list_asks_for_every_view_column_but_the_build() {
+        let wanted: Vec<String> = view_columns()
+            .into_iter()
+            .filter(|c| c != "build_json")
+            .collect();
+        let asked: Vec<&str> = LIST_COLUMNS.split(',').collect();
+        assert_eq!(asked, wanted);
     }
 }

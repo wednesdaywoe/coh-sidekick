@@ -2804,6 +2804,7 @@ mod vault_sort_control_tests {
             visibility: BuildVisibility::Private,
             preview_image_path: None,
             preview_template_version: None,
+            portrait_url: None,
             author_handle: None,
             author_display_name: None,
             author_avatar_url: None,

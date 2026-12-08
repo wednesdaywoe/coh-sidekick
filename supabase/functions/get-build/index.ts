@@ -84,6 +84,7 @@ const BUILD_COLUMNS = [
   'visibility',
   'preview_image_path',
   'preview_template_version',
+  'portrait_url',
   'author_handle',
   'author_display_name',
   'author_avatar_url',

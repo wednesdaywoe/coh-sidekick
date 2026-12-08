@@ -23,6 +23,7 @@ import {
   gradePreviewImage,
 } from '../_shared/preview-image.ts';
 import { callerIp, gradeWindow, windowStart } from '../_shared/rate-window.ts';
+import { gradePortraitUrl } from '../_shared/build-portrait.ts';
 
 const SHARE_RATE_LIMIT = 10;  // max public shares per hour
 const VAULT_RATE_LIMIT = 50;  // max vault saves per hour (private library — more generous)
@@ -266,6 +267,15 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+    // A vault portrait address, or nothing (plan build-portraits). Left out means keep.
+    const portrait = gradePortraitUrl(body.portrait_url);
+    if (portrait.kind === 'refused') {
+      return new Response(
+        JSON.stringify({ error: 'A portrait must be a Homecoming Vault portrait address', code: 'bad_portrait' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     // ---- Supabase client (service role for inserts) ----
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
@@ -387,6 +397,7 @@ Deno.serve(async (req: Request) => {
       server: (body.server || '').slice(0, 50),
       tags,
       build_json,
+      ...(portrait.kind === 'set' ? { portrait_url: portrait.url } : {}),
       // visibility is applied per-operation below: preserved on update when
       // the caller omitted it, always set on insert.
     };
