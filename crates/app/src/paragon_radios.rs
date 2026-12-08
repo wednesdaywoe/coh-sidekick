@@ -4,19 +4,18 @@
 
 use crate::build_io::OpenRoute;
 use crate::cloud::account::Account;
-use crate::cloud::portrait::find_portrait;
+use crate::cloud::portrait::{crop_style, find_portrait, measure_portrait, Measured};
 use crate::cloud::shared_builds::{self, SharedBuildSummary, VaultSort};
 use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
     after_mission, character_from_build, downtime_line, event_state_at, is_vault_portrait,
-    pick_chatter_line, portrait_frame, Availability, Blanks, Board, Character, ChatLog,
-    ChatterBook, CityMap, EventBook, EventState, Outcome, PersonalityTag, PortraitFrame, Progress,
-    Recruit, Roster, Said, Stat, StatLine, StatTable, TravelStyle, Trigger, Voice,
-    DOWNTIME_EVERY_MS, LIVE_LIMIT, MAX_LEVEL, MAX_TAGS, ROSTER_SIZE, TEAM_LIMIT,
+    pick_chatter_line, Availability, Blanks, Board, Character, ChatLog, ChatterBook, CityMap,
+    EventBook, EventState, Outcome, PersonalityTag, Progress, Recruit, Roster, Said, Stat,
+    StatLine, StatTable, TravelStyle, Trigger, Voice, DOWNTIME_EVERY_MS, LIVE_LIMIT, MAX_LEVEL,
+    MAX_TAGS, ROSTER_SIZE, TEAM_LIMIT,
 };
-use serde::Deserialize;
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
@@ -258,7 +257,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
             measured.write().insert(url.clone());
             let name = character.name.clone();
             spawn(async move {
-                let Some(frame) = measure_portrait(&url).await else {
+                let Measured::Framed(frame) = measure_portrait(&url).await else {
                     return;
                 };
                 let mut next = roster.peek().clone().unwrap_or_default();
@@ -933,21 +932,16 @@ fn Portrait(character: Character, class: String) -> Element {
         .filter(|frame| frame.width > 0 && frame.height > 0);
     rsx! {
         match (portrait, framed) {
-            (Some(url), Some(frame)) => {
-                let width = 1_000_000.0 / f64::from(frame.width);
-                let left = 100.0 * f64::from(frame.left) / f64::from(frame.width);
-                let top = 100.0 * f64::from(frame.top) / f64::from(frame.height);
-                rsx! {
-                    span { class: "{class} pr-face",
-                        img {
-                            class: "pr-face__img",
-                            src: "{url}",
-                            alt: "",
-                            style: "width: {width:.2}%; left: -{left:.2}%; top: -{top:.2}%;",
-                        }
+            (Some(url), Some(frame)) => rsx! {
+                span { class: "{class} pr-face",
+                    img {
+                        class: "pr-face__img",
+                        src: "{url}",
+                        alt: "",
+                        style: crop_style(&frame),
                     }
                 }
-            }
+            },
             (Some(url), None) => rsx! { img { class: "{class}", src: "{url}", alt: "" } },
             (None, _) => rsx! { span { class: "{class} pr-portrait--empty", "{initial}" } },
         }
@@ -1642,43 +1636,6 @@ fn save_chat(log: &ChatLog) {
     crate::storage::commit(format!(
         "try {{ localStorage.setItem({KEY_CHAT:?}, {json:?}); }} catch (_) {{}}"
     ));
-}
-
-#[derive(Deserialize)]
-struct OpaqueGrid {
-    columns: usize,
-    cells: String,
-}
-
-/// Which cells of the portrait, shrunk to a quarter, are see-through. The vault lets any site read them.
-async fn measure_portrait(url: &str) -> Option<PortraitFrame> {
-    let url = serde_json::to_string(url).ok()?;
-    let js = format!(
-        r#"const img = new Image();
-img.crossOrigin = 'anonymous';
-img.onload = () => {{
-  try {{
-    const w = Math.max(1, Math.floor(img.naturalWidth / 4));
-    const h = Math.max(1, Math.floor(img.naturalHeight / 4));
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const g = canvas.getContext('2d');
-    g.drawImage(img, 0, 0, w, h);
-    const data = g.getImageData(0, 0, w, h).data;
-    let cells = '';
-    for (let i = 3; i < data.length; i += 4) cells += data[i] > 25 ? '1' : '0';
-    dioxus.send({{ columns: w, cells }});
-  }} catch (_) {{ dioxus.send(null); }}
-}};
-img.onerror = () => dioxus.send(null);
-img.src = {url};"#
-    );
-    let mut eval = document::eval(&js);
-    let grid: Option<OpaqueGrid> = eval.recv().await.ok()?;
-    let grid = grid?;
-    let opaque: Vec<bool> = grid.cells.bytes().map(|cell| cell == b'1').collect();
-    portrait_frame(&opaque, grid.columns)
 }
 
 fn now_ms() -> u64 {

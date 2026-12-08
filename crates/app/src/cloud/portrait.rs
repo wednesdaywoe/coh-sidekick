@@ -5,8 +5,11 @@
 use super::account::Account;
 use super::CloudError;
 use dioxus::prelude::*;
-pub use paragon_radios::{is_vault_portrait, PORTRAIT_HOST};
+use paragon_radios::portrait_frame;
+pub use paragon_radios::{is_vault_portrait, PortraitFrame, PORTRAIT_HOST};
 use serde::Deserialize;
+use std::collections::BTreeMap;
+use std::sync::Mutex;
 
 pub const VAULT_PAGE: &str = "https://hcvault.cityofheroes.dev/character/";
 const LOOKUP_UNAVAILABLE: &str = "Sidekick can't look up a portrait from a vault page right now. Paste the portrait picture's own address instead.";
@@ -76,6 +79,126 @@ pub async fn find_portrait(account: &Account, text: &str) -> Result<String, Stri
         // The function's own refusals carry a code and a message meant for the player.
         Err(CloudError::Refused { message, body, .. }) if body.contains("\"code\"") => Err(message),
         Err(_) => Err(LOOKUP_UNAVAILABLE.into()),
+    }
+}
+
+/// What looking at a portrait found.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Measured {
+    /// The head and shoulders, where the picture is.
+    Framed(PortraitFrame),
+    /// The picture loaded but no figure was found in it, or it could not be read.
+    Unframed,
+    /// The picture did not load: the vault has not drawn it yet, or it is gone.
+    Missing,
+}
+
+#[derive(Deserialize)]
+struct OpaqueGrid {
+    columns: usize,
+    cells: String,
+}
+
+/// Load a portrait and find its head, from which cells of the picture (shrunk to a quarter) are
+/// see-through. The vault lets any site read its pictures.
+pub async fn measure_portrait(url: &str) -> Measured {
+    let Ok(literal) = serde_json::to_string(url) else {
+        return Measured::Missing;
+    };
+    let js = format!(
+        r#"const img = new Image();
+img.crossOrigin = 'anonymous';
+img.onload = () => {{
+  try {{
+    const w = Math.max(1, Math.floor(img.naturalWidth / 4));
+    const h = Math.max(1, Math.floor(img.naturalHeight / 4));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const g = canvas.getContext('2d');
+    g.drawImage(img, 0, 0, w, h);
+    const data = g.getImageData(0, 0, w, h).data;
+    let cells = '';
+    for (let i = 3; i < data.length; i += 4) cells += data[i] > 25 ? '1' : '0';
+    dioxus.send({{ columns: w, cells }});
+  }} catch (_) {{ dioxus.send(null); }}
+}};
+img.onerror = () => dioxus.send('missing');
+img.src = {literal};"#
+    );
+    let mut eval = document::eval(&js);
+    let answer: serde_json::Value = match eval.recv().await {
+        Ok(answer) => answer,
+        Err(_) => return Measured::Unframed,
+    };
+    if answer.as_str() == Some("missing") {
+        return Measured::Missing;
+    }
+    let Ok(grid) = serde_json::from_value::<OpaqueGrid>(answer) else {
+        return Measured::Unframed;
+    };
+    let opaque: Vec<bool> = grid.cells.bytes().map(|cell| cell == b'1').collect();
+    portrait_frame(&opaque, grid.columns).map_or(Measured::Unframed, Measured::Framed)
+}
+
+/// The style that places a whole portrait inside a box so only `frame` shows. The box needs
+/// `position: relative; overflow: hidden` and the frame's shape, `FRAME_ASPECT`.
+pub fn crop_style(frame: &PortraitFrame) -> String {
+    let width = 1_000_000.0 / f64::from(frame.width.max(1));
+    let left = 100.0 * f64::from(frame.left) / f64::from(frame.width.max(1));
+    let top = 100.0 * f64::from(frame.top) / f64::from(frame.height.max(1));
+    format!("width: {width:.2}%; left: -{left:.2}%; top: -{top:.2}%;")
+}
+
+/// Every portrait measured since the app started, so a card drawn again, or the same portrait on
+/// another card, is not looked at twice.
+static MEASURED: Mutex<BTreeMap<String, Measured>> = Mutex::new(BTreeMap::new());
+
+fn remembered(url: &str) -> Option<Measured> {
+    MEASURED.lock().ok()?.get(url).copied()
+}
+
+/// A build's portrait, cropped to the head and shoulders, in a box `class` sizes. Draws nothing
+/// until the picture has been looked at, and nothing at all when it does not load, so a portrait
+/// the vault has not drawn yet is never a broken image. Key it by `url`.
+#[component]
+pub fn FramedPortrait(url: String, class: String) -> Element {
+    let measured = use_resource({
+        let url = url.clone();
+        move || {
+            let url = url.clone();
+            async move {
+                if let Some(known) = remembered(&url) {
+                    return known;
+                }
+                let found = measure_portrait(&url).await;
+                if let Ok(mut all) = MEASURED.lock() {
+                    all.insert(url, found);
+                }
+                found
+            }
+        }
+    });
+    let found = *measured.read();
+    match found.or_else(|| remembered(&url)) {
+        None => rsx! { span { class: "{class} sb-face", "aria-hidden": "true" } },
+        Some(Measured::Framed(frame)) => rsx! {
+            span { class: "{class} sb-face",
+                img {
+                    class: "sb-face__img",
+                    src: "{url}",
+                    crossorigin: "anonymous",
+                    alt: "",
+                    style: crop_style(&frame),
+                }
+            }
+        },
+        Some(Measured::Unframed) => rsx! {
+            span { class: "{class} sb-face",
+                img { class: "sb-face__whole", src: "{url}", crossorigin: "anonymous", alt: "" }
+            }
+        },
+        Some(Measured::Missing) => rsx! {},
     }
 }
 

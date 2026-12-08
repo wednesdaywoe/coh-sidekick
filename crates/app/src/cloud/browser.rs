@@ -47,6 +47,7 @@ use crate::build_session::BuildSession;
 use crate::cloud::account::Account;
 use crate::cloud::avatar::avatar_src;
 use crate::cloud::favorites;
+use crate::cloud::portrait::{is_vault_portrait, FramedPortrait};
 use crate::cloud::profile;
 use crate::cloud::shared_builds::{
     self, BuildVisibility, SearchFilters, SharedBuild, SharedBuildSummary, SortBy, VaultFilter,
@@ -1950,6 +1951,11 @@ fn BuildCard(shared: SharedBuildSummary, database: Option<Db>) -> Element {
                 class: "sb-card",
                 r#type: "button",
                 onclick: move |_| open.set(Some(BrowserTarget::Build(open_id.clone()))),
+                div { class: "sb-card__main",
+                    if let Some(url) = shared.portrait_url.clone().filter(|url| is_vault_portrait(url)) {
+                        FramedPortrait { key: "{url}", url, class: "sb-card__portrait".to_string() }
+                    }
+                    div { class: "sb-card__text",
                 div { class: "sb-card__head",
                     h3 { class: "sb-card__name", "{shared.name}" }
                     span { class: "sb-card__level", "Lv {shared.level}" }
@@ -1972,6 +1978,8 @@ fn BuildCard(shared: SharedBuildSummary, database: Option<Db>) -> Element {
                             img { class: "sb-card__icon", src: "{icon}", alt: "" }
                         }
                         "{shared.secondary_name}"
+                    }
+                }
                     }
                 }
                 if !shared.description.is_empty() {
@@ -2155,6 +2163,8 @@ fn DetailBody(
         summary: shared,
         build_json,
     } = shared;
+    // The portrait the page shows, which the owner's box below changes.
+    let portrait = use_signal(|| shared.portrait_url.clone());
 
     // Preview backfill (RB4d): once per open of a build that wants a fresh preview — missing
     // image, stale template, and not private — draw the 1200×880 card and push it to
@@ -2261,6 +2271,10 @@ fn DetailBody(
             onclick: move |_| open.set(Some(BrowserTarget::Browse)),
             "← Back to builds"
         }
+        div { class: "sb-detail__top",
+            if let Some(url) = portrait().filter(|url| is_vault_portrait(url)) {
+                FramedPortrait { key: "{url}", url, class: "sb-detail__portrait".to_string() }
+            }
         div { class: "sb-detail__head",
             h3 { class: "sb-detail__name", "{shared.name}" }
             p { class: "sb-detail__archetype", "{shared.archetype_name} — Level {shared.level}" }
@@ -2270,6 +2284,7 @@ fn DetailBody(
                 span { "{date}" }
                 span { "{shared.views} views" }
             }
+        }
         }
         if let Some(note) = visibility_note {
             div { class: "sb-detail__visibility", "{note}" }
@@ -2343,7 +2358,7 @@ fn DetailBody(
                 span { class: "load-state error", "{reason}" }
             }
         }
-        OwnerActions { shared: shared.clone(), build_json: build_json.clone() }
+        OwnerActions { shared: shared.clone(), build_json: build_json.clone(), portrait }
         div { class: "sb-detail__sets",
             div { class: "sb-detail__set", span { class: "sb-detail__set-label", "Primary" } span { "{shared.primary_name}" } }
             div { class: "sb-detail__set", span { class: "sb-detail__set-label", "Secondary" } span { "{shared.secondary_name}" } }
@@ -2510,11 +2525,14 @@ fn power_chips_of(powers: Option<&serde_json::Value>) -> Vec<PowerChip> {
 /// The portrait (plan build-portraits) takes either credential, like any re-save: it sends the
 /// build back as it is with the new portrait and no visibility, so the build's visibility stays.
 #[component]
-fn OwnerActions(shared: SharedBuildSummary, build_json: serde_json::Value) -> Element {
+fn OwnerActions(
+    shared: SharedBuildSummary,
+    build_json: serde_json::Value,
+    mut portrait: Signal<Option<String>>,
+) -> Element {
     let account = use_context::<Account>();
     let mut open = use_context::<BrowserOpen>().0;
     let user = account.user();
-    let mut portrait = use_signal(|| shared.portrait_url.clone());
     let mut portrait_error = use_signal(|| None::<String>);
     let mut portrait_saved = use_signal(|| false);
 
