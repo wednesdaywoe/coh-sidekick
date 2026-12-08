@@ -2149,7 +2149,8 @@ fn DetailBody(
     // The document is unpacked from the row here and nowhere else. Everything below this line
     // draws card columns, and `shared` is the card-column half from here on — so the two
     // places that hand a stranger's document to a reader (the preview capture, and "Load into
-    // Planner") are the two that name `build_json`, and a grep for it finds both (F19).
+    // Planner") are the two that name `build_json`, and a grep for it finds both (F19). The
+    // owner's portrait edit names it too, only to send their own build back unchanged.
     let SharedBuild {
         summary: shared,
         build_json,
@@ -2342,7 +2343,7 @@ fn DetailBody(
                 span { class: "load-state error", "{reason}" }
             }
         }
-        OwnerActions { shared: shared.clone() }
+        OwnerActions { shared: shared.clone(), build_json: build_json.clone() }
         div { class: "sb-detail__sets",
             div { class: "sb-detail__set", span { class: "sb-detail__set-label", "Primary" } span { "{shared.primary_name}" } }
             div { class: "sb-detail__set", span { class: "sb-detail__set-label", "Secondary" } span { "{shared.secondary_name}" } }
@@ -2505,11 +2506,17 @@ fn power_chips_of(powers: Option<&serde_json::Value>) -> Vec<PowerChip> {
 /// (`update-build-visibility/index.ts:88`) — an anonymous link-holder may edit a row they hold a
 /// token for but must not be able to publish it — so that half is drawn only for the signed-in
 /// owner of the row.
+///
+/// The portrait (plan build-portraits) takes either credential, like any re-save: it sends the
+/// build back as it is with the new portrait and no visibility, so the build's visibility stays.
 #[component]
-fn OwnerActions(shared: SharedBuildSummary) -> Element {
+fn OwnerActions(shared: SharedBuildSummary, build_json: serde_json::Value) -> Element {
     let account = use_context::<Account>();
     let mut open = use_context::<BrowserOpen>().0;
     let user = account.user();
+    let mut portrait = use_signal(|| shared.portrait_url.clone());
+    let mut portrait_error = use_signal(|| None::<String>);
+    let mut portrait_saved = use_signal(|| false);
 
     let mut confirming = use_signal(|| false);
     let mut working = use_signal(|| false);
@@ -2592,6 +2599,40 @@ fn OwnerActions(shared: SharedBuildSummary) -> Element {
                 if changed() {
                     span { class: "sb-owner__note", "Saved." }
                 }
+            }
+            span { class: "sb-owner__label", "Portrait" }
+            crate::cloud::portrait::PortraitBox {
+                portrait: portrait(),
+                busy: working(),
+                error: portrait_error(),
+                on_pick: {
+                    let account = account.clone();
+                    let existing = SharedBuild {
+                        summary: shared.clone(),
+                        build_json: build_json.clone(),
+                    };
+                    move |picked: Option<String>| {
+                        let account = account.clone();
+                        let input = crate::cloud::save_build::portrait_patch(&existing, picked.clone());
+                        spawn(async move {
+                            working.set(true);
+                            portrait_error.set(None);
+                            portrait_saved.set(false);
+                            match crate::cloud::save_build::save(&account, input, signed_in).await {
+                                // Shown once the server has it, never on the click alone.
+                                Ok(_) => {
+                                    portrait.set(picked);
+                                    portrait_saved.set(true);
+                                }
+                                Err(reason) => portrait_error.set(Some(reason.to_string())),
+                            }
+                            working.set(false);
+                        });
+                    }
+                },
+            }
+            if portrait_saved() {
+                span { class: "sb-owner__note sb-owner__note--start", "Portrait saved." }
             }
             div { class: "sb-detail__actions",
                 if confirming() {

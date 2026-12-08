@@ -4,6 +4,7 @@
 
 use super::account::Account;
 use super::CloudError;
+use dioxus::prelude::*;
 pub use paragon_radios::{is_vault_portrait, PORTRAIT_HOST};
 use serde::Deserialize;
 
@@ -75,6 +76,105 @@ pub async fn find_portrait(account: &Account, text: &str) -> Result<String, Stri
         // The function's own refusals carry a code and a message meant for the player.
         Err(CloudError::Refused { message, body, .. }) if body.contains("\"code\"") => Err(message),
         Err(_) => Err(LOOKUP_UNAVAILABLE.into()),
+    }
+}
+
+/// The portrait box: the picture, a field to paste a vault link into, Add/Change and Remove.
+/// It only finds a portrait; `on_pick` decides what picking one means (the Save Build dialog
+/// holds it for the save, a build's own page saves it at once). `busy` and `error` are that
+/// owner's: a save in flight, and why one failed.
+#[component]
+pub fn PortraitBox(
+    portrait: Option<String>,
+    on_pick: EventHandler<Option<String>>,
+    #[props(default)] busy: bool,
+    #[props(default)] error: Option<String>,
+) -> Element {
+    let account = use_context::<Account>();
+    let mut paste = use_signal(String::new);
+    let mut finding = use_signal(|| false);
+    let mut refusal = use_signal(|| None::<String>);
+
+    let find = move || {
+        let account = account.clone();
+        let text = paste.peek().clone();
+        if *finding.peek() {
+            return;
+        }
+        spawn(async move {
+            finding.set(true);
+            refusal.set(None);
+            match find_portrait(&account, &text).await {
+                Ok(url) => {
+                    paste.set(String::new());
+                    on_pick.call(Some(url));
+                }
+                Err(reason) => refusal.set(Some(reason)),
+            }
+            finding.set(false);
+        });
+    };
+    let has = portrait.is_some();
+    let working = finding() || busy;
+
+    rsx! {
+        div { class: "sb-portrait",
+            if let Some(url) = &portrait {
+                img { class: "sb-portrait__img", src: "{url}", alt: "This build's portrait" }
+            }
+            div { class: "sb-portrait__side",
+                div { class: "sb-portrait__find",
+                    input {
+                        class: "sb-save__input",
+                        value: "{paste}",
+                        oninput: move |e| paste.set(e.value()),
+                        onkeydown: {
+                            let find = find.clone();
+                            move |e: KeyboardEvent| {
+                                if e.key() == Key::Enter && !busy {
+                                    find();
+                                }
+                            }
+                        },
+                        placeholder: "Paste your vault character link",
+                    }
+                    button {
+                        class: "seg",
+                        r#type: "button",
+                        disabled: working || paste().trim().is_empty(),
+                        onclick: {
+                            let find = find.clone();
+                            move |_| find()
+                        },
+                        if finding() {
+                            "Finding…"
+                        } else if has {
+                            "Change"
+                        } else {
+                            "Add"
+                        }
+                    }
+                    if has {
+                        button {
+                            class: "seg",
+                            r#type: "button",
+                            disabled: working,
+                            onclick: move |_| {
+                                refusal.set(None);
+                                on_pick.call(None);
+                            },
+                            "Remove"
+                        }
+                    }
+                }
+                p { class: "sb-save__hint",
+                    "Your character's page on the Homecoming Vault, or the portrait picture's own address."
+                }
+                if let Some(reason) = refusal().or(error) {
+                    p { class: "sb-save__error", "{reason}" }
+                }
+            }
+        }
     }
 }
 

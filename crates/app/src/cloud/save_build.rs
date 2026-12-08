@@ -252,48 +252,40 @@ pub fn share_input(
     }
 }
 
-/// The metadata edit the beta calls `updateBuildMetadata` — a re-save of an existing row with new
-/// name/description/tags and the SAME build.
+/// A re-save of an existing row that changes only its portrait: the same build, name,
+/// description and tags, sent back as the server has them (the beta's `updateBuildMetadata`
+/// shape, with the portrait as the change).
 ///
-/// It is `shareBuild` with an `existingId` and no `visibility`, which is why it has no edge
-/// function of its own and why a grep for one would not find it. The omitted visibility is the
-/// whole point: editing a description must not republish a build the user made private.
-///
-/// **No surface calls this yet, and the allow below is that fact written down.** RB4e ported the
-/// call; the form that would send it is the beta's `?edit=true` deep link, which no row has
-/// claimed. Scoped to this item on purpose: RB4g deleted the module-wide allow this used to hide
-/// under, and found two unrelated items under it that nobody had meant to keep.
-///
-/// **Kept in the 2026-09-26 sweep that deleted five other uncalled items, and the reason for the
-/// difference is that this one is a feature waiting for a screen rather than a leftover.** What it
-/// does -- re-save an existing row with a new name, description and tags, and NO visibility -- is
-/// wanted; nothing else in this repo does it. The line that stood here claimed "the test beneath
-/// it" is what would go red if the omitted visibility were ever sent. There is no test beneath it,
-/// here: that sentence came from `coh-sidekick-1.0`, where one test calls this function and
-/// nothing else does. So the omitted `None` below is currently unguarded, and editing a
-/// description must still never republish a build the user made private -- read the argument
-/// above before touching it.
-#[allow(dead_code)]
-pub fn metadata_patch(
+/// **No visibility, on purpose.** A visibility left out is one the server keeps, so giving a
+/// private build a portrait can't publish it. No preview either: the server keeps the card it has.
+pub fn portrait_patch(
     existing: &shared_builds::SharedBuild,
-    identity: &BuildIdentity,
-    name: &str,
-    description: &str,
-    tags: Vec<String>,
+    portrait: Option<String>,
 ) -> ShareInput {
-    share_input(
-        identity,
+    let row = &existing.summary;
+    let identity = BuildIdentity {
+        archetype: row.archetype.clone(),
+        archetype_name: row.archetype_name.clone(),
+        primary_set: row.primary_set.clone(),
+        primary_name: row.primary_name.clone(),
+        secondary_set: row.secondary_set.clone(),
+        secondary_name: row.secondary_name.clone(),
+        level: u8::try_from(row.level).unwrap_or(u8::MAX),
+    };
+    let mut input = share_input(
+        &identity,
         existing.build_json.clone(),
-        name,
-        description,
-        &existing.summary.author_name,
-        &existing.summary.server,
-        tags,
-        // Never sent — see the doc above.
+        &row.name,
+        &row.description,
+        &row.author_name,
+        &row.server,
+        row.tags.clone(),
         None,
-        Some(existing.summary.id.clone()),
+        Some(row.id.clone()),
         None,
-    )
+    );
+    input.portrait = shared_builds::PortraitChange::Set(portrait);
+    input
 }
 
 // ============================================================
@@ -560,13 +552,9 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
     // The last choice made here, restored once the async read lands — unless the user has
     // already clicked one, which must not be overwritten by a read that arrived late.
     let mut picked_visibility = use_signal(|| false);
-    // The build's vault portrait address, the box it is pasted into, and whether the user has
-    // changed it here (then a row read landing late must not put the old one back).
+    // The build's vault portrait address, and whether the user has changed it here (then a row read landing late must not put the old one back).
     let mut portrait = use_signal(|| None::<String>);
-    let mut portrait_paste = use_signal(String::new);
     let mut picked_portrait = use_signal(|| false);
-    let mut finding = use_signal(|| false);
-    let mut portrait_refusal = use_signal(|| None::<String>);
 
     // The saved row this build came from or was last saved as. Read once, at open: a save below
     // relinks the build, and the form must not re-seed itself from the row it just wrote.
@@ -682,30 +670,6 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
     let reading = is_linked && row.read().is_none();
     let updating = row.read().clone().flatten().map(|row| row.name);
     let gone = matches!(*row.read(), Some(None));
-
-    let find = {
-        let account = account.clone();
-        move || {
-            let account = account.clone();
-            let text = portrait_paste.peek().clone();
-            if finding() {
-                return;
-            }
-            spawn(async move {
-                finding.set(true);
-                portrait_refusal.set(None);
-                match super::portrait::find_portrait(&account, &text).await {
-                    Ok(url) => {
-                        portrait.set(Some(url));
-                        picked_portrait.set(true);
-                        portrait_paste.set(String::new());
-                    }
-                    Err(reason) => portrait_refusal.set(Some(reason)),
-                }
-                finding.set(false);
-            });
-        }
-    };
 
     let hint = shared_builds::rate_limit_hint(RateLimitAction::for_requested(Some(visibility())));
 
@@ -839,62 +803,12 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
                 placeholder: "What is it for? How is it played?",
             }
             label { class: "field-label", "Portrait" }
-            div { class: "sb-portrait",
-                if let Some(url) = portrait() {
-                    img { class: "sb-portrait__img", src: "{url}", alt: "This build's portrait" }
-                }
-                div { class: "sb-portrait__side",
-                    div { class: "sb-portrait__find",
-                        input {
-                            class: "sb-save__input",
-                            value: "{portrait_paste}",
-                            oninput: move |e| portrait_paste.set(e.value()),
-                            onkeydown: {
-                                let find = find.clone();
-                                move |e: KeyboardEvent| {
-                                    if e.key() == Key::Enter {
-                                        find();
-                                    }
-                                }
-                            },
-                            placeholder: "Paste your vault character link",
-                        }
-                        button {
-                            class: "seg",
-                            r#type: "button",
-                            disabled: finding() || portrait_paste().trim().is_empty(),
-                            onclick: {
-                                let find = find.clone();
-                                move |_| find()
-                            },
-                            if finding() {
-                                "Finding…"
-                            } else if portrait().is_some() {
-                                "Change"
-                            } else {
-                                "Add"
-                            }
-                        }
-                        if portrait().is_some() {
-                            button {
-                                class: "seg",
-                                r#type: "button",
-                                onclick: move |_| {
-                                    portrait.set(None);
-                                    picked_portrait.set(true);
-                                    portrait_refusal.set(None);
-                                },
-                                "Remove"
-                            }
-                        }
-                    }
-                    p { class: "sb-save__hint",
-                        "Your character's page on the Homecoming Vault, or the portrait picture's own address."
-                    }
-                    if let Some(reason) = portrait_refusal() {
-                        p { class: "sb-save__error", "{reason}" }
-                    }
-                }
+            super::portrait::PortraitBox {
+                portrait: portrait(),
+                on_pick: move |picked: Option<String>| {
+                    portrait.set(picked);
+                    picked_portrait.set(true);
+                },
             }
             label { class: "field-label", "Tags" }
             div { class: "sb-tagpick",
@@ -1060,6 +974,40 @@ mod tests {
         assert_eq!(chips, ["DPS", "Complete"]);
         assert_eq!(typed, "my farm");
         assert_eq!(combine_tags(&chips, &typed).len(), saved.len());
+    }
+
+    // A portrait set from the build's page re-sends the row as it is: no visibility, so a private
+    // build stays private, and the same build, so nothing the owner saved is lost.
+    #[test]
+    fn a_portrait_change_keeps_the_rest_of_the_row() {
+        let summary = row("private");
+        let existing = shared_builds::SharedBuild {
+            summary: SharedBuildSummary {
+                description: "Farms".into(),
+                tags: vec!["DPS".into()],
+                ..summary
+            },
+            build_json: serde_json::json!({ "version": 5, "build": { "level": 50 } }),
+        };
+        let url = format!("{}abc.png", super::super::portrait::PORTRAIT_HOST);
+        let input = portrait_patch(&existing, Some(url.clone()));
+        assert_eq!(input.visibility, None);
+        assert_eq!(input.existing_id.as_deref(), Some("row-1"));
+        assert_eq!(input.build_json, existing.build_json);
+        assert_eq!(input.preview_image_base64, None);
+        assert_eq!(
+            (input.name.as_str(), input.description.as_str()),
+            ("Saved", "Farms")
+        );
+        assert_eq!(input.tags, ["DPS"]);
+        assert_eq!(
+            input.portrait,
+            shared_builds::PortraitChange::Set(Some(url))
+        );
+        assert_eq!(
+            portrait_patch(&existing, None).portrait,
+            shared_builds::PortraitChange::Set(None)
+        );
     }
 
     // Only a private row is the owner's alone, so only it carries what they have bought.

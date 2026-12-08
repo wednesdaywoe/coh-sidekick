@@ -9012,6 +9012,7 @@ button.phone-card__head:active, .phone-card__toggle:active { background: var(--s
 }
 .sb-owner__label { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-dim); }
 .sb-owner__note { font-size: 11.5px; color: var(--text-dim); align-self: center; }
+.sb-owner__note--start { align-self: flex-start; }
 
 /* ---- the feedback form (RB4h) ----
    The same kind of form as `.sb-save`, so it borrows that block's fields wholesale for the
