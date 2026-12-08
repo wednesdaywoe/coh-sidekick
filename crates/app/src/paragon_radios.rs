@@ -10,10 +10,10 @@ use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
-    character_from_build, event_state_at, is_vault_portrait, portrait_frame, Availability, Board,
-    Character, CityMap, EventBook, EventState, PortraitFrame, Progress, Recruit, Roster, Stat,
-    StatLine, StatTable, TravelStyle, LIVE_LIMIT, MAX_LEVEL, PORTRAIT_HOST, ROSTER_SIZE,
-    TEAM_LIMIT,
+    character_from_build, event_state_at, is_vault_portrait, pick_chatter_line, portrait_frame,
+    Availability, Blanks, Board, Character, ChatterBook, CityMap, EventBook, EventState,
+    PersonalityTag, PortraitFrame, Progress, Recruit, Roster, Stat, StatLine, StatTable,
+    TravelStyle, Trigger, LIVE_LIMIT, MAX_LEVEL, MAX_TAGS, PORTRAIT_HOST, ROSTER_SIZE, TEAM_LIMIT,
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
@@ -101,6 +101,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let mut measured = use_signal(BTreeSet::<String>::new);
     let book = use_hook(|| EventBook::bundled().ok().map(Arc::new));
     let city = use_hook(|| CityMap::bundled().ok().map(Arc::new));
+    let chatter = use_hook(|| ChatterBook::bundled().ok().map(Arc::new));
     let mut board = use_signal(|| Option::<Board>::None);
     let mut now = use_signal(now_ms);
 
@@ -603,6 +604,12 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
 
             if let Some(recruit) = shown {
                 StatusPanel {
+                    partner: current
+                        .recruits()
+                        .iter()
+                        .map(|r| r.character.name.clone())
+                        .find(|n| n != &recruit.character.name),
+                    chatter: chatter.clone(),
                     availability: free(&recruit.character.name),
                     recruit,
                     scale,
@@ -630,6 +637,13 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                     on_return: move |(name, stat): (String, Stat)| {
                         let mut next = roster.peek().clone().unwrap_or_default();
                         if next.return_stat_point(&name, stat) {
+                            save(&next);
+                            roster.set(Some(next));
+                        }
+                    },
+                    on_tag: move |(name, tag, on): (String, PersonalityTag, bool)| {
+                        let mut next = roster.peek().clone().unwrap_or_default();
+                        if next.set_tag(&name, tag, on) {
                             save(&next);
                             roster.set(Some(next));
                         }
@@ -981,8 +995,32 @@ fn StatusPanel(
     on_attach: EventHandler<String>,
     on_spend: EventHandler<(String, Stat)>,
     on_return: EventHandler<(String, Stat)>,
+    on_tag: EventHandler<(String, PersonalityTag, bool)>,
     on_remove: EventHandler<String>,
+    /// Someone else on the roster, for lines that name a partner.
+    partner: Option<String>,
+    chatter: Option<Arc<ChatterBook>>,
 ) -> Element {
+    let mut roll = use_signal(|| 0u64);
+    let tags = recruit.tags.clone();
+    let voice = chatter.as_ref().and_then(|book| {
+        let moments = [
+            Trigger::Downtime,
+            Trigger::Won,
+            Trigger::Lost,
+            Trigger::Paired,
+        ];
+        let blanks = Blanks {
+            partner: partner.as_deref(),
+            district: Some("Kings Row"),
+        };
+        // Steps through the moments, and scrambles the lines so every tag's come up.
+        (0..4).find_map(|step| {
+            let n = roll() + step;
+            let scrambled = (n / 4).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 32;
+            pick_chatter_line(book, &tags, moments[(n % 4) as usize], blanks, scrambled)
+        })
+    });
     let character = recruit.character.clone();
     let progress = recruit.progress;
     let hero = recruit.hero();
@@ -1086,6 +1124,46 @@ fn StatusPanel(
                                 }
                             }
                         }
+                    }
+                }
+                section { class: "pr-voice", "aria-label": "Personality",
+                    p { class: "pr-points__head",
+                        strong { "Personality" }
+                        span { class: "pr-card__line", " · up to {MAX_TAGS}; it decides what they say over the radio" }
+                    }
+                    div { class: "pr-voice__tags",
+                        for tag in PersonalityTag::ALL {
+                            {
+                                let chosen = tags.contains(&tag);
+                                rsx! {
+                                    button {
+                                        key: "{tag:?}",
+                                        class: if chosen { "pr-tag is-on" } else { "pr-tag" },
+                                        r#type: "button",
+                                        "aria-pressed": "{chosen}",
+                                        disabled: !chosen && tags.len() >= MAX_TAGS,
+                                        onclick: {
+                                            let name = name.clone();
+                                            move |_| on_tag.call((name.clone(), tag, !chosen))
+                                        },
+                                        "{tag.label()}"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if let Some(line) = voice {
+                        div { class: "pr-voice__sample",
+                            p { class: "pr-voice__line", "“{line}”" }
+                            button {
+                                class: "seg",
+                                r#type: "button",
+                                onclick: move |_| roll += 1,
+                                "Hear another"
+                            }
+                        }
+                    } else {
+                        p { class: "pr-card__line", "Pick a tag or two to hear how they talk." }
                     }
                 }
                 if editing {

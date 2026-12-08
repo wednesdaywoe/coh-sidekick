@@ -688,7 +688,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 16
+   "lines": 18
   },
   "crates/app/src/paragon_radios/dispatch.rs": {
    "beta_refs": 0,
@@ -2184,6 +2184,12 @@
    "dead_ids": 0,
    "lines": 17
   },
+  "crates/paragon_radios/src/chatter.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 7
+  },
   "crates/paragon_radios/src/events.rs": {
    "beta_refs": 0,
    "dates": 0,
@@ -2218,7 +2224,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 16
+   "lines": 18
   },
   "crates/paragon_radios/src/stat_table.rs": {
    "beta_refs": 0,
@@ -2249,6 +2255,12 @@
    "dates": 0,
    "dead_ids": 0,
    "lines": 6
+  },
+  "crates/paragon_radios/tests/chatter.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 2
   },
   "crates/paragon_radios/tests/dispatch.rs": {
    "beta_refs": 0,

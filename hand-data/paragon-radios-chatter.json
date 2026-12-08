@@ -1,0 +1,357 @@
+{
+ "about": "Paragon Radios chatter: what characters say over the map, drafted 2026-12-07 for the owner to edit. Banked by personality tag (the 16 chosen from the Godot project's list) and by moment: won and lost after a mission, downtime between them, and paired when the same two heroes keep being sent together. Keep it light. Blanks: {partner} is another hero (on the same mission, or anyone on the roster during downtime) and {district} is where the mission was; downtime lines can't use {district}, paired lines must use {partner}, and every other bank needs at least one line without {partner} for heroes who go alone. Lines stay under 120 characters so they fit a bubble.",
+ "lines": {
+  "brave": {
+   "won": [
+    "Straight through the front door. Best plan. Only plan.",
+    "{district} is clear. Who's next? Point me at something big.",
+    "They had a Behemoth. Had."
+   ],
+   "lost": [
+    "We'll get them next time. I'm already lacing up my boots.",
+    "Faceplanted in {district}. Worth it. Mostly.",
+    "Lost that one, but they know my name now. That's a start."
+   ],
+   "downtime": [
+    "Too quiet. I'm going to go stand on the Atlas statue until something happens.",
+    "If anyone needs me, I'll be picking fights with Trolls in the Hollows.",
+    "Dispatch, I'm bored. Send me somewhere with a Hamidon in it."
+   ],
+   "paired": [
+    "{partner}, you take the left flank. I'll take everything else.",
+    "Me and {partner} again? Good. I like someone who doesn't ask if we should wait.",
+    "{partner} keeps up. Barely. I respect it."
+   ]
+  },
+  "cautious": {
+   "won": [
+    "Clean job in {district}. Nobody needed a trip to the hospital. That's how it's done.",
+    "See? Checked the corners, nobody got ambushed. You're welcome.",
+    "That went well. Suspiciously well. I'm checking for Nemesis."
+   ],
+   "lost": [
+    "I said we should've waited. I'm not saying I told you so. I'm thinking it loudly.",
+    "Note for next time: count the Freaks before charging in.",
+    "Retreating is a valid tactic. I'm putting that on a poster."
+   ],
+   "downtime": [
+    "Quiet on the radio. I don't trust quiet.",
+    "Restocking inspirations. You can never have too many greens.",
+    "Has anyone else noticed how many Clockwork are just standing around? Watching?"
+   ],
+   "paired": [
+    "{partner}, check your inspirations before we go. All of them. Twice.",
+    "If {partner} is on this, I'm bringing extra wakies.",
+    "Out with {partner} again. I've started a list of their habits. For safety."
+   ]
+  },
+  "social": {
+   "won": [
+    "Group photo in {district}! Everyone do /e flex!",
+    "Great teamwork, everyone! Drinks at Pocket D?",
+    "I made three new friends today. Two were Hellions, but still."
+   ],
+   "lost": [
+    "Rough one. Group hug? Group hug.",
+    "Nobody blames anybody. Out loud. Let's grab food.",
+    "We'll laugh about {district} someday. Not today. Someday."
+   ],
+   "downtime": [
+    "Anyone up for Pocket D tonight? I'll even dance.",
+    "I've started a group chat for the roster. Please stop muting it.",
+    "Who wants to hear about my costume redesign? It's mostly capes."
+   ],
+   "paired": [
+    "{partner}! My favorite! Don't tell the others.",
+    "Me and {partner}, back together. Somebody write us a theme song.",
+    "{partner} and I have a secret handshake now. It has nine steps."
+   ]
+  },
+  "introverted": {
+   "won": [
+    "Done. Going home now.",
+    "Good work. Please don't make me give a speech.",
+    "{district} is clear. I'll be at the base. Not talking."
+   ],
+   "lost": [
+    "I don't want to talk about it.",
+    "That was loud and bad. Mostly loud.",
+    "I'll be reading. Somewhere far away from {district}."
+   ],
+   "downtime": [
+    "Finally, some peace. Nobody touch the radio.",
+    "I found a rooftop in Steel Canyon nobody knows about. Not telling.",
+    "Ms. Liberty asked me to join a parade. I pretended the signal cut out."
+   ],
+   "paired": [
+    "{partner} doesn't talk much either. Ideal partner.",
+    "With {partner} again. We've exchanged eleven words total. It's going great.",
+    "{partner} brought snacks and didn't make conversation. Best mission ever."
+   ]
+  },
+  "idealistic": {
+   "won": [
+    "Another day, another citizen saved. This city is worth it.",
+    "{district} is safer tonight. That's the whole job, and it's a good one.",
+    "Statesman would be proud. Probably. He's hard to read."
+   ],
+   "lost": [
+    "A setback, not a defeat. Paragon City doesn't give up, and neither do I.",
+    "We didn't save everyone. Next time we will. That's the promise.",
+    "I keep thinking about {district}. We owe them better."
+   ],
+   "downtime": [
+    "Did you know they polish the Atlas statue every Tuesday? Heroes inspire people.",
+    "I volunteered at the police charity drive. Nobody else came. Their loss!",
+    "Every Hellion is just a kid who took a wrong turn. With a flamethrower."
+   ],
+   "paired": [
+    "{partner} believes in this city as much as I do. Don't let them tell you otherwise.",
+    "Working with {partner} reminds me why I put on the cape.",
+    "{partner}, someday they'll put up a statue of us. Smaller than Atlas. Tasteful."
+   ]
+  },
+  "pragmatic": {
+   "won": [
+    "Job done, on time, under budget. Mostly.",
+    "{district} handled. Can we bill the city for the damages? Asking for a friend.",
+    "Efficient. Nobody needed a rez. I'll take it."
+   ],
+   "lost": [
+    "We lost on numbers. More Offense next time. Simple.",
+    "Write it down, learn from it, move on. And maybe don't stand in the fire.",
+    "Failure is just data. Very loud data."
+   ],
+   "downtime": [
+    "I've sorted the inspiration tray by color. You're welcome.",
+    "Selling old enhancements at Wentworth's. The market is brutal today.",
+    "Someone has to read the incident reports. Apparently it's me."
+   ],
+   "paired": [
+    "{partner} gets results. That's all I need in a partner.",
+    "{partner} and I have a system. It's mostly me telling them where to stand.",
+    "{partner} doesn't waste time. I like that. Let's go."
+   ]
+  },
+  "confident": {
+   "won": [
+    "Was there ever any doubt?",
+    "{district}, you're welcome. Autographs later.",
+    "Easy. Send me something hard next time."
+   ],
+   "lost": [
+    "That was a tactical loss. Very different from a regular loss.",
+    "I was clearly holding back. Next time, no holding back.",
+    "They got lucky in {district}. Write that down: lucky."
+   ],
+   "downtime": [
+    "I polished my cape. It was already perfect. Now it's more perfect.",
+    "Somebody tell the newspapers I'm available for interviews.",
+    "Just did a lap of the city. Eleven minutes. New record."
+   ],
+   "paired": [
+    "{partner} has been learning a lot by watching me.",
+    "Me and {partner}? Unbeatable. Mostly me, but unbeatable.",
+    "{partner}, try to keep up this time. I'm kidding. Mostly."
+   ]
+  },
+  "insecure": {
+   "won": [
+    "Wait, we won? Did I do that? Was that me?",
+    "Did everyone see that? No? Okay. That's fine.",
+    "{district} is safe, I think. Can someone double-check?"
+   ],
+   "lost": [
+    "That was my fault, wasn't it. It was. You can say it.",
+    "I'm sorry about {district}. I'm sorry about most things.",
+    "Maybe I should go back to fighting Hellions in Atlas Park."
+   ],
+   "downtime": [
+    "Do you think my costume is too much? Be honest. No, don't.",
+    "Positron waved at me today. Or behind me. Probably behind me.",
+    "I practiced my hero pose for an hour. Still looks like I'm sneezing."
+   ],
+   "paired": [
+    "{partner} said I did good last time. I wrote it down.",
+    "If {partner} is going, I feel better about this.",
+    "{partner}, do you actually like working with me? You can say no. Please don't say no."
+   ]
+  },
+  "stoic": {
+   "won": [
+    "Mission complete.",
+    "Acceptable.",
+    "{district} is secure. Moving on."
+   ],
+   "lost": [
+    "We regroup.",
+    "Pain is temporary. Hospital food is forever.",
+    "A loss. Noted."
+   ],
+   "downtime": [
+    "I have been standing on this roof for six hours. It is fine.",
+    "Meditating. Do not ask me to /e dance.",
+    "A Rikti Monkey stole my lunch. I have accepted this."
+   ],
+   "paired": [
+    "{partner}. Good.",
+    "{partner} does not waste words. Respect.",
+    "With {partner} again. Satisfactory."
+   ]
+  },
+  "passionate": {
+   "won": [
+    "YES! Did you SEE that?! {district}, I love you!",
+    "That was beautiful! I think I cried a little! Into my mask!",
+    "This is why I do this! For moments like that!"
+   ],
+   "lost": [
+    "No! NO! I am not okay with this!",
+    "My heart is broken. Also my ribs. Mostly my heart.",
+    "{district} deserved better and I am FURIOUS about it."
+   ],
+   "downtime": [
+    "I wrote a poem about the Paragon City skyline. It's eleven pages.",
+    "Does anyone else get emotional at the tram announcements? Just me?",
+    "I've redesigned my costume four times this week. Fifth time's the one."
+   ],
+   "paired": [
+    "{partner}! Together again! This is destiny!",
+    "{partner} gets it. {partner} feels it. We are a TEAM.",
+    "If anything happens to {partner}, I will lose it. Just so everyone knows."
+   ]
+  },
+  "wise": {
+   "won": [
+    "Patience won today. As it usually does.",
+    "The Council never learns. Fortunately, we do.",
+    "Victory is a fine teacher, but a lazy one. Remember what worked in {district}."
+   ],
+   "lost": [
+    "Defeat is a better teacher than victory. A rude one, but better.",
+    "We'll return to {district}. The city remembers who comes back.",
+    "Even Statesman lost sometimes. Rarely. But sometimes."
+   ],
+   "downtime": [
+    "In my day, nobody got a travel power until level fourteen. We walked. Uphill.",
+    "Young heroes today never knew debt. Count your blessings.",
+    "This city went dark once and came back. It'll come back from anything."
+   ],
+   "paired": [
+    "{partner} is learning quickly. I'll pretend I had nothing to do with it.",
+    "I trust {partner}. That is not a small thing in this city.",
+    "{partner} reminds me of myself, long ago. Before the knees went."
+   ]
+  },
+  "naive": {
+   "won": [
+    "We won! Do we get a medal? Is there a medal?",
+    "The Hellions said they'd turn their lives around! I believe them!",
+    "{district} was amazing! Can we go back? Not for crime. Just to visit."
+   ],
+   "lost": [
+    "The Freakshow guy said he was a performance artist. I believed him.",
+    "I thought the big glowing thing in {district} was friendly. It was not friendly.",
+    "Is it bad that I'm still excited? I'm still excited."
+   ],
+   "downtime": [
+    "Does the Atlas statue ever move? I keep checking.",
+    "I asked a Rikti for directions. It was very polite, then it shot at me.",
+    "Is Pocket D open on weekdays? Asking for my mom."
+   ],
+   "paired": [
+    "{partner} knows everything! Probably! I haven't checked!",
+    "{partner} showed me how Hover works. I've been floating for three days.",
+    "I want to be just like {partner} when I grow up. I'm thirty."
+   ]
+  },
+  "ambitious": {
+   "won": [
+    "That one's going on the résumé.",
+    "{district} today, Freedom Phalanx tomorrow.",
+    "Another win. At this rate, they'll name a task force after me."
+   ],
+   "lost": [
+    "This doesn't go in the newspaper, agreed? Agreed.",
+    "Setback. Temporary. My plan has room for setbacks. Barely.",
+    "{district} cost me a headline. I won't forget it."
+   ],
+   "downtime": [
+    "I've applied to the Freedom Phalanx. Twice. Third time's the charm.",
+    "Practicing my acceptance speech. For what? Doesn't matter. Being ready.",
+    "Statesman retires eventually, right? Asking for a reason."
+   ],
+   "paired": [
+    "{partner} is good. Not as good as me, but good enough to stand next to in photos.",
+    "{partner} and I make a great team. For now. Let's see where we both end up.",
+    "Somebody tell the press it's me and {partner} again. Me first."
+   ]
+  },
+  "humble": {
+   "won": [
+    "Team effort. Really. I mostly held the door.",
+    "Glad I could help in {district}.",
+    "Don't thank me. Thank whoever left all those inspirations lying around."
+   ],
+   "lost": [
+    "We did our best. Let's do a little better next time.",
+    "That one's on me. I'll make it right.",
+    "No shame in a loss. Only in not getting back up."
+   ],
+   "downtime": [
+    "Helped a lady get her cat off a building in Kings Row. Real hero work.",
+    "Someone asked for my autograph. I gave them Positron's instead.",
+    "Spent the afternoon cleaning graffiti off the tram. Somebody has to."
+   ],
+   "paired": [
+    "{partner} did most of the work. Make sure they get the credit.",
+    "Lucky to be sent out with {partner} again.",
+    "{partner} is the real hero. I'm just along for the ride."
+   ]
+  },
+  "humorous": {
+   "won": [
+    "Note to self: Skulls bounce. {partner}, you owe me a coffee.",
+    "Another Nemesis plot foiled! What do you mean it wasn't Nemesis? It's always Nemesis.",
+    "{district} is clear. I'd like to thank my agent, my mom, and Hasten."
+   ],
+   "lost": [
+    "Well, the hospital has great food. And a great view of the ceiling.",
+    "New rule: nobody pulls the whole room. Looking at nobody in particular.",
+    "I meant to do that. All of it. Especially the part where I fell over."
+   ],
+   "downtime": [
+    "Why do the Council yell 'Hail the Council' all the time? Indoor voices, people.",
+    "Tried Super Speed through Brickstown. Hit every wall. Every single one.",
+    "Saw a Rikti Monkey on the tram again. Paid its fare and everything."
+   ],
+   "paired": [
+    "{partner}, you're the Defender to my faceplant.",
+    "Me and {partner}: like peanut butter and Hamidon goo.",
+    "{partner} laughed at my joke once. Now we're stuck together forever."
+   ]
+  },
+  "arrogant": {
+   "won": [
+    "Obviously.",
+    "{district} should put up a statue. Of me. Bigger than Atlas.",
+    "I could've done that alone. You were all there for decoration."
+   ],
+   "lost": [
+    "That was clearly someone else's fault.",
+    "The Clockwork had better gear in {district}. Unfair.",
+    "I wasn't defeated. I was strategically lying on the ground."
+   ],
+   "downtime": [
+    "Statesman asked for my advice today. Well, he asked me to move. Same thing.",
+    "My cape cost more than Wentworth's makes in a week.",
+    "Positron's task force is too easy. I did it blindfolded. Allegedly."
+   ],
+   "paired": [
+    "{partner} is lucky to be seen with me. Again.",
+    "{partner} is improving, thanks to my example.",
+    "{partner}, try not to get in my shot this time."
+   ]
+  }
+ }
+}

@@ -3,6 +3,7 @@
 
 use crate::board::Outcome;
 use crate::character::{Character, StatLine};
+use crate::chatter::{PersonalityTag, MAX_TAGS};
 use crate::portrait::PortraitFrame;
 use crate::stat_table::Stat;
 use serde::{Deserialize, Serialize};
@@ -26,6 +27,9 @@ pub struct Recruit {
     /// Absent from rosters saved before heroes had levels; those start fresh.
     #[serde(default)]
     pub progress: Progress,
+    /// Personality, chosen by the player; it decides what the character says.
+    #[serde(default)]
+    pub tags: Vec<PersonalityTag>,
 }
 
 impl Recruit {
@@ -34,6 +38,7 @@ impl Recruit {
             character,
             build,
             progress: Progress::default(),
+            tags: Vec::new(),
         }
     }
 
@@ -230,6 +235,30 @@ impl Roster {
             .is_some_and(|progress| progress.spent.take(stat, 1))
     }
 
+    /// Gives or takes a personality tag; false when giving would pass the limit.
+    pub fn set_tag(&mut self, name: &str, tag: PersonalityTag, on: bool) -> bool {
+        let Some(recruit) = self
+            .recruits
+            .iter_mut()
+            .find(|recruit| same_name(&recruit.character.name, name))
+        else {
+            return false;
+        };
+        let tags = &mut recruit.tags;
+        match (on, tags.contains(&tag)) {
+            (true, true) | (false, false) => true,
+            (true, false) if tags.len() < MAX_TAGS => {
+                tags.push(tag);
+                true
+            }
+            (true, false) => false,
+            (false, true) => {
+                tags.retain(|t| *t != tag);
+                true
+            }
+        }
+    }
+
     fn progress_of(&mut self, name: &str) -> Option<&mut Progress> {
         self.recruits
             .iter_mut()
@@ -249,7 +278,10 @@ impl Roster {
         let mut roster = Roster::default();
         for recruit in recruits {
             let portrait = recruit.character.portrait_url.as_deref();
-            if portrait.is_some_and(|url| !is_vault_portrait(url)) || !recruit.progress.possible() {
+            if portrait.is_some_and(|url| !is_vault_portrait(url))
+                || !recruit.progress.possible()
+                || !tags_possible(&recruit.tags)
+            {
                 return None;
             }
             roster.add(recruit).ok()?;
@@ -262,6 +294,14 @@ impl Roster {
             .iter()
             .any(|recruit| same_name(&recruit.character.name, name))
     }
+}
+
+fn tags_possible(tags: &[PersonalityTag]) -> bool {
+    tags.len() <= MAX_TAGS
+        && tags
+            .iter()
+            .enumerate()
+            .all(|(i, tag)| !tags[..i].contains(tag))
 }
 
 pub fn is_vault_portrait(url: &str) -> bool {

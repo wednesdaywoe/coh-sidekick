@@ -9318,6 +9318,16 @@ button.picker-set-name:hover { color: var(--text-dim); }
 .pr-points__value { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
 .pr-points__extra { color: #f0b429; }
 .pr-points__btn { min-width: 2.2em; justify-content: center; }
+.pr-voice { margin: 0 0 12px; padding: 10px 12px; background: var(--surface-raised); border-radius: 8px; }
+.pr-voice__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-tag {
+  padding: 4px 10px; border: 1px solid var(--seam-raised); border-radius: 999px;
+  font: inherit; font-size: 13px; color: var(--text-dim); background: var(--surface-app); cursor: pointer;
+}
+.pr-tag.is-on { color: var(--surface-app); background: #f0b429; border-color: #f0b429; font-weight: 600; }
+.pr-tag:disabled { opacity: .45; cursor: default; }
+.pr-voice__sample { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.pr-voice__line { margin: 0; font-style: italic; }
 /* A head-and-shoulders window onto the full-length vault picture; 4:5 matches FRAME_ASPECT. */
 .pr-face { display: block; position: relative; overflow: hidden; }
 .pr-face__img { position: absolute; max-width: none; height: auto; }

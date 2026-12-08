@@ -3,6 +3,7 @@
 
 pub mod board;
 pub mod character;
+pub mod chatter;
 pub mod events;
 pub mod map;
 pub mod odds;
@@ -18,6 +19,9 @@ pub use board::{
     RECOVER_MS, SPAWN_EVERY_MS, TEAM_LIMIT,
 };
 pub use character::{character_from_build, Character, CharacterError, StatLine};
+pub use chatter::{
+    pick_chatter_line, Blanks, ChatterBook, PersonalityTag, Trigger, DISTRICT, MAX_TAGS, PARTNER,
+};
 pub use events::{Condition, Effect, Escalation, EventBook, EventTemplate};
 pub use map::{Base, CityMap, District};
 pub use odds::{best_additions, success_chance, Odds, BONUS_CLOSES, CAP, FLOOR, PENALTY_KEEPS};
