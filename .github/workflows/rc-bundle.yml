@@ -93,6 +93,8 @@ jobs:
             # new top-level hand-data file is carried automatically; the per-fork `hand-data/<id>/`
             # trees are pipeline input and stay out. 24 KB.
             /hand-data/*.json
+            # A shared_builds.rs test embeds the server schema; the guard can't tell test code apart.
+            /supabase/schema.sql
             # F86's close vendored `dioxus-asset-resolver` and made it a WORKSPACE MEMBER, and
             # this list did not follow. `cargo metadata` reads every member's manifest before it
             # compiles a line, so the leg died in ONE second on `failed to load manifest for
