@@ -136,7 +136,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 5,
-   "lines": 408
+   "lines": 413
   },
   "crates/app/src/build_session.rs": {
    "beta_refs": 0,
@@ -178,7 +178,7 @@
    "beta_refs": 5,
    "dates": 3,
    "dead_ids": 25,
-   "lines": 564
+   "lines": 570
   },
   "crates/app/src/cloud/delete_account.rs": {
    "beta_refs": 0,
@@ -190,7 +190,7 @@
    "beta_refs": 4,
    "dates": 0,
    "dead_ids": 1,
-   "lines": 131
+   "lines": 132
   },
   "crates/app/src/cloud/layouts.rs": {
    "beta_refs": 0,
@@ -216,6 +216,12 @@
    "dead_ids": 1,
    "lines": 99
   },
+  "crates/app/src/cloud/portrait.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 30
+  },
   "crates/app/src/cloud/profile.rs": {
    "beta_refs": 13,
    "dates": 3,
@@ -224,9 +230,9 @@
   },
   "crates/app/src/cloud/save_build.rs": {
    "beta_refs": 3,
-   "dates": 2,
-   "dead_ids": 6,
-   "lines": 196
+   "dates": 1,
+   "dead_ids": 4,
+   "lines": 184
   },
   "crates/app/src/cloud/session.rs": {
    "beta_refs": 6,
@@ -238,7 +244,7 @@
    "beta_refs": 17,
    "dates": 4,
    "dead_ids": 13,
-   "lines": 549
+   "lines": 558
   },
   "crates/app/src/cloud/tag_vocab.rs": {
    "beta_refs": 1,
@@ -292,7 +298,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 10
+   "lines": 12
   },
   "crates/app/src/desktop_signin.rs": {
    "beta_refs": 0,
@@ -322,7 +328,7 @@
    "beta_refs": 0,
    "dates": 2,
    "dead_ids": 0,
-   "lines": 236
+   "lines": 239
   },
   "crates/app/src/export_text.rs": {
    "beta_refs": 0,
@@ -472,13 +478,13 @@
    "beta_refs": 1,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 123
+   "lines": 124
   },
   "crates/app/src/main_menu.rs": {
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 149
+   "lines": 151
   },
   "crates/app/src/mobile_nav.rs": {
    "beta_refs": 0,
@@ -496,7 +502,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 1,
-   "lines": 38
+   "lines": 42
   },
   "crates/app/src/naming.rs": {
    "beta_refs": 0,
@@ -544,7 +550,7 @@
    "beta_refs": 0,
    "dates": 1,
    "dead_ids": 4,
-   "lines": 216
+   "lines": 206
   },
   "crates/app/src/panels/dashboards.rs": {
    "beta_refs": 0,
@@ -570,6 +576,12 @@
    "dead_ids": 2,
    "lines": 52
   },
+  "crates/app/src/panels/incarnate_controls.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 37
+  },
   "crates/app/src/panels/incarnate_crafting.rs": {
    "beta_refs": 0,
    "dates": 0,
@@ -586,7 +598,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 19
+   "lines": 23
   },
   "crates/app/src/panels/info.rs": {
    "beta_refs": 0,
@@ -610,7 +622,7 @@
    "beta_refs": 0,
    "dates": 1,
    "dead_ids": 1,
-   "lines": 236
+   "lines": 235
   },
   "crates/app/src/panels/power_group.rs": {
    "beta_refs": 0,
@@ -688,7 +700,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 24
+   "lines": 22
   },
   "crates/app/src/paragon_radios/dispatch.rs": {
    "beta_refs": 0,
@@ -838,13 +850,13 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 0,
-   "lines": 11
+   "lines": 18
   },
   "crates/app/src/shell.rs": {
    "beta_refs": 0,
    "dates": 1,
    "dead_ids": 25,
-   "lines": 613
+   "lines": 616
   },
   "crates/app/src/slot_colour.rs": {
    "beta_refs": 0,
@@ -1180,7 +1192,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 2,
-   "lines": 122
+   "lines": 137
   },
   "crates/coh_data/src/inherent_aliases.rs": {
    "beta_refs": 0,
@@ -1288,7 +1300,7 @@
    "beta_refs": 0,
    "dates": 0,
    "dead_ids": 11,
-   "lines": 333
+   "lines": 335
   },
   "crates/coh_data/src/proc_data.rs": {
    "beta_refs": 0,
@@ -1306,7 +1318,7 @@
    "beta_refs": 0,
    "dates": 1,
    "dead_ids": 4,
-   "lines": 297
+   "lines": 294
   },
   "crates/coh_data/src/skif/legacy.rs": {
    "beta_refs": 0,
@@ -1385,6 +1397,12 @@
    "dates": 1,
    "dead_ids": 0,
    "lines": 48
+  },
+  "crates/coh_data/tests/interface_procs_keep_their_own_chance.rs": {
+   "beta_refs": 0,
+   "dates": 1,
+   "dead_ids": 0,
+   "lines": 15
   },
   "crates/coh_data/tests/live_link.rs": {
    "beta_refs": 0,
@@ -1666,7 +1684,7 @@
    "beta_refs": 30,
    "dates": 3,
    "dead_ids": 108,
-   "lines": 861
+   "lines": 864
   },
   "crates/coh_math/src/buff_pets.rs": {
    "beta_refs": 0,
@@ -1840,7 +1858,7 @@
    "beta_refs": 1,
    "dates": 1,
    "dead_ids": 5,
-   "lines": 81
+   "lines": 88
   },
   "crates/coh_math/src/totals.rs": {
    "beta_refs": 10,
@@ -1997,6 +2015,12 @@
    "dates": 0,
    "dead_ids": 2,
    "lines": 181
+  },
+  "crates/coh_math/tests/movement_strength.rs": {
+   "beta_refs": 0,
+   "dates": 0,
+   "dead_ids": 0,
+   "lines": 8
   },
   "crates/coh_math/tests/oracle.rs": {
    "beta_refs": 0,
