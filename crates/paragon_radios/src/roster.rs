@@ -7,6 +7,7 @@ use crate::chatter::{PersonalityTag, MAX_TAGS};
 use crate::portrait::PortraitFrame;
 use crate::stat_table::Stat;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::fmt;
 
 pub const ROSTER_SIZE: usize = 8;
@@ -122,6 +123,8 @@ impl Availability {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Roster {
     recruits: Vec<Recruit>,
+    /// Missions each pair has been on together, by `pair_key`.
+    pairs: BTreeMap<String, u32>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -148,7 +151,11 @@ impl std::error::Error for RosterError {}
 
 #[derive(Serialize, Deserialize)]
 enum Stored {
-    V1 { recruits: Vec<Recruit> },
+    V1 {
+        recruits: Vec<Recruit>,
+        #[serde(default)]
+        pairs: BTreeMap<String, u32>,
+    },
 }
 
 impl Roster {
@@ -259,6 +266,19 @@ impl Roster {
         }
     }
 
+    /// Counts one more mission together for every pair in this team.
+    pub fn count_together(&mut self, team: &[String]) {
+        for (i, a) in team.iter().enumerate() {
+            for b in &team[i + 1..] {
+                *self.pairs.entry(pair_key(a, b)).or_default() += 1;
+            }
+        }
+    }
+
+    pub fn together(&self, a: &str, b: &str) -> u32 {
+        self.pairs.get(&pair_key(a, b)).copied().unwrap_or(0)
+    }
+
     fn progress_of(&mut self, name: &str) -> Option<&mut Progress> {
         self.recruits
             .iter_mut()
@@ -269,13 +289,17 @@ impl Roster {
     pub fn encode(&self) -> String {
         serde_json::to_string(&Stored::V1 {
             recruits: self.recruits.clone(),
+            pairs: self.pairs.clone(),
         })
         .expect("a roster always serialises")
     }
 
     pub fn decode(text: &str) -> Option<Roster> {
-        let Stored::V1 { recruits } = serde_json::from_str(text).ok()?;
-        let mut roster = Roster::default();
+        let Stored::V1 { recruits, pairs } = serde_json::from_str(text).ok()?;
+        let mut roster = Roster {
+            pairs,
+            ..Roster::default()
+        };
         for recruit in recruits {
             let portrait = recruit.character.portrait_url.as_deref();
             if portrait.is_some_and(|url| !is_vault_portrait(url))
@@ -306,6 +330,16 @@ fn tags_possible(tags: &[PersonalityTag]) -> bool {
 
 pub fn is_vault_portrait(url: &str) -> bool {
     url.starts_with(PORTRAIT_HOST)
+}
+
+/// The same key whichever way round, in any case.
+fn pair_key(a: &str, b: &str) -> String {
+    let (a, b) = (a.trim().to_lowercase(), b.trim().to_lowercase());
+    if a <= b {
+        format!("{a}\n{b}")
+    } else {
+        format!("{b}\n{a}")
+    }
 }
 
 fn same_name(a: &str, b: &str) -> bool {

@@ -167,6 +167,8 @@ pub struct Dispatch {
     pub outcome: Option<Outcome>,
     #[serde(default)]
     pub threat: u8,
+    #[serde(default)]
+    pub district: String,
     /// Whether the heroes have had their experience for it.
     #[serde(default)]
     pub credited: bool,
@@ -237,6 +239,17 @@ pub fn availability_at(dispatches: &[Dispatch], hero: &str, play: u64) -> Availa
     Availability::Available
 }
 
+/// A mission over: who went, how it ended, and what it paid each of them.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Payout {
+    pub call: u64,
+    pub ended_at: u64,
+    pub district: String,
+    pub heroes: Vec<String>,
+    pub outcome: Option<Outcome>,
+    pub experience: u32,
+}
+
 /// A team not yet sent: when it would all be on the scene, and its odds then.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Plan {
@@ -246,6 +259,7 @@ pub struct Plan {
     /// False when the call runs out first; the team can still go, and turns back then.
     pub in_time: bool,
     pub threat: u8,
+    pub district: String,
     pub escalated: bool,
     pub odds: Odds,
 }
@@ -444,6 +458,7 @@ impl Board {
             runs_out_at,
             in_time,
             threat: template.threat,
+            district: event.district.clone(),
             escalated,
             odds: success_chance(team, template, escalated),
         })
@@ -469,6 +484,7 @@ impl Board {
                 ends_at: plan.runs_out_at,
                 outcome: None,
                 threat: plan.threat,
+                district: plan.district,
                 credited: false,
             });
             return Ok(&self.dispatches[self.dispatches.len() - 1]);
@@ -492,32 +508,38 @@ impl Board {
             ends_at,
             outcome: Some(outcome),
             threat: plan.threat,
+            district: plan.district,
             credited: false,
         });
         Ok(&self.dispatches[self.dispatches.len() - 1])
     }
 
-    /// Experience for each hero on every mission over and not yet paid, so each pays once. A team
+    /// Every mission over and not yet paid, each paid once, with each hero's experience. A team
     /// that turned back earns nothing.
-    pub fn collect_experience(&mut self, now: u64) -> Vec<(String, u32)> {
+    pub fn collect_experience(&mut self, now: u64) -> Vec<Payout> {
         let play = self.play_ms(now);
-        let mut earned = Vec::new();
+        let mut paid = Vec::new();
         for dispatch in self.dispatches.iter_mut() {
             if dispatch.credited || play < dispatch.ends_at {
                 continue;
             }
             dispatch.credited = true;
-            if let Some(outcome) = dispatch.outcome {
-                let amount = experience_for(dispatch.threat, outcome);
-                earned.extend(
-                    dispatch
-                        .heroes
-                        .iter()
-                        .map(|(name, _)| (name.clone(), amount)),
-                );
-            }
+            paid.push(Payout {
+                call: dispatch.call,
+                ended_at: dispatch.ends_at,
+                district: dispatch.district.clone(),
+                heroes: dispatch
+                    .heroes
+                    .iter()
+                    .map(|(name, _)| name.clone())
+                    .collect(),
+                outcome: dispatch.outcome,
+                experience: dispatch
+                    .outcome
+                    .map_or(0, |outcome| experience_for(dispatch.threat, outcome)),
+            });
         }
-        earned
+        paid
     }
 
     /// Records how a call ended; false when it is not live then.
@@ -594,7 +616,7 @@ fn weight(template: &EventTemplate) -> u64 {
 }
 
 /// SplitMix64: the same seed and tick always give the same roll.
-fn mix(value: u64) -> u64 {
+pub(crate) fn mix(value: u64) -> u64 {
     let mut z = value.wrapping_add(0x9E37_79B9_7F4A_7C15);
     z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
     z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);

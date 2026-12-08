@@ -10,10 +10,11 @@ use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
 use paragon_radios::{
-    character_from_build, event_state_at, is_vault_portrait, pick_chatter_line, portrait_frame,
-    Availability, Blanks, Board, Character, ChatterBook, CityMap, EventBook, EventState,
-    PersonalityTag, PortraitFrame, Progress, Recruit, Roster, Stat, StatLine, StatTable,
-    TravelStyle, Trigger, LIVE_LIMIT, MAX_LEVEL, MAX_TAGS, PORTRAIT_HOST, ROSTER_SIZE, TEAM_LIMIT,
+    after_mission, character_from_build, downtime_line, event_state_at, is_vault_portrait,
+    pick_chatter_line, portrait_frame, Availability, Blanks, Board, Character, ChatLog,
+    ChatterBook, CityMap, EventBook, EventState, Outcome, PersonalityTag, PortraitFrame, Progress,
+    Recruit, Roster, Said, Stat, StatLine, StatTable, TravelStyle, Trigger, Voice,
+    DOWNTIME_EVERY_MS, LIVE_LIMIT, MAX_LEVEL, MAX_TAGS, PORTRAIT_HOST, ROSTER_SIZE, TEAM_LIMIT,
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
@@ -26,6 +27,9 @@ use dispatch::DispatchPanel;
 static CITY_MAP_ART: Asset = asset!("/assets/img/paragon-radios-map.svg");
 const KEY_ROSTER: &str = "sk-paragon-radios-roster";
 const KEY_BOARD: &str = "sk-paragon-radios-board";
+const KEY_CHAT: &str = "sk-paragon-radios-chatter";
+/// Bubbles over the map at once; older ones wait in the log.
+const BUBBLES: usize = 3;
 const ADD_ACCEPT: &str = ".skif,.mbd,.mxd,.txt,application/json,text/plain";
 const VAULT_PAGE: &str = "https://hcvault.cityofheroes.dev/character/";
 const LOOKUP_UNAVAILABLE: &str = "Sidekick can't look up a portrait from a vault page yet. Paste the portrait picture's own address instead.";
@@ -98,6 +102,8 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
     let mut viewing = use_signal(|| Option::<String>::None);
     let mut dispatching = use_signal(|| Option::<u64>::None);
     let mut team = use_signal(Vec::<String>::new);
+    let mut chat = use_signal(ChatLog::default);
+    let mut log_open = use_signal(|| false);
     let mut measured = use_signal(BTreeSet::<String>::new);
     let book = use_hook(|| EventBook::bundled().ok().map(Arc::new));
     let city = use_hook(|| CityMap::bundled().ok().map(Arc::new));
@@ -107,10 +113,11 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
 
     // The radio. Ticks once a second on the wall clock and waits while the page is hidden.
     use_future({
-        let (book, city) = (book.clone(), city.clone());
+        let (book, city, chatter) = (book.clone(), city.clone(), chatter.clone());
         move || {
-            let (book, city) = (book.clone(), city.clone());
+            let (book, city, chatter) = (book.clone(), city.clone(), chatter.clone());
             async move {
+                chat.set(load_chat().await.unwrap_or_default());
                 let (Some(book), Some(city)) = (book, city) else {
                     return;
                 };
@@ -147,18 +154,43 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                         _ => false,
                     };
                     let mut changed = next.advance(at, &book, &city) || seen;
-                    // Experience waits on the board until the roster has loaded.
+                    // Experience and chatter wait on the board until the roster has loaded.
                     let loaded_roster = roster.peek().clone();
                     if let Some(mut people) = loaded_roster {
-                        let earned = next.collect_experience(at);
-                        if !earned.is_empty() {
-                            let risen: Vec<String> = earned
-                                .iter()
-                                .filter(|(name, amount)| people.gain_experience(name, *amount) > 0)
-                                .map(|(name, _)| name.clone())
-                                .collect();
+                        let mut log = chat.peek().clone();
+                        let paid = next.collect_experience(at);
+                        if !paid.is_empty() {
+                            let mut risen = Vec::new();
+                            for payout in &paid {
+                                for hero in &payout.heroes {
+                                    if people.gain_experience(hero, payout.experience) > 0 {
+                                        risen.push(hero.clone());
+                                    }
+                                }
+                                let Some(outcome) = payout.outcome else {
+                                    continue;
+                                };
+                                people.count_together(&payout.heroes);
+                                let Some(lines) = chatter.as_deref() else {
+                                    continue;
+                                };
+                                let place = city
+                                    .district(&payout.district)
+                                    .map_or("the city", |d| d.name.as_str());
+                                let said = after_mission(
+                                    lines,
+                                    &voices(&people, &payout.heroes),
+                                    outcome == Outcome::Resolved,
+                                    place,
+                                    |a, b| people.together(a, b),
+                                    payout.call ^ payout.ended_at.rotate_left(21),
+                                );
+                                if let Some((speaker, line)) = said {
+                                    log.push(Said { speaker, line, at });
+                                }
+                            }
                             save(&people);
-                            roster.set(Some(people));
+                            roster.set(Some(people.clone()));
                             if !risen.is_empty() {
                                 notice.set(Some(Notice::Done(format!(
                                     "{} reached a new level. Open their card to place a stat point.",
@@ -166,6 +198,35 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                                 ))));
                             }
                             changed = true;
+                        }
+                        // Someone idle speaks up every couple of minutes of play.
+                        let slot = next.play_ms(at) / DOWNTIME_EVERY_MS;
+                        if slot > log.downtime_slot {
+                            log.downtime_slot = slot;
+                            if let Some(lines) = chatter.as_deref() {
+                                let idle: Vec<String> = people
+                                    .recruits()
+                                    .iter()
+                                    .map(|r| r.character.name.clone())
+                                    .filter(|name| {
+                                        next.availability(name, at) == Availability::Available
+                                    })
+                                    .collect();
+                                let everyone: Vec<&str> = people
+                                    .recruits()
+                                    .iter()
+                                    .map(|r| r.character.name.as_str())
+                                    .collect();
+                                let said =
+                                    downtime_line(lines, &voices(&people, &idle), &everyone, slot);
+                                if let Some((speaker, line)) = said {
+                                    log.push(Said { speaker, line, at });
+                                }
+                            }
+                        }
+                        if log != *chat.peek() {
+                            save_chat(&log);
+                            chat.set(log);
                         }
                     }
                     if changed {
@@ -387,6 +448,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
         .max(10);
     let at = now();
     let current_roster = current.recruits().to_vec();
+    let said = chat().said.len();
     let free = |name: &str| {
         board
             .read()
@@ -559,17 +621,65 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                 }
             }
 
-            p { class: "pr-radio", role: "status", "{radio_line}" }
+            div { class: "pr-radio",
+                p { class: "pr-radio__line", role: "status", "{radio_line}" }
+                button {
+                    class: "pr-map__chat",
+                    r#type: "button",
+                    title: "Radio chatter",
+                    "aria-label": "Radio chatter: {said} lines",
+                    onclick: move |_| log_open.set(true),
+                    svg { width: "18", height: "18", view_box: "0 0 24 24", "aria-hidden": "true",
+                        path {
+                            d: "M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
+                            fill: "currentColor",
+                        }
+                    }
+                    "Chatter"
+                    if said > 0 {
+                        span { class: "pr-map__chat-count", "{said}" }
+                    }
+                }
+            }
 
             CityMapView {
                 calls: calls.clone(),
                 tokens,
                 paused,
+                bubbles: {
+                    let log = chat();
+                    let showing = log.showing(at);
+                    showing[showing.len().saturating_sub(BUBBLES)..]
+                        .iter()
+                        .filter_map(|said| {
+                            let character = current_roster
+                                .iter()
+                                .find(|r| r.character.name == said.speaker)?
+                                .character
+                                .clone();
+                            Some(Bubble {
+                                key: format!("{}-{}", said.at, said.speaker),
+                                character,
+                                line: said.line.clone(),
+                            })
+                        })
+                        .collect::<Vec<_>>()
+                },
+
                 on_call: move |id: u64| {
                     notice.set(None);
                     team.set(Vec::new());
                     dispatching.set(Some(id));
                 },
+            }
+
+            if log_open() {
+                ChatLogPanel {
+                    log: chat(),
+                    roster: current_roster.clone(),
+                    at,
+                    on_close: move |_| log_open.set(false),
+                }
             }
 
             if let Some(notice) = notice() {
@@ -1341,6 +1451,7 @@ fn CityMapView(
     calls: Vec<CallMarker>,
     tokens: Vec<HeroToken>,
     paused: bool,
+    bubbles: Vec<Bubble>,
     on_call: EventHandler<u64>,
 ) -> Element {
     let map = use_hook(|| CityMap::bundled().ok());
@@ -1456,6 +1567,18 @@ fn CityMapView(
                 if paused {
                     span { class: "pr-map__paused", "Paused" }
                 }
+                // Clicks go through the bubbles to the map.
+                div { class: "pr-bubbles", "aria-live": "polite",
+                    for bubble in bubbles.iter() {
+                        div { key: "{bubble.key}", class: "pr-bubble",
+                            Portrait { character: bubble.character.clone(), class: "pr-bubble__face" }
+                            p { class: "pr-bubble__text",
+                                strong { "{bubble.character.name}" }
+                                " {bubble.line}"
+                            }
+                        }
+                    }
+                }
             }
             label { class: "pr-map__toggle",
                 input {
@@ -1467,6 +1590,97 @@ fn CityMapView(
             }
         }
     }
+}
+
+#[derive(Clone, PartialEq)]
+struct Bubble {
+    key: String,
+    character: Character,
+    line: String,
+}
+
+/// Everything said lately, newest first.
+#[component]
+fn ChatLogPanel(
+    log: ChatLog,
+    roster: Vec<Recruit>,
+    at: u64,
+    on_close: EventHandler<()>,
+) -> Element {
+    rsx! {
+        div { class: "pr-backdrop", onclick: move |_| on_close.call(()),
+            div {
+                class: "pr-panel pr-log",
+                role: "dialog",
+                "aria-modal": "true",
+                "aria-label": "Radio chatter",
+                onclick: move |e| e.stop_propagation(),
+                header { class: "pr-panel__head",
+                    h2 { class: "pr-panel__name", "Radio chatter" }
+                    button { class: "seg", r#type: "button", onclick: move |_| on_close.call(()), "Close" }
+                }
+                if log.said.is_empty() {
+                    p { class: "pr-card__line", "Nothing yet. Give your characters a personality on their cards, and they'll talk after missions and between them." }
+                }
+                ul { class: "pr-log__list",
+                    for said in log.said.iter().rev() {
+                        {
+                            let face = roster.iter().find(|r| r.character.name == said.speaker);
+                            let ago = match at.saturating_sub(said.at) / 60_000 {
+                                0 => "just now".to_string(),
+                                minutes @ 1..=59 => format!("{minutes} min ago"),
+                                minutes => format!("{} h ago", minutes / 60),
+                            };
+                            rsx! {
+                                li { key: "{said.at}-{said.speaker}", class: "pr-log__row",
+                                    if let Some(recruit) = face {
+                                        Portrait { character: recruit.character.clone(), class: "pr-bubble__face" }
+                                    }
+                                    p { class: "pr-bubble__text",
+                                        strong { "{said.speaker}" }
+                                        " {said.line}"
+                                        span { class: "pr-log__ago", " · {ago}" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// The team as speakers, with whatever personality each has on the roster.
+fn voices<'a>(roster: &'a Roster, names: &'a [String]) -> Vec<Voice<'a>> {
+    names
+        .iter()
+        .map(|name| Voice {
+            name,
+            tags: roster
+                .recruits()
+                .iter()
+                .find(|r| &r.character.name == name)
+                .map_or(&[][..], |r| r.tags.as_slice()),
+        })
+        .collect()
+}
+
+async fn load_chat() -> Option<ChatLog> {
+    let js = format!(
+        "try {{ return localStorage.getItem({KEY_CHAT:?}); }} catch (_) {{ return null; }}"
+    );
+    let value = document::eval(&js).await.ok()?;
+    serde_json::from_str(value.as_str()?).ok()
+}
+
+fn save_chat(log: &ChatLog) {
+    let Ok(json) = serde_json::to_string(log) else {
+        return;
+    };
+    crate::storage::commit(format!(
+        "try {{ localStorage.setItem({KEY_CHAT:?}, {json:?}); }} catch (_) {{}}"
+    ));
 }
 
 #[derive(Deserialize)]

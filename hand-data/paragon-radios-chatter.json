@@ -15,7 +15,8 @@
    "downtime": [
     "Too quiet. I'm going to go stand on the Atlas statue until something happens.",
     "If anyone needs me, I'll be picking fights with Trolls in the Hollows.",
-    "Dispatch, I'm bored. Send me somewhere with a Hamidon in it."
+    "Dispatch, I'm bored. Send me somewhere with a Hamidon in it.",
+    "{partner}, want to go punch a Hydra? Just for practice?"
    ],
    "paired": [
     "{partner}, you take the left flank. I'll take everything else.",
@@ -37,7 +38,8 @@
    "downtime": [
     "Quiet on the radio. I don't trust quiet.",
     "Restocking inspirations. You can never have too many greens.",
-    "Has anyone else noticed how many Clockwork are just standing around? Watching?"
+    "Has anyone else noticed how many Clockwork are just standing around? Watching?",
+    "{partner}, did you lock the base? I'm going to go check. Again."
    ],
    "paired": [
     "{partner}, check your inspirations before we go. All of them. Twice.",
@@ -59,7 +61,8 @@
    "downtime": [
     "Anyone up for Pocket D tonight? I'll even dance.",
     "I've started a group chat for the roster. Please stop muting it.",
-    "Who wants to hear about my costume redesign? It's mostly capes."
+    "Who wants to hear about my costume redesign? It's mostly capes.",
+    "{partner}! Pocket D tonight? I'm not taking no for an answer."
    ],
    "paired": [
     "{partner}! My favorite! Don't tell the others.",
@@ -81,7 +84,8 @@
    "downtime": [
     "Finally, some peace. Nobody touch the radio.",
     "I found a rooftop in Steel Canyon nobody knows about. Not telling.",
-    "Ms. Liberty asked me to join a parade. I pretended the signal cut out."
+    "Ms. Liberty asked me to join a parade. I pretended the signal cut out.",
+    "{partner} keeps inviting me places. I keep having 'patrol'."
    ],
    "paired": [
     "{partner} doesn't talk much either. Ideal partner.",
@@ -103,7 +107,8 @@
    "downtime": [
     "Did you know they polish the Atlas statue every Tuesday? Heroes inspire people.",
     "I volunteered at the police charity drive. Nobody else came. Their loss!",
-    "Every Hellion is just a kid who took a wrong turn. With a flamethrower."
+    "Every Hellion is just a kid who took a wrong turn. With a flamethrower.",
+    "{partner} got a kid's kite out of a tree today. That's what it's all about."
    ],
    "paired": [
     "{partner} believes in this city as much as I do. Don't let them tell you otherwise.",
@@ -125,7 +130,8 @@
    "downtime": [
     "I've sorted the inspiration tray by color. You're welcome.",
     "Selling old enhancements at Wentworth's. The market is brutal today.",
-    "Someone has to read the incident reports. Apparently it's me."
+    "Someone has to read the incident reports. Apparently it's me.",
+    "{partner} owes me 200,000 influence. I have it in writing."
    ],
    "paired": [
     "{partner} gets results. That's all I need in a partner.",
@@ -147,7 +153,8 @@
    "downtime": [
     "I polished my cape. It was already perfect. Now it's more perfect.",
     "Somebody tell the newspapers I'm available for interviews.",
-    "Just did a lap of the city. Eleven minutes. New record."
+    "Just did a lap of the city. Eleven minutes. New record.",
+    "{partner} asked me for tips. I said 'be more like me.' Lesson over."
    ],
    "paired": [
     "{partner} has been learning a lot by watching me.",
@@ -169,7 +176,8 @@
    "downtime": [
     "Do you think my costume is too much? Be honest. No, don't.",
     "Positron waved at me today. Or behind me. Probably behind me.",
-    "I practiced my hero pose for an hour. Still looks like I'm sneezing."
+    "I practiced my hero pose for an hour. Still looks like I'm sneezing.",
+    "{partner} hasn't texted back. Are they mad at me? They're mad at me."
    ],
    "paired": [
     "{partner} said I did good last time. I wrote it down.",
@@ -191,7 +199,8 @@
    "downtime": [
     "I have been standing on this roof for six hours. It is fine.",
     "Meditating. Do not ask me to /e dance.",
-    "A Rikti Monkey stole my lunch. I have accepted this."
+    "A Rikti Monkey stole my lunch. I have accepted this.",
+    "{partner} is talking again. I am listening. Mostly."
    ],
    "paired": [
     "{partner}. Good.",
@@ -213,7 +222,8 @@
    "downtime": [
     "I wrote a poem about the Paragon City skyline. It's eleven pages.",
     "Does anyone else get emotional at the tram announcements? Just me?",
-    "I've redesigned my costume four times this week. Fifth time's the one."
+    "I've redesigned my costume four times this week. Fifth time's the one.",
+    "I made {partner} a friendship bracelet. Nobody has to know. Everybody knows."
    ],
    "paired": [
     "{partner}! Together again! This is destiny!",
@@ -235,7 +245,8 @@
    "downtime": [
     "In my day, nobody got a travel power until level fourteen. We walked. Uphill.",
     "Young heroes today never knew debt. Count your blessings.",
-    "This city went dark once and came back. It'll come back from anything."
+    "This city went dark once and came back. It'll come back from anything.",
+    "{partner} asked me the secret. I told them: always carry a wakie."
    ],
    "paired": [
     "{partner} is learning quickly. I'll pretend I had nothing to do with it.",
@@ -257,7 +268,8 @@
    "downtime": [
     "Does the Atlas statue ever move? I keep checking.",
     "I asked a Rikti for directions. It was very polite, then it shot at me.",
-    "Is Pocket D open on weekdays? Asking for my mom."
+    "Is Pocket D open on weekdays? Asking for my mom.",
+    "{partner} said the Hollows are great for a picnic. Packing sandwiches now!"
    ],
    "paired": [
     "{partner} knows everything! Probably! I haven't checked!",
@@ -279,7 +291,8 @@
    "downtime": [
     "I've applied to the Freedom Phalanx. Twice. Third time's the charm.",
     "Practicing my acceptance speech. For what? Doesn't matter. Being ready.",
-    "Statesman retires eventually, right? Asking for a reason."
+    "Statesman retires eventually, right? Asking for a reason.",
+    "I saw {partner} on the news. I'll be on it next week. Bigger font."
    ],
    "paired": [
     "{partner} is good. Not as good as me, but good enough to stand next to in photos.",
@@ -301,7 +314,8 @@
    "downtime": [
     "Helped a lady get her cat off a building in Kings Row. Real hero work.",
     "Someone asked for my autograph. I gave them Positron's instead.",
-    "Spent the afternoon cleaning graffiti off the tram. Somebody has to."
+    "Spent the afternoon cleaning graffiti off the tram. Somebody has to.",
+    "{partner} deserves a day off. I'll cover their patrol."
    ],
    "paired": [
     "{partner} did most of the work. Make sure they get the credit.",
@@ -323,7 +337,8 @@
    "downtime": [
     "Why do the Council yell 'Hail the Council' all the time? Indoor voices, people.",
     "Tried Super Speed through Brickstown. Hit every wall. Every single one.",
-    "Saw a Rikti Monkey on the tram again. Paid its fare and everything."
+    "Saw a Rikti Monkey on the tram again. Paid its fare and everything.",
+    "{partner} took the tram to Founders' Falls and ended up on Talos. Again."
    ],
    "paired": [
     "{partner}, you're the Defender to my faceplant.",
@@ -345,7 +360,8 @@
    "downtime": [
     "Statesman asked for my advice today. Well, he asked me to move. Same thing.",
     "My cape cost more than Wentworth's makes in a week.",
-    "Positron's task force is too easy. I did it blindfolded. Allegedly."
+    "Positron's task force is too easy. I did it blindfolded. Allegedly.",
+    "{partner} wants my autograph. They're too shy to ask. I can tell."
    ],
    "paired": [
     "{partner} is lucky to be seen with me. Again.",

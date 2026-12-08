@@ -153,7 +153,15 @@ fn each_mission_pays_its_heroes_once_when_it_ends() {
         assert!(board
             .collect_experience(START + sent.ends_at - 1)
             .is_empty());
-        let paid = board.collect_experience(START + sent.ends_at);
+        let payouts = board.collect_experience(START + sent.ends_at);
+        assert_eq!(payouts.len(), 1);
+        assert_eq!(payouts[0].call, call);
+        assert_eq!(payouts[0].outcome, Some(outcome));
+        let paid: Vec<(String, u32)> = payouts[0]
+            .heroes
+            .iter()
+            .map(|hero| (hero.clone(), payouts[0].experience))
+            .collect();
         let amount = experience_for(sent.threat, outcome);
         assert_eq!(
             paid,
@@ -217,7 +225,7 @@ fn a_team_that_turned_back_earns_nothing() {
         .expect("sent")
         .clone();
     assert!(sent.turned_back());
-    assert!(board
-        .collect_experience(START + runs_out + MISSION_MS)
-        .is_empty());
+    let paid = board.collect_experience(START + runs_out + MISSION_MS);
+    assert_eq!(paid.len(), 1, "reported, so the map knows they're done");
+    assert_eq!((paid[0].outcome, paid[0].experience), (None, 0));
 }

@@ -15,12 +15,14 @@ pub mod weights;
 
 pub use board::{
     availability_at, event_state_at, Board, Dispatch, DispatchError, EventState, LiveEvent,
-    Outcome, Plan, PlayClock, ESCALATES_AT, LIVE_LIMIT, MISSION_MS, NEW_FOR_MS, RECOVER_FAILED_MS,
-    RECOVER_MS, SPAWN_EVERY_MS, TEAM_LIMIT,
+    Outcome, Payout, Plan, PlayClock, ESCALATES_AT, LIVE_LIMIT, MISSION_MS, NEW_FOR_MS,
+    RECOVER_FAILED_MS, RECOVER_MS, SPAWN_EVERY_MS, TEAM_LIMIT,
 };
 pub use character::{character_from_build, Character, CharacterError, StatLine};
 pub use chatter::{
-    pick_chatter_line, Blanks, ChatterBook, PersonalityTag, Trigger, DISTRICT, MAX_TAGS, PARTNER,
+    after_mission, downtime_line, pick_chatter_line, Blanks, ChatLog, ChatterBook, PersonalityTag,
+    Said, Trigger, Voice, BUBBLE_MS, DISTRICT, DOWNTIME_EVERY_MS, LOG_SIZE, MAX_TAGS, PAIRED_AFTER,
+    PARTNER,
 };
 pub use events::{Condition, Effect, Escalation, EventBook, EventTemplate};
 pub use map::{Base, CityMap, District};

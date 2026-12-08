@@ -73,9 +73,10 @@ fn a_picked_line_has_its_blanks_filled_and_the_same_roll_says_the_same() {
             said.insert(line);
         }
     }
-    let both = (book.bank(PersonalityTag::Humorous, Trigger::Won).len()
-        + book.bank(PersonalityTag::Brave, Trigger::Won).len())
-        * 4;
+    let both: usize = Trigger::ALL
+        .iter()
+        .flat_map(|trigger| tags.map(|tag| book.bank(tag, *trigger).len()))
+        .sum();
     assert_eq!(said.len(), both, "every line of both tags comes up");
 }
 
