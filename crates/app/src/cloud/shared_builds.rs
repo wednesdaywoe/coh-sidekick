@@ -1053,6 +1053,18 @@ pub struct ShareInput {
     /// when capture failed, and the server keeps whatever image the row already had rather than
     /// nulling it.
     pub preview_image_base64: Option<String>,
+    /// What the save does to the build's portrait. `Keep` leaves the field out, which the server
+    /// reads as "leave it": quick share and older paths must not wipe a portrait.
+    pub portrait: PortraitChange,
+}
+
+/// A save's effect on the build's vault portrait (plan build-portraits).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum PortraitChange {
+    #[default]
+    Keep,
+    /// A vault portrait address, or `None` to remove it.
+    Set(Option<String>),
 }
 
 /// What the server said about a save.
@@ -1121,6 +1133,9 @@ fn share_payload(input: &ShareInput, owner_token: Option<&str>) -> serde_json::V
             "preview_template_version".to_string(),
             serde_json::Value::from(CURRENT_PREVIEW_TEMPLATE_VERSION),
         );
+    }
+    if let PortraitChange::Set(url) = &input.portrait {
+        map.insert("portrait_url".to_string(), serde_json::json!(url));
     }
     payload
 }
@@ -1550,7 +1565,26 @@ mod share_payload_tests {
             visibility: None,
             existing_id: None,
             preview_image_base64: preview.map(str::to_string),
+            portrait: PortraitChange::Keep,
         }
+    }
+
+    /// Left out means keep, so a save that never touched the portrait cannot wipe it.
+    #[test]
+    fn a_portrait_is_sent_only_when_the_save_changes_it() {
+        let mut sent = input(None);
+        assert!(share_payload(&sent, None).get("portrait_url").is_none());
+        sent.portrait = PortraitChange::Set(None);
+        assert_eq!(
+            share_payload(&sent, None)["portrait_url"],
+            serde_json::Value::Null
+        );
+        let url = format!("{}a.png", paragon_radios::PORTRAIT_HOST);
+        sent.portrait = PortraitChange::Set(Some(url.clone()));
+        assert_eq!(
+            share_payload(&sent, None)["portrait_url"],
+            serde_json::json!(url)
+        );
     }
 
     /// The server stores the version a picture comes with, and reads no version as the old

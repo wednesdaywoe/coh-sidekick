@@ -4,8 +4,8 @@
 
 use crate::build_io::OpenRoute;
 use crate::cloud::account::Account;
+use crate::cloud::portrait::find_portrait;
 use crate::cloud::shared_builds::{self, SharedBuildSummary, VaultSort};
-use crate::cloud::CloudError;
 use crate::shell::Db;
 use coh_data::{skif, DatasetId, PowerDatabase};
 use dioxus::prelude::*;
@@ -14,7 +14,7 @@ use paragon_radios::{
     pick_chatter_line, portrait_frame, Availability, Blanks, Board, Character, ChatLog,
     ChatterBook, CityMap, EventBook, EventState, Outcome, PersonalityTag, PortraitFrame, Progress,
     Recruit, Roster, Said, Stat, StatLine, StatTable, TravelStyle, Trigger, Voice,
-    DOWNTIME_EVERY_MS, LIVE_LIMIT, MAX_LEVEL, MAX_TAGS, PORTRAIT_HOST, ROSTER_SIZE, TEAM_LIMIT,
+    DOWNTIME_EVERY_MS, LIVE_LIMIT, MAX_LEVEL, MAX_TAGS, ROSTER_SIZE, TEAM_LIMIT,
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
@@ -31,8 +31,6 @@ const KEY_CHAT: &str = "sk-paragon-radios-chatter";
 /// Bubbles over the map at once; older ones wait in the log.
 const BUBBLES: usize = 3;
 const ADD_ACCEPT: &str = ".skif,.mbd,.mxd,.txt,application/json,text/plain";
-const VAULT_PAGE: &str = "https://hcvault.cityofheroes.dev/character/";
-const LOOKUP_UNAVAILABLE: &str = "Sidekick can't look up a portrait from a vault page yet. Paste the portrait picture's own address instead.";
 
 /// Whether the game is on screen. Provided by the shell, raised by the menu row.
 #[derive(Clone, Copy)]
@@ -51,12 +49,6 @@ enum SavedList {
     Loading,
     Ready(Vec<SharedBuildSummary>),
     Failed(String),
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct VaultPortrait {
-    portrait_url: Option<String>,
 }
 
 #[component]
@@ -377,42 +369,12 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
         use_callback(move |name: String| {
             let account = account.clone();
             let link = portrait_link.peek().trim().to_string();
-            if is_vault_portrait(&link) {
-                change(&mut |roster| {
-                    roster.set_portrait(&name, Some(link.clone()));
-                    Ok(format!("{name} has a portrait."))
-                });
-                portrait_for.set(None);
-                portrait_link.set(String::new());
-                return;
-            }
-            if !link.starts_with(VAULT_PAGE) {
-                let host = link
-                    .split_once("://")
-                    .map_or(link.as_str(), |(_, rest)| rest)
-                    .split('/')
-                    .next()
-                    .unwrap_or_default();
-                notice.set(Some(Notice::Refused(format!(
-                    "That address is on {host}. Paste a link to a vault character page, or a portrait address starting with {PORTRAIT_HOST}."
-                ))));
-                return;
-            }
             spawn(async move {
                 busy.set(true);
-                let answer = async {
-                    let cloud = account.prepared().await?;
-                    let body = serde_json::json!({ "link": link });
-                    cloud
-                        .invoke::<_, VaultPortrait>("vault-portrait", &body)
-                        .await
-                }
-                .await;
+                let found = find_portrait(&account, &link).await;
                 busy.set(false);
-                match answer {
-                    Ok(VaultPortrait {
-                        portrait_url: Some(url),
-                    }) => {
+                match found {
+                    Ok(url) => {
                         change(&mut |roster| {
                             if roster.set_portrait(&name, Some(url.clone())) {
                                 Ok(format!("{name} has a portrait."))
@@ -423,13 +385,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                         portrait_for.set(None);
                         portrait_link.set(String::new());
                     }
-                    Ok(_) => notice.set(Some(Notice::Refused(
-                        "That character has no public portrait on the vault.".into(),
-                    ))),
-                    Err(CloudError::Refused { message, body, .. }) if body.contains("\"code\"") => {
-                        notice.set(Some(Notice::Refused(message)))
-                    }
-                    Err(_) => notice.set(Some(Notice::Refused(LOOKUP_UNAVAILABLE.into()))),
+                    Err(reason) => notice.set(Some(Notice::Refused(reason))),
                 }
             });
         })

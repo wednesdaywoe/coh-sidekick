@@ -248,6 +248,7 @@ pub fn share_input(
         visibility,
         existing_id,
         preview_image_base64,
+        portrait: shared_builds::PortraitChange::Keep,
     }
 }
 
@@ -559,6 +560,13 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
     // The last choice made here, restored once the async read lands — unless the user has
     // already clicked one, which must not be overwritten by a read that arrived late.
     let mut picked_visibility = use_signal(|| false);
+    // The build's vault portrait address, the box it is pasted into, and whether the user has
+    // changed it here (then a row read landing late must not put the old one back).
+    let mut portrait = use_signal(|| None::<String>);
+    let mut portrait_paste = use_signal(String::new);
+    let mut picked_portrait = use_signal(|| false);
+    let mut finding = use_signal(|| false);
+    let mut portrait_refusal = use_signal(|| None::<String>);
 
     // The saved row this build came from or was last saved as. Read once, at open: a save below
     // relinks the build, and the form must not re-seed itself from the row it just wrote.
@@ -600,6 +608,9 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
                     }
                     if !picked_visibility() {
                         visibility.set(found.visibility);
+                    }
+                    if !picked_portrait() {
+                        portrait.set(found.portrait_url.clone());
                     }
                 }
                 row.set(Some(found));
@@ -672,6 +683,30 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
     let updating = row.read().clone().flatten().map(|row| row.name);
     let gone = matches!(*row.read(), Some(None));
 
+    let find = {
+        let account = account.clone();
+        move || {
+            let account = account.clone();
+            let text = portrait_paste.peek().clone();
+            if finding() {
+                return;
+            }
+            spawn(async move {
+                finding.set(true);
+                portrait_refusal.set(None);
+                match super::portrait::find_portrait(&account, &text).await {
+                    Ok(url) => {
+                        portrait.set(Some(url));
+                        picked_portrait.set(true);
+                        portrait_paste.set(String::new());
+                    }
+                    Err(reason) => portrait_refusal.set(Some(reason)),
+                }
+                finding.set(false);
+            });
+        }
+    };
+
     let hint = shared_builds::rate_limit_hint(RateLimitAction::for_requested(Some(visibility())));
 
     let save = {
@@ -709,7 +744,7 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
                     true => None,
                     false => row.peek().clone().flatten(),
                 };
-                let input = share_input(
+                let mut input = share_input(
                     &identity,
                     envelope,
                     &name.peek().clone(),
@@ -721,6 +756,8 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
                     target.map(|target| target.id),
                     preview,
                 );
+                // Always stated: the form was seeded from the row, and a copy carries it too.
+                input.portrait = shared_builds::PortraitChange::Set(portrait.peek().clone());
                 match save(&account, input, signed_in).await {
                     Ok(saved) => {
                         // The next save of this build updates the row this one wrote.
@@ -800,6 +837,64 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
                 value: "{description}",
                 oninput: move |e| description.set(e.value()),
                 placeholder: "What is it for? How is it played?",
+            }
+            label { class: "field-label", "Portrait" }
+            div { class: "sb-portrait",
+                if let Some(url) = portrait() {
+                    img { class: "sb-portrait__img", src: "{url}", alt: "This build's portrait" }
+                }
+                div { class: "sb-portrait__side",
+                    div { class: "sb-portrait__find",
+                        input {
+                            class: "sb-save__input",
+                            value: "{portrait_paste}",
+                            oninput: move |e| portrait_paste.set(e.value()),
+                            onkeydown: {
+                                let find = find.clone();
+                                move |e: KeyboardEvent| {
+                                    if e.key() == Key::Enter {
+                                        find();
+                                    }
+                                }
+                            },
+                            placeholder: "Paste your vault character link",
+                        }
+                        button {
+                            class: "seg",
+                            r#type: "button",
+                            disabled: finding() || portrait_paste().trim().is_empty(),
+                            onclick: {
+                                let find = find.clone();
+                                move |_| find()
+                            },
+                            if finding() {
+                                "Finding…"
+                            } else if portrait().is_some() {
+                                "Change"
+                            } else {
+                                "Add"
+                            }
+                        }
+                        if portrait().is_some() {
+                            button {
+                                class: "seg",
+                                r#type: "button",
+                                onclick: move |_| {
+                                    portrait.set(None);
+                                    picked_portrait.set(true);
+                                    portrait_refusal.set(None);
+                                },
+                                "Remove"
+                            }
+                        }
+                    }
+                    p { class: "sb-save__hint",
+                        "Your character's page on the Homecoming Vault, or the portrait picture's own address."
+                    }
+                    if let Some(reason) = portrait_refusal() {
+                        p { class: "sb-save__error", "{reason}" }
+                    }
+                }
             }
             label { class: "field-label", "Tags" }
             div { class: "sb-tagpick",

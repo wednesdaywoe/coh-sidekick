@@ -8905,6 +8905,12 @@ button.phone-card__head:active, .phone-card__toggle:active { background: var(--s
 .sb-save__done { margin: 0 0 4px; font-size: 13px; color: var(--text); }
 .sb-save__quota { margin: 0 0 8px; font-size: 11.5px; color: var(--text-dim); }
 .sb-save .sb-detail__actions { margin-top: 10px; }
+/* The vault portrait (plan build-portraits): the picture, then the box to paste a link into. */
+.sb-portrait { display: flex; gap: 10px; align-items: flex-start; }
+.sb-portrait__img { flex: none; width: 56px; height: 112px; object-fit: contain; background: var(--surface-sunken); border: 1px solid var(--seam-raised); border-radius: var(--r); }
+.sb-portrait__side { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.sb-portrait__find { display: flex; flex-wrap: wrap; gap: 6px; }
+.sb-portrait__find .sb-save__input { flex: 1 1 180px; width: auto; min-width: 0; }
 
 /* ---- the public profile, and author pages (RB4f) ----
    The editor borrows `.sb-save`'s fields wholesale — it is the same kind of form and a second

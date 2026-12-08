@@ -69,6 +69,7 @@ pub mod favorites;
 pub mod layouts;
 pub mod oauth;
 pub mod owner_store;
+pub mod portrait;
 pub mod profile;
 pub mod save_build;
 pub mod session;
