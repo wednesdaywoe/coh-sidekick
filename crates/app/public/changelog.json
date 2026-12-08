@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-08",
+    "items": [
+      { "id": "afterburner-fly-strength", "type": "fix", "message": "Fixed an issue with the flight speed strength buff from Afterburner being ignored."},
+       { "id": "build-portraits", "type": "feat", "message": "Saved builds can now show your character's portrait from Homecoming's Vault. Paste your character's Vault link into the new Portrait box when you Save to the Cloud, or later from the build's page in My Builds, and their face shows on the build's card and page. A brand-new portrait can take a moment: the Vault only draws it once the character's page has been opened. Because the Vault is an HC feature, a character on a HC server is needed to generate the picture. Uploading your own pictures is not supported (and I'm not sure it ever will be because of the trouble it invites). If other servers have a feature like the Vault that generates standardized character images, the developers of those servers should contact me!" }
+    ]
+  },
+  {
     "date":"2026-12-04",
     "items": [
       { "id": "accepts-always-visible", "type": "update", "message": "The Accepts list (which enhancement sets a power takes) now shows on both the Info and Details tabs instead of hiding inside the Details tab. It's folded by default, but open it once and it stays open on every power."},

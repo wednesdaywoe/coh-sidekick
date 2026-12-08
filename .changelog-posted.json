@@ -945,6 +945,16 @@
       "id": "my-builds-past-cap",
       "date": "2026-12-04",
       "preview": "Fixed an issue where My Builds only loaded your thousand most recently edited bu"
+    },
+    {
+      "id": "afterburner-fly-strength",
+      "date": "2026-12-08",
+      "preview": "Fixed an issue with the flight speed strength buff from Afterburner being ignore"
+    },
+    {
+      "id": "build-portraits",
+      "date": "2026-12-08",
+      "preview": "Saved builds can now show your character's portrait from Homecoming's Vault. Pas"
     }
   ]
 }
