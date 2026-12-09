@@ -3590,9 +3590,11 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
    `IncarnateModal` shape). The rarity code rides the tab underline, the rung labels and
    each node's border; selection and hover stay on the thermal tokens, so rarity says what
    a node IS and arc says which one is PICKED. */
+/* `1 1 auto` here and on the body and ladder, as `.picker`: under `flex: 1` the 0% basis
+   ignores `height`, and Safari 16's WebKit takes it as 0, squashing the ladder in the Mac app. */
 .incarnate-picker {
   display: flex; flex-direction: column;
-  min-height: 0; flex: 1;
+  min-height: 0; flex: 1 1 auto;
   height: 72vh;
 }
 /* Tabs scroll rather than wrap: seven of them wrapping to a second line moves the whole
@@ -3640,7 +3642,7 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 .incarnate-picker__body {
   display: grid;
   grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
-  min-height: 0; flex: 1;
+  min-height: 0; flex: 1 1 auto;
 }
 .incarnate-picker__trees {
   display: flex; flex-direction: column; gap: 2px;
@@ -3740,7 +3742,7 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
    which is the whole point: a branch is then one vertical line down its own side and the
    two branches mirror around the root's centre column. */
 .incarnate-tree {
-  flex: 1; min-height: 0;
+  flex: 1 1 auto; min-height: 0;
   display: flex; flex-direction: column; gap: var(--gap-stack);
   padding: var(--pad-modal);
   overflow-y: auto;
@@ -3833,7 +3835,8 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
    labels rather than their icons — five labelled nodes don't fit a phone's width, and the
    detail strip already names whichever one is being touched. */
 @media (max-width: 680px) {
-  .incarnate-picker { height: 80vh; }
+  /* Fitted to the ladder, so the footer stays clear of the bottom nav, which sits over this modal. */
+  .incarnate-picker { height: auto; }
   .incarnate-picker__body { display: flex; flex-direction: column; }
   .incarnate-picker__trees {
     flex: 0 0 auto;
