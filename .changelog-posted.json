@@ -955,6 +955,11 @@
       "id": "build-portraits",
       "date": "2026-12-08",
       "preview": "Saved builds can now show your character's portrait from Homecoming's Vault. Pas"
+    },
+    {
+      "id": "incarnate-picker-mac",
+      "date": "2026-12-08",
+      "preview": "Fixed an issue where the Incarnate window in the Mac app could squash its list o"
     }
   ]
 }
