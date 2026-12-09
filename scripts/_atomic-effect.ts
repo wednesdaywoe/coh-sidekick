@@ -413,6 +413,16 @@ export interface AtomicEffect {
   targetScope?: TargetScope;
 
   /**
+   * True on a row whose group the game flags `HideFromInfo`: its own power-info window leaves
+   * it out. Geode's self −999 Damage/Accuracy strength is one — the lockout that stops you
+   * attacking while encased, not a debuff anyone plans around.
+   *
+   * STAMPED BY THE CONVERTER (`_stampHiddenGroups`): the flag sits on the group, inherited by
+   * child groups, so a single template can't state it. Absent on every visible row.
+   */
+  hideFromInfo?: boolean;
+
+  /**
    * True when this atom is combat-SUPPRESSED — the game turns it off while the
    * caster is in combat (Hide's +Def, Stealth/Cloaking Device's +Def, and every
    * travel-power speed/cap buff), and the planner's In-Combat toggle removes it
@@ -810,6 +820,9 @@ export const ATOM_TUPLE_FIELDS = [
   // `targetScope` appends last on the same trailing-null economics: only the rows of a
   // targeted AoE's main-target or secondary-target groups carry one.
   'targetScope',
+  // `hideFromInfo` appends last on the same trailing-null economics: only rows of a group the
+  // game hides from its info window carry one.
+  'hideFromInfo',
 ] as const satisfies ReadonlyArray<keyof AtomicEffect>;
 
 /** One atom, positionally encoded. A `null` at position `i` means the field

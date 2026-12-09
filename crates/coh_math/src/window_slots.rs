@@ -162,11 +162,15 @@ pub fn window_slots(power: &Power, dataset: DatasetId) -> WindowSlots {
 /// A targeted AoE's secondary-target rows are left out too: they are a second, lesser copy of
 /// the main target's effect, and in one slot the copy overwrote the original (Envenom's −Def) or
 /// added to it (its −Regen). [`secondary_target_slots`] projects them on their own.
+///
+/// A hidden self lockout (Geode's −999 Damage and Accuracy) is left out as well: the game's own
+/// info window never shows it, and on the card it read as a 99900% debuff.
 pub fn bag_subset(a: &AtomicEffect) -> bool {
     !a.is_gated()
         && a.caster_archetypes.is_none()
         && !a.is_deactivation_burst()
         && !a.is_secondary_targets_only()
+        && !a.is_hidden_self_lockout()
 }
 
 /// The slots of a targeted AoE's secondary-target rows alone — what the foes around the main
@@ -229,6 +233,7 @@ pub fn bag_slots(power: &Power, dataset: DatasetId, classes: &[&str]) -> WindowS
                         !a.is_gated()
                             && !a.is_deactivation_burst()
                             && !a.is_secondary_targets_only()
+                            && !a.is_hidden_self_lockout()
                             && a.applies_to_class(class)
                     },
                     false,

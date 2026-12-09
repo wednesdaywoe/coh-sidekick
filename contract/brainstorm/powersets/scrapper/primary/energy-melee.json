@@ -1513,7 +1513,24 @@
      null,
      null,
      null,
-     "EnergyRelease"
+     "EnergyRelease",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "conditionalEffects": [

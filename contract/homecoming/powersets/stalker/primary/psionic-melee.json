@@ -4001,7 +4001,16 @@
      [
       "Attacked",
       "MissionObjectClick"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Meta",
@@ -4047,7 +4056,16 @@
      [
       "Attacked",
       "MissionObjectClick"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",

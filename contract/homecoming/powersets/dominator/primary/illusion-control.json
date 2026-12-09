@@ -2944,7 +2944,9 @@
      null,
      null,
      null,
-     "Pets_Decoy_Dominator"
+     "Pets_Decoy_Dominator",
+     null,
+     true
     ],
     [
      "EntCreate",
@@ -3002,7 +3004,9 @@
      null,
      null,
      null,
-     "Pets_Decoy_Dominator"
+     "Pets_Decoy_Dominator",
+     null,
+     true
     ],
     [
      "EntCreate",
@@ -3060,7 +3064,9 @@
      null,
      null,
      null,
-     "Pets_Decoy_Dominator"
+     "Pets_Decoy_Dominator",
+     null,
+     true
     ],
     [
      "Meta",
@@ -3105,7 +3111,22 @@
      null,
      "MirrorArmy",
      null,
-     "cancel_mods"
+     "cancel_mods",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "EntCreate",

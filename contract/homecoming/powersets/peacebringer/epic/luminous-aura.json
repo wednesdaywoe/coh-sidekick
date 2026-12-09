@@ -508,6 +508,11 @@
      null,
      null,
      null,
+     true,
+     null,
+     null,
+     null,
+     null,
      true
     ],
     [
@@ -1754,6 +1759,11 @@
      null,
      null,
      null,
+     null,
+     null,
+     null,
+     null,
+     true,
      null,
      null,
      null,
@@ -3557,7 +3567,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Movement",
@@ -3608,7 +3619,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Movement",
@@ -3659,7 +3671,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Movement",
@@ -3710,7 +3723,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Movement",
@@ -3761,7 +3775,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "GlobalChanceMod",
@@ -3812,7 +3827,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Meta",
@@ -3863,7 +3879,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Meta",
@@ -3914,7 +3931,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Movement",
@@ -3965,7 +3983,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Movement",
@@ -4016,7 +4035,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ]
    ],
    "grantEdges": [
@@ -7711,7 +7731,24 @@
      null,
      null,
      null,
-     "TeleHover"
+     "TeleHover",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Movement",
@@ -7746,7 +7783,24 @@
      null,
      null,
      null,
-     "TeleHover"
+     "TeleHover",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Movement",
@@ -7781,7 +7835,24 @@
      null,
      null,
      null,
-     "TeleHover"
+     "TeleHover",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Movement",
@@ -7816,7 +7887,24 @@
      null,
      null,
      null,
-     "TeleHover"
+     "TeleHover",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -7851,7 +7939,24 @@
      null,
      null,
      null,
-     "TeleHover"
+     "TeleHover",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Movement",
@@ -7892,7 +7997,20 @@
      [
       "Self"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Movement",
@@ -7933,7 +8051,20 @@
      [
       "Self"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Movement",
@@ -7974,7 +8105,20 @@
      [
       "Self"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Movement",
@@ -8015,7 +8159,20 @@
      [
       "Self"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -8056,7 +8213,20 @@
      [
       "Self"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Meta",
@@ -8107,7 +8277,16 @@
       "HitByOther",
       "MissionObjectClick",
       "Event_39"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -8152,7 +8331,20 @@
      [
       "Self"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Stealth",
@@ -8197,7 +8389,20 @@
      [
       "Self"
      ],
-     3
+     3,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Meta",
@@ -8256,7 +8461,16 @@
       "HitByOther",
       "MissionObjectClick",
       "Event_39"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "ExecutePower",
@@ -8295,7 +8509,20 @@
      null,
      null,
      null,
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "requires": [

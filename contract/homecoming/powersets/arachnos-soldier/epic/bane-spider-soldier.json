@@ -2295,7 +2295,16 @@
      [
       "Attacked",
       "MissionObjectClick"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",

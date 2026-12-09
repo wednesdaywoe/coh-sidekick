@@ -49,6 +49,7 @@
   "redirectBase",
   "petClass",
   "entityDef",
-  "targetScope"
+  "targetScope",
+  "hideFromInfo"
  ]
 }

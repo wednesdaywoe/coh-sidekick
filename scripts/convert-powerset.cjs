@@ -81,7 +81,21 @@ function _readPowerFile(filePath) {
   const json = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
   applyVariantGates(json.effects);
   _stampTargetScopes(json);
+  _stampHiddenGroups(json.effects, false);
   return json;
+}
+
+/**
+ * Marks every template under a group the game flags `HideFromInfo` — rows its own power-info
+ * window leaves out, like Geode's lockout that zeroes the caster's damage while encased.
+ * Inherited by child groups; the atom encoder reads it as `hideFromInfo`.
+ */
+function _stampHiddenGroups(groups, inherited) {
+  for (const g of groups || []) {
+    const hidden = inherited || (g.flags || []).includes('HideFromInfo');
+    if (hidden) for (const t of g.templates || []) t._hideFromInfo = true;
+    _stampHiddenGroups(g.child_effects, hidden);
+  }
 }
 
 /**
@@ -6600,6 +6614,8 @@ function encodeAtomsForEmit(templates, baseTemplates, powerName) {
     if (src && src._summonWindow > 0) patch.summonWindow = src._summonWindow;
     // Main target vs the rest of a targeted AoE, off the group (AtomicEffect.targetScope).
     if (src && src._targetScope) patch.targetScope = src._targetScope;
+    // A row the game's info window hides, off the group (AtomicEffect.hideFromInfo).
+    if (src && src._hideFromInfo) patch.hideFromInfo = true;
     // The entity this EntCreate row spawns, verbatim from the template's params. Carried so a
     // roster projection can name each summoned pet INCLUDING the gated templates extractSummon
     // skips (the Soldiers Medic at combatlevel>17), whose entity name otherwise never reaches the

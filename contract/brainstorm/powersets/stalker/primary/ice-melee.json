@@ -3151,7 +3151,16 @@
      [
       "Attacked",
       "MissionObjectClick"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Meta",
@@ -3197,7 +3206,16 @@
      [
       "Attacked",
       "MissionObjectClick"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -4362,7 +4380,20 @@
      null,
      null,
      null,
-     0.33
+     0.33,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -4396,6 +4427,32 @@
       "target.HasTag?",
       "&&"
      ],
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
      true
     ],
     [
@@ -4444,7 +4501,24 @@
      null,
      null,
      null,
-     "StealthCrit"
+     "StealthCrit",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -4492,7 +4566,24 @@
      null,
      null,
      null,
-     "ASTeamCrit"
+     "ASTeamCrit",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",

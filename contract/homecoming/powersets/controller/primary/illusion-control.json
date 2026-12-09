@@ -3303,7 +3303,9 @@
      null,
      null,
      null,
-     "Pets_Decoy"
+     "Pets_Decoy",
+     null,
+     true
     ],
     [
      "EntCreate",
@@ -3361,7 +3363,9 @@
      null,
      null,
      null,
-     "Pets_Decoy"
+     "Pets_Decoy",
+     null,
+     true
     ],
     [
      "EntCreate",
@@ -3419,7 +3423,9 @@
      null,
      null,
      null,
-     "Pets_Decoy"
+     "Pets_Decoy",
+     null,
+     true
     ],
     [
      "Meta",
@@ -3464,7 +3470,22 @@
      null,
      "MirrorArmy",
      null,
-     "cancel_mods"
+     "cancel_mods",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "EntCreate",

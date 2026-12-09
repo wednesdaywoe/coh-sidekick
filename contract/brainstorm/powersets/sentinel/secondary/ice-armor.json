@@ -3935,6 +3935,11 @@
      null,
      null,
      null,
+     true,
+     null,
+     null,
+     null,
+     null,
      true
     ],
     [
@@ -3970,7 +3975,24 @@
      null,
      null,
      null,
-     "HybernateRoot"
+     "HybernateRoot",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -4005,7 +4027,24 @@
      null,
      null,
      null,
-     "HybernateRoot"
+     "HybernateRoot",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -4040,7 +4079,24 @@
      null,
      null,
      null,
-     "HybernateRoot"
+     "HybernateRoot",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "ExecutePower",
@@ -4378,7 +4434,13 @@
      null,
      "OnActivate",
      null,
-     "disable_toggle"
+     "disable_toggle",
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -5566,7 +5628,13 @@
      null,
      "OnActivate",
      null,
-     "disable_toggle"
+     "disable_toggle",
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "conditionalEffects": [

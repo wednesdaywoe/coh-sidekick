@@ -5022,7 +5022,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -5106,7 +5107,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -5190,7 +5192,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -5289,7 +5292,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -5394,7 +5398,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -5478,7 +5483,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Meta",
@@ -5549,7 +5555,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ]
    ],
    "conditionalEffects": [
@@ -8316,7 +8323,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -8400,7 +8408,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -8484,7 +8493,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -8583,7 +8593,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -8688,7 +8699,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Damage",
@@ -8772,7 +8784,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Meta",
@@ -8843,7 +8856,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ]
    ],
    "conditionalEffects": [

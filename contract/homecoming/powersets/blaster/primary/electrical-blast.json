@@ -3269,7 +3269,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Recovery",
@@ -3325,7 +3326,8 @@
      null,
      null,
      null,
-     "SecondaryTargets"
+     "SecondaryTargets",
+     true
     ],
     [
      "Mez",

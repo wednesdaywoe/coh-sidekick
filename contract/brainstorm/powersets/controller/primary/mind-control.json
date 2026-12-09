@@ -110,7 +110,20 @@
      null,
      null,
      null,
-     0.25
+     0.25,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -158,7 +171,20 @@
      null,
      null,
      null,
-     0.25
+     0.25,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -192,7 +218,34 @@
       "target.HasTag?",
       "!",
       "&&"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -382,7 +435,24 @@
      null,
      null,
      null,
-     "Containment"
+     "Containment",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -2606,7 +2676,20 @@
      null,
      null,
      null,
-     0.1
+     0.1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -2650,7 +2733,24 @@
      null,
      null,
      null,
-     "Overpower"
+     "Overpower",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -3123,7 +3223,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Mez",
@@ -3183,7 +3284,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Mez",
@@ -3247,7 +3349,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Mez",
@@ -3307,7 +3410,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Mez",

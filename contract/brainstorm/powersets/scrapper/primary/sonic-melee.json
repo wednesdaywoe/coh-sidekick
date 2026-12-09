@@ -5180,7 +5180,13 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -5259,7 +5265,13 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -5331,7 +5343,20 @@
      [
       "Foe"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -5418,7 +5443,20 @@
      [
       "Foe"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -5511,7 +5549,20 @@
      [
       "Foe"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -5583,7 +5634,20 @@
      [
       "Foe"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "conditionalEffects": [
@@ -8428,7 +8492,13 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -8507,7 +8577,13 @@
      null,
      null,
      null,
-     "sonicatuneself"
+     "sonicatuneself",
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -8579,7 +8655,20 @@
      [
       "Foe"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -8666,7 +8755,20 @@
      [
       "Foe"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -8759,7 +8861,20 @@
      [
       "Foe"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -8831,7 +8946,20 @@
      [
       "Foe"
      ],
-     1.5
+     1.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "conditionalEffects": [

@@ -795,6 +795,10 @@ pub struct AtomicEffect {
     /// group's `MainTargetOnly` / `SecondaryTargetsOnly` flags (Homecoming) or its distance
     /// ring on a targeted AoE (Rebirth, Thunderspy).
     pub target_scope: Option<TargetScope>,
+
+    /// The game's power-info window leaves this row out: its group is flagged `HideFromInfo`.
+    /// STAMPED BY THE CONVERTER, since the flag sits on the group (inherited by child groups).
+    pub hide_from_info: Option<bool>,
 }
 
 impl AtomicEffect {
@@ -820,6 +824,16 @@ impl AtomicEffect {
     /// (`baseAtoms` drops `gated` atoms; absent ⇒ base.)
     pub fn is_gated(&self) -> bool {
         self.gated == Some(true)
+    }
+
+    /// A hidden self-penalty to a strength: the game's way of switching your attacks off while
+    /// a power runs (Geode's −999 Damage and Accuracy while encased). The game never shows it,
+    /// and it isn't a debuff to plan around, so neither the card nor the totals read it.
+    pub fn is_hidden_self_lockout(&self) -> bool {
+        self.hide_from_info == Some(true)
+            && self.to_who == Some(ToWho::Self_)
+            && self.aspect == Some(Aspect::Str)
+            && self.scale.is_some_and(|s| s < 0.0)
     }
 
     /// Reaches only the targets around a targeted AoE's main one (Envenom's lesser copy).

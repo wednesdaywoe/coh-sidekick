@@ -654,7 +654,24 @@
      null,
      null,
      null,
-     "Poison DoT"
+     "Poison DoT",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "GrantPower",
@@ -1073,7 +1090,24 @@
      null,
      null,
      null,
-     "Poison DoT"
+     "Poison DoT",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "specialEffects": [
@@ -1768,7 +1802,24 @@
      null,
      null,
      null,
-     "Poison DoT"
+     "Poison DoT",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "GrantPower",
@@ -2187,7 +2238,24 @@
      null,
      null,
      null,
-     "Poison DoT"
+     "Poison DoT",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "specialEffects": [
@@ -3282,7 +3350,24 @@
      null,
      null,
      null,
-     "Poison DoT"
+     "Poison DoT",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "specialEffects": [
@@ -5046,7 +5131,24 @@
        null,
        null,
        null,
-       "Poison DoT"
+       "Poison DoT",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       true
       ]
      ]
     },
@@ -6010,7 +6112,24 @@
        null,
        null,
        null,
-       "Poison DoT"
+       "Poison DoT",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       true
       ]
      ]
     }
@@ -6573,7 +6692,16 @@
      [
       "Attacked",
       "MissionObjectClick"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Meta",
@@ -6619,7 +6747,16 @@
      [
       "Attacked",
       "MissionObjectClick"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -7814,7 +7951,24 @@
      null,
      null,
      null,
-     "Poison DoT"
+     "Poison DoT",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Meta",
@@ -7870,7 +8024,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ]
    ],
    "specialEffects": [
@@ -9374,7 +9529,24 @@
      null,
      null,
      null,
-     "Poison DoT"
+     "Poison DoT",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -10634,7 +10806,24 @@
      null,
      null,
      null,
-     "Poison DoT"
+     "Poison DoT",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ]
    ],
    "specialEffects": [

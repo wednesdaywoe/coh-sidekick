@@ -7,7 +7,7 @@ use crate::atom::*;
 use serde_json::Value;
 
 /// Wire order authority. MUST match the TS `ATOM_TUPLE_FIELDS` exactly.
-pub const ATOM_TUPLE_FIELDS: [&str; 49] = [
+pub const ATOM_TUPLE_FIELDS: [&str; 50] = [
     "effectType",
     "subType",
     "scale",
@@ -57,6 +57,7 @@ pub const ATOM_TUPLE_FIELDS: [&str; 49] = [
     "petClass",
     "entityDef",
     "targetScope",
+    "hideFromInfo",
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -191,6 +192,7 @@ pub fn decode_atom(tuple: &[Value]) -> Result<AtomicEffect, AtomDecodeError> {
         pet_class: s(46)?.map(Box::from),
         entity_def: s(47)?.map(Box::from),
         target_scope: parse::<TargetScope>(48, s(48)?)?,
+        hide_from_info: b(49)?,
     })
 }
 

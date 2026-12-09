@@ -2505,7 +2505,8 @@
           null,
           null,
           null,
-          "SecondaryTargets"
+          "SecondaryTargets",
+          true
          ],
          [
           "Endurance",
@@ -2558,7 +2559,8 @@
           null,
           null,
           null,
-          "SecondaryTargets"
+          "SecondaryTargets",
+          true
          ],
          [
           "Meta",
@@ -2611,7 +2613,8 @@
           null,
           null,
           null,
-          "SecondaryTargets"
+          "SecondaryTargets",
+          true
          ],
          [
           "Damage",
@@ -2687,7 +2690,8 @@
           null,
           null,
           null,
-          "SecondaryTargets"
+          "SecondaryTargets",
+          true
          ],
          [
           "Meta",
@@ -2744,7 +2748,8 @@
           null,
           null,
           null,
-          "SecondaryTargets"
+          "SecondaryTargets",
+          true
          ],
          [
           "Mez",
@@ -2801,7 +2806,8 @@
           null,
           null,
           null,
-          "SecondaryTargets"
+          "SecondaryTargets",
+          true
          ],
          [
           "Mez",
@@ -2858,7 +2864,8 @@
           null,
           null,
           null,
-          "SecondaryTargets"
+          "SecondaryTargets",
+          true
          ],
          [
           "Damage",

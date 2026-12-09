@@ -110,7 +110,20 @@
      null,
      null,
      null,
-     0.25
+     0.25,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Damage",
@@ -144,7 +157,34 @@
       "target.HasTag?",
       "!",
       "&&"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -392,7 +432,13 @@
      null,
      null,
      null,
-     "domination"
+     "domination",
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -2300,7 +2346,34 @@
       "target.HasTag?",
       "!",
       "&&"
-     ]
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -2456,7 +2529,13 @@
      null,
      null,
      null,
-     "domination"
+     "domination",
+     null,
+     null,
+     null,
+     null,
+     null,
+     true
     ],
     [
      "Mez",
@@ -2885,7 +2964,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Mez",
@@ -2945,7 +3025,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Mez",
@@ -3009,7 +3090,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Mez",
@@ -3069,7 +3151,8 @@
      null,
      null,
      null,
-     "MainTarget"
+     "MainTarget",
+     true
     ],
     [
      "Mez",

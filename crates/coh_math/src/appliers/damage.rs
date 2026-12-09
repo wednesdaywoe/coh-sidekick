@@ -81,9 +81,13 @@ pub fn damage_buff_is_defiance_only(power: &Power) -> bool {
 /// rule rather than the distribution that currently makes both forms agree.
 ///
 /// Value is `|scale|` (`makeEffect`'s `Math.abs`); the apply site negates it.
+///
+/// Geode's hidden −999 is skipped: it switches your attacks off while encased, and as a total
+/// it read −99900% damage for the whole build.
 pub fn self_damage_debuff_value(power: &Power) -> Option<TypedValue> {
     let last = power.atoms.iter().rfind(|a| {
         !is_gated(a)
+            && !a.is_hidden_self_lockout()
             && a.effect_type == Some(EffectType::DamageBuff)
             && a.aspect == Some(Aspect::Str)
             && is_damage_debuff(a)
