@@ -42,6 +42,12 @@ dist/
 .env.*
 !.env.example
 
+# The Discord changelog push's posted-record (scripts/push-changelog-discord.cjs). A publishing
+# side-effect, not app data: it is not in the deployed bundle, and keeping it out of git means
+# updating it never leaves uncommitted work or triggers a deploy. Machine-local; a fresh machine
+# runs `npm run changelog:push -- --init` once to mark what is already out.
+.changelog-posted.json
+
 # OS noise
 .DS_Store
 Thumbs.db

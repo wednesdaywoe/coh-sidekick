@@ -3,9 +3,10 @@
  * push-changelog-discord.cjs — post new changelog entries to Discord. Run by hand, never by a hook.
  *
  * Reads crates/app/public/changelog.json (the same file the app's Changelog and Welcome windows read),
- * compares each entry's `id` against the committed record in .changelog-posted.json, and posts
- * only the ones not yet posted, as one embed per date. The record is written only after Discord
- * accepts the post, and it travels in git, so a second machine does not repost.
+ * compares each entry's `id` against the record in .changelog-posted.json, and posts only the ones
+ * not yet posted, as one embed per date. The record is written only after Discord accepts the post.
+ * It is git-ignored and machine-local — a publishing side-effect, not app data, and not in the
+ * deployed bundle — so updating it never leaves uncommitted work or triggers a deploy.
  *
  * Dedup is on the id, not the text: rewording an entry does not repost it, changing its id does.
  *
@@ -93,8 +94,8 @@ function flattenEntries() {
 
 function loadState() {
   if (!fs.existsSync(STATE_PATH)) {
-    // Missing is not "nothing posted": that would repost everything. The file ships in git, so
-    // its absence means something is off, and the two ways forward are both deliberate.
+    // Missing is not "nothing posted": that would repost everything. The record is machine-local,
+    // so its absence means a fresh machine or a deleted file; the two ways forward are deliberate.
     throw new Error(
       `${STATE_PATH} is missing. Run with --init to mark every current entry as posted, ` +
         `or --force-backlog to post all of them.`,
