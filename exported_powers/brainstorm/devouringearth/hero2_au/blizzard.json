@@ -6,7 +6,7 @@
   "display_name": "Blizzard",
   "display_fullname": "DevouringEarth Hero2 AU Blizzard",
   "display_help": "The Blizzard is freezing you. You are taking Cold damage over time and your Accuracy, attack speed and movement speed are reduced.",
-  "display_short_help": "DoT(Cold), -ACC, -Speed, -Recharge",
+  "display_short_help": "Ranged (Location AoE), DoT(Cold), Foe Knockdown, -SPD, -Recharge, -ToHit",
   "icon": "iceblast_blizzard.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 100.0,
+  "range": 200.0,
   "range_secondary": 0.0,
   "activation_time": 2.03,
   "time_to_root": 2.03,
-  "recharge_time": 90.0,
+  "recharge_time": 170.0,
   "activate_period": 0.0,
-  "endurance_cost": 14.0,
+  "endurance_cost": 37.24,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -67,7 +67,7 @@
           "target": "AnyAffected",
           "table": "Ranged_Ones",
           "scale": -1.0,
-          "duration": "25 seconds",
+          "duration": "15 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -82,15 +82,24 @@
           "stack_limit": 2,
           "stack_key": null,
           "params": {
-            "entity_def": "Pets_Blizzard",
+            "display_name": "Blizzard",
             "priority_list": "PL_StaticObject",
+            "redirects": [
+              "Pets.ResistAll.ResistAll",
+              "Pets.Blizzard.Blizzard",
+              "Pets.Blizzard.Snow"
+            ],
             "type": "EntCreate"
           },
           "flags": [
-            "CopyBoosts"
+            "IgnoreStrength",
+            "IgnoreResistance",
+            "CopyBoosts",
+            "CopyCreatorMods",
+            "PseudoPet"
           ],
-          "flags_raw": 1280,
-          "flags2_raw": 4
+          "flags_raw": 1072,
+          "flags2_raw": 44
         }
       ]
     }

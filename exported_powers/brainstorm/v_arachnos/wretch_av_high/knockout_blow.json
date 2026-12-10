@@ -6,7 +6,7 @@
   "display_name": "Knockout Blow",
   "display_fullname": "V Arachnos Wretch AV High Knockout Blow",
   "display_help": "Wretch has hit you with a Knockout Blow. You are Held.",
-  "display_short_help": "Hold",
+  "display_short_help": "Melee, Extreme DMG(Smash), Foe Hold, Knockup",
   "icon": "superstrength_knockoutblow.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -20,9 +20,9 @@
   "range_secondary": 0.0,
   "activation_time": 2.23,
   "time_to_root": 2.23,
-  "recharge_time": 15.0,
+  "recharge_time": 25.0,
   "activate_period": 0.0,
-  "endurance_cost": 17.5,
+  "endurance_cost": 24.92,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 2.0,
+          "scale": 2.56,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -102,7 +102,7 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_Stun",
-          "scale": 10.0,
+          "scale": 4.0,
           "duration": "0 seconds",
           "magnitude": 3.0,
           "delay": 0.0,
@@ -169,6 +169,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Wretch_AV_High"

@@ -223,6 +223,9 @@
       ]
     }
   ],
+  "strengths_disallowed": [
+    "Range"
+  ],
   "available_level": 0,
   "powerset": "V_Arachnos.Tarantula_Mistress"
 }

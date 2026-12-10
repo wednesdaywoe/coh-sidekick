@@ -5,24 +5,24 @@
   "type": "Click",
   "display_name": "Slash",
   "display_fullname": "V Arachnos ShadowSpider Slash",
-  "display_help": "Shadow Spider has lowered your accuracy with her blade.",
-  "display_short_help": "-ACC",
-  "icon": "katana_slash.png",
+  "display_help": "Shadow Spider performs a quick Slash that can reduce a target's To Hit.",
+  "display_short_help": "Melee, Moderate DMG(Negative/Lethal), Foe -ToHit",
+  "icon": "sword_slash.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
-  "accuracy": 1.2,
+  "accuracy": 1.05,
   "effect_area": "SingleTarget",
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 1.37,
   "time_to_root": 1.37,
-  "recharge_time": 8.0,
+  "recharge_time": 4.0,
   "activate_period": 0.0,
-  "endurance_cost": 5.88,
+  "endurance_cost": 7.0,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.42,
+          "scale": 0.5,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -102,7 +102,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.42,
+          "scale": 0.5,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -135,7 +135,7 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_DeBuff_ToHit",
-          "scale": 1.0,
+          "scale": 0.75,
           "duration": "6 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -150,13 +150,19 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "POWERS/DARKNESSCONTROL/CHILLOFNIGHTHITCONTNUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags_raw": 1280
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.ShadowSpider"

@@ -1249,8 +1249,8 @@
   ],
   "category": "event",
   "icon": "EO_Arctic_Hysteria.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Arctic Hysteria",
   "pieces": [
    {
@@ -2269,8 +2269,8 @@
   ],
   "category": "event",
   "icon": "EO_Bears_Slumber.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Bear's Slumber",
   "pieces": [
    {
@@ -2540,8 +2540,8 @@
   ],
   "category": "event",
   "icon": "EO_Black_Ice.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Black Ice",
   "pieces": [
    {
@@ -3430,8 +3430,8 @@
   ],
   "category": "event",
   "icon": "EO_Boreal_Storm.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Boreal Storm",
   "pieces": [
    {
@@ -3577,8 +3577,8 @@
   ],
   "category": "event",
   "icon": "EO_Brain_Freeze.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Brain Freeze",
   "pieces": [
    {
@@ -4719,8 +4719,8 @@
   ],
   "category": "event",
   "icon": "EO_Chilling_Howl.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Chilling Howl",
   "pieces": [
    {
@@ -5229,8 +5229,8 @@
   ],
   "category": "event",
   "icon": "EO_Cold_Exposure.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Cold Exposure",
   "pieces": [
    {
@@ -18538,8 +18538,8 @@
   ],
   "category": "event",
   "icon": "EO_Polar_Vortex.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Polar Vortex",
   "pieces": [
    {
@@ -23448,8 +23448,8 @@
   ],
   "category": "event",
   "icon": "SEO_Arctic_Hysteria.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Arctic Hysteria",
   "pieces": [
    {
@@ -24039,8 +24039,8 @@
   ],
   "category": "event",
   "icon": "SEO_Bears_Slumber.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Bear's Slumber",
   "pieces": [
    {
@@ -24191,8 +24191,8 @@
   ],
   "category": "event",
   "icon": "SEO_Black_Ice.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Black Ice",
   "pieces": [
    {
@@ -24629,8 +24629,8 @@
   ],
   "category": "event",
   "icon": "SEO_Boreal_Storm.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Boreal Storm",
   "pieces": [
    {
@@ -24776,8 +24776,8 @@
   ],
   "category": "event",
   "icon": "SEO_Brain_Freeze.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Brain Freeze",
   "pieces": [
    {
@@ -25070,8 +25070,8 @@
   ],
   "category": "event",
   "icon": "SEO_Chilling_Howl.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Chilling Howl",
   "pieces": [
    {
@@ -25222,8 +25222,8 @@
   ],
   "category": "event",
   "icon": "SEO_Cold_Exposure.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Cold Exposure",
   "pieces": [
    {
@@ -27748,8 +27748,8 @@
   ],
   "category": "event",
   "icon": "SEO_Polar_Vortex.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Polar Vortex",
   "pieces": [
    {
@@ -28887,8 +28887,8 @@
   ],
   "category": "event",
   "icon": "SEO_Whiteout.png",
-  "maxLevel": 50,
-  "minLevel": 50,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Superior Whiteout",
   "pieces": [
    {
@@ -32298,8 +32298,8 @@
   ],
   "category": "event",
   "icon": "EO_Whiteout.png",
-  "maxLevel": 50,
-  "minLevel": 10,
+  "maxLevel": 1,
+  "minLevel": 1,
   "name": "Whiteout",
   "pieces": [
    {

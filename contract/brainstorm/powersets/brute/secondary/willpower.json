@@ -3616,7 +3616,7 @@
     "accuracy": 1,
     "recharge": 300,
     "endurance": 2.6,
-    "castTime": 3.1
+    "castTime": 1.5
    },
    "allowedEnhancements": [
     "Resistance",

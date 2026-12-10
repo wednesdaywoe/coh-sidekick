@@ -3,8 +3,8 @@
   "dataset": "homecoming",
   "inputs": {
     "bundle": "contract/homecoming/bundle.json.gz",
-    "bundleFnv1a64": "f54ac0247a27da13",
-    "bundleBytes": 2428146,
+    "bundleFnv1a64": "ba5e2b2be53e44e9",
+    "bundleBytes": 2428147,
     "builds": "fixtures/totals/homecoming/synthetic.jsonl",
     "buildsFnv1a64": "eb7bc5953647fa7b",
     "buildsBytes": 132910

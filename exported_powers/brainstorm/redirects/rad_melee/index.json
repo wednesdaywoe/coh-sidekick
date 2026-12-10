@@ -28,7 +28,7 @@
   "power_short_helps": [
     "Melee, Light DMG(Energy/Smash), Foe -Def, -Res(All), Special",
     "Melee, Moderate DMG(Energy/Smash), Foe -Def, Knockdown, Special",
-    "Melee, DMG(Energy/Smash), Foe, -Def, -Regen, -Contaminated, Special",
+    "Melee, DMG(Energy/Smash), Foe, -Def, -Contaminated, Special",
     "Melee, Minor DMG(Energy/Smash), Foe -Def, Disorient, Special",
     "PBAoE, DMG(Energy/Toxic), Foe -Def, Disorient, Special"
   ],

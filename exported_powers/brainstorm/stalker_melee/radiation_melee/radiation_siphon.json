@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Radiation Siphon",
   "display_fullname": "Stalker Melee Radiation Melee Radiation Siphon",
-  "display_help": "You pummel your foe with a deadly smashing attack dealing High Energy and Smashing damage and reducing their defense and health regeneration. Hitting Contaminated targets will also heal you for a large amount of health over 3 seconds, reduce their regeneration even further, and remove the Contaminated effect from the target. However, uncontaminated targets have a moderate chance to be affected by the Contaminated effect. Hitting Contaminated foes with single target Radiation Melee powers causes a small burst of damage around the target.",
-  "display_short_help": "Melee, DMG(Energy/Smash), Foe, -Def, -Regen, -Contaminated, Special",
+  "display_help": "You pummel your foe with a deadly smashing attack dealing High Energy and Smashing damage and reducing their defense. Hitting Contaminated targets will also heal you for a large amount of health over 5 seconds. Uncontaminated targets have a moderate chance to be affected by the Contaminated effect. <br><br>Contaminated foes suffer reduced regeneration, and hitting them with single target Radiation Melee powers causes a small burst of damage around the target.",
+  "display_short_help": "Melee, DMG(Energy/Smash), Foe, -Def, Special",
   "icon": "radiationmelee_radiationsiphon.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -18,8 +18,8 @@
   "arc": 0.0,
   "range": 7.0,
   "range_secondary": 0.0,
-  "activation_time": 2.23,
-  "time_to_root": 2.23,
+  "activation_time": 1.93,
+  "time_to_root": 1.93,
   "recharge_time": 10.0,
   "activate_period": 0.0,
   "endurance_cost": 10.192,
@@ -304,7 +304,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_PvPDamage",
-          "scale": 0.5902,
+          "scale": 0.5377,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -337,7 +337,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_PvPDamage",
-          "scale": 1.7707,
+          "scale": 1.6132,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -398,7 +398,7 @@
               "aspect": "Absolute",
               "target": "AnyAffected",
               "table": "Melee_PvPDamage",
-              "scale": 2.361,
+              "scale": 2.151,
               "duration": "0 seconds",
               "magnitude": 1.0,
               "delay": 0.0,
@@ -467,7 +467,7 @@
               "aspect": "Absolute",
               "target": "AnyAffected",
               "table": "Melee_PvPDamage",
-              "scale": 2.361,
+              "scale": 2.151,
               "duration": "0 seconds",
               "magnitude": 1.0,
               "delay": 0.0,
@@ -587,41 +587,6 @@
             "IgnoreResistance"
           ],
           "flags_raw": 1072
-        },
-        {
-          "attribs": [
-            "Regeneration"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Melee_Ones",
-          "scale": -1.0,
-          "duration": "10 seconds",
-          "magnitude": 0.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Replace",
-          "stack_limit": 2,
-          "stack_key": null,
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "GENERICCONTINUING/DEBUFFMAXHPCONTINUING.FX",
-            "conditional_bits": [],
-            "conditional_fx": null
-          },
-          "flags": [
-            "IgnoreStrength"
-          ],
-          "flags_raw": 1296
         }
       ]
     },
@@ -631,15 +596,7 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [
-        "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated",
-        "target.ownPower?",
-        "!",
-        "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated_Imunity",
-        "target.ownPower?",
-        "!",
-        "&&"
-      ],
+      "requires_expression": [],
       "tags": [
         "Contaminated"
       ],
@@ -683,7 +640,7 @@
           "messages": {
             "display_attacker_hit": "You contaminate {PlayerDest}!",
             "display_victim_hit": "{PlayerSource} has contaminated you.",
-            "display_float": "Contaminated!",
+            "display_float": null,
             "display_attrib_defense_float": null,
             "display_info": null
           },
@@ -703,7 +660,7 @@
           "target": "AnyAffected",
           "table": "Melee_Ones",
           "scale": 0.0,
-          "duration": "10 seconds",
+          "duration": "9.1 seconds",
           "magnitude": 0.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -725,6 +682,66 @@
           },
           "flags_raw": 1280
         }
+      ],
+      "child_effects": [
+        {
+          "chance": 1.0,
+          "ppm": 0.0,
+          "delay": 0.0,
+          "radius_inner": -1.0,
+          "radius_outer": -1.0,
+          "requires_expression": [
+            "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated",
+            "target.ownPower?",
+            "!"
+          ],
+          "tags": [],
+          "flags": [],
+          "is_pvp": "EITHER",
+          "requires_pv": "EITHER",
+          "requires_default": "SATISFIED",
+          "eval_flags": 0,
+          "templates": [
+            {
+              "attribs": [
+                "Null"
+              ],
+              "type": "Magnitude",
+              "application_type": "OnTick",
+              "aspect": "Absolute",
+              "target": "AnyAffected",
+              "table": "Melee_Ones",
+              "scale": 1.0,
+              "duration": "0 seconds",
+              "magnitude": 1.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 0.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Individual",
+              "stack": "Replace",
+              "stack_limit": 2,
+              "stack_key": null,
+              "messages": {
+                "display_attacker_hit": null,
+                "display_victim_hit": null,
+                "display_float": "Contaminated!",
+                "display_attrib_defense_float": null,
+                "display_info": null
+              },
+              "flags": [
+                "IgnoreStrength",
+                "IgnoreResistance",
+                "KeepThroughDeath"
+              ],
+              "flags_raw": 17456
+            }
+          ]
+        }
       ]
     },
     {
@@ -744,48 +761,6 @@
       "requires_default": "UNSATISFIED",
       "eval_flags": 0,
       "templates": [
-        {
-          "attribs": [
-            "Heal_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "Self",
-          "table": "Melee_HealSelf",
-          "scale": 0.6667,
-          "duration": "2.1 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 1.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": null,
-            "display_victim_hit": "You are healed by your {PowerName} for {Damage} health points over time.",
-            "display_float": null,
-            "display_attrib_defense_float": null,
-            "display_info": null
-          },
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "PFX",
-            "conditional_bits": [],
-            "conditional_fx": null
-          },
-          "flags": [
-            "IgnoreCombatMods"
-          ],
-          "flags_raw": 320
-        },
         {
           "attribs": [
             "Execute_Power"
@@ -825,98 +800,45 @@
         },
         {
           "attribs": [
-            "Regeneration"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Melee_Ones",
-          "scale": -1.0,
-          "duration": "10 seconds",
-          "magnitude": 0.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Replace",
-          "stack_limit": 2,
-          "stack_key": null,
-          "flags": [
-            "IgnoreStrength"
-          ],
-          "flags_raw": 1296
-        }
-      ]
-    },
-    {
-      "chance": 0.3199999928474426,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated",
-        "target.ownPower?",
-        "!"
-      ],
-      "tags": [
-        "Contaminated"
-      ],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "EITHER",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Grant_Power"
+            "Heal_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
           "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Melee_Ones",
-          "scale": 1.0,
-          "duration": "0 seconds",
+          "target": "Self",
+          "table": "Melee_HealSelf",
+          "scale": 0.3334,
+          "duration": "4.1 seconds",
           "magnitude": 1.0,
-          "delay": 0.3,
+          "delay": 0.0,
           "duration_expression": [],
           "magnitude_expression": [],
-          "application_period": 0.0,
+          "application_period": 1.0,
           "tick_chance": 1.0,
           "tick_mag_multiplier": 1.0,
           "tick_mag_additive": 0.0,
           "jit_requires": [],
           "caster_stack": "Individual",
-          "stack": "Replace",
+          "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
-          "params": {
-            "power_names": [
-              "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated"
-            ],
-            "count": 1,
-            "type": "Power"
-          },
           "messages": {
-            "display_attacker_hit": "You contaminate {PlayerDest}!",
-            "display_victim_hit": "{PlayerSource} has contaminated you.",
-            "display_float": "Contaminated!",
+            "display_attacker_hit": null,
+            "display_victim_hit": "You are healed by your {PowerName} for {Damage} health points over time.",
+            "display_float": null,
             "display_attrib_defense_float": null,
             "display_info": null
           },
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "PFX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
           "flags": [
-            "IgnoreStrength",
-            "IgnoreResistance"
+            "IgnoreCombatMods"
           ],
-          "flags_raw": 1072
+          "flags_raw": 320
         }
       ]
     }

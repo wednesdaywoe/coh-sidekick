@@ -17,8 +17,8 @@
     "Unstoppable"
   ],
   "power_short_helps": [
-    "Hold",
-    "Self, +Res(Disorient, Sleep, Hold, Immobilize, All DMG but Psionics)"
+    "Melee, Extreme DMG(Smash), Foe Hold, Knockup",
+    "Self +Res(Disorient, Sleep, Hold, Immobilize, Knock, Repel, All DMG but Psionics), +Recovery"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

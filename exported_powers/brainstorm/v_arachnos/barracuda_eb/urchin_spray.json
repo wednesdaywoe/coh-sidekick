@@ -3,26 +3,26 @@
   "full_name": "V_Arachnos.Barracuda_EB.Urchin_Spray",
   "short_name": "Urchin_Spray",
   "type": "Click",
-  "display_name": "Urchin Spray",
+  "display_name": "Wave of Urchins",
   "display_fullname": "V Arachnos Barracuda EB Urchin Spray",
-  "display_help": "Shoots spiny burs at your foe.",
-  "display_short_help": "Cone Lethal, Knockback",
-  "icon": "assaultweapons_shotgunbuckshot.png",
+  "display_help": "Projects a shockwave of spiny burs that can travel a short distance, traveling in a wide arc dealing moderate damage and knocking back foes.",
+  "display_short_help": "Close (Cone), Moderate DMG(Cold/Lethal), Foe Knockdown",
+  "icon": "claws_wave.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
   "accuracy": 1.0,
   "effect_area": "Cone",
   "max_targets_hit": 16,
-  "radius": 40.0,
-  "arc": 0.3490658700466156,
-  "range": 40.0,
+  "radius": 30.0,
+  "arc": 1.5707963705062866,
+  "range": 30.0,
   "range_secondary": 0.0,
-  "activation_time": 1.7,
-  "time_to_root": 1.7,
-  "recharge_time": 8.0,
+  "activation_time": 1.0,
+  "time_to_root": 1.0,
+  "recharge_time": 10.8,
   "activate_period": 0.0,
-  "endurance_cost": 11.48,
+  "endurance_cost": 14.616,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -43,7 +43,7 @@
   "slot_requires": [],
   "attack_types": [
     112,
-    120
+    128
   ],
   "effects": [
     {
@@ -62,14 +62,47 @@
       "templates": [
         {
           "attribs": [
+            "Cold_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Melee_Damage",
+          "scale": 0.7,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Cold damage.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Cold damage.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
             "Lethal_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
           "aspect": "Absolute",
           "target": "AnyAffected",
-          "table": "Ranged_Damage",
-          "scale": 0.82,
+          "table": "Melee_Damage",
+          "scale": 0.3,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -87,6 +120,39 @@
           "messages": {
             "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Lethal damage.",
             "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Lethal damage.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Knockback"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "AnyAffected",
+          "table": "Melee_Knockback",
+          "scale": 0.7,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You knock {PlayerDest} off their feet with your {PowerName}!",
+            "display_victim_hit": "{PlayerSource} knocks you off your feet with their {PowerName}!",
             "display_float": null,
             "display_attrib_defense_float": null,
             "display_info": null

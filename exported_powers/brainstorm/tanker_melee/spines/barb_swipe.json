@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Barb Swipe",
   "display_fullname": "Tanker Melee Spines Barb Swipe",
-  "display_help": "Shred your opponent with a quick swipe from your Spines. Barb Swipe deals Light Lethal damage.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and regeneration. The more the poison stacks, the more damage it deals.<br><br>Barb Swipe inflicts 2 stacks of poison.",
+  "display_help": "Shred your opponent with a quick swipe from your Spines. Barb Swipe deals Light Lethal damage.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and recharge. The more the poison stacks, the more damage it deals.<br><br>Barb Swipe inflicts 2 stacks of poison.",
   "display_short_help": "Melee, DMG(Lethal), DoT(Toxic), -SPD, -Recharge",
   "icon": "quills_swipe.png",
   "auto_issue": false,

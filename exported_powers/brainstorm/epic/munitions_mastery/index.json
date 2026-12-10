@@ -27,7 +27,7 @@
   ],
   "power_short_helps": [
     "Auto: Self +Res (All but Psionic)",
-    "Ranged, DMG(Cold), Foe Hold, -SPD, -Recharge",
+    "Ranged, DMG(Cold), Foe Hold, -SPD, -Recharge, -Fly",
     "Ranged (Targeted AoE), Minor DMG(Smash), Foe Sleep",
     "Ranged Foe -DEF, -RES (All)",
     "Interruptible (Targeted AoE), DMG(Lethal/Smash), Foe Knockback"

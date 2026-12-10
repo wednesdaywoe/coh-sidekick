@@ -102,7 +102,7 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Ranged_Stun",
-          "scale": 10.0,
+          "scale": 6.0,
           "duration": "0 seconds",
           "magnitude": 4.0,
           "delay": 0.0,

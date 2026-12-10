@@ -1,0 +1,39 @@
+{
+  "key": "Epic.Brute_Tanker_Weapon_Mastery",
+  "display_name": "Weapon Mastery",
+  "help": "Devices are equipment you have constructed for use in combat. By using them strategically, you can gain a great tactical advantage. Traps, non-lethal munitions, and demolitions are available in this power set.",
+  "short_help": "Weapon Mastery",
+  "icon": "weapon_mastery_set.ico",
+  "powers": [
+    "Epic.Brute_Tanker_Weapon_Mastery.Physical_Perfection",
+    "Epic.Brute_Tanker_Weapon_Mastery.Web_Grenade",
+    "Epic.Brute_Tanker_Weapon_Mastery.Shuriken",
+    "Epic.Brute_Tanker_Weapon_Mastery.Targeting_Drone",
+    "Epic.Brute_Tanker_Weapon_Mastery.Exploding_Shuriken"
+  ],
+  "available_level": [
+    34,
+    34,
+    37,
+    40,
+    43
+  ],
+  "power_display_names": [
+    "Physical Perfection",
+    "Web Grenade",
+    "Shuriken",
+    "Targeting Drone",
+    "Exploding Shuriken"
+  ],
+  "power_short_helps": [
+    "Auto: Self, +Regeneration, +Recovery",
+    "Ranged, Target Immobilize, -Recharge, -Fly",
+    "Ranged, DMG(Lethal)",
+    "Toggle: Self +To Hit, +ACC, +Perception, Res(DeBuff To Hit)",
+    "Ranged (Targeted AoE), DMG(Lethal)"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

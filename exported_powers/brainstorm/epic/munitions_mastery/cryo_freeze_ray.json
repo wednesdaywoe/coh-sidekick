@@ -6,7 +6,7 @@
   "display_name": "Cryo Freeze Ray",
   "display_fullname": "Epic Munitions Mastery Cryo Freeze Ray",
   "display_help": "Although this weapon deals very little damage, the Cryo Freeze Ray encases your foe in a block of ice, holding him helpless in place for a while.",
-  "display_short_help": "Ranged, DMG(Cold), Foe Hold, -SPD, -Recharge",
+  "display_short_help": "Ranged, DMG(Cold), Foe Hold, -SPD, -Recharge, -Fly",
   "icon": "munitionsmastery_cryofreezeray.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -418,6 +418,35 @@
             "IgnoreResistance"
           ],
           "flags_raw": 1072
+        },
+        {
+          "attribs": [
+            "Fly"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "AnyAffected",
+          "table": "Ranged_Ones",
+          "scale": -1.6,
+          "duration": "15 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "flags": [
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1056
         }
       ]
     }

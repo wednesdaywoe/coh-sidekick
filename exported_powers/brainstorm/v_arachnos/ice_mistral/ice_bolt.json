@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Ice Bolt",
   "display_fullname": "V Arachnos Ice Mistral Ice Bolt",
-  "display_help": "Your Attack and Movement rate has been slowed.",
-  "display_short_help": "-Recharge, -SPD",
+  "display_help": "Ice Bolt quickly pelts an enemy with small icy daggers; their chill Slows a foe's attacks and movement for a time. Fast, but little damage.",
+  "display_short_help": "Ranged, Moderate DMG(Cold/Smash), Foe -Recharge, -SPD",
   "icon": "iceblast_bolt.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -18,11 +18,11 @@
   "arc": 0.0,
   "range": 80.0,
   "range_secondary": 0.0,
-  "activation_time": 1.17,
-  "time_to_root": 1.17,
+  "activation_time": 1.0,
+  "time_to_root": 1.0,
   "recharge_time": 4.0,
   "activate_period": 0.0,
-  "endurance_cost": 8.12,
+  "endurance_cost": 7.0,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -125,23 +125,7 @@
             "display_info": null
           },
           "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 0.5,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [],
-      "tags": [],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "EITHER",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
+        },
         {
           "attribs": [
             "JumpHeight",
@@ -152,7 +136,7 @@
           "aspect": "Strength",
           "target": "AnyAffected",
           "table": "Ranged_Slow",
-          "scale": 0.4,
+          "scale": 0.2,
           "duration": "6 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -167,6 +151,12 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "POWERS/COLDCONTROL/ICEHITCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
           "flags": [
             "IgnoreStrength"
           ],
@@ -183,7 +173,7 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Ranged_Slow",
-          "scale": 0.4,
+          "scale": 0.2,
           "duration": "6 seconds",
           "magnitude": 1.0,
           "delay": 0.0,

@@ -48,7 +48,12 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [],
+      "requires_expression": [
+        "kEndurance%",
+        "source>",
+        "20",
+        ">"
+      ],
       "tags": [],
       "flags": [],
       "is_pvp": "EITHER",
@@ -87,7 +92,7 @@
           "stack_key": null,
           "fx": {
             "continuing_bits": [],
-            "continuing_fx": "POWERS/COSMICPOWERS/NICTUS/SHIELD/NICTUSSHIELD.FX",
+            "continuing_fx": "PFX",
             "conditional_bits": [],
             "conditional_fx": null
           },
@@ -97,9 +102,10 @@
             "Sleep"
           ],
           "flags": [
+            "IgnoreStrength",
             "IgnoreResistance"
           ],
-          "flags_raw": 1056
+          "flags_raw": 1072
         },
         {
           "attribs": [
@@ -127,7 +133,7 @@
           "stack_key": null,
           "fx": {
             "continuing_bits": [],
-            "continuing_fx": "POWERS/COSMICPOWERS/NICTUS/RESISTLETHALSMASH/RESISTLETHALSMASH.FX",
+            "continuing_fx": "PFX2",
             "conditional_bits": [],
             "conditional_fx": null
           },
@@ -137,9 +143,10 @@
             "Sleep"
           ],
           "flags": [
+            "IgnoreStrength",
             "IgnoreResistance"
           ],
-          "flags_raw": 1056
+          "flags_raw": 1072
         }
       ]
     }

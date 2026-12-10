@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Spine Burst",
   "display_fullname": "Brute Melee Spines Spine Burst",
-  "display_help": "You can fling dozens of Spines in all directions. These Spines only travel a short distance, but they can deal moderate damage and poison any target close to you.<br> <br>Spine poison deals additional Toxic damage and Slows effected foes movement and regeneration. The more the poison stacks, the more damage it deals.<br><br>Spine Burst inflicts 1 stack of poison.",
+  "display_help": "You can fling dozens of Spines in all directions. These Spines only travel a short distance, but they can deal moderate damage and poison any target close to you.<br> <br>Spine poison deals additional Toxic damage and Slows effected foes movement and recharge. The more the poison stacks, the more damage it deals.<br><br>Spine Burst inflicts 1 stack of poison.",
   "display_short_help": "PBAoE Melee, DMG(Lethal), DoT(Toxic), -SPD, -Recharge",
   "icon": "quills_flingquills.png",
   "auto_issue": false,

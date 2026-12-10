@@ -5,24 +5,24 @@
   "type": "Click",
   "display_name": "Slice",
   "display_fullname": "V Arachnos ShadowSpider Slice",
-  "display_help": "Shadow Spider has lowered your accuracy with her blade.",
-  "display_short_help": "-ACC",
-  "icon": "katana_slice.png",
+  "display_help": "Shadow Spider Slices her sword in a wide arc, attacking all enemies in front of her reducing their To Hit.",
+  "display_short_help": "Melee (Cone), Moderate DMG(Negative/Lethal), Foe -ToHit",
+  "icon": "sword_slice.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
-  "accuracy": 1.2,
+  "accuracy": 1.05,
   "effect_area": "Cone",
   "max_targets_hit": 16,
-  "radius": 5.0,
+  "radius": 7.0,
   "arc": 2.268928050994873,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
-  "activation_time": 2.27,
-  "time_to_root": 2.27,
-  "recharge_time": 6.0,
+  "activation_time": 2.0,
+  "time_to_root": 2.0,
+  "recharge_time": 8.0,
   "activate_period": 0.0,
-  "endurance_cost": 8.12,
+  "endurance_cost": 11.48,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.49,
+          "scale": 0.61,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -102,7 +102,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.5,
+          "scale": 0.62,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -124,10 +124,7 @@
             "display_attrib_defense_float": null,
             "display_info": null
           },
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "flags_raw": 1280
         },
         {
           "attribs": [
@@ -138,7 +135,7 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_DeBuff_ToHit",
-          "scale": 1.0,
+          "scale": 0.75,
           "duration": "10 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -153,13 +150,19 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "POWERS/DARKNESSCONTROL/CHILLOFNIGHTHITCONTNUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags_raw": 1280
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.ShadowSpider"

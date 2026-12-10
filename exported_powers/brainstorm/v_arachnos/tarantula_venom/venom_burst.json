@@ -5,9 +5,9 @@
   "type": "Click",
   "display_name": "Venom Burst",
   "display_fullname": "V Arachnos Tarantula Venom Venom Burst",
-  "display_help": "The poison is coursing through your system, making it difficult to fly.",
-  "display_short_help": "Moderate Toxic DMG, DoT (Toxic), -Fly",
-  "icon": "trickarrow_debuffdamage.png",
+  "display_help": "You fire a Venom Burst from your Tarantula suit causing damage over time as well as reducing the target's damage output.",
+  "display_short_help": "Ranged (Targeted AoE), Moderate DMG(Toxic), Minor DoT(Toxic), Foe -DMG",
+  "icon": "banespider_poisonousray.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -22,7 +22,7 @@
   "time_to_root": 1.7,
   "recharge_time": 6.0,
   "activate_period": 0.0,
-  "endurance_cost": 10.5,
+  "endurance_cost": 9.24,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Ranged_Damage",
-          "scale": 0.3,
+          "scale": 1.0,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -95,15 +95,22 @@
         },
         {
           "attribs": [
-            "Fly"
+            "Smashing_Dmg",
+            "Lethal_Dmg",
+            "Fire_Dmg",
+            "Cold_Dmg",
+            "Energy_Dmg",
+            "Negative_Energy_Dmg",
+            "Psionic_Dmg",
+            "Toxic_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
-          "aspect": "Current",
+          "aspect": "Strength",
           "target": "AnyAffected",
-          "table": "Ranged_Ones",
-          "scale": -1.6,
-          "duration": "30 seconds",
+          "table": "Ranged_Debuff_Dam",
+          "scale": 1.0,
+          "duration": "6 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -114,10 +121,13 @@
           "tick_mag_additive": 0.0,
           "jit_requires": [],
           "caster_stack": "Individual",
-          "stack": "Stack",
+          "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
-          "flags_raw": 1280
+          "flags": [
+            "IgnoreStrength"
+          ],
+          "flags_raw": 1296
         },
         {
           "attribs": [
@@ -128,13 +138,13 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Ranged_Damage",
-          "scale": 0.033,
-          "duration": "5.2 seconds",
+          "scale": 0.15,
+          "duration": "3.1 seconds",
           "magnitude": 1.0,
           "delay": 0.5,
           "duration_expression": [],
           "magnitude_expression": [],
-          "application_period": 0.699999988079071,
+          "application_period": 1.0,
           "tick_chance": 1.0,
           "tick_mag_multiplier": 1.0,
           "tick_mag_additive": 0.0,
@@ -156,10 +166,7 @@
             "conditional_bits": [],
             "conditional_fx": null
           },
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "flags_raw": 1280
         }
       ]
     }

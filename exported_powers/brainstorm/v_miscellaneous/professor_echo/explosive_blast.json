@@ -6,7 +6,7 @@
   "display_name": "Explosive Blast",
   "display_fullname": "V Miscellaneous Professor Echo Explosive Blast",
   "display_help": "Hurls a blast of charged energy that violently explodes on impact, damaging all foes near the target.",
-  "display_short_help": "Targeted AoE Smash/Energy, Knockback",
+  "display_short_help": "Ranged (Targeted AoE), Moderate DMG(Energy/Smash), Foe Knockback",
   "icon": "powerblast_explosion.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,

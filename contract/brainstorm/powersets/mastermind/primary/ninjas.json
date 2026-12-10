@@ -32,9 +32,9 @@
    "stats": {
     "accuracy": 1.155,
     "range": 80,
-    "recharge": 2,
-    "endurance": 3.536,
-    "castTime": 1
+    "recharge": 2.4,
+    "endurance": 3.494,
+    "castTime": 0.77
    },
    "allowedEnhancements": [
     "EnduranceReduction",
@@ -51,14 +51,14 @@
    "maxSlots": 6,
    "damage": {
     "type": "Lethal",
-    "scale": 0.68,
+    "scale": 0.84,
     "table": "Ranged_Damage"
    },
    "atoms": [
     [
      "Damage",
      "Lethal",
-     0.68,
+     0.84,
      1,
      0,
      "Ranged_Damage",
@@ -88,7 +88,7 @@
     [
      "Damage",
      "Lethal",
-     1.18,
+     1.035,
      1,
      0,
      "Ranged_PvPDamage",
@@ -489,7 +489,7 @@
     "accuracy": 1.155,
     "range": 80,
     "recharge": 4,
-    "endurance": 5.2,
+    "endurance": 4.8256,
     "castTime": 1
    },
    "allowedEnhancements": [
@@ -507,14 +507,14 @@
    "maxSlots": 6,
    "damage": {
     "type": "Lethal",
-    "scale": 1,
+    "scale": 1.16,
     "table": "Ranged_Damage"
    },
    "atoms": [
     [
      "Damage",
      "Lethal",
-     1,
+     1.16,
      1,
      0,
      "Ranged_Damage",
@@ -1119,7 +1119,7 @@
     "arc": 0.5235987901687622,
     "recharge": 8,
     "endurance": 8.528,
-    "castTime": 1.17,
+    "castTime": 1,
     "maxTargets": 10
    },
    "allowedEnhancements": [
@@ -1137,14 +1137,14 @@
    "maxSlots": 6,
    "damage": {
     "type": "Lethal",
-    "scale": 0.91,
+    "scale": 0.9074,
     "table": "Ranged_Damage"
    },
    "atoms": [
     [
      "Damage",
      "Lethal",
-     0.91,
+     0.9074,
      1,
      0,
      "Ranged_Damage",

@@ -6,7 +6,7 @@
   "display_name": "Elude",
   "display_fullname": "Vanguard Apex Elude",
   "display_help": "You can improve your reflexes, making yourself so quick you can Elude almost any attack, be it ranged, melee, or area effect. Your running speed and jumping height are also increased. When Elude wears off, you are left drained of all Endurance and unable to Recover Endurance for a while.",
-  "display_short_help": "Self +DEF, +Special",
+  "display_short_help": "Self +DEF(Melee, Ranged, AoE), +SPD, +Jump, +Recovery, Delayed Weaken(Self -End, -Recovery)",
   "icon": "superreflexes_elude.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -19,9 +19,8 @@
   "range": 0.0,
   "range_secondary": 0.0,
   "activation_time": 3.1,
-  "time_to_root": 3.1,
-  "recharge_time": 300.0,
-  "activate_period": 0.5,
+  "recharge_time": 1000.0,
+  "activate_period": 0.0,
   "endurance_cost": 3.5,
   "interrupt_time": 0.0,
   "target_type": "Self",
@@ -68,7 +67,7 @@
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Buff_Def",
-          "scale": 3.0,
+          "scale": 6.0,
           "duration": "60 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -154,6 +153,35 @@
         },
         {
           "attribs": [
+            "Base_Defense"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Resistance",
+          "target": "Self",
+          "table": "Melee_Res_Boolean",
+          "scale": 1.0,
+          "duration": "60 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "flags": [
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1056
+        },
+        {
+          "attribs": [
             "Recovery"
           ],
           "type": "Magnitude",
@@ -161,7 +189,36 @@
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Ones",
-          "scale": -1.0,
+          "scale": 1.0,
+          "duration": "60 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "flags": [
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1056
+        },
+        {
+          "attribs": [
+            "Recovery"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "Self",
+          "table": "Melee_Ones",
+          "scale": -100.0,
           "duration": "20 seconds",
           "magnitude": 1.0,
           "delay": 60.0,

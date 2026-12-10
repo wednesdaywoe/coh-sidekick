@@ -3,8 +3,8 @@
  "schema": 1,
  "counts": {
   "powersets": 375,
-  "powers": 3972,
-  "atoms": 45417
+  "powers": 4037,
+  "atoms": 46149
  },
  "shards": [
   {

@@ -23,9 +23,9 @@
     "Resistance"
   ],
   "power_short_helps": [
-    "Toggle: Self +Res(Knockback, Sleep, Disorient, Hold, Immobilize, Fire, Cold, Energy, Negative), Self -DEF",
-    "PBAoE Melee, Moderate DMG(Smash), Knockback",
-    "PBAoE, Extreme DMG(Energy/Smash), Foe Disorient, Self -Recovery",
+    "Toggle: Self +Res(Knockback, Sleep, Disorient, Hold, Immobilize, All DMG but Psionics)",
+    "PBAoE Melee, Heavy DMG(Smash), Foe Knockback",
+    "PBAoE, Extreme DMG(Energy/Smash), Foe Disorient, -Resist(All)",
     "Resistance"
   ],
   "buy_requires": [],

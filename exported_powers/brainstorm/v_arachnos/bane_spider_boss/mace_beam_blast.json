@@ -124,14 +124,6 @@
             "display_attrib_defense_float": null,
             "display_info": null
           },
-          "suppress_events": [
-            {
-              "event": "Knocked",
-              "event_id": 34,
-              "duration": 10.0,
-              "always": 0
-            }
-          ],
           "flags_raw": 1280
         }
       ]

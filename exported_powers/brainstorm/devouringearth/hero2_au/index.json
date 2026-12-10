@@ -5,18 +5,16 @@
   "short_help": "Devouring Earth",
   "icon": "hero2_set.ico",
   "powers": [
-    "DevouringEarth.Hero2_AU.IceSlick",
     "DevouringEarth.Hero2_AU.Frost",
-    "DevouringEarth.Hero2_AU.Frozen_Fists",
     "DevouringEarth.Hero2_AU.Ice_Bolt",
     "DevouringEarth.Hero2_AU.Ice_Blast",
     "DevouringEarth.Hero2_AU.Freeze_Ray",
     "DevouringEarth.Hero2_AU.Ice_Storm",
     "DevouringEarth.Hero2_AU.Blizzard",
-    "DevouringEarth.Hero2_AU.Snow_Storm"
+    "DevouringEarth.Hero2_AU.Snow_Storm",
+    "DevouringEarth.Hero2_AU.IceSlick"
   ],
   "available_level": [
-    0,
     0,
     0,
     0,
@@ -27,26 +25,24 @@
     0
   ],
   "power_display_names": [
-    "IceSlick",
     "Frost",
-    "Frozen Fists",
     "Ice Bolt",
     "Ice Blast",
     "Freeze Ray",
     "Ice Storm",
     "Blizzard",
-    "Snow Storm"
+    "Snow Storm",
+    "Ice Slick"
   ],
   "power_short_helps": [
-    "Knockback, -Speed",
-    "Cone Cold, DoT, -Recharge",
-    "Melee, Minor DMG(Cold/Smash), Foe -Recharge, -SPD",
-    "-Recharge, -SPD",
-    "-Recharge, -SPD",
-    "Sleep",
-    "DoT(Cold), -Recharge, -SPD",
-    "DoT(Cold), -ACC, -Speed, -Recharge",
-    "-Speed, -Recharge"
+    "Melee (Cone), High DoT(Cold), -SPD, -Recharge",
+    "Ranged, Moderate DMG(Cold/Smash), Foe -SPD, -Recharge",
+    "Ranged, High DMG(Cold/Smash), Foe -SPD, -Recharge",
+    "Ranged, Heavy DoT(Cold), Foe Hold",
+    "Ranged (Location AoE), DoT(Cold), Foe -SPD, -Recharge",
+    "Ranged (Location AoE), DoT(Cold), Foe Knockdown, -SPD, -Recharge, -ToHit",
+    "Toggle: Ranged (Targeted AoE), Foe -SPD, -Recharge, -Fly",
+    "Toggle: PBAoE, Foe Knockdown, -SPD, -Jump"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

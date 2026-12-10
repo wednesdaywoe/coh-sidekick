@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Skewer",
   "display_fullname": "V Arachnos Silver Mantis High Skewer",
-  "display_help": "You lunge forward with this melee attack and Skewer your foe with the large Blade on your arm. Deals moderate damage and wounds your foe. Wounds from the attack deal additional Lethal damage and can reduce your foes Defense. Damage: Moderate",
-  "display_short_help": "Melee, Moderate DMG(Lethal), DoT(Lethal) -DEF",
+  "display_help": "You lunge forward with this melee attack and Skewer your foe with the large spike on your arm. Deals high damage and can reduce your foe's Defense.",
+  "display_short_help": "Melee, High DMG(Lethal), Foe -DEF",
   "icon": "thornyassault_skewer.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
-  "activation_time": 1.63,
-  "time_to_root": 1.63,
+  "activation_time": 1.33,
+  "time_to_root": 1.33,
   "recharge_time": 8.0,
   "activate_period": 0.0,
-  "endurance_cost": 9.24,
+  "endurance_cost": 11.48,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -95,42 +95,6 @@
         },
         {
           "attribs": [
-            "Lethal_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Melee_Damage",
-          "scale": 0.1,
-          "duration": "3.1 seconds",
-          "magnitude": 1.0,
-          "delay": 0.5,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 1.0,
-          "tick_chance": 0.800000011920929,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Lethal damage over time.",
-            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Lethal damage over time.",
-            "display_float": null,
-            "display_attrib_defense_float": null,
-            "display_info": null
-          },
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
-        },
-        {
-          "attribs": [
             "Base_Defense"
           ],
           "type": "Magnitude",
@@ -162,7 +126,64 @@
           "flags_raw": 1280
         }
       ]
+    },
+    {
+      "chance": 1.0,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [],
+      "tags": [
+        "SpinePoison"
+      ],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
+        {
+          "attribs": [
+            "Lethal_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Melee_Damage",
+          "scale": 0.1,
+          "duration": "3.1 seconds",
+          "magnitude": 1.0,
+          "delay": 0.5,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 1.0,
+          "tick_chance": 0.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Lethal damage over time.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Lethal damage over time.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags": [
+            "CancelOnMiss"
+          ],
+          "flags_raw": 1284
+        }
+      ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Silver_Mantis_High"

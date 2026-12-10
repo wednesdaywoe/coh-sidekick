@@ -6,7 +6,7 @@
   "display_name": "Super Leap",
   "display_fullname": "V Arachnos Lord Recluse Super Leap",
   "display_help": "Lord Recluse can inherently jump real high and travel very fast.",
-  "display_short_help": "Self Auto, +Jump, +Speed",
+  "display_short_help": "Auto: Self +Jump, +SPD, +Res(Immobilize)",
   "icon": "jump_combatjump.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,

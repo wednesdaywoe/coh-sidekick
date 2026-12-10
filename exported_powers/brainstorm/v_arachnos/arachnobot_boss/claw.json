@@ -6,7 +6,7 @@
   "display_name": "Claw",
   "display_fullname": "V Arachnos Arachnobot Boss Claw",
   "display_help": "You have been raked by a claw.",
-  "display_short_help": "Moderate Lethal DMG",
+  "display_short_help": "Melee, Light DMG(Lethal)",
   "icon": "inherent_brawl.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 0.67,
   "time_to_root": 0.67,
-  "recharge_time": 1.5,
+  "recharge_time": 2.0,
   "activate_period": 0.0,
-  "endurance_cost": 2.52,
+  "endurance_cost": 4.76,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.6,
+          "scale": 0.68,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -95,6 +95,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Arachnobot_Boss"

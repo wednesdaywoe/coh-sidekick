@@ -4747,7 +4747,7 @@
     "range": 90,
     "recharge": 170,
     "endurance": 27.7316,
-    "castTime": 2.57
+    "castTime": 2.03
    },
    "allowedEnhancements": [
     "EnduranceReduction",

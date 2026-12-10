@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Jab",
   "display_fullname": "V Arachnos Wretch EB Jab",
-  "display_help": "You have been Disoriented.",
-  "display_short_help": "Disorient",
+  "display_help": "A quick jab that deals minor damage, but has a chance of Disorienting the target, especially if coupled with other attacks.",
+  "display_short_help": "Melee, Light DMG(Smash), Foe Disorient",
   "icon": "superstrength_jab.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,7 +16,7 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 1.07,
   "time_to_root": 1.07,
@@ -118,7 +118,7 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_Stun",
-          "scale": 5.0,
+          "scale": 6.0,
           "duration": "0 seconds",
           "magnitude": 2.0,
           "delay": 0.0,
@@ -150,6 +150,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Wretch_EB"

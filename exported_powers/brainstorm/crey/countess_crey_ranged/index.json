@@ -35,14 +35,14 @@
     "Scramble Thoughts"
   ],
   "power_short_helps": [
-    "Sleep",
-    "-Recharge",
-    "Ranged, DMG(Psionic), Foe Immobilize",
-    "-Recharge",
-    "Ranged, DMG(Smash/Psionic), Foe Knockback",
-    "Sleep",
-    "Close (AoE), DMG(Psionic), Foe Disorient -Recharge, Self -Recovery",
-    "Ranged, DMG(Psionic), Foe Disorient"
+    "Ranged (Targeted AoE), Foe Sleep",
+    "Ranged (Cone), Moderate DMG(Psionic), Foe -Recharge",
+    "Ranged, Heavy DMG(Psionic), Foe Immobilize",
+    "Ranged (Sniper), Extreme DMG(Psionic), Foe -Recharge",
+    "Ranged, High DMG(Psionic/Smash), Foe Knockback",
+    "Ranged, Superior DMG(Psionic), Foe Sleep",
+    "PBAoE, Extreme DMG(Psionic), Foe Disorient, -Recharge",
+    "Ranged (Chain AoE), Moderate DMG(Psionic), Foe Disorient/Sleep/Immobilize/Placate/Fear/Hold"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

@@ -6,7 +6,6 @@
   "icon": "night_widow_set.ico",
   "powers": [
     "V_Arachnos.Night_Widow.Mask_Presence",
-    "V_Arachnos.Night_Widow.Combat_Training",
     "V_Arachnos.Night_Widow.Foresight",
     "V_Arachnos.Night_Widow.Smoke_Grenade",
     "V_Arachnos.Night_Widow.Mental_Blast",
@@ -23,12 +22,10 @@
     0,
     0,
     0,
-    0,
     0
   ],
   "power_display_names": [
     "Mask Presence",
-    "Combat Training",
     "Foresight",
     "Smoke Grenade",
     "Mental Blast",
@@ -39,7 +36,6 @@
   ],
   "power_short_helps": [
     "Toggle: Self Stealth, +DEF(Melee, Ranged, AoE)",
-    "Auto: Self +DEF(Melee), +ACC, +Res(ToHit Debuff), Scaling DMG Resistance",
     "Auto: Self +Res(Confuse, Fear, Hold, Immobilize, Disorient, Sleep, Psionic), +DEF(Melee, Ranged, AoE), Scaling DMG Resistance",
     "Ranged (Targeted AoE), Foe -Perception, -ToHit",
     "Ranged, Moderate DMG(Psionic), Foe -Recharge",

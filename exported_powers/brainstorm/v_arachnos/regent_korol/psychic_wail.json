@@ -214,12 +214,6 @@
             "display_attrib_defense_float": null,
             "display_info": null
           },
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "POWERS/PSIONICS/TEALHITCONTNUING.FX",
-            "conditional_bits": [],
-            "conditional_fx": null
-          },
           "flags_raw": 1280
         }
       ]

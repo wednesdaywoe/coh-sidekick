@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Devastating Blow",
   "display_fullname": "Villain Pets Dominator RadioactiveAssault Snipe Devastating Blow Contamination",
-  "display_help": "You hammer your foe with a brutal smashing attack charged with a lethal dose of radiation. Your target will suffer Extreme Energy and Smashing damage, will have its defense reduced and will be disoriented for a short time. Affected enemies will be affected by the Contaminated effect. <br><br>Devastating Blow will create a more powerful burst compared to other single target Radiation Assault powers when hitting Contaminated Foes, affecting more foes over a wider area.<br><br><color #fcfc95>Damage: Minor.</color>",
+  "display_help": "You hammer your foe with a brutal smashing attack charged with a lethal dose of radiation. Your target will suffer Extreme Energy and Smashing damage, will have its defense reduced and will be disoriented for a short time. Uncontaminated enemies have a very high chance to be affected by the Contaminated effect. <br><br>Contaminated foes suffer reduced regeneration, and hitting them with single target Radioactive Assault powers causes a small burst of damage around the target.<br><br>Devastating Blow will create a more powerful burst compared to other single target Radiation Assault powers when hitting Contaminated Foes, affecting more foes over a wider area.",
   "display_short_help": "Melee, Minor DMG(Energy/Smash), Foe -Def, Disorient, Special",
   "icon": "radioactiveassault_devastatingblow.png",
   "auto_issue": false,
@@ -222,15 +222,7 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [
-        "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated",
-        "target.ownPower?",
-        "!",
-        "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated_Imunity",
-        "target.ownPower?",
-        "!",
-        "&&"
-      ],
+      "requires_expression": [],
       "tags": [
         "Contaminated"
       ],
@@ -276,7 +268,7 @@
           "messages": {
             "display_attacker_hit": "You contaminate {PlayerDest}!",
             "display_victim_hit": "{PlayerSource} has contaminated you.",
-            "display_float": "Contaminated!",
+            "display_float": null,
             "display_attrib_defense_float": null,
             "display_info": null
           },
@@ -296,7 +288,7 @@
           "target": "AnyAffected",
           "table": "Melee_Ones",
           "scale": 0.0,
-          "duration": "10 seconds",
+          "duration": "9.1 seconds",
           "magnitude": 0.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -317,6 +309,66 @@
             "conditional_fx": null
           },
           "flags_raw": 1280
+        }
+      ],
+      "child_effects": [
+        {
+          "chance": 1.0,
+          "ppm": 0.0,
+          "delay": 0.0,
+          "radius_inner": -1.0,
+          "radius_outer": -1.0,
+          "requires_expression": [
+            "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated",
+            "target.ownPower?",
+            "!"
+          ],
+          "tags": [],
+          "flags": [],
+          "is_pvp": "EITHER",
+          "requires_pv": "EITHER",
+          "requires_default": "SATISFIED",
+          "eval_flags": 0,
+          "templates": [
+            {
+              "attribs": [
+                "Null"
+              ],
+              "type": "Magnitude",
+              "application_type": "OnTick",
+              "aspect": "Absolute",
+              "target": "AnyAffected",
+              "table": "Melee_Ones",
+              "scale": 1.0,
+              "duration": "0 seconds",
+              "magnitude": 1.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 0.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Individual",
+              "stack": "Replace",
+              "stack_limit": 2,
+              "stack_key": null,
+              "messages": {
+                "display_attacker_hit": null,
+                "display_victim_hit": null,
+                "display_float": "Contaminated!",
+                "display_attrib_defense_float": null,
+                "display_info": null
+              },
+              "flags": [
+                "IgnoreStrength",
+                "IgnoreResistance",
+                "KeepThroughDeath"
+              ],
+              "flags_raw": 17456
+            }
+          ]
         }
       ]
     }

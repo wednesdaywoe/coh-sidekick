@@ -7,7 +7,7 @@
   "display_fullname": "Rularuu Lanaru Resistance",
   "display_help": "Archvillain resistance.",
   "display_short_help": "Resistance",
-  "icon": "e3brawling.png",
+  "icon": "invulnerability_temporaryinvulnerabilty.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -242,7 +242,36 @@
         {
           "attribs": [
             "Knockup",
-            "Knockback",
+            "Knockback"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "Self",
+          "table": "Melee_Ones",
+          "scale": -100.0,
+          "duration": "73 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "flags": [
+            "IgnoreStrength",
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1072
+        },
+        {
+          "attribs": [
             "Repel"
           ],
           "type": "Magnitude",
@@ -273,15 +302,17 @@
         },
         {
           "attribs": [
+            "Smashing_Dmg",
             "Cold_Dmg",
-            "Energy_Dmg"
+            "Energy_Dmg",
+            "Psionic_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnActivate",
           "aspect": "Resistance",
           "target": "Self",
           "table": "Melee_Ones",
-          "scale": 0.25,
+          "scale": 0.3,
           "duration": "999999 seconds",
           "magnitude": 1.0,
           "delay": 0.0,

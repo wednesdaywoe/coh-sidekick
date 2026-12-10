@@ -5,9 +5,9 @@
   "type": "Click",
   "display_name": "Energy Punch",
   "display_fullname": "V Arachnos Lord Recluse Energy Punch",
-  "display_help": "Lord Recluse can channel the energy of Tartarus through his fists to deliver devastating punches wreathed in otherworldy energy.<br><br>These blows are crushing and often leave the target stunned.",
-  "display_short_help": "Melee, Moderate DMG(Energy/Toxic), Foe Stun",
-  "icon": "superstrength_jab.png",
+  "display_help": "Lord Recluse can channel the energy of Tartarus through his fists to deliver devastating punches wreathed in otherworldy energy. These blows are crushing and often leave the target stunned.",
+  "display_short_help": "Melee, Moderate DMG(Energy/Toxic), Foe Disorient",
+  "icon": "superstrength_punch.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 0.83,
   "time_to_root": 0.83,
   "recharge_time": 4.0,
   "activate_period": 0.0,
-  "endurance_cost": 4.76,
+  "endurance_cost": 7.0,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -104,7 +104,7 @@
           "table": "Melee_Stun",
           "scale": 5.0,
           "duration": "0 seconds",
-          "magnitude": 3.0,
+          "magnitude": 2.0,
           "delay": 0.0,
           "duration_expression": [],
           "magnitude_expression": [],
@@ -167,6 +167,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Lord_Recluse"

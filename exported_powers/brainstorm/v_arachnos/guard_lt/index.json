@@ -20,9 +20,9 @@
     "Resistance"
   ],
   "power_short_helps": [
-    "Ranged, Moderate DMG(Energy)",
-    "Ranged, Moderate DMG(Energy)",
-    "Auto Res Lethal Smash Energy Fire Cold"
+    "Ranged, Moderate DMG(Energy), Foe -Regen",
+    "Ranged (Targeted AoE), Moderate DMG(Energy), Foe -Regen",
+    "Resistance"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

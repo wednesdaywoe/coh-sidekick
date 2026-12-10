@@ -18,8 +18,8 @@
   "arc": 0.0,
   "range": 60.0,
   "range_secondary": 0.0,
-  "activation_time": 2.07,
-  "time_to_root": 2.07,
+  "activation_time": 1.5,
+  "time_to_root": 1.5,
   "recharge_time": 11.0,
   "activate_period": 0.0,
   "endurance_cost": 11.024,
@@ -118,58 +118,42 @@
             "conditional_fx": "GENERICCONTINUING/STUNCONTINUING.FX"
           },
           "flags_raw": 2560
+        },
+        {
+          "attribs": [
+            "Energy_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Ranged_Damage",
+          "scale": 2.12,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Energy damage.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Energy damage.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
         }
       ],
       "child_effects": [
-        {
-          "chance": 1.0,
-          "ppm": 0.0,
-          "delay": 0.0,
-          "radius_inner": -1.0,
-          "radius_outer": -1.0,
-          "requires_expression": [],
-          "tags": [],
-          "flags": [],
-          "is_pvp": "EITHER",
-          "requires_pv": "EITHER",
-          "requires_default": "SATISFIED",
-          "eval_flags": 0,
-          "templates": [
-            {
-              "attribs": [
-                "Energy_Dmg"
-              ],
-              "type": "Magnitude",
-              "application_type": "OnTick",
-              "aspect": "Absolute",
-              "target": "AnyAffected",
-              "table": "Ranged_Damage",
-              "scale": 2.12,
-              "duration": "0 seconds",
-              "magnitude": 1.0,
-              "delay": 0.0,
-              "duration_expression": [],
-              "magnitude_expression": [],
-              "application_period": 0.0,
-              "tick_chance": 1.0,
-              "tick_mag_multiplier": 1.0,
-              "tick_mag_additive": 0.0,
-              "jit_requires": [],
-              "caster_stack": "Individual",
-              "stack": "Stack",
-              "stack_limit": 2,
-              "stack_key": null,
-              "messages": {
-                "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Energy damage.",
-                "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Energy damage.",
-                "display_float": null,
-                "display_attrib_defense_float": null,
-                "display_info": null
-              },
-              "flags_raw": 1280
-            }
-          ]
-        },
         {
           "chance": 1.0,
           "ppm": 0.0,
@@ -242,57 +226,113 @@
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
       "eval_flags": 0,
-      "templates": [],
-      "child_effects": [
+      "templates": [
         {
-          "chance": 1.0,
-          "ppm": 0.0,
+          "attribs": [
+            "Stunned"
+          ],
+          "type": "Duration",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "AnyAffected",
+          "table": "Ranged_PvPMez",
+          "scale": 1.0,
+          "duration": "0 seconds",
+          "magnitude": 3.0,
           "delay": 0.0,
-          "radius_inner": -1.0,
-          "radius_outer": -1.0,
-          "requires_expression": [],
-          "tags": [],
-          "flags": [],
-          "is_pvp": "EITHER",
-          "requires_pv": "EITHER",
-          "requires_default": "SATISFIED",
-          "eval_flags": 0,
-          "templates": [
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You Stun {PlayerDest} with your {PowerName}.",
+            "display_victim_hit": "{PlayerSource} Stuns you with their {PowerName}.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": null,
+            "conditional_bits": [],
+            "conditional_fx": "GENERICCONTINUING/STUNCONTINUING.FX"
+          },
+          "suppress_events": [
             {
-              "attribs": [
-                "Energy_Dmg"
-              ],
-              "type": "Magnitude",
-              "application_type": "OnTick",
-              "aspect": "Absolute",
-              "target": "AnyAffected",
-              "table": "Ranged_PvPDamage",
-              "scale": 2.289,
-              "duration": "0 seconds",
-              "magnitude": 1.0,
-              "delay": 0.0,
-              "duration_expression": [],
-              "magnitude_expression": [],
-              "application_period": 0.0,
-              "tick_chance": 1.0,
-              "tick_mag_multiplier": 1.0,
-              "tick_mag_additive": 0.0,
-              "jit_requires": [],
-              "caster_stack": "Individual",
-              "stack": "Stack",
-              "stack_limit": 2,
-              "stack_key": null,
-              "messages": {
-                "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Energy damage.",
-                "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Energy damage.",
-                "display_float": null,
-                "display_attrib_defense_float": null,
-                "display_info": null
-              },
-              "flags_raw": 1280
+              "event": "Stunned",
+              "event_id": 23,
+              "duration": 15.0,
+              "always": 0
+            },
+            {
+              "event": "Immobilized",
+              "event_id": 24,
+              "duration": 15.0,
+              "always": 0
+            },
+            {
+              "event": "Held",
+              "event_id": 25,
+              "duration": 15.0,
+              "always": 0
+            },
+            {
+              "event": "Sleep",
+              "event_id": 26,
+              "duration": 15.0,
+              "always": 0
+            },
+            {
+              "event": "Terrorized",
+              "event_id": 27,
+              "duration": 15.0,
+              "always": 0
             }
-          ]
+          ],
+          "flags_raw": 2560
         },
+        {
+          "attribs": [
+            "Energy_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Ranged_PvPDamage",
+          "scale": 1.89,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Energy damage.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Energy damage.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
+        }
+      ],
+      "child_effects": [
         {
           "chance": 1.0,
           "ppm": 0.0,
@@ -319,7 +359,7 @@
               "aspect": "Absolute",
               "target": "AnyAffected",
               "table": "Ranged_PvPDamage",
-              "scale": 2.289,
+              "scale": 1.89,
               "duration": "0 seconds",
               "magnitude": 1.0,
               "delay": 0.0,
@@ -342,93 +382,6 @@
                 "display_info": "Opportunity"
               },
               "flags_raw": 1280
-            }
-          ]
-        },
-        {
-          "chance": 1.0,
-          "ppm": 0.0,
-          "delay": 0.0,
-          "radius_inner": -1.0,
-          "radius_outer": -1.0,
-          "requires_expression": [],
-          "tags": [],
-          "flags": [],
-          "is_pvp": "EITHER",
-          "requires_pv": "EITHER",
-          "requires_default": "SATISFIED",
-          "eval_flags": 0,
-          "templates": [
-            {
-              "attribs": [
-                "Stunned"
-              ],
-              "type": "Duration",
-              "application_type": "OnTick",
-              "aspect": "Current",
-              "target": "AnyAffected",
-              "table": "Ranged_PvPMez",
-              "scale": 1.0,
-              "duration": "0 seconds",
-              "magnitude": 3.0,
-              "delay": 0.0,
-              "duration_expression": [],
-              "magnitude_expression": [],
-              "application_period": 0.0,
-              "tick_chance": 1.0,
-              "tick_mag_multiplier": 1.0,
-              "tick_mag_additive": 0.0,
-              "jit_requires": [],
-              "caster_stack": "Individual",
-              "stack": "Stack",
-              "stack_limit": 2,
-              "stack_key": null,
-              "messages": {
-                "display_attacker_hit": "You Stun {PlayerDest} with your {PowerName}.",
-                "display_victim_hit": "{PlayerSource} Stuns you with their {PowerName}.",
-                "display_float": null,
-                "display_attrib_defense_float": null,
-                "display_info": null
-              },
-              "fx": {
-                "continuing_bits": [],
-                "continuing_fx": null,
-                "conditional_bits": [],
-                "conditional_fx": "GENERICCONTINUING/STUNCONTINUING.FX"
-              },
-              "suppress_events": [
-                {
-                  "event": "Stunned",
-                  "event_id": 23,
-                  "duration": 15.0,
-                  "always": 0
-                },
-                {
-                  "event": "Immobilized",
-                  "event_id": 24,
-                  "duration": 15.0,
-                  "always": 0
-                },
-                {
-                  "event": "Held",
-                  "event_id": 25,
-                  "duration": 15.0,
-                  "always": 0
-                },
-                {
-                  "event": "Sleep",
-                  "event_id": 26,
-                  "duration": 15.0,
-                  "always": 0
-                },
-                {
-                  "event": "Terrorized",
-                  "event_id": 27,
-                  "duration": 15.0,
-                  "always": 0
-                }
-              ],
-              "flags_raw": 2560
             }
           ]
         }

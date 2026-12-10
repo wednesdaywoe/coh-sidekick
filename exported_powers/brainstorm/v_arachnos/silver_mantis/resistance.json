@@ -242,15 +242,14 @@
         },
         {
           "attribs": [
-            "Smashing_Dmg",
-            "Lethal_Dmg"
+            "HitPoints"
           ],
           "type": "Magnitude",
           "application_type": "OnActivate",
-          "aspect": "Resistance",
+          "aspect": "Maximum",
           "target": "Self",
-          "table": "Melee_Ones",
-          "scale": 0.25,
+          "table": "Melee_HealSelf",
+          "scale": 2.0,
           "duration": "999999 seconds",
           "magnitude": 1.0,
           "delay": 0.0,

@@ -363,7 +363,10 @@ const EXPECTED = {
   // in five more places (17 -> 22, four ATs plus the Dominator's radioactive snipe) and the new
   // Spines set gives Ripper a `poisoned` gate on all four. Sonic Thrust and Strident Echo leave
   // the bin outright, so their four entries go with them instead of re-keying.
-  brainstorm: { pool: 10, epic: 7, powerset: 606 },
+  //
+  // Epic 7 -> 9 on the 2026-12-08 open beta (I29P1): the new Sentinel and support Arsenal
+  // Mastery pools ship Gadgets' Targeting Drone, `kOutOfCombat` row and all.
+  brainstorm: { pool: 10, epic: 9, powerset: 606 },
 };
 
 /**

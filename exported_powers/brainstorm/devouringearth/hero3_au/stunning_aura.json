@@ -6,7 +6,7 @@
   "display_name": "Conductive Aura",
   "display_fullname": "DevouringEarth Hero3 AU Stunning Aura",
   "display_help": "While this power is active, the air around you becomes charged with electricity, leaping out and shocking foes that get too close. Foes will lose some endurance, while you gain Recovery and Regeneration per target hit.",
-  "display_short_help": "Auto: PBAoE, Foe -End, Self +Rec, +Regen",
+  "display_short_help": "Toggle: PBAoE, Foe -End, Self +Recovery, +Regen",
   "icon": "electriccontrol_stunningaura.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -14,12 +14,12 @@
   "accuracy": 1.0,
   "effect_area": "Sphere",
   "max_targets_hit": 8,
-  "radius": 20.0,
+  "radius": 25.0,
   "arc": 0.0,
   "range": 0.0,
   "range_secondary": 0.0,
   "activation_time": 0.0,
-  "recharge_time": 15.0,
+  "recharge_time": 0.0,
   "activate_period": 2.0,
   "endurance_cost": 0.0,
   "interrupt_time": 0.0,
@@ -41,7 +41,8 @@
   "target_requires": [],
   "slot_requires": [],
   "attack_types": [
-    112
+    112,
+    132
   ],
   "effects": [
     {
@@ -50,7 +51,22 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [],
+      "requires_expression": [
+        "kHeld",
+        "source>",
+        "0",
+        "<=",
+        "kStunned",
+        "source>",
+        "0",
+        "<=",
+        "&&",
+        "kSleep",
+        "source>",
+        "0",
+        "<=",
+        "&&"
+      ],
       "tags": [],
       "flags": [],
       "is_pvp": "EITHER",
@@ -66,7 +82,7 @@
           "application_type": "OnTick",
           "aspect": "Current",
           "target": "AnyAffected",
-          "table": "Ranged_Ones",
+          "table": "Ranged_EndDrain",
           "scale": -0.1,
           "duration": "0 seconds",
           "magnitude": 1.0,
@@ -89,12 +105,6 @@
             "display_attrib_defense_float": null,
             "display_info": null
           },
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "PFX",
-            "conditional_bits": [],
-            "conditional_fx": null
-          },
           "flags_raw": 1280
         },
         {
@@ -107,7 +117,7 @@
           "target": "Self",
           "table": "Ranged_Ones",
           "scale": 0.05,
-          "duration": "2.25 seconds",
+          "duration": "2 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -135,8 +145,8 @@
           "aspect": "Current",
           "target": "Self",
           "table": "Ranged_Ones",
-          "scale": 0.0313,
-          "duration": "2.25 seconds",
+          "scale": 0.031,
+          "duration": "2 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],

@@ -32,13 +32,13 @@
     "Invincibility"
   ],
   "power_short_helps": [
-    "DoT(Toxic), -SPD, -Recharge",
-    "DoT(Toxic), -SPD, -Recharge",
-    "DoT(Toxic), -SPD, -Recharge",
-    "-Speed, -Recharge",
-    "Auto: PBAoE, Minor DoT(Lethal), Foe -Speed, -Recharge",
+    "Melee (Cone), Light DMG(Lethal), DoT(Toxic), Foe -SPD, -Recharge",
+    "Melee, Heavy DMG(Lethal), DoT(Toxic), Foe -SPD, -Recharge",
+    "Ranged, High DMG(Lethal), DoT(Toxic), Foe Immobilize, -SPD, -Recharge, -Fly",
+    "Ranged (Cone), Moderate DMG(Lethal), DoT(Toxic), Foe -SPD, -Recharge",
+    "Toggle: PBAoE, Minor DoT(Lethal), Foe -SPD, -Recharge",
     "Toggle: Self +Res(Smash, Lethal)",
-    "Self Toggle, +DEF +ACC"
+    "Toggle: Self +DEF(Smash, Lethal, Fire, Cold, Energy, Negative), +ToHit(Special)"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

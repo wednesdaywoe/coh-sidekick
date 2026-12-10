@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Etherealise",
   "display_fullname": "V Arachnos Ghost Widow RV Etherealise",
-  "display_help": "You have been sucked into a Black Hole. You cannot affect or be affected by anyone in your vicinity.",
-  "display_short_help": "Intangible",
+  "display_help": "Opens up a Black Hole to the Netherworld that temporarily Etherealises an ally. They become phase shifted and are completely intangible. They are rejuvenated, hard to see, and cannot affect or be affected by those in normal space.",
+  "display_short_help": "Ranged, Ally Intangible, Heal",
   "icon": "darkmiasma_blackhole.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,10 +16,10 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 80.0,
+  "range": 50.0,
   "range_secondary": 0.0,
   "activation_time": 1.03,
-  "recharge_time": 45.0,
+  "recharge_time": 120.0,
   "activate_period": 0.0,
   "endurance_cost": 17.5,
   "interrupt_time": 0.0,
@@ -58,7 +58,7 @@
       "templates": [
         {
           "attribs": [
-            "Untouchable",
+            "Immobilized",
             "Intangible"
           ],
           "type": "Magnitude",
@@ -66,8 +66,8 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Ranged_Ones",
-          "scale": 3.0,
-          "duration": "5 seconds",
+          "scale": 7.0,
+          "duration": "4 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -81,12 +81,111 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You pull {PlayerDest} into another dimension, making {PlayerDest} intangible!",
+            "display_victim_hit": "{PlayerSource} pulls you into another dimension, making you intangible!",
+            "display_float": "Etherealise",
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
           "fx": {
             "continuing_bits": [],
             "continuing_fx": "POWERS/INVISIBILITY/INVISIBILITYPHASESHIFTCONTINUING.FX",
             "conditional_bits": [],
             "conditional_fx": null
           },
+          "suppress_events": [
+            {
+              "event": "Untouchable",
+              "event_id": 29,
+              "duration": 15.0,
+              "always": 0
+            }
+          ],
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Combat_Phase"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "AnyAffected",
+          "table": "Ranged_Ones",
+          "scale": 3.0,
+          "duration": "4 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "params": {
+            "combat_phases": [
+              3
+            ],
+            "vision_phases": [],
+            "exclusive_vision_phase": -1,
+            "type": "Phase"
+          },
+          "suppress_events": [
+            {
+              "event": "Untouchable",
+              "event_id": 29,
+              "duration": 15.0,
+              "always": 0
+            }
+          ],
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Combat_Phase"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "AnyAffected",
+          "table": "Ranged_Ones",
+          "scale": 3.0,
+          "duration": "4 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "params": {
+            "combat_phases": [
+              0
+            ],
+            "vision_phases": [],
+            "exclusive_vision_phase": -1,
+            "type": "Phase"
+          },
+          "suppress_events": [
+            {
+              "event": "Untouchable",
+              "event_id": 29,
+              "duration": 15.0,
+              "always": 0
+            }
+          ],
           "flags_raw": 1280
         },
         {
@@ -99,7 +198,7 @@
           "target": "AnyAffected",
           "table": "Ranged_Ones",
           "scale": -1.0,
-          "duration": "5 seconds",
+          "duration": "4 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -113,64 +212,14 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
-          "flags_raw": 1280
-        },
-        {
-          "attribs": [
-            "OnlyAffectsSelf"
+          "suppress_events": [
+            {
+              "event": "Untouchable",
+              "event_id": 29,
+              "duration": 15.0,
+              "always": 0
+            }
           ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Ranged_Ones",
-          "scale": 3.0,
-          "duration": "5 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": null,
-            "conditional_bits": [],
-            "conditional_fx": "POWERS/DARKNESSCONTROL/PETRIFYINGGAZEHITCONTINUING_WITHFADE.FX"
-          },
-          "flags_raw": 1280
-        },
-        {
-          "attribs": [
-            "Immobilized"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Ranged_Ones",
-          "scale": 90.0,
-          "duration": "5 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
           "flags_raw": 1280
         },
         {
@@ -182,10 +231,10 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Ranged_Heal",
-          "scale": 1.0,
+          "scale": 1.76,
           "duration": "0 seconds",
           "magnitude": 1.0,
-          "delay": 0.5,
+          "delay": 0.0,
           "duration_expression": [],
           "magnitude_expression": [],
           "application_period": 0.0,

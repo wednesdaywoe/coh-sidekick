@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Tail Lash",
   "display_fullname": "V Arachnos Black Scorpion RV Tail Lash",
-  "display_help": "The Tail Lash has damaged you.",
-  "display_short_help": "PBAoE Melee, Moderate DMG(Smash), Knockback",
+  "display_help": "This low spinning arc of your tail deals heavy damage, and has a chance to hit all enemies in melee range and knock them away.",
+  "display_short_help": "PBAoE Melee, Moderate DMG(Energy/Smash), Foe Knockback",
   "icon": "superstrength_footstomp.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -14,15 +14,15 @@
   "accuracy": 1.0,
   "effect_area": "Sphere",
   "max_targets_hit": 16,
-  "radius": 10.0,
+  "radius": 15.0,
   "arc": 0.0,
   "range": 0.0,
   "range_secondary": 0.0,
   "activation_time": 1.17,
   "time_to_root": 1.17,
-  "recharge_time": 20.0,
+  "recharge_time": 18.0,
   "activate_period": 0.0,
-  "endurance_cost": 12.6,
+  "endurance_cost": 22.68,
   "interrupt_time": 0.0,
   "target_type": "Self",
   "target_type_secondary": "None",
@@ -43,7 +43,7 @@
   "slot_requires": [],
   "attack_types": [
     112,
-    116
+    132
   ],
   "effects": [
     {
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 1.42,
+          "scale": 0.3,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -91,10 +91,40 @@
             "display_attrib_defense_float": null,
             "display_info": null
           },
-          "flags": [
-            "NearGround"
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Energy_Dmg"
           ],
-          "flags_raw": 1288
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Melee_Damage",
+          "scale": 0.7,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Energy damage.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Energy damage.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
         },
         {
           "attribs": [
@@ -151,8 +181,8 @@
           "application_type": "OnTick",
           "aspect": "Current",
           "target": "AnyAffected",
-          "table": "Melee_Ones",
-          "scale": 5.0,
+          "table": "Melee_Knockback",
+          "scale": 2.0,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -174,10 +204,7 @@
             "display_attrib_defense_float": null,
             "display_info": null
           },
-          "flags": [
-            "NearGround"
-          ],
-          "flags_raw": 1288
+          "flags_raw": 1280
         }
       ]
     }

@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Hand Clap",
   "display_fullname": "V Arachnos Wretch EB Hand Clap",
-  "display_help": "You have been Disoriented.",
-  "display_short_help": "Disorient",
+  "display_help": "You can clap your hands together with such force that you create a deafening shockwave. This shockwave can knock back nearby foes, and they have a chance to become Disoriented due to the shock to the inner ear. Hand Clap deals moderate smashing damage.",
+  "display_short_help": "PBAoE Melee, Heavy DMG(Smash), Foe Disorient, Knockback",
   "icon": "superstrength_handclap.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -20,9 +20,9 @@
   "range_secondary": 0.0,
   "activation_time": 1.23,
   "time_to_root": 1.23,
-  "recharge_time": 30.0,
+  "recharge_time": 15.0,
   "activate_period": 0.0,
-  "endurance_cost": 12.6,
+  "endurance_cost": 17.5,
   "interrupt_time": 0.0,
   "target_type": "Self",
   "target_type_secondary": "None",
@@ -42,7 +42,8 @@
   "target_requires": [],
   "slot_requires": [],
   "attack_types": [
-    112
+    112,
+    116
   ],
   "effects": [
     {
@@ -97,6 +98,39 @@
             "conditional_fx": "GENERICCONTINUING/STUNCONTINUING.FX"
           },
           "flags_raw": 2560
+        },
+        {
+          "attribs": [
+            "Knockback"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "AnyAffected",
+          "table": "Melee_Knockback",
+          "scale": 2.0,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You knock {PlayerDest} off their feet with your {PowerName}!",
+            "display_victim_hit": "{PlayerSource} knocks you off your feet with their {PowerName}!",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
         }
       ]
     },
@@ -116,14 +150,14 @@
       "templates": [
         {
           "attribs": [
-            "Knockback"
+            "Smashing_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
-          "aspect": "Current",
+          "aspect": "Absolute",
           "target": "AnyAffected",
-          "table": "Melee_Knockback",
-          "scale": 1.0,
+          "table": "Melee_Damage",
+          "scale": 1.25,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -139,8 +173,8 @@
           "stack_limit": 2,
           "stack_key": null,
           "messages": {
-            "display_attacker_hit": "You knock {PlayerDest} off their feet with your {PowerName}!",
-            "display_victim_hit": "{PlayerSource} knocks you off your feet with their {PowerName}!",
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Smashing damage.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Smashing damage.",
             "display_float": null,
             "display_attrib_defense_float": null,
             "display_info": null

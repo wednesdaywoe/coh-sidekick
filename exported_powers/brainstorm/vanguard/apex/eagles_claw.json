@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Eagles Claw",
   "display_fullname": "Vanguard Apex Eagles Claw",
-  "display_help": "You have been Disoriented.",
-  "display_short_help": "Disorient",
+  "display_help": "You can perform a devastating kick that can severely Disorient most opponents. Eagle's Claw has an exceptionally good critical hit capability, better than other Martial Arts attacks, that can sometimes deal double damage.",
+  "display_short_help": "Melee, Extreme DMG(Smash), Foe Disorient, Chance for Critical Hit",
   "icon": "martialarts_eaglesclaw.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 2.53,
   "time_to_root": 2.53,
-  "recharge_time": 10.0,
+  "recharge_time": 12.0,
   "activate_period": 0.0,
-  "endurance_cost": 14.0,
+  "endurance_cost": 15.96,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -74,7 +74,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 1.96,
+          "scale": 2.28,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -97,23 +97,7 @@
             "display_info": null
           },
           "flags_raw": 1280
-        }
-      ]
-    },
-    {
-      "chance": 0.6000000238418579,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [],
-      "tags": [],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "EITHER",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
+        },
         {
           "attribs": [
             "Stunned"
@@ -156,7 +140,7 @@
       ]
     },
     {
-      "chance": 0.25,
+      "chance": 0.10000000149011612,
       "ppm": 0.0,
       "delay": 0.0,
       "radius_inner": -1.0,
@@ -178,7 +162,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 1.96,
+          "scale": 1.0,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -204,6 +188,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "Vanguard.Apex"

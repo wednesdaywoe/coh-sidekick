@@ -5,9 +5,9 @@
   "type": "Click",
   "display_name": "Fling Spikes",
   "display_fullname": "V Arachnos Silver Mantis Fling Spikes",
-  "display_help": "Your Defense has been lowered.",
-  "display_short_help": "-DEF",
-  "icon": "quills_quillthrowing.png",
+  "display_help": "You can throw dozens of spikes in a wide cone in front of you, impaling foes caught within the area. These spikes deal moderate damage, and can reduce your foes' Defense.",
+  "display_short_help": "Ranged (Cone), Moderate DMG(Lethal), Foe -DEF",
+  "icon": "thornyassault_flingthorns.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -22,7 +22,7 @@
   "time_to_root": 1.63,
   "recharge_time": 12.0,
   "activate_period": 0.0,
-  "endurance_cost": 14.0,
+  "endurance_cost": 17.5,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Ranged_Damage",
-          "scale": 1.0,
+          "scale": 0.9,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -124,6 +124,60 @@
             "conditional_fx": null
           },
           "flags_raw": 1280
+        }
+      ]
+    },
+    {
+      "chance": 1.0,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [],
+      "tags": [
+        "SpinePoison"
+      ],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
+        {
+          "attribs": [
+            "Lethal_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Ranged_Damage",
+          "scale": 0.1,
+          "duration": "4.1 seconds",
+          "magnitude": 1.0,
+          "delay": 0.5,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 1.0,
+          "tick_chance": 0.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Lethal damage over time.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Lethal damage over time.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags": [
+            "CancelOnMiss"
+          ],
+          "flags_raw": 1284
         }
       ]
     }

@@ -29,11 +29,11 @@
     "Power Jumping"
   ],
   "power_short_helps": [
-    "Medium Range, High DMG(Energy), Foe Knockback",
-    "Moderate Lethal DMG",
-    "Ranged, Moderate DoT(Energy)",
-    "Ranged, Moderate DoT(Energy)",
-    "Auto Res Lethal Smash Energy Fire Cold",
+    "Ranged, Superior DMG(Energy), Foe Knockback",
+    "Melee, Light DMG(Lethal)",
+    "Ranged, Heavy DMG(Energy), Foe Knockback",
+    "Ranged (Cone), Heavy DMG(Energy), Foe Knockback",
+    "Resistance",
     "Self Auto, +Jump, +Speed"
   ],
   "buy_requires": [],

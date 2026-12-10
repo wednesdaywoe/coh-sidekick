@@ -6,7 +6,7 @@
   "display_name": "Protective Shield",
   "display_fullname": "V Miscellaneous Professor Echo Protective Shield",
   "display_help": "Dramatically protects you from Smashing, Lethal, Fire, Cold, Energy, and Negative Energy attacks for a limited time. Also reduces Toxic damage and protects the target from Endurance Draining effects.",
-  "display_short_help": "Self +DEF(Smash, Lethal, Fire, Cold, Energy, Negative), Res(Toxic, End Drain)",
+  "display_short_help": "Toggle: Self +DEF(Smash, Lethal, Fire, Cold, Energy, Negative), +Res(Toxic, End Drain)",
   "icon": "forcefield_deflectionshield.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -48,7 +48,12 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [],
+      "requires_expression": [
+        "kEndurance%",
+        "source>",
+        "20",
+        ">"
+      ],
       "tags": [],
       "flags": [],
       "is_pvp": "EITHER",
@@ -59,6 +64,7 @@
         {
           "attribs": [
             "Smashing",
+            "Lethal",
             "Fire",
             "Cold",
             "Energy",
@@ -90,41 +96,11 @@
             "conditional_bits": [],
             "conditional_fx": null
           },
-          "flags": [
-            "IgnoreResistance"
+          "cancel_events": [
+            "Stunned",
+            "Held",
+            "Sleep"
           ],
-          "flags_raw": 1056
-        },
-        {
-          "attribs": [
-            "Lethal"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Melee_Buff_Def",
-          "scale": 2.0,
-          "duration": "10.25 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Replace",
-          "stack_limit": 2,
-          "stack_key": null,
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "PFX2",
-            "conditional_bits": [],
-            "conditional_fx": null
-          },
           "flags": [
             "IgnoreResistance"
           ],
@@ -154,6 +130,17 @@
           "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "PFX2",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "cancel_events": [
+            "Stunned",
+            "Held",
+            "Sleep"
+          ],
           "flags": [
             "IgnoreStrength",
             "IgnoreResistance"
@@ -185,6 +172,11 @@
           "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
+          "cancel_events": [
+            "Stunned",
+            "Held",
+            "Sleep"
+          ],
           "flags": [
             "IgnoreStrength",
             "IgnoreResistance"

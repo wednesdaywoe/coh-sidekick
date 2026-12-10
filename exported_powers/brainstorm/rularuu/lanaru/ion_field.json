@@ -6,15 +6,15 @@
   "display_name": "Ion Field",
   "display_fullname": "Rularuu Lanaru Ion Field",
   "display_help": "You are taking some energy damage just being near Lanaru!",
-  "display_short_help": "Minor DoT(Energy)",
-  "icon": "flamingshield_fieryaura.png",
+  "display_short_help": "Auto: PBAoE, Minor DoT(Energy/Psionic), Foe -End",
+  "icon": "electricitymanipulation_lightningfield.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
   "accuracy": 1.2,
   "effect_area": "Sphere",
   "max_targets_hit": 16,
-  "radius": 30.0,
+  "radius": 25.0,
   "arc": 0.0,
   "range": 0.0,
   "range_secondary": 0.0,
@@ -26,7 +26,7 @@
   "target_type": "Self",
   "target_type_secondary": "None",
   "targets_autohit": [
-    "Foe"
+    "None"
   ],
   "targets_affected": [
     "Foe"
@@ -42,7 +42,7 @@
   "slot_requires": [],
   "attack_types": [
     112,
-    124
+    132
   ],
   "effects": [
     {
@@ -68,7 +68,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.15,
+          "scale": 0.1,
           "duration": "2.5 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -80,7 +80,7 @@
           "tick_mag_additive": 0.0,
           "jit_requires": [],
           "caster_stack": "Individual",
-          "stack": "Replace",
+          "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
           "messages": {
@@ -95,6 +95,72 @@
             "continuing_fx": "ENEMYFX/RULARUU/STORM/STUNHIT.FX",
             "conditional_bits": [],
             "conditional_fx": null
+          },
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Psionic_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Melee_Damage",
+          "scale": 0.07,
+          "duration": "2.5 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 3.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Psionic damage over time.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Psionic damage over time.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Endurance"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "AnyAffected",
+          "table": "Melee_EndDrain",
+          "scale": -0.02,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of their endurance.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} draining {Damage} points of your endurance.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
           },
           "flags_raw": 1280
         }

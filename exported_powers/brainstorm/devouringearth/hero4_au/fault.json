@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Fault",
   "display_fullname": "DevouringEarth Hero4 AU Fault",
-  "display_help": "You have been Disoriented.",
-  "display_short_help": "Disorient",
+  "display_help": "This powerful stomp can crack the earth itself, damaging a nearby targeted foe and any foes around it. This Fault can only affect foes on the ground, dealing moderate smashing damage and possibly throwing them into the air or disorienting them.",
+  "display_short_help": "Close (Targeted AoE), Heavy DMG(Smash), Foe Disorient, Knockup",
   "icon": "stonemelee_fault.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -20,9 +20,9 @@
   "range_secondary": 0.0,
   "activation_time": 2.1,
   "time_to_root": 2.1,
-  "recharge_time": 20.0,
+  "recharge_time": 6.0,
   "activate_period": 0.0,
-  "endurance_cost": 13.72,
+  "endurance_cost": 9.24,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -48,6 +48,58 @@
   "effects": [
     {
       "chance": 1.0,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [],
+      "tags": [],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
+        {
+          "attribs": [
+            "Smashing_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Melee_Damage",
+          "scale": 1.32,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Smashing damage.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Smashing damage.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags": [
+            "NearGround"
+          ],
+          "flags_raw": 1288
+        }
+      ]
+    },
+    {
+      "chance": 0.33000001311302185,
       "ppm": 0.0,
       "delay": 0.0,
       "radius_inner": -1.0,
@@ -95,23 +147,7 @@
             "NearGround"
           ],
           "flags_raw": 1288
-        }
-      ]
-    },
-    {
-      "chance": 0.5,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [],
-      "tags": [],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "EITHER",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
+        },
         {
           "attribs": [
             "Stunned"
@@ -123,7 +159,7 @@
           "table": "Melee_Stun",
           "scale": 8.0,
           "duration": "0 seconds",
-          "magnitude": 4.0,
+          "magnitude": 2.0,
           "delay": 0.0,
           "duration_expression": [],
           "magnitude_expression": [],

@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Disembowel",
   "display_fullname": "V Arachnos Scirocco RV Disembowel",
-  "display_help": "Scirocco has lowered your defense with his Sword.",
-  "display_short_help": "-DEF",
+  "display_help": "Scirocco performs a powerful Disemboweling maneuver that deals a great amount of damage, and can knock a target up into the air. This attack can reduce a target's Defense, making them easier to hit.",
+  "display_short_help": "Melee, Superior DMG(Lethal), Foe Knockup, -DEF",
   "icon": "sword_disembowel.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,10 +16,10 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
-  "activation_time": 2.87,
-  "time_to_root": 2.87,
+  "activation_time": 1.8,
+  "time_to_root": 1.8,
   "recharge_time": 10.0,
   "activate_period": 0.0,
   "endurance_cost": 13.72,
@@ -117,10 +117,13 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags_raw": 1280
         },
         {
           "attribs": [
@@ -204,6 +207,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Scirocco_RV"

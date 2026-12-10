@@ -38,9 +38,9 @@
    "stats": {
     "accuracy": 1,
     "range": 80,
-    "recharge": 4,
-    "endurance": 5.2,
-    "castTime": 1
+    "recharge": 3,
+    "endurance": 4.368,
+    "castTime": 0.83
    },
    "allowedEnhancements": [
     "EnduranceReduction",
@@ -60,14 +60,14 @@
    "maxSlots": 6,
    "damage": {
     "type": "Energy",
-    "scale": 1,
+    "scale": 0.84,
     "table": "Ranged_Damage"
    },
    "atoms": [
     [
      "Damage",
      "Energy",
-     1,
+     0.84,
      1,
      0,
      "Ranged_Damage",
@@ -459,7 +459,7 @@
     [
      "Damage",
      "Energy",
-     1.2602,
+     1.101,
      1,
      0,
      "Ranged_PvPDamage",
@@ -516,9 +516,9 @@
    "stats": {
     "accuracy": 1.1,
     "range": 80,
-    "recharge": 8,
-    "endurance": 8.528,
-    "castTime": 1.67
+    "recharge": 6,
+    "endurance": 6.864,
+    "castTime": 1.33
    },
    "allowedEnhancements": [
     "EnduranceReduction",
@@ -538,14 +538,14 @@
    "maxSlots": 6,
    "damage": {
     "type": "Energy",
-    "scale": 1.64,
+    "scale": 1.32,
     "table": "Ranged_Damage"
    },
    "atoms": [
     [
      "Damage",
      "Energy",
-     1.64,
+     1.32,
      1,
      0,
      "Ranged_Damage",
@@ -937,7 +937,7 @@
     [
      "Damage",
      "Energy",
-     1.8892,
+     1.571,
      1,
      0,
      "Ranged_PvPDamage",
@@ -974,7 +974,7 @@
    "autoIssue": false,
    "free": false,
    "description": "You can emit lethal amounts of radiation in all directions, damaging all nearby foes for a short time. Like other Radiation attacks, this power can bypass some of a target's defenses. Irradiate severely reduces the target's Defense.",
-   "shortHelp": "Close (AoE), DoT(Energy), Foe -DEF",
+   "shortHelp": "PBAoE, DoT(Energy), Foe -DEF",
    "icon": "radiationburst_irradiate.png",
    "powerType": "Click",
    "targetType": "Self",
@@ -1411,7 +1411,7 @@
     [
      "Damage",
      "Energy",
-     0.0287,
+     0.0487,
      1,
      4.6,
      "Ranged_PvPDamage",
@@ -1448,7 +1448,7 @@
    "autoIssue": false,
    "free": false,
    "description": "A short range conical blast of free electrons. This attack can bypass some of a target's defenses and reduce the target's Defense. It can also knock some targets down.",
-   "shortHelp": "Close, DMG(Energy), Foe -DEF, Knockback",
+   "shortHelp": "Ranged (Cone), DMG(Energy), Foe Knockback, -DEF",
    "icon": "radiationburst_electronhaze.png",
    "powerType": "Click",
    "targetType": "Foe",
@@ -1466,7 +1466,7 @@
     "arc": 0.5235987901687622,
     "recharge": 16,
     "endurance": 15.184,
-    "castTime": 2.37,
+    "castTime": 2.17,
     "maxTargets": 10
    },
    "allowedEnhancements": [
@@ -1524,6 +1524,36 @@
      ]
     ],
     [
+     "Mez",
+     "Knockback",
+     0.67,
+     1,
+     0,
+     "Ranged_Ones",
+     "Cur",
+     "Magnitude",
+     "Target",
+     "Any",
+     true,
+     "Stack",
+     2,
+     null,
+     null,
+     0.5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      "enttype",
+      "target>",
+      "critter",
+      "eq"
+     ]
+    ],
+    [
      "Defense",
      "All",
      2,
@@ -1540,36 +1570,6 @@
      null,
      null,
      1
-    ],
-    [
-     "Mez",
-     "Knockback",
-     1,
-     1,
-     0,
-     "Ranged_Knockback",
-     "Cur",
-     "Magnitude",
-     "Target",
-     "Any",
-     true,
-     "Stack",
-     2,
-     null,
-     null,
-     0.25,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     [
-      "enttype",
-      "target>",
-      "critter",
-      "eq"
-     ]
     ],
     [
      "DamageBuff",
@@ -1918,10 +1918,10 @@
     [
      "Mez",
      "Knockback",
-     1,
+     0.67,
      1,
      0,
-     "Ranged_Knockback",
+     "Ranged_Ones",
      "Cur",
      "Magnitude",
      "Target",
@@ -1931,7 +1931,7 @@
      2,
      null,
      null,
-     0.25,
+     0.5,
      null,
      null,
      null,
@@ -1949,7 +1949,7 @@
     [
      "Damage",
      "Energy",
-     1.2495,
+     1.1847,
      1,
      0,
      "Ranged_PvPDamage",
@@ -2005,7 +2005,7 @@
     [
      "Damage",
      "Energy",
-     2.699,
+     2.559,
      1,
      0,
      "Ranged_PvPDamage",
@@ -2062,7 +2062,7 @@
    "specialEffects": [
     {
      "kind": "effect-proc",
-     "chance": 0.25,
+     "chance": 0.5,
      "label": "Knockback"
     }
    ]
@@ -3417,9 +3417,9 @@
    "stats": {
     "accuracy": 1,
     "range": 80,
-    "recharge": 10,
-    "endurance": 10.4,
-    "castTime": 2.07
+    "recharge": 11,
+    "endurance": 11.024,
+    "castTime": 1.5
    },
    "allowedEnhancements": [
     "EnduranceReduction",
@@ -3901,7 +3901,7 @@
     [
      "Damage",
      "Energy",
-     2.2493,
+     1.89,
      1,
      0,
      "Ranged_PvPDamage",
@@ -4375,7 +4375,7 @@
     [
      "Damage",
      "Energy",
-     0.6798,
+     0.6797,
      1,
      0,
      "Ranged_PvPDamage",
@@ -4914,7 +4914,7 @@
     [
      "Damage",
      "Smashing",
-     0.4641,
+     0.4343,
      1,
      0,
      "Ranged_PvPDamage",
@@ -4945,7 +4945,7 @@
     [
      "Damage",
      "Energy",
-     0.9424,
+     1.3028,
      1,
      0,
      "Ranged_PvPDamage",

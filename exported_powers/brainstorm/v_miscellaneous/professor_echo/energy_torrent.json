@@ -6,7 +6,7 @@
   "display_name": "Energy Torrent",
   "display_fullname": "V Miscellaneous Professor Echo Energy Torrent",
   "display_help": "Unleashes a cone of energy that knocks foes back.",
-  "display_short_help": "Cone Energy/Smash, Knockback",
+  "display_short_help": "Ranged (Cone), Moderate DMG(Energy/Smash), Foe Knockback",
   "icon": "powerblast_energytorrent.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,

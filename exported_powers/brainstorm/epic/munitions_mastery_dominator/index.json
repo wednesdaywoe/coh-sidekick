@@ -1,0 +1,39 @@
+{
+  "key": "Epic.Munitions_Mastery_Dominator",
+  "display_name": "Arsenal Mastery",
+  "help": "You have Mastery of a wide arsenal of weapons, giving you access to uncommon payloads and equipment.",
+  "short_help": "Arsenal Mastery",
+  "icon": "munitions_mastery_set.ico",
+  "powers": [
+    "Epic.Munitions_Mastery_Dominator.Body_Armor",
+    "Epic.Munitions_Mastery_Dominator.Flamethrower",
+    "Epic.Munitions_Mastery_Dominator.Surveillance",
+    "Epic.Munitions_Mastery_Dominator.M30_Grenade",
+    "Epic.Munitions_Mastery_Dominator.LRM_Rocket"
+  ],
+  "available_level": [
+    34,
+    34,
+    37,
+    40,
+    43
+  ],
+  "power_display_names": [
+    "Body Armor",
+    "Flamethrower",
+    "Surveillance",
+    "M30 Grenade",
+    "LRM Rocket"
+  ],
+  "power_short_helps": [
+    "Auto: Self +Res (All but Psionic)",
+    "Ranged (Cone), DoT(Fire)",
+    "Ranged Foe -DEF, -RES (All)",
+    "Ranged (Targeted AoE), DMG(Lethal/Fire), Knockback",
+    "Interruptible (Targeted AoE), DMG(Lethal/Smash), Foe Knockback"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

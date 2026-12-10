@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Blizzard",
   "display_fullname": "V Arachnos Ice Mistral Blizzard",
-  "display_help": "The Blizzard is freezing you. You are taking Cold damage over time and your Accuracy, attack speed and movement speed are reduced.",
-  "display_short_help": "DoT(Cold), -ACC, -Speed, -Recharge",
+  "display_help": "You can conjure a Blizzard that inflicts Extreme Cold and Lethal damage over time and can Slow the attack rate of all your opponents in a large area, reducing their chance to hit and possibly knocking them back.",
+  "display_short_help": "Ranged (Location AoE), DoT(Cold), Foe Knockdown, -ToHit, -SPD, -Recharge",
   "icon": "iceblast_blizzard.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 100.0,
+  "range": 60.0,
   "range_secondary": 0.0,
   "activation_time": 2.03,
   "time_to_root": 2.03,
-  "recharge_time": 90.0,
+  "recharge_time": 240.0,
   "activate_period": 0.0,
-  "endurance_cost": 14.0,
+  "endurance_cost": 37.24,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -67,7 +67,7 @@
           "target": "AnyAffected",
           "table": "Ranged_Ones",
           "scale": -1.0,
-          "duration": "25 seconds",
+          "duration": "15 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -82,15 +82,21 @@
           "stack_limit": 2,
           "stack_key": null,
           "params": {
-            "entity_def": "Pets_Blizzard",
+            "display_name": "Blizzard",
             "priority_list": "PL_StaticObject",
+            "redirects": [
+              "V_Arachnos.Ice_Mistral_Storms.Blizzard",
+              "Pets.Blizzard.Snow",
+              "Pets.ResistAll.ResistAll"
+            ],
             "type": "EntCreate"
           },
           "flags": [
-            "CopyBoosts"
+            "CopyBoosts",
+            "PseudoPet"
           ],
           "flags_raw": 1280,
-          "flags2_raw": 4
+          "flags2_raw": 36
         }
       ]
     }

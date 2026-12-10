@@ -40,8 +40,8 @@
   "power_short_helps": [
     "Ranged, DMG(Energy), Foe -DEF",
     "Ranged, DMG(Energy), Foe -DEF",
-    "Close (AoE), DoT(Energy), Foe -DEF",
-    "Close, DMG(Energy), Foe -DEF, Knockback",
+    "PBAoE, DoT(Energy), Foe -DEF",
+    "Ranged (Cone), DMG(Energy), Foe Knockback, -DEF",
     "Sniper, DMG(Energy), Foe -DEF",
     "Self +To Hit, +DMG",
     "Ranged, DMG(Energy), Foe Disorient, -DEF",

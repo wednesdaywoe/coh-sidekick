@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Whirling Hands",
   "display_fullname": "V Arachnos Dr Aeon Whirling Hands",
-  "display_help": "You have been Disoriented.",
-  "display_short_help": "Disorient",
+  "display_help": "By focusing your energy into the muscles in your arms, you can launch a dizzying flurry of attacks against every foe in melee range. Some foes may be hit hard enough to be Disoriented as well.",
+  "display_short_help": "PBAoE Melee, Moderate DMG(Energy/Smash), Foe Disorient",
   "icon": "powerpunch_flurry.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -22,7 +22,7 @@
   "time_to_root": 2.5,
   "recharge_time": 14.0,
   "activate_period": 0.0,
-  "endurance_cost": 14.0,
+  "endurance_cost": 18.2,
   "interrupt_time": 0.0,
   "target_type": "Self",
   "target_type_secondary": "None",
@@ -102,7 +102,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.6,
+          "scale": 0.78,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -125,7 +125,23 @@
             "display_info": null
           },
           "flags_raw": 1280
-        },
+        }
+      ]
+    },
+    {
+      "chance": 0.30000001192092896,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [],
+      "tags": [],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
         {
           "attribs": [
             "Stunned"
@@ -135,9 +151,9 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_Stun",
-          "scale": 8.0,
+          "scale": 5.0,
           "duration": "0 seconds",
-          "magnitude": 1.0,
+          "magnitude": 2.0,
           "delay": 0.0,
           "duration_expression": [],
           "magnitude_expression": [],

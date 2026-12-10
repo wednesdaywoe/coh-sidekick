@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Hack",
   "display_fullname": "V Arachnos Scirocco RV Hack",
-  "display_help": "Scirocco has lowered your defense with his Sword.",
-  "display_short_help": "-DEF",
+  "display_help": "Scirocco Hacks his opponent for a high amount of damage. This attack can reduce a target's Defense, making him easier to hit.",
+  "display_short_help": "Melee, High DMG(Lethal), Foe -DEF",
   "icon": "sword_hack.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,10 +16,10 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
-  "activation_time": 1.83,
-  "time_to_root": 1.83,
+  "activation_time": 1.33,
+  "time_to_root": 1.33,
   "recharge_time": 8.0,
   "activate_period": 0.0,
   "endurance_cost": 11.48,
@@ -117,10 +117,13 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags_raw": 1280
         },
         {
           "attribs": [
@@ -155,6 +158,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Scirocco_RV"

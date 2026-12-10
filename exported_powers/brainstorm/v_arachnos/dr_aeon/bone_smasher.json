@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Bone Smasher",
   "display_fullname": "V Arachnos Dr Aeon Bone Smasher",
-  "display_help": "You have been Disoriented.",
-  "display_short_help": "Disorient",
+  "display_help": "This melee attack deals a good amount of damage and has a good chance to Disorient the target.",
+  "display_short_help": "Melee, High DMG(Energy/Smash), Foe Disorient",
   "icon": "powerpunch_bonesmasher.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,7 +16,7 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 1.27,
   "time_to_root": 1.27,
@@ -183,6 +183,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Dr_Aeon"

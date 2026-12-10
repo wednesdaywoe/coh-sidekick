@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Thunder Kick",
   "display_fullname": "Vanguard Apex Thunder Kick",
-  "display_help": "You are Disoriented",
-  "display_short_help": "Disorient",
+  "display_help": "You can perform a strong Thunder Kick that hits so hard it can Disorient your target.",
+  "display_short_help": "Melee, Light DMG(Smash), Foe Disorient",
   "icon": "martialarts_thunderkick.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 0.83,
   "time_to_root": 0.83,
-  "recharge_time": 4.0,
+  "recharge_time": 3.0,
   "activate_period": 0.0,
-  "endurance_cost": 7.0,
+  "endurance_cost": 5.88,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -74,7 +74,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 1.0,
+          "scale": 0.84,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -155,6 +155,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "Vanguard.Apex"

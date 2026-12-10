@@ -7,7 +7,7 @@
   "display_fullname": "V Arachnos Fire Tarantula Armored Exoskeleton",
   "display_help": "Resistance",
   "display_short_help": "Resistance",
-  "icon": "invulnerability_temporaryinvulnerabilty.png",
+  "icon": "flamingshield_flamingshield.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -60,10 +60,7 @@
           "attribs": [
             "Smashing_Dmg",
             "Lethal_Dmg",
-            "Energy_Dmg",
-            "Negative_Energy_Dmg",
-            "Psionic_Dmg",
-            "Toxic_Dmg"
+            "Fire_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnActivate",
@@ -93,14 +90,14 @@
         },
         {
           "attribs": [
-            "Fire_Dmg"
+            "HitPoints"
           ],
           "type": "Magnitude",
           "application_type": "OnActivate",
-          "aspect": "Resistance",
+          "aspect": "Maximum",
           "target": "Self",
-          "table": "Melee_Ones",
-          "scale": 0.6,
+          "table": "Melee_HealSelf",
+          "scale": 2.5,
           "duration": "999999 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -130,7 +127,7 @@
           "aspect": "Resistance",
           "target": "Self",
           "table": "Melee_Ones",
-          "scale": 0.1,
+          "scale": -0.3,
           "duration": "999999 seconds",
           "magnitude": 1.0,
           "delay": 0.0,

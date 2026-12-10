@@ -5776,7 +5776,7 @@
     "radius": 15,
     "recharge": 120,
     "endurance": 5.2,
-    "castTime": 1.83,
+    "castTime": 1.67,
     "maxTargets": 5
    },
    "allowedEnhancements": [

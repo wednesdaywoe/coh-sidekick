@@ -388,7 +388,7 @@
     "range": 90,
     "recharge": 90,
     "endurance": 7.8,
-    "castTime": 3.1
+    "castTime": 1.17
    },
    "allowedEnhancements": [
     "Slow",

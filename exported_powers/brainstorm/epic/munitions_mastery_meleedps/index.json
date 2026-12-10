@@ -1,0 +1,39 @@
+{
+  "key": "Epic.Munitions_Mastery_MeleeDPS",
+  "display_name": "Arsenal Mastery",
+  "help": "You have Mastery of a wide arsenal of weapons, giving you access to uncommon payloads and equipment.",
+  "short_help": "Arsenal Mastery",
+  "icon": "munitions_mastery_set.ico",
+  "powers": [
+    "Epic.Munitions_Mastery_MeleeDPS.Burst",
+    "Epic.Munitions_Mastery_MeleeDPS.Sniper_Rifle",
+    "Epic.Munitions_Mastery_MeleeDPS.Buckshot",
+    "Epic.Munitions_Mastery_MeleeDPS.Surveillance",
+    "Epic.Munitions_Mastery_MeleeDPS.M30_Grenade"
+  ],
+  "available_level": [
+    34,
+    34,
+    37,
+    40,
+    43
+  ],
+  "power_display_names": [
+    "Burst",
+    "Sniper Rifle",
+    "Buckshot",
+    "Surveillance",
+    "M30 Grenade"
+  ],
+  "power_short_helps": [
+    "Ranged, DMG(Lethal), Foe -DEF",
+    "Sniper, DMG(Lethal), Foe Knockback",
+    "Ranged (Cone), DMG(Lethal), Foe Knockback",
+    "Ranged Foe -DEF, -RES (All)",
+    "Ranged (Targeted AoE), DMG(Lethal/Fire), Knockdown"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

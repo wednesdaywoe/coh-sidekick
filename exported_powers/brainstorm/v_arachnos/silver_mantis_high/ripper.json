@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Ripper",
   "display_fullname": "V Arachnos Silver Mantis High Ripper",
-  "display_help": "You can unleash a spectacular slashing maneuver that attacks all foes in a wide arc directly in front of you. Ripper deals massive damage and wounds multiple targets. It can even knock foes down. Wounds from the attack deal additional Lethal damage and can reduce your foes Defense. Damage: High",
-  "display_short_help": "Melee (Cone), High DMG(Lethal), DoT(Lethal) -DEF, Knockback, -SPD",
+  "display_help": "You can unleash a spectacular slashing maneuver that attacks all foes in a wide arc directly in front of you. Ripper deals massive damage and can reduce your foes' Defense. It can even knock foes down.",
+  "display_short_help": "Melee (Cone), Superior DMG(Lethal), Foe Knockdown, -DEF",
   "icon": "thornyassault_ripper.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -14,15 +14,15 @@
   "accuracy": 1.0,
   "effect_area": "Cone",
   "max_targets_hit": 16,
-  "radius": 5.0,
+  "radius": 7.0,
   "arc": 1.5707963705062866,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
-  "activation_time": 2.17,
-  "time_to_root": 2.17,
-  "recharge_time": 11.0,
+  "activation_time": 2.33,
+  "time_to_root": 2.33,
+  "recharge_time": 13.0,
   "activate_period": 0.0,
-  "endurance_cost": 11.48,
+  "endurance_cost": 17.08,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -95,42 +95,6 @@
         },
         {
           "attribs": [
-            "Lethal_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Melee_Damage",
-          "scale": 0.2,
-          "duration": "4.1 seconds",
-          "magnitude": 1.0,
-          "delay": 0.5,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 1.0,
-          "tick_chance": 0.800000011920929,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Lethal damage over time.",
-            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Lethal damage over time.",
-            "display_float": null,
-            "display_attrib_defense_float": null,
-            "display_info": null
-          },
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
-        },
-        {
-          "attribs": [
             "Base_Defense"
           ],
           "type": "Magnitude",
@@ -158,6 +122,60 @@
             "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
             "conditional_bits": [],
             "conditional_fx": null
+          },
+          "flags": [
+            "CancelOnMiss"
+          ],
+          "flags_raw": 1284
+        }
+      ]
+    },
+    {
+      "chance": 1.0,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [],
+      "tags": [
+        "SpinePoison"
+      ],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
+        {
+          "attribs": [
+            "Lethal_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Melee_Damage",
+          "scale": 0.2,
+          "duration": "4.1 seconds",
+          "magnitude": 1.0,
+          "delay": 0.5,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 1.0,
+          "tick_chance": 0.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Lethal damage over time.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Lethal damage over time.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
           },
           "flags": [
             "CancelOnMiss"
@@ -215,6 +233,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Silver_Mantis_High"

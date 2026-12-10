@@ -6,31 +6,23 @@
   "icon": "night_widow_high_set.ico",
   "powers": [
     "V_Arachnos.Night_Widow_High.Eviscerate",
-    "V_Arachnos.Night_Widow_High.Indomitable_Will",
     "V_Arachnos.Night_Widow_High.Assassins_Slash",
-    "V_Arachnos.Night_Widow_High.Placate",
-    "V_Arachnos.Night_Widow_High.Mental_Training"
+    "V_Arachnos.Night_Widow_High.Placate"
   ],
   "available_level": [
     0,
-    0,
-    33,
     33,
     33
   ],
   "power_display_names": [
     "Eviscerate",
-    "Indomitable Will",
     "Assassin's Slash",
-    "Placate",
-    "Mental Training"
+    "Placate"
   ],
   "power_short_helps": [
     "Melee (Cone), Superior DMG(Lethal), Minor DoT(Toxic), Foe -SPD, -Recharge",
-    "Toggle: Self +Res(Confuse, Fear, Hold, Immobilize, Disorient, Sleep, Knockback, Repel, Psionic)",
     "Melee, Extreme DMG(Lethal), Minor DoT(Toxic), Foe -SPD, -Recharge",
-    "Melee, Foe Placate, Self Stealth, +ToHit, +DMG",
-    "Auto: Self +Recharge, +SPD, +Res(Slow)"
+    "Melee, Foe Placate, Self Stealth, +ToHit, +DMG"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

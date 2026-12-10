@@ -5,29 +5,29 @@
   "type": "Click",
   "display_name": "Water Spout",
   "display_fullname": "V Arachnos Barracuda AV Water Spout",
-  "display_help": "The Water Spout encases you in a block of ice, holding you helpless in place for a while.",
-  "display_short_help": "Ranged, Moderate DMG(Cold), Foe Hold",
-  "icon": "iceblast_frostbreath.png",
+  "display_help": "Conjures up a Water Spout at a targeted location. The Water Spout will chase down your foes, tossing them into the air and hurling them great distances. The victims are left Disoriented and with reduced Defense. The Water Spout is a menacing sight, and can even cause panic among your foes.",
+  "display_short_help": "Summon Water Spout: PBAoE, DMG(Smash), Foe Knockup, Disorient, -DEF",
+  "icon": "arachnos_patron_dropknockback.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
-  "accuracy": 1.2,
-  "effect_area": "Cone",
-  "max_targets_hit": 16,
-  "radius": 40.0,
-  "arc": 0.5235987901687622,
-  "range": 40.0,
+  "accuracy": 1.3,
+  "effect_area": "SingleTarget",
+  "max_targets_hit": 0,
+  "radius": 0.0,
+  "arc": 0.0,
+  "range": 60.0,
   "range_secondary": 0.0,
-  "activation_time": 2.67,
-  "time_to_root": 2.67,
-  "recharge_time": 16.0,
+  "activation_time": 1.17,
+  "time_to_root": 1.17,
+  "recharge_time": 90.0,
   "activate_period": 0.0,
-  "endurance_cost": 11.48,
+  "endurance_cost": 28.0,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
   "targets_autohit": [
-    "None"
+    "Foe"
   ],
   "targets_affected": [
     "Foe"
@@ -41,10 +41,7 @@
   "activate_requires": [],
   "target_requires": [],
   "slot_requires": [],
-  "attack_types": [
-    112,
-    128
-  ],
+  "attack_types": [],
   "effects": [
     {
       "chance": 1.0,
@@ -62,80 +59,15 @@
       "templates": [
         {
           "attribs": [
-            "Cold_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Absolute",
-          "target": "AnyAffected",
-          "table": "Ranged_Damage",
-          "scale": 1.0,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Cold damage.",
-            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Cold damage.",
-            "display_float": null,
-            "display_attrib_defense_float": null,
-            "display_info": null
-          },
-          "flags_raw": 1280
-        },
-        {
-          "attribs": [
-            "JumpHeight",
-            "RechargeTime"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Strength",
-          "target": "AnyAffected",
-          "table": "Ranged_Slow",
-          "scale": 0.3,
-          "duration": "15 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "flags": [
-            "IgnoreStrength"
-          ],
-          "flags_raw": 1296
-        },
-        {
-          "attribs": [
-            "RunningSpeed",
-            "FlyingSpeed",
-            "JumpingSpeed"
+            "Create_Entity"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
           "aspect": "Current",
           "target": "AnyAffected",
-          "table": "Ranged_Slow",
-          "scale": 0.3,
-          "duration": "15 seconds",
+          "table": "Ranged_Level",
+          "scale": 1.0,
+          "duration": "30 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -149,66 +81,18 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
-          "flags_raw": 1280
-        }
-      ],
-      "child_effects": [
-        {
-          "chance": 1.0,
-          "ppm": 0.0,
-          "delay": 0.0,
-          "radius_inner": -1.0,
-          "radius_outer": -1.0,
-          "requires_expression": [],
-          "tags": [
-            "WetStatus"
+          "params": {
+            "entity_def": "Pets_Patron_Powers_Water_Spout",
+            "priority_list": "PL_Untargetable_FightPreferRanged",
+            "type": "EntCreate"
+          },
+          "flags": [
+            "IgnoreStrength",
+            "IgnoreResistance",
+            "CopyBoosts"
           ],
-          "flags": [],
-          "is_pvp": "EITHER",
-          "requires_pv": "EITHER",
-          "requires_default": "SATISFIED",
-          "eval_flags": 0,
-          "templates": [
-            {
-              "attribs": [
-                "Set_Mode"
-              ],
-              "type": "Constant",
-              "application_type": "OnTick",
-              "aspect": "Current",
-              "target": "AnyAffected",
-              "table": "Melee_Ones",
-              "scale": 1.0,
-              "duration": "15 seconds",
-              "magnitude": 189.0,
-              "delay": 0.0,
-              "duration_expression": [],
-              "magnitude_expression": [],
-              "application_period": 0.0,
-              "tick_chance": 1.0,
-              "tick_mag_multiplier": 1.0,
-              "tick_mag_additive": 0.0,
-              "jit_requires": [],
-              "caster_stack": "Individual",
-              "stack": "Replace",
-              "stack_limit": 2,
-              "stack_key": null,
-              "messages": {
-                "display_attacker_hit": "Your {PowerName} has left {PlayerDest} wet.",
-                "display_victim_hit": null,
-                "display_float": null,
-                "display_attrib_defense_float": null,
-                "display_info": null
-              },
-              "flags": [
-                "IgnoreStrength",
-                "IgnoreResistance",
-                "IgnoreCombatMods"
-              ],
-              "flags_raw": 112,
-              "mode_name": "Wet"
-            }
-          ]
+          "flags_raw": 1072,
+          "flags2_raw": 4
         }
       ]
     }

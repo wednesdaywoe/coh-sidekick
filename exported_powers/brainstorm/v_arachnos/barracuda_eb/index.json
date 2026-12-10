@@ -5,11 +5,11 @@
   "short_help": "Arachnos",
   "icon": "barracuda_eb_set.ico",
   "powers": [
-    "V_Arachnos.Barracuda_EB.Wave_of_Cold",
     "V_Arachnos.Barracuda_EB.Spiny_Urchins",
     "V_Arachnos.Barracuda_EB.Urchin_Spray",
-    "V_Arachnos.Barracuda_EB.Psychic_Coral_Blast",
-    "V_Arachnos.Barracuda_EB.Subdue",
+    "V_Arachnos.Barracuda_EB.Strike",
+    "V_Arachnos.Barracuda_EB.Spin",
+    "V_Arachnos.Barracuda_EB.Eviscerate",
     "V_Arachnos.Barracuda_EB.Super_Leap",
     "V_Arachnos.Barracuda_EB.Resistance"
   ],
@@ -23,21 +23,21 @@
     0
   ],
   "power_display_names": [
-    "Wave of Cold",
-    "Spiny Urchins",
-    "Urchin Spray",
-    "Psychic Coral Blast",
-    "Subdue",
+    "Focused Urchin",
+    "Wave of Urchins",
+    "Psychic Strike",
+    "Psionic Twirl",
+    "Mental Mauling",
     "Super Leap",
     "Resistance"
   ],
   "power_short_helps": [
-    "DoT(Cold), -Recharge, -SPD",
-    "Ranged Lethal, Med Dam",
-    "Cone Lethal, Knockback",
-    "-Recharge",
-    "Immobilize",
-    "Self Auto, +Jump, +Speed",
+    "Ranged, High DMG(Cold/Lethal), Foe Knockdown",
+    "Close (Cone), Moderate DMG(Cold/Lethal), Foe Knockdown",
+    "Melee, Moderate DMG(Psionic/Lethal)",
+    "PBAoE Melee, Moderate DMG(Psionic/Lethal)",
+    "Melee (Cone), High DMG(Psionic/Lethal), Chance for Critical Hit",
+    "Auto: Self +Jump, +SPD, +Res(Immobilize)",
     "Resistance"
   ],
   "buy_requires": [],

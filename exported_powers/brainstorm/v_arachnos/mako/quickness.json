@@ -6,7 +6,7 @@
   "display_name": "Quickness",
   "display_fullname": "V Arachnos Mako Quickness",
   "display_help": "Your Quick reflexes allow you to move faster than normal, as well as resist slow and confuse effects. You are also more evasive to melee, ranged and area of effect attacks.",
-  "display_short_help": "Auto: Self +Recharge, +SPD, +Perception, +DEF(Melee, Ranged, AoE) Res (Slow, Confuse)",
+  "display_short_help": "Toggle: Self +DEF(Melee, Ranged, AoE), +Res(Confuse, Slow), +Perception, +SPD, +Recharge",
   "icon": "superreflexes_quickness.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -20,7 +20,7 @@
   "range_secondary": 0.0,
   "activation_time": 0.0,
   "recharge_time": 0.0,
-  "activate_period": 99999.0,
+  "activate_period": 10.0,
   "endurance_cost": 0.0,
   "interrupt_time": 0.0,
   "target_type": "Self",
@@ -88,8 +88,36 @@
         },
         {
           "attribs": [
+            "RunningSpeed"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnActivate",
+          "aspect": "Current",
+          "target": "Self",
+          "table": "Melee_SpeedRunning",
+          "scale": 0.1,
+          "duration": "999999 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "flags": [
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1056
+        },
+        {
+          "attribs": [
             "RunningSpeed",
-            "FlyingSpeed",
             "RechargeTime"
           ],
           "type": "Magnitude",
@@ -117,7 +145,28 @@
             "IgnoreResistance"
           ],
           "flags_raw": 1072
-        },
+        }
+      ]
+    },
+    {
+      "chance": 1.0,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [
+        "kEndurance%",
+        "source>",
+        "20",
+        ">"
+      ],
+      "tags": [],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
         {
           "attribs": [
             "Ranged",
@@ -125,12 +174,12 @@
             "Area"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Buff_Def",
           "scale": 2.0,
-          "duration": "999999 seconds",
+          "duration": "10.25 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -150,6 +199,11 @@
             "conditional_bits": [],
             "conditional_fx": null
           },
+          "cancel_events": [
+            "Stunned",
+            "Held",
+            "Sleep"
+          ],
           "flags": [
             "IgnoreResistance"
           ],
@@ -160,12 +214,12 @@
             "Confused"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Res_Boolean",
           "scale": -30.0,
-          "duration": "999999 seconds",
+          "duration": "10.25 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -179,6 +233,11 @@
           "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
+          "cancel_events": [
+            "Stunned",
+            "Held",
+            "Sleep"
+          ],
           "flags": [
             "IgnoreResistance"
           ],
@@ -189,12 +248,12 @@
             "PerceptionRadius"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Resistance",
           "target": "Self",
           "table": "Melee_Ones",
           "scale": 0.6,
-          "duration": "999999 seconds",
+          "duration": "10.25 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -208,6 +267,11 @@
           "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
+          "cancel_events": [
+            "Stunned",
+            "Held",
+            "Sleep"
+          ],
           "flags": [
             "IgnoreResistance"
           ],
@@ -218,12 +282,12 @@
             "PerceptionRadius"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Ones",
           "scale": 0.6,
-          "duration": "999999 seconds",
+          "duration": "10.25 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -237,6 +301,11 @@
           "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
+          "cancel_events": [
+            "Stunned",
+            "Held",
+            "Sleep"
+          ],
           "flags": [
             "IgnoreResistance"
           ],

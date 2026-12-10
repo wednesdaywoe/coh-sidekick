@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Cobra Strike",
   "display_fullname": "Vanguard Apex Cobra Strike",
-  "display_help": "You have been Disoriented.",
-  "display_short_help": "Disorient",
+  "display_help": "Using intense martial arts focus, you can perform a Cobra Strike that deals high damage, but has a great chance of Disorienting your target.",
+  "display_short_help": "Melee, Superior DMG(Smash), Foe Disorient",
   "icon": "martialarts_cobrastrike.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 1.67,
   "time_to_root": 1.67,
-  "recharge_time": 20.0,
+  "recharge_time": 10.0,
   "activate_period": 0.0,
-  "endurance_cost": 13.65,
+  "endurance_cost": 13.72,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -74,7 +74,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.25,
+          "scale": 1.96,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -97,7 +97,23 @@
             "display_info": null
           },
           "flags_raw": 1280
-        },
+        }
+      ]
+    },
+    {
+      "chance": 0.75,
+      "ppm": 0.0,
+      "delay": 0.0,
+      "radius_inner": -1.0,
+      "radius_outer": -1.0,
+      "requires_expression": [],
+      "tags": [],
+      "flags": [],
+      "is_pvp": "EITHER",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
+      "eval_flags": 0,
+      "templates": [
         {
           "attribs": [
             "Stunned"
@@ -107,7 +123,7 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_Stun",
-          "scale": 20.0,
+          "scale": 10.0,
           "duration": "0 seconds",
           "magnitude": 3.0,
           "delay": 0.0,
@@ -139,6 +155,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "Vanguard.Apex"

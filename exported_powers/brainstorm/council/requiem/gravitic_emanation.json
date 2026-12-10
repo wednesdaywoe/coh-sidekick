@@ -6,7 +6,7 @@
   "display_name": "Gravitic Emanation",
   "display_fullname": "Council Requiem Gravitic Emanation",
   "display_help": "Gravitic Emanation sends bolts of dark Nictus energy to multiple targets within a cone area in front of the caster. Gravitic Emanation deals only minor Negative Energy damage to each affected foe, but knocks them back, leaving them Disoriented and with reduced attack rate and movement speed.",
-  "display_short_help": "Ranged (Cone), Moderate DMG(Negative), Foe Knockback, Disorient, -Recharge, -SPD",
+  "display_short_help": "Ranged (Cone), Moderate DMG(Negative/Fire), Foe Knockback, Disorient, -Recharge, -SPD",
   "icon": "umbralblast_graviticemanation.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Ranged_Damage",
-          "scale": 1.16,
+          "scale": 0.87,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -87,6 +87,39 @@
           "messages": {
             "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Negative Energy damage.",
             "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Negative Energy damage.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Fire_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Ranged_Damage",
+          "scale": 0.29,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Fire damage.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Fire damage.",
             "display_float": null,
             "display_attrib_defense_float": null,
             "display_info": null

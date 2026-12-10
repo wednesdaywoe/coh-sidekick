@@ -6,7 +6,7 @@
   "display_name": "Frozen Armor",
   "display_fullname": "V Arachnos Ice Mistral Frozen Armor",
   "display_help": "While this power is active, you coat yourself in rock hard Frozen Armor. The hardness of the Frozen Armor offers good defense to Smashing and Lethal attack as well as reduces Cold damage. Also, Fire attacks deal slightly less damage.",
-  "display_short_help": "Self, +Def(Smash, Lethal), +Res(Cold)",
+  "display_short_help": "Toggle: Self +DEF(Smash, Lethal), +Res(Fire, Cold)",
   "icon": "icearmor_icearmor.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -19,8 +19,8 @@
   "range": 0.0,
   "range_secondary": 0.0,
   "activation_time": 0.73,
-  "recharge_time": 20.0,
-  "activate_period": 99999.0,
+  "recharge_time": 2.0,
+  "activate_period": 0.5,
   "endurance_cost": 0.175,
   "interrupt_time": 0.0,
   "target_type": "Self",
@@ -58,16 +58,16 @@
       "templates": [
         {
           "attribs": [
-            "Smashing_Dmg",
-            "Lethal_Dmg"
+            "Smashing",
+            "Lethal"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
-          "aspect": "Resistance",
+          "application_type": "OnTick",
+          "aspect": "Current",
           "target": "Self",
-          "table": "Melee_Res_Dmg",
+          "table": "Melee_Buff_Def",
           "scale": 3.0,
-          "duration": "999999 seconds",
+          "duration": "0.75 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -88,22 +88,21 @@
             "conditional_fx": null
           },
           "flags": [
-            "IgnoreStrength",
             "IgnoreResistance"
           ],
-          "flags_raw": 1072
+          "flags_raw": 1056
         },
         {
           "attribs": [
             "Fire_Dmg"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Resistance",
           "target": "Self",
           "table": "Melee_Res_Dmg",
-          "scale": 1.0,
-          "duration": "999999 seconds",
+          "scale": 1.25,
+          "duration": "0.75 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -118,52 +117,21 @@
           "stack_limit": 2,
           "stack_key": null,
           "flags": [
-            "IgnoreStrength",
             "IgnoreResistance"
           ],
-          "flags_raw": 1072
+          "flags_raw": 1056
         },
         {
           "attribs": [
             "Cold_Dmg"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Resistance",
           "target": "Self",
           "table": "Melee_Res_Dmg",
-          "scale": 2.0,
-          "duration": "999999 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Replace",
-          "stack_limit": 2,
-          "stack_key": null,
-          "flags": [
-            "IgnoreStrength",
-            "IgnoreResistance"
-          ],
-          "flags_raw": 1072
-        },
-        {
-          "attribs": [
-            "Toxic_Dmg"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnActivate",
-          "aspect": "Resistance",
-          "target": "Self",
-          "table": "Melee_Res_Dmg",
-          "scale": 2.0,
-          "duration": "999999 seconds",
+          "scale": 3.0,
+          "duration": "0.75 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],

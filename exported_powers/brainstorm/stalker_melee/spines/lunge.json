@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Lunge",
   "display_fullname": "Stalker Melee Spines Lunge",
-  "display_help": "You can lunge forward, stabbing and poisoning a foe with the large Spine on your arm. Lunge deals moderate damage.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and regeneration. The more the poison stacks, the more damage it deals.<br><br>Lunge inflicts 2 stacks of poison. Double stacks on a Critical Hit!",
+  "display_help": "You can lunge forward, stabbing and poisoning a foe with the large Spine on your arm. Lunge deals moderate damage.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and recharge. The more the poison stacks, the more damage it deals.<br><br>Lunge inflicts 2 stacks of poison. Double stacks on a Critical Hit!",
   "display_short_help": "Melee, DMG(Lethal), DoT(Toxic) -SPD, -Recharge",
   "icon": "quills_lunge.png",
   "auto_issue": false,

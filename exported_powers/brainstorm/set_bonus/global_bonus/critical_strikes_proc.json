@@ -7,7 +7,7 @@
   "display_fullname": "Set Bonus Global Bonus Critical Strikes Proc",
   "display_help": "While Critical Strikes is active, you gain a +50% chance to land a critical hit for a short time.",
   "display_short_help": "+50% Critical Hit Chance",
-  "icon": "superreflexes_quickness.png",
+  "icon": "e_icon_critical_strikes_ato.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": true,

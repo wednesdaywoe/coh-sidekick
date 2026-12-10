@@ -32,12 +32,12 @@
     "Power Jumping"
   ],
   "power_short_helps": [
-    "Moderate Lethal DMG",
-    "DoT(Energy)",
-    "Sleep",
-    "Ranged, High DMG(Energy), Foe -End",
-    "Immobilize, -Fly, -Recharge",
-    "Auto Res Lethal Smash Energy Fire Cold",
+    "Melee, Light DMG(Lethal)",
+    "Ranged (Targeted AoE), Moderate DoT(Energy), Foe -End, -Recovery",
+    "Ranged, Minor DMG(Energy), Foe Sleep, -End, -Recovery",
+    "Ranged, High DMG(Energy), Foe -End, -Recovery",
+    "Ranged (Targeted AoE), Foe Immobilize, -SPD, -Recharge, -Jump, -Fly",
+    "Resistance",
     "Self Auto, +Jump, +Speed"
   ],
   "buy_requires": [],

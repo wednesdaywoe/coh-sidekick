@@ -5,29 +5,29 @@
   "type": "Click",
   "display_name": "Scramble Thoughts",
   "display_fullname": "Crey Countess Crey Ranged Scramble Thoughts",
-  "display_help": "Painfully scrambles the synapses of a targeted foe, leaving him dramatically Disoriented for a short duration. Deals a little Psionic Damage. Damage: Minor",
-  "display_short_help": "Ranged, DMG(Psionic), Foe Disorient",
-  "icon": "psychicblast_scramblethoughts.png",
+  "display_help": "Painfully scrambles the synapses of a targeted foe, leaving them dramatically Disoriented for a short duration. The effects of this power can jump from one foe to another in a chain dealing damage and applying a random mental effects to each target.",
+  "display_short_help": "Ranged (Chain AoE), Moderate DMG(Psionic), Foe Disorient/Sleep/Immobilize/Placate/Fear/Hold",
+  "icon": "psychicblast_scrambleminds.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
   "accuracy": 1.0,
-  "effect_area": "SingleTarget",
-  "max_targets_hit": 0,
-  "radius": 0.0,
+  "effect_area": "Chain",
+  "max_targets_hit": 16,
+  "radius": 15.0,
   "arc": 0.0,
   "range": 100.0,
   "range_secondary": 0.0,
-  "activation_time": 3.0,
-  "time_to_root": 3.0,
-  "recharge_time": 10.0,
+  "activation_time": 2.0,
+  "time_to_root": 2.0,
+  "recharge_time": 20.0,
   "activate_period": 0.0,
-  "endurance_cost": 11.48,
+  "endurance_cost": 14.0,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
   "targets_autohit": [
-    "None"
+    "Foe"
   ],
   "targets_affected": [
     "Foe"
@@ -54,7 +54,9 @@
       "radius_outer": -1.0,
       "requires_expression": [],
       "tags": [],
-      "flags": [],
+      "flags": [
+        "HitRollSuccess"
+      ],
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
@@ -92,52 +94,444 @@
             "display_info": null
           },
           "flags_raw": 1280
+        }
+      ],
+      "child_effects": [
+        {
+          "chance": 1.0,
+          "ppm": 0.0,
+          "delay": 0.0,
+          "radius_inner": -1.0,
+          "radius_outer": -1.0,
+          "requires_expression": [],
+          "tags": [],
+          "flags": [
+            "MainTargetOnly"
+          ],
+          "is_pvp": "EITHER",
+          "requires_pv": "EITHER",
+          "requires_default": "SATISFIED",
+          "eval_flags": 0,
+          "templates": [
+            {
+              "attribs": [
+                "Stunned"
+              ],
+              "type": "Duration",
+              "application_type": "OnTick",
+              "aspect": "Current",
+              "target": "AnyAffected",
+              "table": "Ranged_Stun",
+              "scale": 6.0,
+              "duration": "0 seconds",
+              "magnitude": 4.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 0.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Individual",
+              "stack": "Stack",
+              "stack_limit": 2,
+              "stack_key": null,
+              "messages": {
+                "display_attacker_hit": "You Stun {PlayerDest} with your {PowerName}.",
+                "display_victim_hit": "{PlayerSource} Stuns you with their {PowerName}.",
+                "display_float": null,
+                "display_attrib_defense_float": null,
+                "display_info": null
+              },
+              "fx": {
+                "continuing_bits": [],
+                "continuing_fx": null,
+                "conditional_bits": [],
+                "conditional_fx": "GENERICCONTINUING/STUNCONTINUING.FX"
+              },
+              "flags_raw": 2560
+            }
+          ]
         },
         {
-          "attribs": [
-            "Stunned"
-          ],
-          "type": "Duration",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Ranged_Stun",
-          "scale": 10.0,
-          "duration": "0 seconds",
-          "magnitude": 3.0,
+          "chance": 1.0,
+          "ppm": 0.0,
           "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You Stun {PlayerDest} with your {PowerName}.",
-            "display_victim_hit": "{PlayerSource} Stuns you with their {PowerName}.",
-            "display_float": null,
-            "display_attrib_defense_float": null,
-            "display_info": null
-          },
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": null,
-            "conditional_bits": [],
-            "conditional_fx": "GENERICCONTINUING/STUNCONTINUING.FX"
-          },
+          "radius_inner": -1.0,
+          "radius_outer": -1.0,
+          "requires_expression": [],
+          "tags": [],
           "flags": [
-            "CancelOnMiss"
+            "SecondaryTargetsOnly"
           ],
-          "flags_raw": 2564
+          "is_pvp": "EITHER",
+          "requires_pv": "EITHER",
+          "requires_default": "SATISFIED",
+          "eval_flags": 0,
+          "templates": [],
+          "child_effects": [
+            {
+              "chance": 0.5,
+              "ppm": 0.0,
+              "delay": 0.0,
+              "radius_inner": -1.0,
+              "radius_outer": -1.0,
+              "requires_expression": [],
+              "tags": [],
+              "flags": [],
+              "is_pvp": "EITHER",
+              "requires_pv": "EITHER",
+              "requires_default": "SATISFIED",
+              "eval_flags": 0,
+              "templates": [
+                {
+                  "attribs": [
+                    "Sleep"
+                  ],
+                  "type": "Duration",
+                  "application_type": "OnTick",
+                  "aspect": "Current",
+                  "target": "AnyAffected",
+                  "table": "Ranged_Sleep",
+                  "scale": 16.0,
+                  "duration": "0 seconds",
+                  "magnitude": 3.0,
+                  "delay": 0.1,
+                  "duration_expression": [],
+                  "magnitude_expression": [],
+                  "application_period": 0.0,
+                  "tick_chance": 1.0,
+                  "tick_mag_multiplier": 1.0,
+                  "tick_mag_additive": 0.0,
+                  "jit_requires": [],
+                  "caster_stack": "Individual",
+                  "stack": "Stack",
+                  "stack_limit": 2,
+                  "stack_key": null,
+                  "messages": {
+                    "display_attacker_hit": "You Sleep {PlayerDest} with your {PowerName}.",
+                    "display_victim_hit": "{PlayerSource} Sleeps you with their {PowerName}.",
+                    "display_float": null,
+                    "display_attrib_defense_float": null,
+                    "display_info": null
+                  },
+                  "fx": {
+                    "continuing_bits": [],
+                    "continuing_fx": null,
+                    "conditional_bits": [
+                      284
+                    ],
+                    "conditional_fx": "GENERICCONTINUING/SLEEPCONTINUING.FX"
+                  },
+                  "flags_raw": 2560
+                }
+              ]
+            },
+            {
+              "chance": 1.0,
+              "ppm": 0.0,
+              "delay": 0.0,
+              "radius_inner": -1.0,
+              "radius_outer": -1.0,
+              "requires_expression": [],
+              "tags": [],
+              "flags": [
+                "Fallback"
+              ],
+              "is_pvp": "EITHER",
+              "requires_pv": "EITHER",
+              "requires_default": "SATISFIED",
+              "eval_flags": 0,
+              "templates": [],
+              "child_effects": [
+                {
+                  "chance": 0.5,
+                  "ppm": 0.0,
+                  "delay": 0.0,
+                  "radius_inner": -1.0,
+                  "radius_outer": -1.0,
+                  "requires_expression": [],
+                  "tags": [],
+                  "flags": [],
+                  "is_pvp": "EITHER",
+                  "requires_pv": "EITHER",
+                  "requires_default": "SATISFIED",
+                  "eval_flags": 0,
+                  "templates": [
+                    {
+                      "attribs": [
+                        "Immobilized"
+                      ],
+                      "type": "Duration",
+                      "application_type": "OnTick",
+                      "aspect": "Current",
+                      "target": "AnyAffected",
+                      "table": "Ranged_Immobilize",
+                      "scale": 6.0,
+                      "duration": "0 seconds",
+                      "magnitude": 3.0,
+                      "delay": 0.0,
+                      "duration_expression": [],
+                      "magnitude_expression": [],
+                      "application_period": 0.0,
+                      "tick_chance": 1.0,
+                      "tick_mag_multiplier": 1.0,
+                      "tick_mag_additive": 0.0,
+                      "jit_requires": [],
+                      "caster_stack": "Individual",
+                      "stack": "Stack",
+                      "stack_limit": 2,
+                      "stack_key": null,
+                      "messages": {
+                        "display_attacker_hit": "You Immobilize {PlayerDest} with your {PowerName}.",
+                        "display_victim_hit": "{PlayerSource} Immobilizes you with their {PowerName}.",
+                        "display_float": null,
+                        "display_attrib_defense_float": null,
+                        "display_info": null
+                      },
+                      "fx": {
+                        "continuing_bits": [],
+                        "continuing_fx": null,
+                        "conditional_bits": [],
+                        "conditional_fx": "POWERS/PSIONICS/TEALHITWITHRINGSCONTNUING.FX"
+                      },
+                      "flags_raw": 2560
+                    }
+                  ]
+                },
+                {
+                  "chance": 1.0,
+                  "ppm": 0.0,
+                  "delay": 0.0,
+                  "radius_inner": -1.0,
+                  "radius_outer": -1.0,
+                  "requires_expression": [],
+                  "tags": [],
+                  "flags": [
+                    "Fallback"
+                  ],
+                  "is_pvp": "EITHER",
+                  "requires_pv": "EITHER",
+                  "requires_default": "SATISFIED",
+                  "eval_flags": 0,
+                  "templates": [],
+                  "child_effects": [
+                    {
+                      "chance": 0.5,
+                      "ppm": 0.0,
+                      "delay": 0.0,
+                      "radius_inner": -1.0,
+                      "radius_outer": -1.0,
+                      "requires_expression": [],
+                      "tags": [],
+                      "flags": [],
+                      "is_pvp": "EITHER",
+                      "requires_pv": "EITHER",
+                      "requires_default": "SATISFIED",
+                      "eval_flags": 0,
+                      "templates": [
+                        {
+                          "attribs": [
+                            "Placate"
+                          ],
+                          "type": "Duration",
+                          "application_type": "OnTick",
+                          "aspect": "Current",
+                          "target": "AnyAffected",
+                          "table": "Ranged_Taunt",
+                          "scale": 10.0,
+                          "duration": "0 seconds",
+                          "magnitude": 4.0,
+                          "delay": 0.1,
+                          "duration_expression": [],
+                          "magnitude_expression": [],
+                          "application_period": 0.0,
+                          "tick_chance": 1.0,
+                          "tick_mag_multiplier": 1.0,
+                          "tick_mag_additive": 0.0,
+                          "jit_requires": [],
+                          "caster_stack": "Individual",
+                          "stack": "Stack",
+                          "stack_limit": 2,
+                          "stack_key": null,
+                          "messages": {
+                            "display_attacker_hit": "You Placate {PlayerDest} with your {PowerName}.",
+                            "display_victim_hit": "{PlayerSource} Placates you with their {PowerName}.",
+                            "display_float": null,
+                            "display_attrib_defense_float": null,
+                            "display_info": null
+                          },
+                          "fx": {
+                            "continuing_bits": [],
+                            "continuing_fx": null,
+                            "conditional_bits": [],
+                            "conditional_fx": "GENERICCONTINUING/PLACATEHIT.FX"
+                          },
+                          "flags_raw": 2560
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 1.0,
+                      "ppm": 0.0,
+                      "delay": 0.0,
+                      "radius_inner": -1.0,
+                      "radius_outer": -1.0,
+                      "requires_expression": [],
+                      "tags": [],
+                      "flags": [
+                        "Fallback"
+                      ],
+                      "is_pvp": "EITHER",
+                      "requires_pv": "EITHER",
+                      "requires_default": "SATISFIED",
+                      "eval_flags": 0,
+                      "templates": [],
+                      "child_effects": [
+                        {
+                          "chance": 0.5,
+                          "ppm": 0.0,
+                          "delay": 0.0,
+                          "radius_inner": -1.0,
+                          "radius_outer": -1.0,
+                          "requires_expression": [],
+                          "tags": [],
+                          "flags": [],
+                          "is_pvp": "EITHER",
+                          "requires_pv": "EITHER",
+                          "requires_default": "SATISFIED",
+                          "eval_flags": 0,
+                          "templates": [
+                            {
+                              "attribs": [
+                                "Terrorized"
+                              ],
+                              "type": "Duration",
+                              "application_type": "OnTick",
+                              "aspect": "Current",
+                              "target": "AnyAffected",
+                              "table": "Ranged_Fear",
+                              "scale": 10.0,
+                              "duration": "0 seconds",
+                              "magnitude": 3.0,
+                              "delay": 0.0,
+                              "duration_expression": [],
+                              "magnitude_expression": [],
+                              "application_period": 0.0,
+                              "tick_chance": 1.0,
+                              "tick_mag_multiplier": 1.0,
+                              "tick_mag_additive": 0.0,
+                              "jit_requires": [],
+                              "caster_stack": "Individual",
+                              "stack": "Stack",
+                              "stack_limit": 2,
+                              "stack_key": null,
+                              "messages": {
+                                "display_attacker_hit": "You Terrorize {PlayerDest} with your {PowerName}.",
+                                "display_victim_hit": "{PlayerSource} Terrorizes you with their {PowerName}.",
+                                "display_float": null,
+                                "display_attrib_defense_float": null,
+                                "display_info": null
+                              },
+                              "fx": {
+                                "continuing_bits": [],
+                                "continuing_fx": null,
+                                "conditional_bits": [],
+                                "conditional_fx": "GENERICCONTINUING/AFRAIDCONTINUING.FX"
+                              },
+                              "flags_raw": 2560
+                            }
+                          ]
+                        },
+                        {
+                          "chance": 1.0,
+                          "ppm": 0.0,
+                          "delay": 0.0,
+                          "radius_inner": -1.0,
+                          "radius_outer": -1.0,
+                          "requires_expression": [],
+                          "tags": [],
+                          "flags": [
+                            "Fallback"
+                          ],
+                          "is_pvp": "EITHER",
+                          "requires_pv": "EITHER",
+                          "requires_default": "SATISFIED",
+                          "eval_flags": 0,
+                          "templates": [],
+                          "child_effects": [
+                            {
+                              "chance": 0.5,
+                              "ppm": 0.0,
+                              "delay": 0.0,
+                              "radius_inner": -1.0,
+                              "radius_outer": -1.0,
+                              "requires_expression": [],
+                              "tags": [],
+                              "flags": [],
+                              "is_pvp": "EITHER",
+                              "requires_pv": "EITHER",
+                              "requires_default": "SATISFIED",
+                              "eval_flags": 0,
+                              "templates": [
+                                {
+                                  "attribs": [
+                                    "Held"
+                                  ],
+                                  "type": "Duration",
+                                  "application_type": "OnTick",
+                                  "aspect": "Current",
+                                  "target": "AnyAffected",
+                                  "table": "Ranged_Immobilize",
+                                  "scale": 6.0,
+                                  "duration": "0 seconds",
+                                  "magnitude": 4.0,
+                                  "delay": 0.0,
+                                  "duration_expression": [],
+                                  "magnitude_expression": [],
+                                  "application_period": 0.0,
+                                  "tick_chance": 1.0,
+                                  "tick_mag_multiplier": 1.0,
+                                  "tick_mag_additive": 0.0,
+                                  "jit_requires": [],
+                                  "caster_stack": "Individual",
+                                  "stack": "Stack",
+                                  "stack_limit": 2,
+                                  "stack_key": null,
+                                  "messages": {
+                                    "display_attacker_hit": "You Hold {PlayerDest} with your {PowerName}.",
+                                    "display_victim_hit": "{PlayerSource} Holds you with their {PowerName}.",
+                                    "display_float": null,
+                                    "display_attrib_defense_float": null,
+                                    "display_info": null
+                                  },
+                                  "fx": {
+                                    "continuing_bits": [],
+                                    "continuing_fx": null,
+                                    "conditional_bits": [
+                                      384
+                                    ],
+                                    "conditional_fx": "GENERICCONTINUING/STUNCONTINUING.FX"
+                                  },
+                                  "flags_raw": 2560
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }
   ],
+  "chain_delay": 0.2,
   "available_level": 0,
   "powerset": "Crey.Countess_Crey_Ranged"
 }

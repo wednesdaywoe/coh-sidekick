@@ -46,7 +46,7 @@
     "Ranged, Minor DMG(Energy), Foe -DEF",
     "Melee, Minor DMG(Energy/Smash), Foe -Def, Special",
     "Ranged, Minor DMG(Energy), Foe -DEF",
-    "Melee, Minor DMG(Energy/Smash), Foe, -Def, -Contaminated, Special",
+    "Melee, Superior DMG(Energy/Smash), Foe, -Def, -Special",
     "Melee, Minor DMG(Energy/Smash), Foe -Def, Disorient, Special",
     "Sniper, Minor DMG(Energy), Foe -DEF",
     "Sniper, Light DMG(Energy), Foe -DEF",

@@ -6,8 +6,8 @@
   "display_name": "Tail Sting",
   "display_fullname": "V Arachnos Black Scorpion Tail Sting",
   "display_help": "Black Scorpion strikes you with the sting from his mighty tail. You are Held.",
-  "display_short_help": "Hold",
-  "icon": "superstrength_knockoutblow.png",
+  "display_short_help": "Melee, Extreme DMG(Energy/Smash), Foe Hold",
+  "icon": "powerpunch_totalfocus.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 10.0,
+  "range": 13.199999809265137,
   "range_secondary": 0.0,
   "activation_time": 1.0,
   "time_to_root": 1.0,
-  "recharge_time": 15.0,
+  "recharge_time": 25.0,
   "activate_period": 0.0,
-  "endurance_cost": 17.5,
+  "endurance_cost": 24.92,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -43,7 +43,7 @@
   "slot_requires": [],
   "attack_types": [
     108,
-    116
+    132
   ],
   "effects": [
     {
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 1.64,
+          "scale": 1.0,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -95,6 +95,39 @@
         },
         {
           "attribs": [
+            "Energy_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Absolute",
+          "target": "AnyAffected",
+          "table": "Melee_Damage",
+          "scale": 1.56,
+          "duration": "0 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Stack",
+          "stack_limit": 2,
+          "stack_key": null,
+          "messages": {
+            "display_attacker_hit": "You hit {PlayerDest} with your {PowerName} for {Damage} points of Energy damage.",
+            "display_victim_hit": "{PlayerSource} hits you with their {PowerName} for {Damage} points of Energy damage.",
+            "display_float": null,
+            "display_attrib_defense_float": null,
+            "display_info": null
+          },
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
             "Held"
           ],
           "type": "Duration",
@@ -102,7 +135,7 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_Stun",
-          "scale": 10.0,
+          "scale": 4.0,
           "duration": "0 seconds",
           "magnitude": 3.0,
           "delay": 0.0,
@@ -136,6 +169,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Black_Scorpion"

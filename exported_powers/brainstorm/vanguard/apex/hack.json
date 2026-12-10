@@ -6,7 +6,7 @@
   "display_name": "Hack",
   "display_fullname": "Vanguard Apex Hack",
   "display_help": "You Hack your opponent for a high amount of damage. This attack can reduce a target's Defense, making him easier to hit. Damage: High",
-  "display_short_help": "Melee, High Dam(Lethal), Foe -DEF",
+  "display_short_help": "Melee, High DMG(Lethal), Foe -DEF",
   "icon": "sword_hack.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,7 +16,7 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 1.33,
   "time_to_root": 1.33,
@@ -73,7 +73,7 @@
           "application_type": "OnTick",
           "aspect": "Absolute",
           "target": "AnyAffected",
-          "table": "Melee_Tempdamage",
+          "table": "Melee_Damage",
           "scale": 1.64,
           "duration": "0 seconds",
           "magnitude": 1.0,
@@ -114,7 +114,7 @@
           "duration_expression": [],
           "magnitude_expression": [],
           "application_period": 0.0,
-          "tick_chance": 0.9980000257492065,
+          "tick_chance": 1.0,
           "tick_mag_multiplier": 1.0,
           "tick_mag_additive": 0.0,
           "jit_requires": [],
@@ -128,10 +128,7 @@
             "conditional_bits": [],
             "conditional_fx": null
           },
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "flags_raw": 1280
         }
       ]
     }

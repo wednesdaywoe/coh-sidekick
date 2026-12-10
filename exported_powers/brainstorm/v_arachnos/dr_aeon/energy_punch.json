@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Energy Punch",
   "display_fullname": "V Arachnos Dr Aeon Energy Punch",
-  "display_help": "You have been Disoriented.",
-  "display_short_help": "Disorient",
+  "display_help": "You perform a powerful Energy Punch that deals moderate damage. When used with other Energy Melee attacks, Energy Punch can Disorient your opponent.",
+  "display_short_help": "Melee, Moderate DMG(Energy/Smash), Foe Disorient",
   "icon": "powerpunch_energypunch.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -16,13 +16,13 @@
   "max_targets_hit": 0,
   "radius": 0.0,
   "arc": 0.0,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
-  "activation_time": 0.57,
-  "time_to_root": 0.57,
-  "recharge_time": 4.0,
+  "activation_time": 0.83,
+  "time_to_root": 0.83,
+  "recharge_time": 5.0,
   "activate_period": 0.0,
-  "endurance_cost": 7.0,
+  "endurance_cost": 8.12,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -102,7 +102,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 0.7,
+          "scale": 0.86,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -183,6 +183,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Dr_Aeon"

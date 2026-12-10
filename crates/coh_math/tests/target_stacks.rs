@@ -96,8 +96,9 @@ fn poison_grows_with_the_stated_stacks() {
     for count in [1, 4, 10] {
         let (ticks, unresolved, hit) = toxic(DatasetId::Brainstorm, &db, Some(count));
         assert_eq!(unresolved, 0);
-        // The payload's own program: `stacks × .9 + 1`, times the standard result.
-        let expected = fresh[0] * (f64::from(count) * 0.9 + 1.0);
+        // The payload's own program: `stacks × 1.9 + 1`, times the standard result
+        // (was `.9` before the 2026-12-08 beta halved the base and raised the per-stack factor).
+        let expected = fresh[0] * (f64::from(count) * 1.9 + 1.0);
         assert!(
             (ticks[0] - expected).abs() < 1e-6,
             "{count} stacks: tick {} vs {expected}",

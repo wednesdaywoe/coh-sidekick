@@ -7,7 +7,7 @@
   "display_fullname": "Epic Weapon Mastery Caltrops",
   "display_help": "You toss a handful of Caltrops at a targeted location and spread the tiny metal spikes over a large area. Any villains that pass over the Caltrops will be forced to move at a slower rate. They will also take some trivial Lethal damage over time.<br><br><color #fcfc95>Damage: Minor(DoT).</color><br><color #fcfc95>Recharge: Slow.</color>",
   "display_short_help": "Ranged (Location AoE), DoT(Lethal), Foe -Speed",
-  "icon": "gadgets_caltrops.png",
+  "icon": "weaponmastery_caltrops.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,

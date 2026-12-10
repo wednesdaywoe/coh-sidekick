@@ -17,8 +17,8 @@
     "Venom Burst"
   ],
   "power_short_helps": [
-    "Moderate Toxic DMG, DoT (Toxic), -Fly",
-    "Moderate Toxic DMG, DoT (Toxic), -Fly"
+    "Ranged, Moderate DMG(Toxic), Minor DoT(Toxic), Foe -DMG",
+    "Ranged (Targeted AoE), Moderate DMG(Toxic), Minor DoT(Toxic), Foe -DMG"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

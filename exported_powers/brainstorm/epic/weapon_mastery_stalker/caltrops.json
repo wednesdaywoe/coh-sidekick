@@ -7,7 +7,7 @@
   "display_fullname": "Epic Weapon Mastery Stalker Caltrops",
   "display_help": "By achieving perfect harmony of body, mind and spirit you are able to regenerate health and endurance slightly faster than normal. This power is always active and consumes no endurance.",
   "display_short_help": "Auto: Self, +Regeneration, +Recovery",
-  "icon": "bodymastery_physicalperfection.png",
+  "icon": "weaponmastery_physicalperfection.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,

@@ -6,8 +6,8 @@
   "display_name": "Arm Lash",
   "display_fullname": "V Arachnos Lord Recluse Arm Lash",
   "display_help": "Flashing his spider arms outward, Lord Recluse can cut a path through those who stand in his way. This attack will tear away the defense of those hit, making them more vulnerable to follow-up strikes.",
-  "display_short_help": "Melee Cone, Heavy DMG(Lethal), Foe -DEF",
-  "icon": "claws_evicerate.png",
+  "display_short_help": "Melee (Cone), High DMG(Lethal), Foe -DEF",
+  "icon": "crabspider_armlash.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -22,7 +22,7 @@
   "time_to_root": 1.67,
   "recharge_time": 4.0,
   "activate_period": 0.0,
-  "endurance_cost": 9.8,
+  "endurance_cost": 11.48,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -117,13 +117,19 @@
           "stack": "Stack",
           "stack_limit": 2,
           "stack_key": null,
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags_raw": 1280
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Lord_Recluse"

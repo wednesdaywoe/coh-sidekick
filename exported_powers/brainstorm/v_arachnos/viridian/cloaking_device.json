@@ -5,9 +5,9 @@
   "type": "Toggle",
   "display_name": "Cloaking Device",
   "display_fullname": "V Arachnos Viridian Cloaking Device",
-  "display_help": "The Cloaking Device allows you to use an LCD body coating become partially invisible. While Cloaked you can only be seen at very close range. If you attack while Cloaked, you will be discovered. Even if discovered, you are hard to see and have a bonus to Defense. Unlike some stealth powers, the Cloaking Device has no movement penalty.",
-  "display_short_help": "Toggle: Self Stealth, +DEF",
-  "icon": "superreflexes_focusedfighting.png",
+  "display_help": "This Cloaking Device is the ultimate in infiltration technology. It uses an LCD body coating to become all but impossible to detect. While concealed you can only be seen at very close range. If you attack while concealed, you will be discovered. Even if discovered, you are hard to see but will retain some of your Defense bonus to all attacks.",
+  "display_short_help": "Toggle: Self Stealth, +DEF(Melee, Ranged, AoE)",
+  "icon": "gadgets_cloak.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -19,8 +19,8 @@
   "range": 0.0,
   "range_secondary": 0.0,
   "activation_time": 0.73,
-  "recharge_time": 20.0,
-  "activate_period": 10.0,
+  "recharge_time": 2.0,
+  "activate_period": 0.5,
   "endurance_cost": 0.175,
   "interrupt_time": 0.0,
   "target_type": "Self",
@@ -59,15 +59,51 @@
         {
           "attribs": [
             "Ranged",
-            "Melee"
+            "Melee",
+            "Area"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Buff_Def",
           "scale": 3.0,
-          "duration": "999999 seconds",
+          "duration": "0.75 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "POWERS/GADGETS/CLOAKSUITCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags": [
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1056
+        },
+        {
+          "attribs": [
+            "StealthRadius_PVE"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "Self",
+          "table": "Melee_Ones",
+          "scale": 15.0,
+          "duration": "0.75 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -91,12 +127,12 @@
             "Translucency"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Ones",
-          "scale": 0.1,
-          "duration": "999999 seconds",
+          "scale": 0.3,
+          "duration": "0.75 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -110,29 +146,22 @@
           "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "POWERS/GADGETS/CLOAKSUITCONTINUING.FX",
-            "conditional_bits": [],
-            "conditional_fx": null
-          },
           "flags": [
-            "IgnoreStrength",
             "IgnoreResistance"
           ],
-          "flags_raw": 1072
+          "flags_raw": 1056
         },
         {
           "attribs": [
-            "StealthRadius_PVP"
+            "StealthRadius_PVE"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Ones",
-          "scale": 490.0,
-          "duration": "10.25 seconds",
+          "scale": 35.0,
+          "duration": "0.75 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -167,15 +196,15 @@
         },
         {
           "attribs": [
-            "StealthRadius_PVE"
+            "StealthRadius_PVP"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Ones",
-          "scale": 35.0,
-          "duration": "999999 seconds",
+          "scale": 390.0,
+          "duration": "0.75 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -189,6 +218,63 @@
           "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
+          "suppress_events": [
+            {
+              "event": "Attacked",
+              "event_id": 2,
+              "duration": 10.0,
+              "always": 1
+            },
+            {
+              "event": "HitByFoe",
+              "event_id": 17,
+              "duration": 10.0,
+              "always": 1
+            }
+          ],
+          "flags": [
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1056
+        },
+        {
+          "attribs": [
+            "Translucency"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Current",
+          "target": "Self",
+          "table": "Melee_Ones",
+          "scale": 0.1,
+          "duration": "0.75 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "suppress_events": [
+            {
+              "event": "Attacked",
+              "event_id": 2,
+              "duration": 10.0,
+              "always": 1
+            },
+            {
+              "event": "HitByFoe",
+              "event_id": 17,
+              "duration": 10.0,
+              "always": 1
+            }
+          ],
           "flags": [
             "IgnoreResistance"
           ],

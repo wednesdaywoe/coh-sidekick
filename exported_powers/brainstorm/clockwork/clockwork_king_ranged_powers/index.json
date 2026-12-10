@@ -17,16 +17,16 @@
     0
   ],
   "power_display_names": [
-    "Telekinetic blast",
+    "Telekinetic Blast",
     "Psychic Scream",
     "Subdue",
     "Will Domination"
   ],
   "power_short_helps": [
-    "Ranged Smash/Psionic, Knockback",
-    "-Recharge",
-    "Immobilize",
-    "Ranged Psionic, Sleep"
+    "Ranged, High DMG(Psionic/Smash), Foe Knockback",
+    "Ranged (Cone), Moderate DMG(Psionic), Foe -Recharge",
+    "Ranged, Heavy DMG(Psionic), Foe Immobilize",
+    "Ranged, Superior DMG(Psionic), Foe Sleep"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

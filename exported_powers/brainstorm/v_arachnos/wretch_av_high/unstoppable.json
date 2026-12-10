@@ -5,8 +5,8 @@
   "type": "Click",
   "display_name": "Unstoppable",
   "display_fullname": "V Arachnos Wretch AV High Unstoppable",
-  "display_help": "When you activate this power, you not only become extremely resistant to most damage, but also to Disorient, Immobilization, Hold, and Sleep effects. Endurance recovery is also increased. Unstoppable costs little Endurance to activate, but when it wears o",
-  "display_short_help": "Self, +Res(Disorient, Sleep, Hold, Immobilize, All DMG but Psionics)",
+  "display_help": "When you activate this power, you not only become extremely resistant to most damage, but also to Disorient, Immobilization, Hold, Knockback and Sleep effects. Endurance recovery is also increased.",
+  "display_short_help": "Self +Res(Disorient, Sleep, Hold, Immobilize, Knock, Repel, All DMG but Psionics), +Recovery",
   "icon": "invulnerability_unstoppable.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -19,7 +19,7 @@
   "range": 0.0,
   "range_secondary": 0.0,
   "activation_time": 3.1,
-  "recharge_time": 120.0,
+  "recharge_time": 1000.0,
   "activate_period": 0.0,
   "endurance_cost": 3.5,
   "interrupt_time": 0.0,
@@ -59,7 +59,41 @@
         {
           "attribs": [
             "Smashing_Dmg",
-            "Lethal_Dmg",
+            "Lethal_Dmg"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Resistance",
+          "target": "Self",
+          "table": "Melee_Res_Dmg",
+          "scale": 4.0,
+          "duration": "45 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "POWERS/INVULNERABILITY/EVIL_UNSTOPABLE.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags": [
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1056
+        },
+        {
+          "attribs": [
             "Fire_Dmg",
             "Cold_Dmg",
             "Energy_Dmg",
@@ -86,12 +120,6 @@
           "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
-          "fx": {
-            "continuing_bits": [],
-            "continuing_fx": "POWERS/INVULNERABILITY/UNSTOPABLE.FX",
-            "conditional_bits": [],
-            "conditional_fx": null
-          },
           "flags": [
             "IgnoreResistance"
           ],

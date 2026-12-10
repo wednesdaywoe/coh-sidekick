@@ -32,9 +32,9 @@
    "stats": {
     "accuracy": 1.155,
     "range": 60,
-    "recharge": 2,
-    "endurance": 3.54,
-    "castTime": 1
+    "recharge": 2.4,
+    "endurance": 3.494,
+    "castTime": 0.77
    },
    "allowedEnhancements": [
     "EnduranceReduction",
@@ -135,7 +135,7 @@
     [
      "Damage",
      "Lethal",
-     1.18,
+     0.989,
      1,
      0,
      "Ranged_PvPDamage",
@@ -166,7 +166,7 @@
     [
      "Damage",
      "Lethal",
-     1.18,
+     0.989,
      1,
      0,
      "Ranged_PvPDamage",
@@ -227,7 +227,7 @@
     "accuracy": 1.155,
     "range": 60,
     "recharge": 4,
-    "endurance": 5.2,
+    "endurance": 4.8256,
     "castTime": 1
    },
    "allowedEnhancements": [
@@ -246,12 +246,12 @@
    "damage": [
     {
      "type": "Lethal",
-     "scale": 1,
+     "scale": 1.16,
      "table": "Ranged_Damage"
     },
     {
      "type": "Lethal",
-     "scale": 1,
+     "scale": 1.16,
      "table": "Ranged_InherentDamage"
     }
    ],
@@ -259,7 +259,7 @@
     [
      "Damage",
      "Lethal",
-     1,
+     1.16,
      1,
      0,
      "Ranged_Damage",
@@ -289,7 +289,7 @@
     [
      "Damage",
      "Lethal",
-     1,
+     1.16,
      1,
      0,
      "Ranged_InherentDamage",
@@ -423,8 +423,8 @@
     "radius": 40,
     "arc": 0.8726646304130554,
     "recharge": 8,
-    "endurance": 8.53,
-    "castTime": 1.17,
+    "endurance": 8.1536,
+    "castTime": 1,
     "maxTargets": 6
    },
    "allowedEnhancements": [
@@ -443,12 +443,12 @@
    "damage": [
     {
      "type": "Lethal",
-     "scale": 0.91,
+     "scale": 0.9074,
      "table": "Ranged_Damage"
     },
     {
      "type": "Lethal",
-     "scale": 0.91,
+     "scale": 0.9074,
      "table": "Ranged_InherentDamage"
     }
    ],
@@ -456,7 +456,7 @@
     [
      "Damage",
      "Lethal",
-     0.91,
+     0.9074,
      1,
      0,
      "Ranged_Damage",
@@ -486,7 +486,7 @@
     [
      "Damage",
      "Lethal",
-     0.91,
+     0.9074,
      1,
      0,
      "Ranged_InherentDamage",
@@ -526,7 +526,7 @@
     [
      "Damage",
      "Lethal",
-     0.6273,
+     0.8114,
      1,
      0,
      "Ranged_PvPDamage",
@@ -557,7 +557,7 @@
     [
      "Damage",
      "Lethal",
-     0.6273,
+     0.8114,
      1,
      0,
      "Ranged_PvPDamage",
@@ -617,9 +617,9 @@
    "stats": {
     "accuracy": 1.155,
     "range": 60,
-    "recharge": 8,
-    "endurance": 8.53,
-    "castTime": 1
+    "recharge": 6.4,
+    "endurance": 6.8224,
+    "castTime": 1.1
    },
    "allowedEnhancements": [
     "EnduranceReduction",
@@ -752,7 +752,7 @@
     [
      "Damage",
      "Smashing",
-     1.42,
+     1.426,
      1,
      0,
      "Ranged_PvPDamage",
@@ -783,7 +783,7 @@
     [
      "Damage",
      "Smashing",
-     1.42,
+     1.426,
      1,
      0,
      "Ranged_PvPDamage",
@@ -1110,7 +1110,7 @@
     "range": 40,
     "radius": 15,
     "recharge": 16,
-    "endurance": 15.18,
+    "endurance": 14.8096,
     "castTime": 1,
     "maxTargets": 10
    },
@@ -1132,30 +1132,39 @@
    "damage": [
     {
      "type": "Fire",
-     "scale": 0.45,
+     "scale": 0.6,
      "table": "Ranged_Damage"
     },
     {
      "type": "Lethal",
-     "scale": 0.45,
+     "scale": 0.3,
      "table": "Ranged_Damage"
     },
     {
      "type": "Fire",
-     "scale": 0.45,
+     "scale": 0.6,
      "table": "Ranged_InherentDamage"
     },
     {
      "type": "Lethal",
-     "scale": 0.45,
+     "scale": 0.3,
      "table": "Ranged_InherentDamage"
+    },
+    {
+     "type": "Fire",
+     "scale": 0.075,
+     "table": "Ranged_Damage",
+     "duration": 2.1,
+     "tickRate": 1,
+     "chance": 0.8,
+     "cancelOnMiss": true
     }
    ],
    "atoms": [
     [
      "Damage",
      "Fire",
-     0.45,
+     0.6,
      1,
      0,
      "Ranged_Damage",
@@ -1185,7 +1194,7 @@
     [
      "Damage",
      "Lethal",
-     0.45,
+     0.3,
      1,
      0,
      "Ranged_Damage",
@@ -1215,7 +1224,7 @@
     [
      "Damage",
      "Fire",
-     0.45,
+     0.6,
      1,
      0,
      "Ranged_InherentDamage",
@@ -1255,7 +1264,7 @@
     [
      "Damage",
      "Lethal",
-     0.45,
+     0.3,
      1,
      0,
      "Ranged_InherentDamage",
@@ -1321,6 +1330,45 @@
       "critter",
       "eq"
      ]
+    ],
+    [
+     "Damage",
+     "Fire",
+     0.075,
+     1,
+     2.1,
+     "Ranged_Damage",
+     "Abs",
+     "Magnitude",
+     "Target",
+     "Any",
+     true,
+     "Stack",
+     2,
+     null,
+     1,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.8,
+     true,
+     null,
+     null,
+     null,
+     null,
+     0.5
     ],
     [
      "Damage",
@@ -1833,7 +1881,7 @@
     "range": 60,
     "recharge": 10,
     "endurance": 10.19,
-    "castTime": 1.83
+    "castTime": 1.33
    },
    "allowedEnhancements": [
     "EnduranceReduction",
@@ -1863,15 +1911,15 @@
      "type": "Fire",
      "scale": 0.125,
      "table": "Ranged_Damage",
-     "duration": 4.125,
-     "tickRate": 1
+     "duration": 2.125,
+     "tickRate": 0.5
     },
     {
      "type": "Fire",
      "scale": 0.125,
      "table": "Ranged_InherentDamage",
-     "duration": 4.125,
-     "tickRate": 1
+     "duration": 2.125,
+     "tickRate": 0.5
     }
    ],
    "atoms": [
@@ -1950,7 +1998,7 @@
      "Fire",
      0.125,
      1,
-     4.125,
+     2.125,
      "Ranged_Damage",
      "Abs",
      "Magnitude",
@@ -1960,7 +2008,7 @@
      "Stack",
      2,
      null,
-     1,
+     0.5,
      1,
      null,
      null,
@@ -1989,7 +2037,7 @@
      "Fire",
      0.125,
      1,
-     4.125,
+     2.125,
      "Ranged_InherentDamage",
      "Abs",
      "Magnitude",
@@ -1999,7 +2047,7 @@
      "Stack",
      2,
      null,
-     1,
+     0.5,
      1,
      null,
      null,
@@ -2107,7 +2155,8 @@
    "icon": "archery_heavy.png",
    "powerType": "Click",
    "targetType": "Foe",
-   "effectArea": "SingleTarget",
+   "effectArea": "Unknown(11)",
+   "areaFactorOverride": 1,
    "targetsAffected": [
     "Foe"
    ],
@@ -2117,9 +2166,11 @@
    "stats": {
     "accuracy": 1.386,
     "range": 60,
+    "radius": 80,
     "recharge": 12,
-    "endurance": 11.86,
-    "castTime": 1.67
+    "endurance": 11.482,
+    "castTime": 1.33,
+    "maxTargets": 3
    },
    "allowedEnhancements": [
     "EnduranceReduction",
@@ -2328,19 +2379,27 @@
     "Universal Damage Sets"
    ],
    "maxSlots": 6,
+   "damage": [
+    {
+     "type": "Lethal",
+     "scale": 0.751,
+     "table": "Ranged_Damage"
+    },
+    {
+     "type": "Lethal",
+     "scale": 0.309,
+     "table": "Ranged_Damage"
+    },
+    {
+     "type": "Smashing",
+     "scale": 0.928,
+     "table": "Ranged_InherentDamage"
+    }
+   ],
    "summon": {
     "copyBoosts": true,
     "duration": 3,
-    "entities": [
-     {
-      "count": 1,
-      "entity": "Pets_RainofArrows_Visual"
-     },
-     {
-      "count": 1,
-      "entity": "Pets_RainofArrows_Sentinel"
-     }
-    ],
+    "entity": "Pets_RainofArrows_Visual",
     "isPseudoPet": false
    },
    "atoms": [
@@ -2395,13 +2454,151 @@
      "Pets_RainofArrows_Visual"
     ],
     [
-     "EntCreate",
+     "Damage",
+     "Lethal",
+     0.751,
+     1,
+     0,
+     "Ranged_Damage",
+     "Abs",
+     "Magnitude",
+     "Target",
+     "Any",
+     true,
+     "Stack",
+     2,
+     null,
      null,
      1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      "enttype",
+      "target>",
+      "critter",
+      "eq"
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      "Foe"
+     ],
+     1.8
+    ],
+    [
+     "Damage",
+     "Lethal",
+     0.309,
      1,
+     0,
+     "Ranged_Damage",
+     "Abs",
+     "Magnitude",
+     "Target",
+     "Any",
+     true,
+     "Stack",
+     2,
+     null,
+     null,
      1,
-     "Ranged_Level",
-     "Cur",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      "enttype",
+      "target>",
+      "critter",
+      "eq"
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      "Foe"
+     ],
+     1.8
+    ],
+    [
+     "Damage",
+     "Smashing",
+     0.928,
+     1,
+     0,
+     "Ranged_InherentDamage",
+     "Abs",
+     "Magnitude",
+     "Target",
+     "Any",
+     true,
+     "Stack",
+     2,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      "enttype",
+      "target>",
+      "critter",
+      "eq"
+     ],
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "SentCrit,SentCritAoE",
+     null,
+     null,
+     [
+      "Foe"
+     ],
+     1.8
+    ],
+    [
+     "ExecutePower",
+     null,
+     0,
+     0,
+     0,
+     "Melee_Ones",
+     "Str",
      "Magnitude",
      "Target",
      "Any",
@@ -2418,6 +2615,7 @@
      null,
      null,
      null,
+     true,
      null,
      null,
      null,
@@ -2430,8 +2628,38 @@
      null,
      null,
      null,
+     1.8
+    ],
+    [
+     "Damage",
+     "Lethal",
+     0.379,
+     1,
+     0,
+     "Ranged_PvPDamage",
+     "Abs",
+     "Magnitude",
+     "Target",
+     "Any",
+     true,
+     "Stack",
+     2,
      null,
-     1.8,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     [
+      "enttype",
+      "target>",
+      "player",
+      "eq"
+     ],
+     true,
      null,
      null,
      null,
@@ -2442,7 +2670,89 @@
      null,
      null,
      null,
-     "Pets_RainofArrows_Sentinel"
+     null,
+     [
+      "Foe"
+     ],
+     1.8
+    ],
+    [
+     "ExecutePower",
+     null,
+     0,
+     0,
+     0,
+     "Melee_Ones",
+     "Str",
+     "Magnitude",
+     "Target",
+     "Any",
+     true,
+     "Stack",
+     2,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     2.2
+    ],
+    [
+     "ExecutePower",
+     null,
+     0,
+     0,
+     0,
+     "Melee_Ones",
+     "Str",
+     "Magnitude",
+     "Target",
+     "Any",
+     true,
+     "Stack",
+     2,
+     null,
+     null,
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     2.6
     ]
    ]
   }

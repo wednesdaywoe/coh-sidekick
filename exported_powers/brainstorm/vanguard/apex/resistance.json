@@ -5,7 +5,7 @@
   "type": "Auto",
   "display_name": "Resistance",
   "display_fullname": "Vanguard Apex Resistance",
-  "display_help": "Archvillain resistance.",
+  "display_help": "Hero resistance.",
   "display_short_help": "Resistance",
   "icon": "invulnerability_temporaryinvulnerabilty.png",
   "auto_issue": false,

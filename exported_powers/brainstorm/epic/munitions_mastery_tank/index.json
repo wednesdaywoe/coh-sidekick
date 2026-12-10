@@ -1,0 +1,39 @@
+{
+  "key": "Epic.Munitions_Mastery_Tank",
+  "display_name": "Arsenal Mastery",
+  "help": "You have Mastery of a wide arsenal of weapons, giving you access to uncommon payloads and equipment.",
+  "short_help": "Arsenal Mastery",
+  "icon": "munitions_mastery_set.ico",
+  "powers": [
+    "Epic.Munitions_Mastery_Tank.Sleep_Grenade",
+    "Epic.Munitions_Mastery_Tank.Cryo_Freeze_Ray",
+    "Epic.Munitions_Mastery_Tank.Burst",
+    "Epic.Munitions_Mastery_Tank.Surveillance",
+    "Epic.Munitions_Mastery_Tank.M30_Grenade"
+  ],
+  "available_level": [
+    34,
+    34,
+    37,
+    40,
+    43
+  ],
+  "power_display_names": [
+    "Sleep Grenade",
+    "Cryo Freeze Ray",
+    "Burst",
+    "Surveillance",
+    "M30 Grenade"
+  ],
+  "power_short_helps": [
+    "Ranged (Targeted AoE), Minor DMG(Smash), Foe Sleep",
+    "Ranged, DMG(Cold), Foe Hold, -SPD, -Recharge, -Fly",
+    "Ranged, DMG(Lethal), Foe -DEF",
+    "Ranged Foe -DEF, -RES (All)",
+    "Ranged (Targeted AoE), DMG(Lethal/Fire), Knockdown"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

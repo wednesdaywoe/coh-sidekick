@@ -8,15 +8,15 @@
     "sources": [
       {
         "name": "bin.pigg",
-        "bytes": 11407278,
-        "modified": "2026-12-01T07:22:43Z",
-        "sha256": "c79149bb6856366d3929490bea84c0ab70cca8346671380746ce892586d73d10"
+        "bytes": 11407773,
+        "modified": "2026-12-07T17:08:08Z",
+        "sha256": "48711cece78752270e1828facbd8a066a226b532fdafde6799bac14abc174da3"
       },
       {
         "name": "bin_fxinfo.pigg",
-        "bytes": 3745389,
-        "modified": "2026-12-01T07:22:43Z",
-        "sha256": "f3167861d7e81539e4875b90e706e6871d3eec59945d8f8b13dcfe93a90434d5"
+        "bytes": 3745401,
+        "modified": "2026-12-07T17:08:08Z",
+        "sha256": "22e99bed4186a6a2447f00e9833b0c42c3786e1c222e5a8ed19eb7ed3cb8ab66"
       },
       {
         "name": "bin_minimap.pigg",
@@ -50,7 +50,7 @@
       }
     ]
   },
-  "content_digest": "0e6b04582336e0a805e2e7540231e044d87f4a1cb265cc80eba4d592d16a1dbe",
+  "content_digest": "dfe297ccc68d8c581a641502ca75b39cfa86b0329f71cc131abd2ba06d0dcb64",
   "file_count": 20241,
   "categories": 66,
   "power_files": 13539

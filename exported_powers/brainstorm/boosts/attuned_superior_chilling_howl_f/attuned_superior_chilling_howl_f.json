@@ -3,10 +3,10 @@
   "full_name": "Boosts.Attuned_Superior_Chilling_Howl_F.Attuned_Superior_Chilling_Howl_F",
   "short_name": "Attuned_Superior_Chilling_Howl_F",
   "type": "Boost",
-  "display_name": "Superior Chilling Howl: Recharge/Chance for Confuse",
+  "display_name": "Superior Chilling Howl: Recharge/Chance for Fear",
   "display_fullname": "Boosts Attuned Superior Chilling Howl F Attuned Superior Chilling Howl F",
-  "display_help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Gives a small chance to confuse your target. This effect will trigger roughly 2.5 times per minute.",
-  "display_short_help": "+Rech, Chance for +2 Confuse",
+  "display_help": "UNIQUE -- No more than 1 enhancement of this type may be slotted by a character.  Increases recharge rate by {Boost.Attrib.RechargeTime.Scale}%. Gives a small chance to terrorize your target. This effect will trigger roughly 2.5 times per minute.",
+  "display_short_help": "+Rech, Chance for +2 Fear",
   "icon": "e_icon_chilling_howl",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -139,7 +139,7 @@
       "templates": [
         {
           "attribs": [
-            "Confused"
+            "Terrorized"
           ],
           "type": "Duration",
           "application_type": "OnTick",
@@ -162,8 +162,8 @@
           "stack_limit": 2,
           "stack_key": null,
           "messages": {
-            "display_attacker_hit": "You Confuse {PlayerDest} with your {PowerName}.",
-            "display_victim_hit": "{PlayerSource} Confuses you with their {PowerName}.",
+            "display_attacker_hit": "You Terrorize {PlayerDest} with your {PowerName}.",
+            "display_victim_hit": "{PlayerSource} Terrorizes you with their {PowerName}.",
             "display_float": null,
             "display_attrib_defense_float": null,
             "display_info": null
@@ -172,7 +172,7 @@
             "continuing_bits": [],
             "continuing_fx": null,
             "conditional_bits": [],
-            "conditional_fx": "GENERICCONTINUING/CONFUSECONTINUING.FX"
+            "conditional_fx": "GENERICCONTINUING/AFRAIDCONTINUING.FX"
           },
           "flags": [
             "CancelOnMiss",
@@ -206,7 +206,7 @@
       "templates": [
         {
           "attribs": [
-            "Confused"
+            "Terrorized"
           ],
           "type": "Duration",
           "application_type": "OnTick",
@@ -229,8 +229,8 @@
           "stack_limit": 2,
           "stack_key": null,
           "messages": {
-            "display_attacker_hit": "You Confuse {PlayerDest} with your {PowerName}.",
-            "display_victim_hit": "{PlayerSource} Confuses you with their {PowerName}.",
+            "display_attacker_hit": "You Terrorize {PlayerDest} with your {PowerName}.",
+            "display_victim_hit": "{PlayerSource} Terrorizes you with their {PowerName}.",
             "display_float": null,
             "display_attrib_defense_float": null,
             "display_info": null
@@ -239,12 +239,12 @@
             "continuing_bits": [],
             "continuing_fx": null,
             "conditional_bits": [],
-            "conditional_fx": "GENERICCONTINUING/CONFUSECONTINUING.FX"
+            "conditional_fx": "GENERICCONTINUING/AFRAIDCONTINUING.FX"
           },
           "suppress_events": [
             {
-              "event": "Confused",
-              "event_id": 28,
+              "event": "Terrorized",
+              "event_id": 27,
               "duration": 15.0,
               "always": 0
             }

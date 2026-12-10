@@ -3,17 +3,17 @@
   "full_name": "DevouringEarth.Hero2_AU.IceSlick",
   "short_name": "IceSlick",
   "type": "Auto",
-  "display_name": "IceSlick",
+  "display_name": "Ice Slick",
   "display_fullname": "DevouringEarth Hero2 AU IceSlick",
-  "display_help": "All foes that pass through this Ice Slick will be Slowed and may fall down.",
-  "display_short_help": "Knockback, -Speed",
-  "icon": "banishedpantheon_frost_iceslick.png",
+  "display_help": "You create a large patch of ice at a targeted area, causing all foes that pass through it to lose their footing. Those caught in the Ice Slick are dramatically slowed, tend to fall down and will be unable to jump.",
+  "display_short_help": "Toggle: PBAoE, Foe Knockdown, -SPD, -Jump",
+  "icon": "iceformation_iceslick.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
   "accuracy": 1.0,
   "effect_area": "Sphere",
-  "max_targets_hit": 10,
+  "max_targets_hit": 16,
   "radius": 25.0,
   "arc": 0.0,
   "range": 0.0,
@@ -40,9 +40,7 @@
   "activate_requires": [],
   "target_requires": [],
   "slot_requires": [],
-  "attack_types": [
-    112
-  ],
+  "attack_types": [],
   "effects": [
     {
       "chance": 1.0,
@@ -50,7 +48,27 @@
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
-      "requires_expression": [],
+      "requires_expression": [
+        "kEndurance%",
+        "source>",
+        "20",
+        ">",
+        "kHeld",
+        "source>",
+        "0",
+        "<=",
+        "kStunned",
+        "source>",
+        "0",
+        "<=",
+        "&&",
+        "kSleep",
+        "source>",
+        "0",
+        "<=",
+        "&&",
+        "&&"
+      ],
       "tags": [],
       "flags": [],
       "is_pvp": "EITHER",
@@ -68,7 +86,7 @@
           "target": "AnyAffected",
           "table": "Melee_Slow",
           "scale": 0.9,
-          "duration": "0.45 seconds",
+          "duration": "0.5 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -116,116 +134,6 @@
         },
         {
           "attribs": [
-            "Null"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Melee_Ones",
-          "scale": 0.0,
-          "duration": "0.45 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Replace",
-          "stack_limit": 2,
-          "stack_key": null,
-          "flags": [
-            "IgnoreStrength",
-            "IgnoreResistance"
-          ],
-          "flags_raw": 1072
-        }
-      ]
-    },
-    {
-      "chance": 0.10000000149011612,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
-      "tags": [],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "PVE_ONLY",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
-            "Knockback"
-          ],
-          "type": "Magnitude",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "AnyAffected",
-          "table": "Melee_Ones",
-          "scale": 0.5,
-          "duration": "0 seconds",
-          "magnitude": 1.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Stack",
-          "stack_limit": 2,
-          "stack_key": null,
-          "messages": {
-            "display_attacker_hit": "You knock {PlayerDest} off their feet with your {PowerName}!",
-            "display_victim_hit": "{PlayerSource} knocks you off your feet with their {PowerName}!",
-            "display_float": null,
-            "display_attrib_defense_float": null,
-            "display_info": null
-          },
-          "flags": [
-            "NearGround",
-            "IgnoreStrength",
-            "IgnoreCombatMods"
-          ],
-          "flags_raw": 344
-        }
-      ]
-    },
-    {
-      "chance": 1.0,
-      "ppm": 0.0,
-      "delay": 0.0,
-      "radius_inner": -1.0,
-      "radius_outer": -1.0,
-      "requires_expression": [
-        "enttype",
-        "target>",
-        "critter",
-        "eq"
-      ],
-      "tags": [],
-      "flags": [],
-      "is_pvp": "EITHER",
-      "requires_pv": "PVE_ONLY",
-      "requires_default": "SATISFIED",
-      "eval_flags": 0,
-      "templates": [
-        {
-          "attribs": [
             "RunningSpeed"
           ],
           "type": "Magnitude",
@@ -256,22 +164,37 @@
       ]
     },
     {
-      "chance": 0.10000000149011612,
+      "chance": 0.07999999821186066,
       "ppm": 0.0,
       "delay": 0.0,
       "radius_inner": -1.0,
       "radius_outer": -1.0,
       "requires_expression": [
-        "enttype",
-        "target>",
-        "player",
-        "eq"
+        "kEndurance%",
+        "source>",
+        "20",
+        ">",
+        "kHeld",
+        "source>",
+        "0",
+        "<=",
+        "kStunned",
+        "source>",
+        "0",
+        "<=",
+        "&&",
+        "kSleep",
+        "source>",
+        "0",
+        "<=",
+        "&&",
+        "&&"
       ],
       "tags": [],
       "flags": [],
       "is_pvp": "EITHER",
-      "requires_pv": "PVP_ONLY",
-      "requires_default": "UNSATISFIED",
+      "requires_pv": "EITHER",
+      "requires_default": "SATISFIED",
       "eval_flags": 0,
       "templates": [
         {
@@ -305,14 +228,6 @@
             "display_attrib_defense_float": null,
             "display_info": null
           },
-          "suppress_events": [
-            {
-              "event": "Knocked",
-              "event_id": 34,
-              "duration": 5.0,
-              "always": 0
-            }
-          ],
           "flags": [
             "NearGround",
             "IgnoreStrength"

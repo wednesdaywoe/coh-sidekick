@@ -5,20 +5,16 @@
   "short_help": "Devouring Earth",
   "icon": "hero4_set.ico",
   "powers": [
-    "DevouringEarth.Hero4_AU.Stone_Fist",
     "DevouringEarth.Hero4_AU.Stone_Mallet",
-    "DevouringEarth.Hero4_AU.Rock_Armor",
     "DevouringEarth.Hero4_AU.Fault",
     "DevouringEarth.Hero4_AU.Hurl_Boulder",
-    "DevouringEarth.Hero4_AU.Stone_Prison",
     "DevouringEarth.Hero4_AU.Stalagmites",
     "DevouringEarth.Hero4_AU.Quicksand",
-    "DevouringEarth.Hero4_AU.Mud_Pots",
-    "DevouringEarth.Hero4_AU.Earths_Embrace"
+    "DevouringEarth.Hero4_AU.Rock_Armor",
+    "DevouringEarth.Hero4_AU.Earths_Embrace",
+    "DevouringEarth.Hero4_AU.Mud_Pots"
   ],
   "available_level": [
-    0,
-    0,
     0,
     0,
     0,
@@ -29,28 +25,24 @@
     0
   ],
   "power_display_names": [
-    "Stone Fist",
     "Stone Mallet",
-    "Rock Armor",
     "Fault",
     "Hurl Boulder",
-    "Stone Prison",
     "Stalagmites",
     "Quicksand",
-    "Mud Pots",
-    "Earth's Embrace"
+    "Rock Armor",
+    "Earth's Embrace",
+    "Mud Pots"
   ],
   "power_short_helps": [
-    "Disorient",
-    "Melee Smash, Knockback",
-    "Self Toggle, +Res(Lethal, Smashing)",
-    "Disorient",
-    "Ranged Smash, Knockback",
-    "Ranged, Moderate DoT(Smash), Foe Immobilize, -Def, -Fly",
-    "Disorient, -Def",
-    "-Speed",
-    "Toggle: PBAoE, Minor DoT(Fire), Foe Immobilize, -SPD",
-    "Self +HP, Res(Toxic)"
+    "Melee (Targeted AoE), High DMG(Smash), Foe Knockback",
+    "Close (Targeted AoE), Heavy DMG(Smash), Foe Disorient, Knockup",
+    "Ranged (Targeted AoE), High DMG(Smash), Foe Knockback, -Fly",
+    "Ranged (Targeted AoE), Moderate DMG(Lethal), Foe Disorient, -DEF",
+    "Ranged (Location AoE), Foe -SPD, -Jump, -Fly, -DEF",
+    "Toggle: Self +DEF(Smash, Lethal)",
+    "Self Heal, +MaxHP, +Res(Toxic)",
+    "Toggle: PBAoE, Minor DoT(Fire), Foe Immobilize, -SPD"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

@@ -198274,7 +198274,7 @@
        "Target",
        "Any",
        false,
-       "Stack",
+       "Replace",
        2,
        null,
        null,
@@ -199573,6 +199573,42 @@
      ]
     }
    ]
+  },
+  "Pets_Banished_Pantheon_Spirit_Death": {
+   "name": "Pets_Banished_Pantheon_Spirit_Death",
+   "displayName": "Spirit of Death",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_Banished_Pantheon_Spirit_Desire": {
+   "name": "Pets_Banished_Pantheon_Spirit_Desire",
+   "displayName": "Spirit of Desire",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_Banished_Pantheon_Spirit_Pain": {
+   "name": "Pets_Banished_Pantheon_Spirit_Pain",
+   "displayName": "Spirit of Pain",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_Banished_Pantheon_Spirit_Sorrow": {
+   "name": "Pets_Banished_Pantheon_Spirit_Sorrow",
+   "displayName": "Spirit of Sorrow",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
   },
   "Pets_BasePortal_Door": {
    "name": "Pets_BasePortal_Door",
@@ -260624,6 +260660,60 @@
    "canZone": false,
    "abilities": []
   },
+  "Pets_House_Cat_Black": {
+   "name": "Pets_House_Cat_Black",
+   "displayName": "Domestic Cat",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_House_Cat_Gray": {
+   "name": "Pets_House_Cat_Gray",
+   "displayName": "Domestic Cat",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_House_Cat_Orange": {
+   "name": "Pets_House_Cat_Orange",
+   "displayName": "Domestic Cat",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_House_Cat_Tabby": {
+   "name": "Pets_House_Cat_Tabby",
+   "displayName": "Domestic Cat",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_House_Cat_Tortoiseshell": {
+   "name": "Pets_House_Cat_Tortoiseshell",
+   "displayName": "Domestic Cat",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_House_Cat_White": {
+   "name": "Pets_House_Cat_White",
+   "displayName": "Domestic Cat",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
   "Pets_Howling": {
    "name": "Pets_Howling",
    "displayName": "Howling Twilight",
@@ -285348,9 +285438,54 @@
     }
    ]
   },
+  "Pets_Mini_DE_Crystal": {
+   "name": "Pets_Mini_DE_Crystal",
+   "displayName": "Geode Shard",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_Mini_DE_Mushroom": {
+   "name": "Pets_Mini_DE_Mushroom",
+   "displayName": "Mini Fungoid",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_Mini_DE_Plant": {
+   "name": "Pets_Mini_DE_Plant",
+   "displayName": "Mini Bladegrass",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_Mini_DE_Rock": {
+   "name": "Pets_Mini_DE_Rock",
+   "displayName": "Rubble",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
   "Pets_Mini_Nemesis_Horse": {
    "name": "Pets_Mini_Nemesis_Horse",
    "displayName": "Mini Nemesis Horse",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_Mini_Shivan": {
+   "name": "Pets_Mini_Shivan",
+   "displayName": "Mini Shivan",
    "characterClass": "minion_unkillablenpc",
    "commandable": false,
    "copyCreatorMods": false,
@@ -322850,33 +322985,18 @@
      "damage": [
       {
        "damageType": "Toxic",
-       "scale": 0.1238,
+       "scale": 0.1,
        "table": "Melee_Damage"
       },
       {
        "damageType": "Toxic",
-       "scale": 0.1238,
+       "scale": 0.1,
        "table": "Melee_InherentDamage",
        "chance": 0.10000000149011612
       },
       {
        "damageType": "Toxic",
-       "scale": 0.1045,
-       "table": "Melee_Damage"
-      },
-      {
-       "damageType": "Toxic",
-       "scale": 0.0825,
-       "table": "Melee_Damage"
-      },
-      {
-       "damageType": "Toxic",
-       "scale": 0.1099,
-       "table": "Melee_Damage"
-      },
-      {
-       "damageType": "Toxic",
-       "scale": 0.1099,
+       "scale": 0.1,
        "table": "Melee_InherentDamage",
        "chance": 0.10000000149011612
       }
@@ -322892,7 +323012,7 @@
       [
        "Damage",
        "Toxic",
-       0.1238,
+       0.1,
        1,
        0,
        "Melee_Damage",
@@ -322905,24 +323025,30 @@
        2,
        null,
        null,
+       1
+      ],
+      [
+       "Defense",
+       "All",
+       0.5,
        1,
+       5,
+       "Melee_Debuff_Def",
+       "Cur",
+       "Magnitude",
+       "Target",
+       "Any",
+       true,
+       "Replace",
+       2,
        null,
        null,
-       null,
-       null,
-       null,
-       null,
-       [
-        "arch",
-        "source.owner>",
-        "Class_Scrapper",
-        "eq"
-       ]
+       1
       ],
       [
        "Damage",
        "Toxic",
-       0.1238,
+       0.1,
        1,
        0,
        "Melee_InherentDamage",
@@ -322950,84 +323076,6 @@
        ]
       ],
       [
-       "Damage",
-       "Toxic",
-       0.1045,
-       1,
-       0,
-       "Melee_Damage",
-       "Abs",
-       "Magnitude",
-       "Target",
-       "Any",
-       true,
-       "Stack",
-       2,
-       null,
-       null,
-       1,
-       null,
-       null,
-       null,
-       null,
-       null,
-       null,
-       [
-        "arch",
-        "source.owner>",
-        "Class_Tanker",
-        "eq"
-       ]
-      ],
-      [
-       "Damage",
-       "Toxic",
-       0.0825,
-       1,
-       0,
-       "Melee_Damage",
-       "Abs",
-       "Magnitude",
-       "Target",
-       "Any",
-       true,
-       "Stack",
-       2,
-       null,
-       null,
-       1,
-       null,
-       null,
-       null,
-       null,
-       null,
-       null,
-       [
-        "arch",
-        "source.owner>",
-        "Class_Brute",
-        "eq"
-       ]
-      ],
-      [
-       "Defense",
-       "All",
-       0.5,
-       1,
-       5,
-       "Melee_Debuff_Def",
-       "Cur",
-       "Magnitude",
-       "Target",
-       "Any",
-       true,
-       "Replace",
-       2,
-       null,
-       null,
-       1
-      ],
-      [
        "GrantPower",
        null,
        1,
@@ -323043,29 +323091,16 @@
        2,
        null,
        null,
-       0.10000000149011612,
+       0.07999999821186066,
        null,
-       true,
-       null,
-       null,
-       null,
-       null,
-       [
-        "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated",
-        "target.ownPower?",
-        "!",
-        "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated_Imunity",
-        "target.ownPower?",
-        "!",
-        "&&"
-       ]
+       true
       ],
       [
        "Meta",
        null,
        0,
        0,
-       10,
+       9.1,
        "Melee_Ones",
        "Cur",
        "Magnitude",
@@ -323076,9 +323111,46 @@
        2,
        null,
        null,
-       0.10000000149011612,
+       0.07999999821186066,
        null,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "null"
+      ],
+      [
+       "Meta",
+       null,
+       1,
+       1,
+       0,
+       "Melee_Ones",
+       "Abs",
+       "Magnitude",
+       "Target",
+       "Any",
+       false,
+       "Replace",
+       2,
+       null,
+       null,
+       1,
+       null,
+       true,
        null,
        null,
        null,
@@ -323086,11 +323158,7 @@
        [
         "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated",
         "target.ownPower?",
-        "!",
-        "Temporary_Powers.Temporary_Powers.Radiation_Melee_Contaminated_Imunity",
-        "target.ownPower?",
-        "!",
-        "&&"
+        "!"
        ],
        null,
        null,
@@ -323108,37 +323176,7 @@
       [
        "Damage",
        "Toxic",
-       0.1099,
-       1,
-       0,
-       "Melee_Damage",
-       "Abs",
-       "Magnitude",
-       "Target",
-       "Any",
-       true,
-       "Stack",
-       2,
-       null,
-       null,
-       1,
-       null,
-       null,
-       null,
-       null,
-       null,
-       null,
-       [
-        "arch",
-        "source.owner>",
-        "Class_Stalker",
-        "eq"
-       ]
-      ],
-      [
-       "Damage",
-       "Toxic",
-       0.1099,
+       0.1,
        1,
        0,
        "Melee_InherentDamage",
@@ -323173,7 +323211,7 @@
      "targetsAffected": [
       "Foe"
      ],
-     "radius": 8,
+     "radius": 10,
      "maxTargets": 10
     }
    ]
@@ -327585,6 +327623,15 @@
   "Pets_Rikti_Vulture_Pet": {
    "name": "Pets_Rikti_Vulture_Pet",
    "displayName": "Rikti Monkey Vulture",
+   "characterClass": "minion_unkillablenpc",
+   "commandable": false,
+   "copyCreatorMods": false,
+   "canZone": false,
+   "abilities": []
+  },
+  "Pets_Rularuu_Watcher": {
+   "name": "Pets_Rularuu_Watcher",
+   "displayName": "Mini Rularuu Watcher",
    "characterClass": "minion_unkillablenpc",
    "commandable": false,
    "copyCreatorMods": false,
@@ -340468,7 +340515,7 @@
       ]
      ],
      "recharge": 8,
-     "castTime": 2.67,
+     "castTime": 1.17,
      "effectArea": "Cone",
      "targetsAffected": [
       "Foe"
@@ -340553,7 +340600,7 @@
       ]
      ],
      "recharge": 8,
-     "castTime": 2.67,
+     "castTime": 1.83,
      "effectArea": "SingleTarget",
      "targetsAffected": [
       "Foe"
@@ -341236,7 +341283,7 @@
       ]
      ],
      "recharge": 45,
-     "castTime": 2.67,
+     "castTime": 1.17,
      "effectArea": "Sphere",
      "targetsAffected": [
       "Foe"
@@ -341468,7 +341515,7 @@
       ]
      ],
      "recharge": 20,
-     "castTime": 3.33,
+     "castTime": 1.83,
      "effectArea": "Sphere",
      "targetsAffected": [
       "Foe"
@@ -346622,7 +346669,7 @@
       ]
      ],
      "recharge": 8,
-     "castTime": 1.83,
+     "castTime": 1.33,
      "effectArea": "SingleTarget",
      "targetsAffected": [
       "Foe"
@@ -350919,7 +350966,7 @@
       ]
      ],
      "recharge": 4,
-     "castTime": 1.33,
+     "castTime": 1.17,
      "effectArea": "SingleTarget",
      "targetsAffected": [
       "Foe"
@@ -352606,7 +352653,7 @@
       ]
      ],
      "recharge": 4,
-     "castTime": 1.33,
+     "castTime": 1.17,
      "effectArea": "SingleTarget",
      "targetsAffected": [
       "Foe"
@@ -408143,7 +408190,7 @@
       ]
      ],
      "recharge": 4,
-     "castTime": 1.63,
+     "castTime": 1.3,
      "effectArea": "SingleTarget",
      "targetsAffected": [
       "Foe"
@@ -409455,7 +409502,7 @@
       ]
      ],
      "recharge": 4,
-     "castTime": 1.63,
+     "castTime": 1.3,
      "effectArea": "SingleTarget",
      "targetsAffected": [
       "Foe"

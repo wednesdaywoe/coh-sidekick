@@ -6,7 +6,7 @@
   "display_name": "Frost",
   "display_fullname": "DevouringEarth Hero2 AU Frost",
   "display_help": "This power emanates a very short cone of Frost from the Hero's hands chilling all those in its arc. This attacks slowly chills the target over time, slowly dealing damage and slowing his attack speed.",
-  "display_short_help": "Cone Cold, DoT, -Recharge",
+  "display_short_help": "Melee (Cone), High DoT(Cold), -SPD, -Recharge",
   "icon": "icyonslaught_frost.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -14,15 +14,15 @@
   "accuracy": 1.0,
   "effect_area": "Cone",
   "max_targets_hit": 16,
-  "radius": 7.0,
+  "radius": 20.0,
   "arc": 1.5707963705062866,
-  "range": 7.0,
+  "range": 20.0,
   "range_secondary": 0.0,
   "activation_time": 2.27,
   "time_to_root": 2.27,
-  "recharge_time": 11.0,
+  "recharge_time": 8.0,
   "activate_period": 0.0,
-  "endurance_cost": 14.84,
+  "endurance_cost": 11.48,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -95,8 +95,8 @@
         },
         {
           "attribs": [
-            "RechargeTime",
-            "JumpHeight"
+            "JumpHeight",
+            "RechargeTime"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -159,6 +159,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "DevouringEarth.Hero2_AU"

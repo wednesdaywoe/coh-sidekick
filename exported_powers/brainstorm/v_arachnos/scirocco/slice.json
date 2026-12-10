@@ -5,9 +5,9 @@
   "type": "Click",
   "display_name": "Boomerang Slice",
   "display_fullname": "V Arachnos Scirocco Slice",
-  "display_help": "Scirocco has lowered your defense with his Sword.",
-  "display_short_help": "-DEF",
-  "icon": "sword_slice.png",
+  "display_help": "Scirocco tosses his sword outward in a Boomerang Slice, attacking all enemies in front of him reducing their defense and damage resistance.",
+  "display_short_help": "Close (Cone), Light DMG(Lethal), Foe -DEF, -Res(All)",
+  "icon": "broadsword_boomerangslice.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -22,7 +22,7 @@
   "time_to_root": 1.83,
   "recharge_time": 8.0,
   "activate_period": 0.0,
-  "endurance_cost": 8.528,
+  "endurance_cost": 11.48,
   "interrupt_time": 0.0,
   "target_type": "Foe",
   "target_type_secondary": "None",
@@ -69,7 +69,7 @@
           "aspect": "Absolute",
           "target": "AnyAffected",
           "table": "Melee_Damage",
-          "scale": 1.23,
+          "scale": 0.877,
           "duration": "0 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
@@ -102,8 +102,8 @@
           "aspect": "Current",
           "target": "AnyAffected",
           "table": "Melee_Debuff_Def",
-          "scale": 1.0,
-          "duration": "10 seconds",
+          "scale": 0.5,
+          "duration": "15 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -114,16 +114,64 @@
           "tick_mag_additive": 0.0,
           "jit_requires": [],
           "caster_stack": "Individual",
-          "stack": "Stack",
+          "stack": "Replace",
           "stack_limit": 2,
           "stack_key": null,
-          "flags": [
-            "CancelOnMiss"
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DEBUFFDEFCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags_raw": 1280
+        },
+        {
+          "attribs": [
+            "Smashing_Dmg",
+            "Lethal_Dmg",
+            "Fire_Dmg",
+            "Cold_Dmg",
+            "Energy_Dmg",
+            "Negative_Energy_Dmg",
+            "Psionic_Dmg",
+            "Toxic_Dmg"
           ],
-          "flags_raw": 1284
+          "type": "Magnitude",
+          "application_type": "OnTick",
+          "aspect": "Resistance",
+          "target": "AnyAffected",
+          "table": "Melee_Debuff_Res_Dmg",
+          "scale": -1.2,
+          "duration": "15 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "fx": {
+            "continuing_bits": [],
+            "continuing_fx": "GENERICCONTINUING/DAMAGERESISTANCE/DEBUFFDAMRESCONTINUING.FX",
+            "conditional_bits": [],
+            "conditional_fx": null
+          },
+          "flags": [
+            "IgnoreStrength"
+          ],
+          "flags_raw": 1296
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "V_Arachnos.Scirocco"

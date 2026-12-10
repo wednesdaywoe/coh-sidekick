@@ -18,7 +18,7 @@
   "arc": 0.0,
   "range": 0.0,
   "range_secondary": 0.0,
-  "activation_time": 3.1,
+  "activation_time": 1.5,
   "recharge_time": 180.0,
   "activate_period": 130.0,
   "endurance_cost": 2.6,

@@ -1,0 +1,39 @@
+{
+  "key": "Epic.Munitions_Mastery_Support",
+  "display_name": "Arsenal Mastery",
+  "help": "You have Mastery of a wide arsenal of weapons, giving you access to uncommon payloads and equipment.",
+  "short_help": "Arsenal Mastery",
+  "icon": "munitions_mastery_set.ico",
+  "powers": [
+    "Epic.Munitions_Mastery_Support.Body_Armor",
+    "Epic.Munitions_Mastery_Support.Sleep_Grenade",
+    "Epic.Munitions_Mastery_Support.Cryo_Freeze_Ray",
+    "Epic.Munitions_Mastery_Support.Targeting_Drone",
+    "Epic.Munitions_Mastery_Support.LRM_Rocket"
+  ],
+  "available_level": [
+    34,
+    34,
+    37,
+    40,
+    43
+  ],
+  "power_display_names": [
+    "Body Armor",
+    "Sleep Grenade",
+    "Cryo Freeze Ray",
+    "Targeting Drone",
+    "LRM Rocket"
+  ],
+  "power_short_helps": [
+    "Auto: Self +Res (All but Psionic)",
+    "Ranged (Targeted AoE), Minor DMG(Smash), Foe Sleep",
+    "Ranged, DMG(Cold), Foe Hold, -SPD, -Recharge, -Fly",
+    "Toggle: Self +To Hit, +Damage, +Perception, Res(DeBuff To Hit)",
+    "Interruptible (Targeted AoE), DMG(Lethal/Smash), Foe Knockback"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

@@ -6,17 +6,17 @@
   "display_name": "Slice",
   "display_fullname": "Vanguard Apex Slice",
   "display_help": "You Slice your sword in a wide arc, attacking all enemies in front of you. Slice does less damage than Slash, but can hit multiple foes and reduce their defense. Damage: Moderate",
-  "display_short_help": "Melee (Cone), Moderate Dam(Lethal), Foe -DEF",
+  "display_short_help": "Melee (Cone), Moderate DMG(Lethal), Foe -DEF",
   "icon": "sword_slice.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
   "accuracy": 1.25,
   "effect_area": "Cone",
-  "max_targets_hit": 5,
-  "radius": 5.0,
+  "max_targets_hit": 16,
+  "radius": 7.0,
   "arc": 2.268928050994873,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 1.83,
   "time_to_root": 1.83,
@@ -73,7 +73,7 @@
           "application_type": "OnTick",
           "aspect": "Absolute",
           "target": "AnyAffected",
-          "table": "Melee_Tempdamage",
+          "table": "Melee_Damage",
           "scale": 1.23,
           "duration": "0 seconds",
           "magnitude": 1.0,
@@ -114,7 +114,7 @@
           "duration_expression": [],
           "magnitude_expression": [],
           "application_period": 0.0,
-          "tick_chance": 0.9980000257492065,
+          "tick_chance": 1.0,
           "tick_mag_multiplier": 1.0,
           "tick_mag_additive": 0.0,
           "jit_requires": [],
@@ -128,10 +128,7 @@
             "conditional_bits": [],
             "conditional_fx": null
           },
-          "flags": [
-            "CancelOnMiss"
-          ],
-          "flags_raw": 1284
+          "flags_raw": 1280
         }
       ]
     }

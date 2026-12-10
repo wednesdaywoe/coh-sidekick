@@ -6,7 +6,7 @@
   "display_name": "Build Up",
   "display_fullname": "Vanguard Apex Build Up",
   "display_help": "Greatly increases the amount of damage you deal for a few seconds, as well as slightly increasing your chance to hit.",
-  "display_short_help": "Self +DMG, +To-hit",
+  "display_short_help": "Self +DMG, +ToHit",
   "icon": "sword_buildup.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,

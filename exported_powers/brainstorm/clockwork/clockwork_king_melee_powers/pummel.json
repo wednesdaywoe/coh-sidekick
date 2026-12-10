@@ -6,7 +6,7 @@
   "display_name": "Pummel",
   "display_fullname": "Clockwork Clockwork King Melee Powers Pummel",
   "display_help": "Clockwork King brawling attacks",
-  "display_short_help": "Melee Smash",
+  "display_short_help": "Melee (Cone), High DMG(Smash), Foe Knockback",
   "icon": "inherent_brawl.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
@@ -14,13 +14,13 @@
   "accuracy": 1.0,
   "effect_area": "Cone",
   "max_targets_hit": 16,
-  "radius": 5.0,
+  "radius": 7.0,
   "arc": 1.5707963705062866,
-  "range": 5.0,
+  "range": 7.0,
   "range_secondary": 0.0,
   "activation_time": 0.67,
   "time_to_root": 0.67,
-  "recharge_time": 14.0,
+  "recharge_time": 8.0,
   "activate_period": 0.0,
   "endurance_cost": 11.48,
   "interrupt_time": 0.0,
@@ -144,6 +144,9 @@
         }
       ]
     }
+  ],
+  "strengths_disallowed": [
+    "Range"
   ],
   "available_level": 0,
   "powerset": "Clockwork.Clockwork_King_Melee_Powers"

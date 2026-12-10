@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Throw Spines",
   "display_fullname": "Stalker Melee Spines Throw Spines",
-  "display_help": "You can throw dozens of Spines in a wide cone in front of you, impaling foes caught within the range. Spine throwing deals moderate damage, and poisons any targets it hits.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and regeneration. The more the poison stacks, the more damage it deals.<br><br>Throw Spines inflicts 1 stack of poison. Double stacks on a Critical Hit!",
+  "display_help": "You can throw dozens of Spines in a wide cone in front of you, impaling foes caught within the range. Spine throwing deals moderate damage, and poisons any targets it hits.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and recharge. The more the poison stacks, the more damage it deals.<br><br>Throw Spines inflicts 1 stack of poison. Double stacks on a Critical Hit!",
   "display_short_help": "Ranged (Cone), DMG(Lethal), DoT(Toxic), -SPD, -Recharge",
   "icon": "quills_quillthrowing.png",
   "auto_issue": false,

@@ -7,7 +7,7 @@
   "display_fullname": "Clockwork Clockwork King Defense Powers Resistance",
   "display_help": "Archvillain resistance.",
   "display_short_help": "Resistance",
-  "icon": "e3brawling.png",
+  "icon": "psionicmastery_mindoverbody.png",
   "auto_issue": false,
   "auto_issue_keeps_level": false,
   "free": false,
@@ -58,6 +58,38 @@
       "templates": [
         {
           "attribs": [
+            "Knockup",
+            "Knockback",
+            "Repel"
+          ],
+          "type": "Magnitude",
+          "application_type": "OnActivate",
+          "aspect": "Resistance",
+          "target": "Self",
+          "table": "Melee_Ones",
+          "scale": 0.9,
+          "duration": "999999 seconds",
+          "magnitude": 1.0,
+          "delay": 0.0,
+          "duration_expression": [],
+          "magnitude_expression": [],
+          "application_period": 0.0,
+          "tick_chance": 1.0,
+          "tick_mag_multiplier": 1.0,
+          "tick_mag_additive": 0.0,
+          "jit_requires": [],
+          "caster_stack": "Individual",
+          "stack": "Replace",
+          "stack_limit": 2,
+          "stack_key": null,
+          "flags": [
+            "IgnoreStrength",
+            "IgnoreResistance"
+          ],
+          "flags_raw": 1072
+        },
+        {
+          "attribs": [
             "Ranged",
             "Melee",
             "Area",
@@ -74,9 +106,6 @@
             "ToHit",
             "RunningSpeed",
             "PerceptionRadius",
-            "Knockup",
-            "Knockback",
-            "Repel",
             "Regeneration",
             "Recovery",
             "Accuracy",
@@ -110,38 +139,6 @@
         },
         {
           "attribs": [
-            "Sleep"
-          ],
-          "type": "Duration",
-          "application_type": "OnTick",
-          "aspect": "Current",
-          "target": "Self",
-          "table": "Melee_Ones",
-          "scale": 75.25,
-          "duration": "0 seconds",
-          "magnitude": -50.0,
-          "delay": 0.0,
-          "duration_expression": [],
-          "magnitude_expression": [],
-          "application_period": 0.0,
-          "tick_chance": 1.0,
-          "tick_mag_multiplier": 1.0,
-          "tick_mag_additive": 0.0,
-          "jit_requires": [],
-          "caster_stack": "Individual",
-          "stack": "Replace",
-          "stack_limit": 2,
-          "stack_key": null,
-          "flags": [
-            "IgnoreStrength",
-            "IgnoreResistance"
-          ],
-          "flags_raw": 2096
-        },
-        {
-          "attribs": [
-            "Afraid",
-            "Terrorized",
             "Held",
             "Stunned",
             "OnlyAffectsSelf"
@@ -181,15 +178,17 @@
         {
           "attribs": [
             "Confused",
-            "Knockup"
+            "Afraid",
+            "Terrorized",
+            "Sleep"
           ],
           "type": "Magnitude",
-          "application_type": "OnTick",
+          "application_type": "OnActivate",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Ones",
-          "scale": -100.0,
-          "duration": "72 seconds",
+          "scale": -50.0,
+          "duration": "999999 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -211,15 +210,16 @@
         },
         {
           "attribs": [
+            "Knockup",
             "Knockback"
           ],
           "type": "Magnitude",
-          "application_type": "OnActivate",
+          "application_type": "OnTick",
           "aspect": "Current",
           "target": "Self",
           "table": "Melee_Ones",
           "scale": -100.0,
-          "duration": "999999 seconds",
+          "duration": "73 seconds",
           "magnitude": 1.0,
           "delay": 0.0,
           "duration_expression": [],
@@ -264,9 +264,10 @@
           "stack_limit": 2,
           "stack_key": null,
           "flags": [
+            "IgnoreStrength",
             "IgnoreResistance"
           ],
-          "flags_raw": 1056
+          "flags_raw": 1072
         },
         {
           "attribs": [

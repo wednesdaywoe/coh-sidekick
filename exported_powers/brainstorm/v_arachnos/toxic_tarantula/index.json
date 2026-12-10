@@ -29,11 +29,11 @@
     "Armored Exoskeleton"
   ],
   "power_short_helps": [
-    "Moderate Energy DMG, DoT(Toxic)",
-    "Immobilize, -Fly, -Recharge",
-    "Hold",
-    "Moderate Lethal DMG, DoT(Toxic)",
-    "DoT(Toxic)",
+    "Ranged (Targeted AoE), Moderate DMG(Toxic/Energy), Minor DoT(Toxic), Foe -SPD, -Recharge, -DEF",
+    "Ranged (Targeted AoE), Foe Immobilize, -SPD, -Recharge, -Jump, -Fly",
+    "Ranged, Foe Hold, -SPD, -Recharge, -Jump, -Fly",
+    "Melee (Cone), Moderate DMG(Toxic/Lethal), Minor DoT(Toxic)",
+    "Melee, Light DMG(Toxic/Lethal), Minor DoT(Toxic)",
     "Resistance"
   ],
   "buy_requires": [],

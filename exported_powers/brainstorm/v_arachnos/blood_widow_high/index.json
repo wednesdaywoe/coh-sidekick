@@ -5,24 +5,16 @@
   "short_help": "Arachnos",
   "icon": "blood_widow_high_set.ico",
   "powers": [
-    "V_Arachnos.Blood_Widow_High.Strike",
-    "V_Arachnos.Blood_Widow_High.Dart_Burst",
-    "V_Arachnos.Blood_Widow_High.Foresight"
+    "V_Arachnos.Blood_Widow_High.Strike"
   ],
   "available_level": [
-    0,
-    34,
-    34
+    0
   ],
   "power_display_names": [
-    "Strike",
-    "Dart Burst",
-    "Foresight"
+    "Strike"
   ],
   "power_short_helps": [
-    "Melee, Moderate DMG(Lethal), Minor DoT(Toxic), Foe -SPD, -Recharge",
-    "Ranged (Cone), Light DMG(Lethal), Minor DoT(Toxic), Foe -Regeneration",
-    "Auto: Self +Res(Confuse, Fear, Hold, Immobilize, Disorient, Sleep, Psionic), +DEF(Melee, Ranged, AoE), Scaling DMG Resistance"
+    "Melee, Moderate DMG(Lethal), Minor DoT(Toxic), Foe -SPD, -Recharge"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

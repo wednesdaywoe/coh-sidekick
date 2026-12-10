@@ -32,13 +32,13 @@
     "Protective Shield"
   ],
   "power_short_helps": [
-    "Ranged Energy Knockback",
-    "Ranged Energy/Smash, Knockback",
-    "Targeted AoE Smash/Energy, Knockback",
-    "Melee, Minor DMG(Energy/Smash), Foe Knockback",
-    "Cone Energy/Smash, Knockback",
-    "Close, High DMG(Energy/Smash), Foe Knockback",
-    "Self +DEF(Smash, Lethal, Fire, Cold, Energy, Negative), Res(Toxic, End Drain)"
+    "Ranged, Moderate DMG(Energy/Smash), Foe Knockdown",
+    "Ranged, High DMG(Energy/Smash), Foe Knockback",
+    "Ranged (Targeted AoE), Moderate DMG(Energy/Smash), Foe Knockback",
+    "Melee, Light DMG(Energy/Smash), Foe Knockback",
+    "Ranged (Cone), Moderate DMG(Energy/Smash), Foe Knockback",
+    "Close, Superior DMG(Energy/Smash), Foe Knockback",
+    "Toggle: Self +DEF(Smash, Lethal, Fire, Cold, Energy, Negative), +Res(Toxic, End Drain)"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

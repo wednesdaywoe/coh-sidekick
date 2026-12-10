@@ -29,12 +29,12 @@
     "Super Leap"
   ],
   "power_short_helps": [
-    "Disorient",
-    "Melee Smash, Knockback",
-    "Melee Smash, Knockback",
-    "Ranged, Moderate DMG(Smash), Knockback",
-    "Disorient",
-    "Self Auto, +Jump, +Speed"
+    "Melee, Light DMG(Smash), Foe Disorient",
+    "Melee, Moderate DMG(Smash), Foe Knockback",
+    "Melee, High DMG(Smash), Foe Knockback",
+    "Ranged, High DMG(Smash), Foe Knockback, -Fly",
+    "PBAoE Melee, Heavy DMG(Smash), Foe Disorient, Knockback",
+    "Auto: Self +Jump, +SPD, +Res(Immobilize)"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

@@ -18,15 +18,15 @@
   ],
   "power_display_names": [
     "Unstoppable",
-    "Build Up",
+    "Bristle",
     "Skewer",
     "Ripper"
   ],
   "power_short_helps": [
-    "Self, +Res(Disorient, Sleep, Hold, Immobilize, All DMG but Psionics)",
-    "Self +DMG, +ACC",
-    "Melee, Moderate DMG(Lethal), DoT(Lethal) -DEF",
-    "Melee (Cone), High DMG(Lethal), DoT(Lethal) -DEF, Knockback, -SPD"
+    "Self +Res(Disorient, Sleep, Hold, Immobilize, Knock, Repel, All DMG but Psionics)",
+    "Self +ToHit, Special",
+    "Melee, High DMG(Lethal), Foe -DEF",
+    "Melee (Cone), Superior DMG(Lethal), Foe Knockdown, -DEF"
   ],
   "buy_requires": [],
   "buy_requires_failed": "",

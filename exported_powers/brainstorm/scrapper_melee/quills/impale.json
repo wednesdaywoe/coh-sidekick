@@ -5,7 +5,7 @@
   "type": "Click",
   "display_name": "Impale",
   "display_fullname": "Scrapper Melee Quills Impale",
-  "display_help": "You can throw a single large Spine at a targeted foe. This Spine does moderate damage, and carries a large amount of Spine poison. A successful attack can completely Immobilize most foes. Impale can also bring down flying entities.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and regeneration. The more the poison stacks, the more damage it deals.<br><br>Impale inflicts 2 stacks of poison. Double stacks on a Critical Hit!",
+  "display_help": "You can throw a single large Spine at a targeted foe. This Spine does moderate damage, and carries a large amount of Spine poison. A successful attack can completely Immobilize most foes. Impale can also bring down flying entities.<br><br>Spine poison deals additional Toxic damage and Slows effected foes movement and recharge. The more the poison stacks, the more damage it deals.<br><br>Impale inflicts 2 stacks of poison. Double stacks on a Critical Hit!",
   "display_short_help": "Ranged, DMG(Lethal), DoT(Toxic), Immobilize, -Recharge, -Fly",
   "icon": "quills_impale.png",
   "auto_issue": false,
