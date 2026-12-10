@@ -12,7 +12,7 @@
 //! atom is dropped outright — see [`is_defiance`].
 
 use super::{is_gated, per_target_from_group, TypedValue};
-use coh_data::{reaches_caster, Aspect, AtomicEffect, EffectType, Power, SubType};
+use coh_data::{reaches_caster, Aspect, AtomicEffect, EffectType, Power, SubType, ToWho};
 
 /// True when this atom belongs to a `Defiance`-tagged effect group — the Blaster
 /// inherent, which the game data names on the group itself.
@@ -40,13 +40,28 @@ use coh_data::{reaches_caster, Aspect, AtomicEffect, EffectType, Power, SubType}
 /// [`damage_buff_value`]. So this takes nothing else with it — Build Up, Aim, Soul
 /// Drain, AAO and Fulcrum Shift are untouched.
 ///
-/// Homecoming-only by the same schema fact that governs every tag: Parse6 has no group
-/// to hang one on, so a Rebirth/Thunderspy Defiance rider is caught only by that
-/// dominant-table filter.
+/// The tag alone isn't enough: Parse6 has no group to hang one on, and HC never tagged
+/// Archery, Martial Combat or Sentinel Disintegrate. So an untagged row with Defiance's
+/// shape counts too — see [`has_defiance_shape`].
 pub(crate) fn is_defiance(a: &AtomicEffect) -> bool {
     a.tags
         .as_deref()
         .is_some_and(|t| t.split(',').any(|tag| tag.trim() == "Defiance"))
+        || has_defiance_shape(a)
+}
+
+/// Self +Damage strength on a flat `*_Ones` table that enhancements can't touch. On every
+/// fork (2026-12-10 census) that's only the per-cast attack rider: tagged Defiance where
+/// HC tags it, and the same 7.5–11.5s row where it doesn't. Real +Damage buffs sit on
+/// `*_Buff_Dmg`; Rebirth's Art of War is on `Melee_Ones` but enhanceable, so it stays out.
+fn has_defiance_shape(a: &AtomicEffect) -> bool {
+    a.effect_type == Some(EffectType::DamageBuff)
+        && a.aspect == Some(Aspect::Str)
+        && a.to_who == Some(ToWho::Self_)
+        && a.ignore_strength == Some(true)
+        && a.modifier_table
+            .as_deref()
+            .is_some_and(|t| t.to_ascii_lowercase().ends_with("_ones"))
 }
 
 /// True when this power carries `DamageBuff` strength atoms and EVERY one of them is

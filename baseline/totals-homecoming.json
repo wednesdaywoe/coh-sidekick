@@ -6,8 +6,8 @@
     "bundleFnv1a64": "ba5e2b2be53e44e9",
     "bundleBytes": 2428147,
     "builds": "fixtures/totals/homecoming/synthetic.jsonl",
-    "buildsFnv1a64": "eb7bc5953647fa7b",
-    "buildsBytes": 132910
+    "buildsFnv1a64": "d3c93b654e768b2a",
+    "buildsBytes": 132883
   },
   "builds": [
     {
@@ -24,7 +24,7 @@
         "base_to_hit": 0.75,
         "hit_chance": 0.75,
         "combat_modifier": 1.0,
-        "damage": 20.8,
+        "damage": 0.0,
         "to_hit": 0.0,
         "max_hp": 0.0,
         "regeneration": 0.0,
@@ -108,7 +108,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 20.8,
+        "damage": 0.0,
         "accuracy": 0.0,
         "to_hit": 0.0,
         "recharge": 0.0,
@@ -1104,7 +1104,7 @@
         "base_to_hit": 0.75,
         "hit_chance": 0.75,
         "combat_modifier": 1.0,
-        "damage": 20.8,
+        "damage": 0.0,
         "to_hit": 0.0,
         "max_hp": 0.0,
         "regeneration": 225.0,
@@ -1188,7 +1188,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 20.8,
+        "damage": 0.0,
         "accuracy": 0.0,
         "to_hit": 0.0,
         "recharge": 0.0,
@@ -1284,7 +1284,7 @@
         "base_to_hit": 0.75,
         "hit_chance": 0.75,
         "combat_modifier": 1.0,
-        "damage": 20.8,
+        "damage": 0.0,
         "to_hit": 0.0,
         "max_hp": 0.0,
         "regeneration": 225.0,
@@ -1368,7 +1368,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 20.8,
+        "damage": 0.0,
         "accuracy": 0.0,
         "to_hit": 0.0,
         "recharge": 0.0,
@@ -1464,7 +1464,7 @@
         "base_to_hit": 0.75,
         "hit_chance": 0.75,
         "combat_modifier": 1.0,
-        "damage": 20.8,
+        "damage": 0.0,
         "to_hit": 0.0,
         "max_hp": 0.0,
         "regeneration": 0.0,
@@ -1548,7 +1548,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 20.8,
+        "damage": 0.0,
         "accuracy": 0.0,
         "to_hit": 0.0,
         "recharge": 0.0,
@@ -3624,7 +3624,7 @@
         "base_to_hit": 0.75,
         "hit_chance": 0.75,
         "combat_modifier": 1.0,
-        "damage": 20.8,
+        "damage": 0.0,
         "to_hit": 0.0,
         "max_hp": 0.0,
         "regeneration": 225.0,
@@ -3708,7 +3708,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 20.8,
+        "damage": 0.0,
         "accuracy": 0.0,
         "to_hit": 0.0,
         "recharge": 0.0,
@@ -3804,7 +3804,7 @@
         "base_to_hit": 0.75,
         "hit_chance": 0.75,
         "combat_modifier": 1.0,
-        "damage": 20.8,
+        "damage": 0.0,
         "to_hit": 0.0,
         "max_hp": 0.0,
         "regeneration": 0.0,
@@ -3888,7 +3888,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 20.8,
+        "damage": 0.0,
         "accuracy": 0.0,
         "to_hit": 0.0,
         "recharge": 0.0,
@@ -4164,7 +4164,7 @@
         "base_to_hit": 0.75,
         "hit_chance": 0.75,
         "combat_modifier": 1.0,
-        "damage": 20.8,
+        "damage": 0.0,
         "to_hit": 0.0,
         "max_hp": 0.0,
         "regeneration": 0.0,
@@ -4248,7 +4248,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 20.8,
+        "damage": 0.0,
         "accuracy": 0.0,
         "to_hit": 0.0,
         "recharge": 0.0,
@@ -4704,7 +4704,7 @@
         "base_to_hit": 0.75,
         "hit_chance": 0.9100000023841858,
         "combat_modifier": 1.0,
-        "damage": 100.8,
+        "damage": 80.0,
         "to_hit": 16.00000023841858,
         "max_hp": 0.0,
         "regeneration": 0.0,
@@ -4788,7 +4788,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 100.8,
+        "damage": 80.0,
         "accuracy": 0.0,
         "to_hit": 16.00000023841858,
         "recharge": 0.0,
@@ -5784,7 +5784,7 @@
         "base_to_hit": 0.48,
         "hit_chance": 0.48,
         "combat_modifier": 0.65,
-        "damage": 20.8,
+        "damage": 0.0,
         "to_hit": 0.0,
         "max_hp": 0.0,
         "regeneration": 0.0,
@@ -5868,7 +5868,7 @@
         "errors": []
       },
       "stats": {
-        "damage": 20.8,
+        "damage": 0.0,
         "accuracy": 0.0,
         "to_hit": 0.0,
         "recharge": 0.0,
