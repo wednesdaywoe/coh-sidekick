@@ -34,7 +34,8 @@
     "emit:contract": "node scripts/emit-contract.cjs",
     "audit:grid-viewport": "node scripts/audit-grid-viewport-fit.cjs --gate",
     "audit:cloud-target-arms": "node scripts/audit-cloud-target-arms.cjs --gate",
-    "changelog:push": "node --env-file-if-exists=.env scripts/push-changelog-discord.cjs"
+    "changelog:push": "node --env-file-if-exists=.env scripts/push-changelog-discord.cjs",
+  "feedback:fetch": "node --env-file-if-exists=.env scripts/fetch-feedback.cjs"
   },
   "author": "Wednesdaywoe",
   "license": "AGPL-3.0-or-later",
