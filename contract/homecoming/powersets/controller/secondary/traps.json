@@ -2794,7 +2794,8 @@
      null,
      null,
      [
-      "Foe"
+      "Foe",
+      "Self"
      ]
     ],
     [
@@ -2838,7 +2839,8 @@
      null,
      null,
      [
-      "Foe"
+      "Foe",
+      "Self"
      ]
     ],
     [
@@ -2878,7 +2880,8 @@
      null,
      null,
      [
-      "Foe"
+      "Foe",
+      "Self"
      ]
     ],
     [
@@ -2918,7 +2921,8 @@
      null,
      null,
      [
-      "Foe"
+      "Foe",
+      "Self"
      ]
     ],
     [

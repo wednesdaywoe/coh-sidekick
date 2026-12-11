@@ -2649,9 +2649,22 @@ function collectInfoRedirectTemplates(powerJson) {
       if (c.child_effects?.length) c.child_effects = clean(c.child_effects);
       return c;
     });
-  return _stampOwnerScalars(
+  const templates = _stampOwnerScalars(
     collectTemplatesDeep(clean(j.effects), new Set([infoRedirect.name])), j,
   );
+  // TBOMB (2026-12-10): the info record's blanket `targets_affected` ("Foe") is the bomb's
+  // damage/debuff aim, but the bubble's ALLY buff rows land on allies the caster is among — the
+  // game labels them "On allies…". Stamped "Foe" they read as foe-facing, so `reaches_caster`
+  // drops them from his recovery/speed totals while recharge (no such filter) credits them. Add
+  // "Self" to the ally rows only; damage and the "On enemies" debuffs keep the blanket.
+  for (const t of templates) {
+    const info = t && t.messages && t.messages.display_info;
+    if (typeof info === 'string' && /allies/i.test(info) && t._ownerTargetsAffected
+        && !t._ownerTargetsAffected.includes('Self')) {
+      t._ownerTargetsAffected = [...t._ownerTargetsAffected, 'Self'];
+    }
+  }
+  return templates;
 }
 
 // ============================================
