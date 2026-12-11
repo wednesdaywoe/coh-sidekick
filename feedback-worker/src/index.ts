@@ -51,6 +51,13 @@ interface Env {
    * rather than a var so the list stays out of the public repo. Unset blocks no one.
    */
   BLOCKED_USER_IDS?: string;
+  /**
+   * The `feedback` table's home and its service_role key. The insert is best
+   * effort: when either is absent the table write is skipped and the email path
+   * — the original — is unaffected. See `recordFeedback`.
+   */
+  SUPABASE_URL?: string;
+  SUPABASE_SERVICE_ROLE_KEY?: string;
 }
 
 interface BuildContext {
@@ -391,6 +398,64 @@ async function spend(env: Env, ip: string): Promise<Verdict> {
   return response.json();
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// The feedback table's CHECK on build_snapshot, in bytes of UTF-8.
+const MAX_SNAPSHOT_BYTES = 1048576;
+
+/**
+ * Maps one admitted submission onto the `feedback` table's columns. `account_id`
+ * is set only for a real UUID (the column is typed uuid; a sender-chosen string
+ * would fail the insert and lose the row), and a snapshot over the column's byte
+ * cap is dropped so it costs the snapshot and not the whole report.
+ */
+export function feedbackRow(payload: FeedbackPayload): Record<string, unknown> {
+  const row: Record<string, unknown> = {
+    type: payload.type,
+    description: payload.description,
+    global_name: payload.globalName ?? null,
+    account_id: UUID_RE.test(payload.userId ?? '') ? payload.userId : null,
+    user_name: payload.userName ?? null,
+    build_context: payload.buildContext ?? null,
+    diagnostics: payload.diagnostics ?? null,
+  };
+  if (payload.buildSnapshot && new TextEncoder().encode(payload.buildSnapshot).length <= MAX_SNAPSHOT_BYTES) {
+    row.build_snapshot = payload.buildSnapshot;
+  }
+  return row;
+}
+
+/**
+ * Records one admitted submission in the `feedback` table so a session can pull
+ * the unworked reports. Best effort: the email is the channel that has always
+ * existed, so a failure — or a hang, cut off at 5s — is logged and the mail goes
+ * out regardless. Skipped when the Supabase config is absent.
+ */
+async function recordFeedback(payload: FeedbackPayload, env: Env): Promise<void> {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(`${env.SUPABASE_URL}/rest/v1/feedback`, {
+      method: 'POST',
+      headers: {
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify(feedbackRow(payload)),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      console.error('feedback insert failed:', res.status, await res.text());
+    }
+  } catch (err) {
+    console.error('feedback insert failed:', err);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get('Origin');
@@ -536,6 +601,10 @@ export default {
         },
       });
     }
+
+    // The row, so a session can pull it. Best effort: recordFeedback logs a
+    // failure and returns, so the email goes out regardless.
+    await recordFeedback(payload, env);
 
     // Truncate description to prevent abuse
     const description = payload.description.substring(0, 5000);

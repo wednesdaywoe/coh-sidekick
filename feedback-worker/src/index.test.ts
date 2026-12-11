@@ -8,7 +8,7 @@
  * consulted before any mail is spent.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import worker, { isOriginAllowed, isBlockedUser, MAX_BODY_BYTES } from './index';
+import worker, { isOriginAllowed, isBlockedUser, MAX_BODY_BYTES, feedbackRow } from './index';
 import { decide, dayOf, untilReset, capsFrom, DEFAULT_CAPS, type Ledger } from './budget';
 
 const GOOD = 'https://coh-sidekick.com';
@@ -473,5 +473,133 @@ describe('a blocked account is told so', () => {
     expect(isBlockedUser('nobody', env)).toBe(false);
     expect(isBlockedUser(undefined, env)).toBe(false);
     expect(isBlockedUser(BLOCKED, {} as never)).toBe(false);
+  });
+});
+
+/**
+ * feedback-intake — the row, so a session can pull the report as its brief.
+ *
+ * The insert is best effort beside the email, which is the channel that has
+ * always existed. These grade the two things that matter about that: that the
+ * row is mapped onto the table's columns (and the two guards that keep a bad
+ * field from losing the whole row), and that a failure — or a hang — never
+ * stops the mail.
+ */
+describe('feedbackRow maps the payload onto the table', () => {
+  it('maps the fields and leaves out userAgent and timestamp', () => {
+    const row = feedbackRow({
+      type: 'bug',
+      description: 'it broke',
+      globalName: 'alice',
+      userId: '0f8fad5b-d9cb-469f-a165-70867728950e',
+      userName: 'Alice',
+      buildContext: {
+        archetype: 'Blaster', level: 50, primary: 'Fire', secondary: 'Devices',
+        pools: [], epicPool: null, powerCount: 24, slotCount: 67,
+      },
+      diagnostics: { app: { version: '1.0' } },
+      buildSnapshot: '{"build":{}}',
+      userAgent: 'ua',
+      timestamp: 'ts',
+    });
+    expect(row).toMatchObject({
+      type: 'bug',
+      description: 'it broke',
+      global_name: 'alice',
+      account_id: '0f8fad5b-d9cb-469f-a165-70867728950e',
+      user_name: 'Alice',
+      build_snapshot: '{"build":{}}',
+    });
+    expect(row.build_context).toMatchObject({ archetype: 'Blaster' });
+    expect(row.diagnostics).toMatchObject({ app: { version: '1.0' } });
+    // diagnostics.env.userAgent carries the UA and created_at the time, so
+    // neither is a column of its own.
+    expect(row).not.toHaveProperty('userAgent');
+    expect(row).not.toHaveProperty('timestamp');
+  });
+
+  it('sets account_id only for a real UUID', () => {
+    const uuid = '0f8fad5b-d9cb-469f-a165-70867728950e';
+    // The column is typed uuid; a sender-chosen string would fail the insert
+    // and take the row with it, so anything that is not a UUID is nulled.
+    expect(feedbackRow({ type: 'bug', description: 'x', userId: 'pick-me', userAgent: 'ua', timestamp: 'ts' }).account_id).toBeNull();
+    expect(feedbackRow({ type: 'bug', description: 'x', userId: uuid, userAgent: 'ua', timestamp: 'ts' }).account_id).toBe(uuid);
+    expect(feedbackRow({ type: 'bug', description: 'x', userAgent: 'ua', timestamp: 'ts' }).account_id).toBeNull();
+  });
+
+  it('drops a snapshot over the column byte cap rather than lose the row', () => {
+    // 600k two-byte chars: under the body's character cap, over the column's
+    // 1 MiB byte cap. The snapshot is the cost, not the report.
+    const big = 'é'.repeat(600_000);
+    const row = feedbackRow({ type: 'bug', description: 'x', buildSnapshot: big, userAgent: 'ua', timestamp: 'ts' });
+    expect(row.build_snapshot).toBeUndefined();
+    expect(row.description).toBe('x');
+  });
+});
+
+describe('the Worker records each admitted submission in Supabase', () => {
+  const SUPA_URL = 'https://test.supabase.co';
+  const SUPA_KEY = 'test-service-key';
+  const withSupabase = (binding: unknown) =>
+    ({ ...(envWith(binding) as object), SUPABASE_URL: SUPA_URL, SUPABASE_SERVICE_ROLE_KEY: SUPA_KEY }) as never;
+
+  /** Stubs fetch, routing the Supabase insert and the Resend mail apart. */
+  function routeFetch(supa: Response | (() => Promise<Response>) = new Response('', { status: 201 })) {
+    const calls: { url: string; init: RequestInit }[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: unknown, init: RequestInit) => {
+      calls.push({ url: String(url), init });
+      if (String(url).includes('/rest/v1/feedback')) {
+        return typeof supa === 'function' ? await supa() : supa;
+      }
+      return new Response('{}', { status: 200 });
+    }));
+    return calls;
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('inserts the row before the email, with the service key', async () => {
+    const calls = routeFetch();
+    const res = await worker.fetch(post(), withSupabase(limiter().binding));
+    expect(res.status).toBe(200);
+    expect(calls).toHaveLength(2);
+    const [insert, mail] = calls;
+    expect(insert.url).toBe(`${SUPA_URL}/rest/v1/feedback`);
+    const headers = insert.init.headers as Record<string, string>;
+    expect(headers.apikey).toBe(SUPA_KEY);
+    expect(headers.Authorization).toBe(`Bearer ${SUPA_KEY}`);
+    expect(JSON.parse(String(insert.init.body))).toMatchObject({ type: 'bug', description: 'it broke' });
+    expect(mail.url).toBe('https://api.resend.com/emails');
+  });
+
+  it('skips the insert when the Supabase config is absent', async () => {
+    // The state before the secrets are set: the email path is the only one.
+    const calls = routeFetch();
+    const res = await worker.fetch(post(), envWith(limiter().binding));
+    expect(res.status).toBe(200);
+    expect(calls.map((c) => c.url)).toEqual(['https://api.resend.com/emails']);
+  });
+
+  it('sends the mail anyway when the insert fails', async () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const calls = routeFetch(new Response('boom', { status: 500 }));
+    const res = await worker.fetch(post(), withSupabase(limiter().binding));
+    expect(res.status).toBe(200);
+    expect(calls.map((c) => c.url)).toEqual([`${SUPA_URL}/rest/v1/feedback`, 'https://api.resend.com/emails']);
+    // The failure is logged, not swallowed.
+    expect(err).toHaveBeenCalled();
+    expect(String(err.mock.calls[0]?.[0])).toContain('feedback insert failed');
+  });
+
+  it('sends the mail anyway when the insert throws', async () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const calls = routeFetch(() => Promise.reject(new Error('network')));
+    const res = await worker.fetch(post(), withSupabase(limiter().binding));
+    expect(res.status).toBe(200);
+    expect(calls).toHaveLength(2);
+    expect(String(err.mock.calls[0]?.[0])).toContain('feedback insert failed');
   });
 });
