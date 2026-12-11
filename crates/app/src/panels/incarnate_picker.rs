@@ -16,13 +16,14 @@
 //! tier/branch/depth, and [`IncarnateTreeView::path_to`] returns what a power is crafted
 //! through. This module only draws them, so no craft rule lives in the view (Rule 0).
 //!
-//! Two beta features are deliberately still absent:
-//! - **The Very Rare pair cycler.** A T4 can be crafted from any two of its tree's four
-//!   Rares; the beta cycled the six pairs on right-click. The tree here highlights the
-//!   same-branch pair — the default [`super::incarnate_crafting`]'s tree also descends —
-//!   and the game ships all six pairs as separate recipes now that `baserecipes.bin` is
-//!   decoded, so the cycler is a data walk over
-//!   [`coh_data::IncarnateCrafting::recipes_for`] whenever it lands.
+//! The beta's Very Rare pair cycler is here: a T4 can be crafted from any two of its tree's
+//! four Rares, and right-clicking (long-pressing on touch) a Very Rare node advances the pair
+//! it is crafted from through the tree's six, committing to
+//! [`CharacterState::incarnate_pair_choices`](coh_data::character::CharacterState::incarnate_pair_choices).
+//! The ladder highlight follows the chosen pair, and the crafting checklist
+//! ([`super::incarnate_crafting`]) descends the same tree. The six pairs are separate recipes
+//! now that `baserecipes.bin` is decoded, so the cycler is a data walk over
+//! [`coh_data::IncarnateCrafting::pair_variants`].
 
 use crate::build_session::BuildSession;
 use crate::modal::{Modal, ModalSize};
@@ -114,6 +115,49 @@ fn toggle_active(session: BuildSession, slot_id: String) {
                 }),
             );
         }
+    });
+}
+
+/// Right-click (long-press on touch) a Very Rare node: advance the pair it is crafted from to
+/// the next of its tree's six and commit it to [`BuildSession`], so the ladder highlight and
+/// the crafting checklist follow. The cycle is relative to the stored choice, else the
+/// same-branch default, so the first right-click moves off the default. A power with a single
+/// pair (nothing to choose) commits nothing.
+fn cycle_pair(
+    session: BuildSession,
+    database: Db,
+    slot: IncarnateSlotCatalog,
+    power: IncarnateCatalogPower,
+) {
+    let variants = database
+        .0
+        .incarnate_crafting
+        .pair_variants(&power.full_name);
+    if variants.len() <= 1 {
+        return;
+    }
+    let stored = session
+        .build
+        .read()
+        .incarnate_pair_choices
+        .get(&power.internal_name)
+        .cloned();
+    let current = stored
+        .as_ref()
+        .and_then(|c| variants.iter().position(|v| v.as_slice() == c.as_slice()))
+        .or_else(|| {
+            database
+                .0
+                .incarnate_crafting
+                .default_pair(&slot, &power.full_name)
+                .as_ref()
+                .and_then(|d| variants.iter().position(|v| v.as_slice() == d.as_slice()))
+        })
+        .unwrap_or(0);
+    let next = variants[(current + 1) % variants.len()].to_vec();
+    let key = power.internal_name.clone();
+    session.commit(move |state| {
+        state.incarnate_pair_choices.insert(key, next);
     });
 }
 
@@ -336,13 +380,21 @@ fn IncarnatePickerModal(database: Db, initial_slot: String, on_close: EventHandl
         .and_then(|name| shown_tree.and_then(|tree| find_in_tree(tree, name)));
 
     // The rungs a selected power is crafted through, so the ladder shows the route and not
-    // just the destination. Read from the tree, never assembled here.
+    // just the destination. Read from the tree, never assembled here. A Very Rare's route
+    // follows the pair the build has chosen for it (right-click cycles it), so the highlight
+    // matches the checklist's tree.
     let path: Vec<String> = match (shown_tree, selected_power) {
-        (Some(tree), Some(power)) => tree
-            .path_to(power)
-            .iter()
-            .map(|p| p.internal_name.clone())
-            .collect(),
+        (Some(tree), Some(power)) => {
+            let guard = build.read();
+            let pair = guard
+                .incarnate_pair_choices
+                .get(&power.internal_name)
+                .map(Vec::as_slice);
+            tree.path_to(power, pair)
+                .iter()
+                .map(|p| p.internal_name.clone())
+                .collect()
+        }
         _ => Vec::new(),
     };
 
@@ -430,6 +482,8 @@ fn IncarnatePickerModal(database: Db, initial_slot: String, on_close: EventHandl
                                         tier: row.tier,
                                         cells: row.cells.iter().map(|c| c.map(|p| (*p).clone())).collect::<Vec<_>>(),
                                         slot_id: slot.id.clone(),
+                                        slot: slot.clone(),
+                                        database: database.clone(),
                                         selected: selected_name.clone(),
                                         path: path.clone(),
                                         hovered,
@@ -545,6 +599,8 @@ fn TreeRung(
     tier: IncarnateTier,
     cells: Vec<Option<IncarnateCatalogPower>>,
     slot_id: String,
+    slot: IncarnateSlotCatalog,
+    database: Db,
     selected: Option<String>,
     path: Vec<String>,
     hovered: Signal<Option<String>>,
@@ -569,12 +625,20 @@ fn TreeRung(
                             let internal = power.internal_name.clone();
                             let enter_name = power.internal_name.clone();
                             let slot_id = slot_id.clone();
+                            // A Very Rare node cycles the pair it is crafted from on
+                            // right-click (long-press on touch); other tiers have nothing
+                            // to cycle, so they carry no handler.
+                            let cycles = tier == IncarnateTier::VeryRare;
+                            let cycle_slot = slot.clone();
+                            let cycle_database = database.clone();
+                            let cycle_power = power.clone();
                             rsx! {
                                 button {
                                     key: "{power.internal_name}",
                                     class: "incarnate-node",
                                     class: if is_selected { "is-selected" } else { "" },
                                     class: if on_path { "is-on-path" } else { "" },
+                                    class: if cycles { "incarnate-node--cycles" } else { "" },
                                     title: "{power.short_help}",
                                     onmouseenter: move |_| {
                                         let mut hovered = hovered;
@@ -595,6 +659,14 @@ fn TreeRung(
                                         session.commit(move |state| {
                                             let _ = state.incarnates.set(&slot_id, pick);
                                         });
+                                    },
+                                    oncontextmenu: move |evt: Event<MouseData>| {
+                                        // Only Very Rares cycle a pair; other tiers let the
+                                        // native menu through (nothing to cycle).
+                                        if cycles {
+                                            evt.prevent_default();
+                                            cycle_pair(session, cycle_database.clone(), cycle_slot.clone(), cycle_power.clone());
+                                        }
                                     },
                                     img { class: "incarnate-node__icon", src: "{icon}", alt: "" }
                                     // `node_label` is the catalog's own shortening — the tree

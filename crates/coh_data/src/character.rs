@@ -170,6 +170,15 @@ pub struct CharacterState {
     /// than one sitting, so the ticks ride the build rather than the modal.
     #[serde(default)]
     pub enhancement_acquired: BTreeMap<String, u32>,
+    /// Which two Rares a Very Rare is crafted from, keyed by the Very Rare's internal
+    /// name (unique across slots, stable) → the two chosen Rare internal names, sorted.
+    /// A Very Rare ships six two-of-four-Rare recipe variants; this records the owner's
+    /// pick so the crafting checklist and picker descend through it. Absent ⇒ the
+    /// same-branch default. Display-only planner bookkeeping like
+    /// [`Self::crafting_obtained`]: persists with the build, rides a saved `.skif`
+    /// (not a share).
+    #[serde(default)]
+    pub incarnate_pair_choices: BTreeMap<String, Vec<String>>,
     /// The saved cloud build this one was loaded from or last saved as, so the save dialog can
     /// update that row instead of minting a duplicate (the beta's `vaultId`). Set only when the
     /// viewer owns the row. Planner bookkeeping, not build identity: the `.skif` codec never
@@ -219,6 +228,7 @@ impl CharacterState {
             crafting_salvage_checked: BTreeSet::new(),
             shopping_acquired: BTreeMap::new(),
             enhancement_acquired: BTreeMap::new(),
+            incarnate_pair_choices: BTreeMap::new(),
             library_id: None,
         }
     }

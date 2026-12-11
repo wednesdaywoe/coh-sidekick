@@ -205,6 +205,11 @@ pub struct SkifProgress {
     pub crafted: BTreeSet<String>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub salvage_checked: BTreeSet<String>,
+    /// Which two Rares a Very Rare is crafted from (Very Rare internal name → the two
+    /// Rare internal names). Same standing as the checklists above: the owner's pick,
+    /// so it rides a saved file and a share drops it.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub incarnate_pair_choices: BTreeMap<String, Vec<String>>,
 }
 
 impl SkifProgress {
@@ -213,6 +218,7 @@ impl SkifProgress {
             && self.incarnate_salvage.is_empty()
             && self.crafted.is_empty()
             && self.salvage_checked.is_empty()
+            && self.incarnate_pair_choices.is_empty()
     }
 }
 
@@ -521,6 +527,7 @@ pub fn slim(build: &CharacterState) -> Result<SkifBuild, SkifError> {
             incarnate_salvage: build.shopping_acquired.clone(),
             crafted: build.crafting_obtained.clone(),
             salvage_checked: build.crafting_salvage_checked.clone(),
+            incarnate_pair_choices: build.incarnate_pair_choices.clone(),
         },
         what_if_buffs: None,
     })
@@ -783,6 +790,7 @@ pub fn hydrate(file: SkifFile, database: &PowerDatabase) -> Result<Decoded, Skif
     build.shopping_acquired = slim.progress.incarnate_salvage;
     build.crafting_obtained = slim.progress.crafted;
     build.crafting_salvage_checked = slim.progress.salvage_checked;
+    build.incarnate_pair_choices = slim.progress.incarnate_pair_choices;
     build.combat.global_conditionals = migrate_stances(slim.stances, database, &mut unresolved);
     build.combat.power_state = slim.power_state;
     build.combat.active_modes = slim

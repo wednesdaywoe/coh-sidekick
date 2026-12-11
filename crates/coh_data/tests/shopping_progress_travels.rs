@@ -23,6 +23,13 @@ fn shopping() -> CharacterState {
     build
         .crafting_salvage_checked
         .insert("alpha:node:S_DetailedReports".into());
+    build.incarnate_pair_choices.insert(
+        "Cardiac_Core_Paragon".into(),
+        vec![
+            "Cardiac_Total_Core_Revamp".into(),
+            "Cardiac_Partial_Radial_Revamp".into(),
+        ],
+    );
     build
 }
 
@@ -39,6 +46,7 @@ fn a_saved_file_brings_the_progress_back() {
         back.crafting_salvage_checked,
         saved.crafting_salvage_checked
     );
+    assert_eq!(back.incarnate_pair_choices, saved.incarnate_pair_choices);
 }
 
 #[test]
@@ -49,6 +57,7 @@ fn a_share_carries_none_of_it() {
     let back = skif::decode(&text, &database).expect("decodes").build;
     assert!(back.enhancement_acquired.is_empty());
     assert!(back.shopping_acquired.is_empty());
+    assert!(back.incarnate_pair_choices.is_empty());
 }
 
 /// The beta wrote its salvage ids without the export's `S_` prefix.

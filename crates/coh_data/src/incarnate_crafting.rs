@@ -17,7 +17,8 @@
 //! is assembly, not derivation: it never invents an edge the data doesn't
 //! state. The one choice it makes is WHICH recipe variant roots a Very Rare
 //! (the game ships all six two-of-four-Rares pairs as separate recipes, same
-//! salvage each); it takes the same-branch pair, the default
+//! salvage each); [`IncarnateCrafting::pair_variants`] enumerates them and a
+//! stored pair picks one, falling back to the same-branch pair the default
 //! [`crate::incarnate_catalog::IncarnateTreeView::path_to`] shows.
 
 use serde::Deserialize;
@@ -137,6 +138,13 @@ pub struct CraftNode {
     pub children: Vec<CraftNode>,
 }
 
+/// The internal name a recipe's reward power or component carries: the last
+/// dot-segment, which is what the catalog's `internal_name` holds and what the
+/// stored pair choice and [`IncarnateCrafting::pair_variants`] speak.
+fn internal_name(full: &str) -> &str {
+    full.rsplit('.').next().unwrap_or(full)
+}
+
 impl IncarnateCrafting {
     /// Parse the contract's `incarnate-crafting` section. Malformed ≠ absent
     /// (Rule 1, matching [`crate::incarnate_catalog`]): an ABSENT section
@@ -159,19 +167,69 @@ impl IncarnateCrafting {
             .collect()
     }
 
+    /// The two-of-four Rare pairs a Very Rare can be crafted from, as
+    /// (first, second) Rare internal names with each pair and the list sorted —
+    /// a stable, canonical enumeration the picker cycles and the checklist
+    /// offers. Empty for a power with no two-component current recipe (every
+    /// tier below Very Rare, so there is no pair to choose).
+    pub fn pair_variants(&self, power: &str) -> Vec<[String; 2]> {
+        let mut pairs: Vec<[String; 2]> = self
+            .recipes_for(power)
+            .into_iter()
+            .filter(|r| r.family == RecipeFamily::Current && r.power_components.len() == 2)
+            .map(|r| {
+                let mut names = [
+                    internal_name(&r.power_components[0].full_name).to_string(),
+                    internal_name(&r.power_components[1].full_name).to_string(),
+                ];
+                names.sort();
+                names
+            })
+            .collect();
+        pairs.sort();
+        pairs.dedup();
+        pairs
+    }
+
+    /// The same-branch Rare pair a Very Rare descends through when no pair is
+    /// chosen — the two components of its [`Self::same_branch_recipe`], as sorted
+    /// internal names, so a caller can locate the default within
+    /// [`Self::pair_variants`]. `None` when the power has no current recipe or no
+    /// same-branch pair (every tier below Very Rare).
+    pub fn default_pair(&self, slot: &IncarnateSlotCatalog, power: &str) -> Option<[String; 2]> {
+        let candidates: Vec<&CraftRecipe> = self
+            .recipes_for(power)
+            .into_iter()
+            .filter(|r| r.family == RecipeFamily::Current)
+            .collect();
+        let recipe = self.same_branch_recipe(&candidates, slot, power).ok()?;
+        if recipe.power_components.len() != 2 {
+            return None;
+        }
+        let mut names = [
+            internal_name(&recipe.power_components[0].full_name).to_string(),
+            internal_name(&recipe.power_components[1].full_name).to_string(),
+        ];
+        names.sort();
+        Some(names)
+    }
+
     pub fn salvage(&self, id: &str) -> Option<&CraftSalvage> {
         self.salvage.iter().find(|s| s.id.eq_ignore_ascii_case(id))
     }
 
     /// The full craft tree for `goal_power` on the CURRENT family — the path
-    /// the in-game creation tab crafts. `Err` carries what was missing or
-    /// ambiguous, never a partial tree (Rule 1).
+    /// the in-game creation tab crafts. `pair` (two Rare internal names) picks
+    /// which of a Very Rare's six recipe variants roots the tree; `None` takes
+    /// the same-branch default. `Err` carries what was missing or ambiguous,
+    /// never a partial tree (Rule 1).
     pub fn craft_tree(
         &self,
         slot: &IncarnateSlotCatalog,
         goal_power: &str,
+        pair: Option<&[String]>,
     ) -> Result<CraftNode, String> {
-        self.node(slot, goal_power, "", 0)
+        self.node(slot, goal_power, "", 0, pair)
     }
 
     fn node(
@@ -180,6 +238,7 @@ impl IncarnateCrafting {
         power: &str,
         parent: &str,
         depth: usize,
+        pair: Option<&[String]>,
     ) -> Result<CraftNode, String> {
         // The authored ladder is four tiers; anything deeper means the recipe
         // data acquired a cycle or a new shape, and recursing on would hang.
@@ -188,10 +247,12 @@ impl IncarnateCrafting {
                 "craft chain under {power} exceeds the authored ladder"
             ));
         }
-        let recipe = self.current_recipe(slot, power)?;
+        // The pair choice roots the tree only; every lower tier has a single
+        // recipe, so the recursion passes no pair down.
+        let recipe = self.recipe_for(slot, power, if depth == 0 { pair } else { None })?;
         let mut children = Vec::new();
         for component in &recipe.power_components {
-            children.push(self.node(slot, &component.full_name, power, depth + 1)?);
+            children.push(self.node(slot, &component.full_name, power, depth + 1, None)?);
         }
         Ok(CraftNode {
             power: recipe.reward_power.clone(),
@@ -202,14 +263,17 @@ impl IncarnateCrafting {
     }
 
     /// The one current-family recipe this tree descends through for `power`.
-    /// A Very Rare ships six pair variants; the same-branch pair — both
-    /// consumed Rares on the goal's own branch — is the default the picker's
-    /// ladder highlights, resolved through the catalog's derived branch/depth
-    /// rather than any name table.
-    fn current_recipe(
+    /// A Very Rare ships six pair variants; `pair` (two Rare internal names)
+    /// selects the variant whose two components are exactly that pair, and an
+    /// absent or unmatched pair falls back to the same-branch default — both
+    /// consumed Rares on the goal's own branch, one Total + one Partial — the
+    /// path the picker's ladder highlights. Resolved through the catalog's
+    /// derived branch/depth rather than any name table.
+    fn recipe_for(
         &self,
         slot: &IncarnateSlotCatalog,
         power: &str,
+        pair: Option<&[String]>,
     ) -> Result<&CraftRecipe, String> {
         let candidates: Vec<&CraftRecipe> = self
             .recipes_for(power)
@@ -220,34 +284,59 @@ impl IncarnateCrafting {
             [] => Err(format!("no current-family recipe crafts {power}")),
             [only] => Ok(only),
             _ => {
-                let goal = slot
-                    .find_power(power.rsplit('.').next().unwrap_or(power))
-                    .ok_or_else(|| format!("{power}: not in this slot's catalog"))?;
-                let branch = goal.branch();
-                let same_branch = |r: &&CraftRecipe| {
-                    let mut depths = Vec::new();
-                    for c in &r.power_components {
-                        let internal = c.full_name.rsplit('.').next().unwrap_or(&c.full_name);
-                        match slot.find_power(internal) {
-                            Some(p) if p.branch() == branch => depths.push(p.rare_depth()),
-                            _ => return false,
-                        }
+                if let Some(pair) = pair {
+                    let mut wanted: Vec<&str> = pair.iter().map(String::as_str).collect();
+                    wanted.sort();
+                    if let Some(r) = candidates.iter().find(|r| {
+                        let mut names: Vec<&str> = r
+                            .power_components
+                            .iter()
+                            .map(|c| internal_name(&c.full_name))
+                            .collect();
+                        names.sort();
+                        names == wanted
+                    }) {
+                        return Ok(*r);
                     }
-                    depths.contains(&Some(RareDepth::Total))
-                        && depths.contains(&Some(RareDepth::Partial))
-                };
-                candidates
-                    .iter()
-                    .find(|r| same_branch(r))
-                    .copied()
-                    .ok_or_else(|| {
-                        format!(
-                            "{power}: {} recipe variants but no same-branch Total+Partial pair",
-                            candidates.len()
-                        )
-                    })
+                    // An unmatched pair falls through to the same-branch default.
+                }
+                self.same_branch_recipe(&candidates, slot, power)
             }
         }
+    }
+
+    /// The same-branch Total+Partial pair among `candidates` — the default a
+    /// Very Rare's tree descends through when no pair is chosen.
+    fn same_branch_recipe<'a>(
+        &self,
+        candidates: &[&'a CraftRecipe],
+        slot: &IncarnateSlotCatalog,
+        power: &str,
+    ) -> Result<&'a CraftRecipe, String> {
+        let goal = slot
+            .find_power(internal_name(power))
+            .ok_or_else(|| format!("{power}: not in this slot's catalog"))?;
+        let branch = goal.branch();
+        let same_branch = |r: &&CraftRecipe| {
+            let mut depths = Vec::new();
+            for c in &r.power_components {
+                match slot.find_power(internal_name(&c.full_name)) {
+                    Some(p) if p.branch() == branch => depths.push(p.rare_depth()),
+                    _ => return false,
+                }
+            }
+            depths.contains(&Some(RareDepth::Total)) && depths.contains(&Some(RareDepth::Partial))
+        };
+        candidates
+            .iter()
+            .find(|r| same_branch(r))
+            .copied()
+            .ok_or_else(|| {
+                format!(
+                    "{power}: {} recipe variants but no same-branch Total+Partial pair",
+                    candidates.len()
+                )
+            })
     }
 }
 

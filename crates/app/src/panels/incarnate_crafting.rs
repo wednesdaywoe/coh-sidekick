@@ -4,12 +4,14 @@
 //! Everything rendered here is read from [`coh_data::IncarnateCrafting`] — the
 //! dataset's own `baserecipes.bin` recipes — through
 //! [`coh_data::IncarnateCrafting::craft_tree`], so no craft rule lives in the
-//! view (Rule 0): a Tier 4 consuming both same-branch Rares, each Rare its
-//! branch's Tier 2, each Tier 2 the Common root, is all stated by the recipes'
-//! own `PowerComponent` edges. The beta's `IncarnateCraftingModal` had a
-//! hand-ported table for the same content, wrong in two documented ways this
-//! source fixes (the Demons lore tree missing; the tier-3 radial pair swapped
-//! in the hand-ported table).
+//! view (Rule 0): a Tier 4 consuming two of its tree's Rares, each Rare its
+//! Tier 2, each Tier 2 the Common root, is all stated by the recipes' own
+//! `PowerComponent` edges. A Very Rare ships six two-of-four-Rare recipe
+//! variants; the Combines selector picks one (stored on the build as
+//! [`CharacterState::incarnate_pair_choices`]), falling back to the same-branch
+//! pair. The beta's `IncarnateCraftingModal` had a hand-ported table for the
+//! same content, wrong in two documented ways this source fixes (the Demons
+//! lore tree missing; the tier-3 radial pair swapped in the hand-ported table).
 //!
 //! Checklist state rides the build ([`CharacterState::crafting_obtained`],
 //! `crafting_salvage_checked`, `shopping_acquired`) through
@@ -104,13 +106,108 @@ fn all_slots_remaining(database: &Db, build: &CharacterState) -> BTreeMap<String
         let Some(full_name) = equipped_full_name(slot, build) else {
             continue;
         };
-        if let Ok(tree) = database.0.incarnate_crafting.craft_tree(slot, &full_name) {
+        let pair = chosen_pair(build, &full_name);
+        if let Ok(tree) = database
+            .0
+            .incarnate_crafting
+            .craft_tree(slot, &full_name, pair)
+        {
             tree.remaining_salvage(&|key| build.crafting_obtained.contains(key), &mut needed);
         }
         // An Err tree renders its marker in the slot view; the aggregate
         // simply doesn't include what cannot be assembled.
     }
     needed
+}
+
+/// The pair a Very Rare is crafted from, as the build records it: the two Rare
+/// internal names stored under the goal's internal name, or `None` for the
+/// same-branch default. The key is the goal's internal name because that is
+/// what [`CharacterState::incarnate_pair_choices`] is keyed by.
+fn chosen_pair<'a>(build: &'a CharacterState, full_name: &str) -> Option<&'a [String]> {
+    let internal = full_name.rsplit('.').next().unwrap_or(full_name);
+    build
+        .incarnate_pair_choices
+        .get(internal)
+        .map(Vec::as_slice)
+}
+
+/// The two Rares at a tree's root, as sorted internal names — the pair the tree
+/// actually descends through (the stored choice when it matched a recipe, else
+/// the same-branch default). Reading the highlight off the tree keeps it in
+/// step with what the checklist below renders.
+fn root_pair(tree: &CraftNode) -> Vec<String> {
+    let mut names: Vec<String> = tree
+        .children
+        .iter()
+        .map(|c| c.power.rsplit('.').next().unwrap_or(&c.power).to_string())
+        .collect();
+    names.sort();
+    names
+}
+
+/// Compact labels for the Combines selector: internal name → short display
+/// name. The tree's four Rares share a display-name prefix and suffix (e.g.
+/// "Cardiac " / " Revamp"); stripping them leaves the part that tells the Rares
+/// apart ("Total Core", "Partial Radial"), so six pairs read as short chips
+/// instead of six long names. A name with nothing common to strip keeps its
+/// full display name.
+fn rare_labels(slot: &IncarnateSlotCatalog, variants: &[[String; 2]]) -> BTreeMap<String, String> {
+    let mut internals: Vec<String> = Vec::new();
+    for pair in variants {
+        for internal in pair {
+            if !internals.contains(internal) {
+                internals.push(internal.clone());
+            }
+        }
+    }
+    let full: Vec<String> = internals
+        .iter()
+        .map(|i| {
+            slot.find_power(i)
+                .map(|p| p.display_name.clone())
+                .unwrap_or_else(|| i.clone())
+        })
+        .collect();
+    let prefix = common_prefix(&full);
+    let suffix = common_suffix(&full);
+    internals
+        .iter()
+        .zip(full.iter())
+        .map(|(i, f)| {
+            let label = f
+                .strip_prefix(prefix.as_str())
+                .and_then(|s| s.strip_suffix(suffix.as_str()))
+                .filter(|s| !s.is_empty())
+                .unwrap_or(f.as_str())
+                .to_string();
+            (i.clone(), label)
+        })
+        .collect()
+}
+
+/// The longest prefix every name in `names` shares.
+fn common_prefix(names: &[String]) -> String {
+    let mut prefix = names.first().cloned().unwrap_or_default();
+    for name in names.iter().skip(1) {
+        let a: Vec<char> = prefix.chars().collect();
+        let b: Vec<char> = name.chars().collect();
+        let shared = a.iter().zip(b.iter()).take_while(|(x, y)| x == y).count();
+        prefix = a[..shared].iter().collect();
+    }
+    prefix
+}
+
+/// The longest suffix every name in `names` shares.
+fn common_suffix(names: &[String]) -> String {
+    let mut suffix = names.first().cloned().unwrap_or_default();
+    for name in names.iter().skip(1) {
+        let a: Vec<char> = suffix.chars().rev().collect();
+        let b: Vec<char> = name.chars().rev().collect();
+        let shared = a.iter().zip(b.iter()).take_while(|(x, y)| x == y).count();
+        suffix = a[..shared].iter().rev().collect();
+    }
+    suffix
 }
 
 /// Every node key in a tree — what "clear checklist" for one slot removes.
@@ -241,7 +338,17 @@ fn SlotCrafting(database: Db, slot_id: String) -> Element {
         };
     };
 
-    let tree = match db.0.incarnate_crafting.craft_tree(slot, &full_name) {
+    let internal = full_name
+        .rsplit('.')
+        .next()
+        .unwrap_or(&full_name)
+        .to_string();
+    let stored_pair = build.read().incarnate_pair_choices.get(&internal).cloned();
+    let tree = match db
+        .0
+        .incarnate_crafting
+        .craft_tree(slot, &full_name, stored_pair.as_deref())
+    {
         Ok(tree) => tree,
         // Rule 1: an unassemblable tree is a visible defect for this pick, not
         // a blank pane — the modal keeps working for the other slots.
@@ -253,9 +360,16 @@ fn SlotCrafting(database: Db, slot_id: String) -> Element {
     };
 
     let goal_display = slot
-        .find_power(full_name.rsplit('.').next().unwrap_or(&full_name))
+        .find_power(&internal)
         .map(|p| p.display_name.clone())
         .unwrap_or_else(|| full_name.clone());
+
+    // The Combines selector: a Very Rare can be crafted from any two of its
+    // tree's four Rares. Only powers with more than one pair variant offer it.
+    let variants = db.0.incarnate_crafting.pair_variants(&full_name);
+    let show_combines = variants.len() > 1;
+    let active_pair = root_pair(&tree);
+    let labels = rare_labels(slot, &variants);
 
     let state = build.read();
     let obtained = state.crafting_obtained.clone();
@@ -283,9 +397,55 @@ fn SlotCrafting(database: Db, slot_id: String) -> Element {
                     span { class: "incarnate-craft__done", "✓ fully crafted" }
                 }
             }
+            if show_combines {
+                div { class: "incarnate-craft__combines",
+                    span { class: "incarnate-craft__combines-label", "Combines" }
+                    div { class: "incarnate-craft__combines-options",
+                        for variant in variants {
+                            {
+                                let is_active = variant.to_vec() == active_pair;
+                                let pair_text = format!(
+                                    "{} + {}",
+                                    labels
+                                        .get(&variant[0])
+                                        .map(String::as_str)
+                                        .unwrap_or(variant[0].as_str()),
+                                    labels
+                                        .get(&variant[1])
+                                        .map(String::as_str)
+                                        .unwrap_or(variant[1].as_str()),
+                                );
+                                let commit_pair = variant.to_vec();
+                                let commit_key = internal.clone();
+                                rsx! {
+                                    button {
+                                        key: "{variant[0]}+{variant[1]}",
+                                        class: "incarnate-craft__combines-option",
+                                        class: if is_active { "is-active" } else { "" },
+                                        title: "Craft {goal_display} from these two Rares",
+                                        onclick: move |_| {
+                                            let pair = commit_pair.clone();
+                                            let key = commit_key.clone();
+                                            session.commit(move |state| {
+                                                state.incarnate_pair_choices.insert(key, pair);
+                                            });
+                                        },
+                                        "{pair_text}"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             p { class: "incarnate-craft__hint",
-                "A Very Rare consumes both of its branch's Rares, each with its own lower tiers. "
-                "Marking a node you already own excludes it from costs calculations."
+                if show_combines {
+                    "Choose which two Rares this Very Rare combines — the tree and costs follow. "
+                    "Marking a node you already own excludes it from costs calculations."
+                } else {
+                    "A Very Rare consumes both of its branch's Rares, each with its own lower tiers. "
+                    "Marking a node you already own excludes it from costs calculations."
+                }
             }
             CostSummary {
                 database: database.clone(),

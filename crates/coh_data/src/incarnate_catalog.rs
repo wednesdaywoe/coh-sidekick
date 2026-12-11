@@ -334,12 +334,17 @@ impl<'a> IncarnateTreeView<'a> {
     /// The powers `power` is crafted THROUGH — its prerequisite chain down to the Common
     /// root, `power` itself excluded. This is the game's craft ladder read backwards: an
     /// Uncommon comes from the root, a Rare from its branch's Uncommon, and a Very Rare
-    /// from both of its branch's Rares.
+    /// from the two Rares it is crafted from.
     ///
-    /// A Very Rare can in fact be crafted from any two of the tree's four Rares; this
-    /// returns the same-branch pair, which is the default path and the only one the picker
-    /// shows. Empty for the Common root, which has nothing beneath it.
-    pub fn path_to(&self, power: &IncarnateCatalogPower) -> Vec<&'a IncarnateCatalogPower> {
+    /// A Very Rare can be crafted from any two of the tree's four Rares. `pair` (two Rare
+    /// internal names) picks which two; when it is absent or does not resolve to two Rares
+    /// of this tree, the same-branch pair is used — the default path. Empty for the Common
+    /// root, which has nothing beneath it.
+    pub fn path_to(
+        &self,
+        power: &IncarnateCatalogPower,
+        pair: Option<&[String]>,
+    ) -> Vec<&'a IncarnateCatalogPower> {
         let branch = power.branch();
         let mut path: Vec<&'a IncarnateCatalogPower> = Vec::new();
         let mut push = |tier: IncarnateTier, branch: IncarnateBranch, depth: Option<RareDepth>| {
@@ -361,10 +366,33 @@ impl<'a> IncarnateTreeView<'a> {
                 push(IncarnateTier::Uncommon, branch, None);
             }
             IncarnateTier::VeryRare => {
-                push(IncarnateTier::Common, IncarnateBranch::Base, None);
-                push(IncarnateTier::Uncommon, branch, None);
-                push(IncarnateTier::Rare, branch, Some(RareDepth::Total));
-                push(IncarnateTier::Rare, branch, Some(RareDepth::Partial));
+                // A chosen pair roots the ladder through those two Rares and their branches'
+                // Uncommons; an absent or unresolvable pair falls back to the same-branch
+                // Total+Partial default.
+                let chosen: Vec<&'a IncarnateCatalogPower> = pair
+                    .map(|pair| {
+                        pair.iter()
+                            .filter_map(|internal| {
+                                self.powers.iter().copied().find(|p| {
+                                    p.tier() == IncarnateTier::Rare
+                                        && p.internal_name.eq_ignore_ascii_case(internal)
+                                })
+                            })
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                if chosen.len() == 2 {
+                    push(IncarnateTier::Common, IncarnateBranch::Base, None);
+                    for rare in &chosen {
+                        push(IncarnateTier::Uncommon, rare.branch(), None);
+                        push(IncarnateTier::Rare, rare.branch(), rare.rare_depth());
+                    }
+                } else {
+                    push(IncarnateTier::Common, IncarnateBranch::Base, None);
+                    push(IncarnateTier::Uncommon, branch, None);
+                    push(IncarnateTier::Rare, branch, Some(RareDepth::Total));
+                    push(IncarnateTier::Rare, branch, Some(RareDepth::Partial));
+                }
             }
         }
         path
