@@ -1688,3 +1688,35 @@ GRANT SELECT (
   preview_template_version,
   portrait_url
 ) ON public.shared_builds TO anon, authenticated;
+
+-- ============================================
+-- Feedback — bug reports kept as structured rows, not just email
+-- ============================================
+--
+-- The in-app feedback form sends every report to the Worker as structured
+-- data; the Worker flattens it into email today. This table keeps the
+-- structure so a session can pull the unworked reports and start with the
+-- report as its brief. The email is unchanged. See
+-- migration-2026-12-11-feedback.sql, which carries this block verbatim.
+CREATE TABLE IF NOT EXISTS feedback (
+  id             UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+  type           TEXT NOT NULL CHECK (type IN ('bug', 'suggestion', 'other')),
+  description    TEXT NOT NULL,
+  global_name    TEXT,
+  account_id     UUID,
+  user_name      TEXT,
+  build_context  JSONB,
+  diagnostics    JSONB,
+  build_snapshot TEXT CHECK (build_snapshot IS NULL OR octet_length(build_snapshot) <= 1048576),
+  status         TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'worked')),
+  worked_at      TIMESTAMPTZ
+);
+
+-- RLS on with no policies = service role and the owner only, the same shape
+-- build_views and rate_limits use. The Worker inserts each admitted report;
+-- the pull script reads the unworked ones and marks them. Nobody else. The
+-- REVOKE is belt and braces against a Supabase project's default privileges,
+-- which give anon and authenticated ALL on new public tables.
+ALTER TABLE feedback ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.feedback FROM anon, authenticated;

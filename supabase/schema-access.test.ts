@@ -208,3 +208,38 @@ describe('user_layouts is readable and writable by its owner only', () => {
     }
   });
 });
+
+describe('feedback is service-role only', () => {
+  // From the table to its REVOKE, so a block appended after it later
+  // does not leak into these assertions.
+  const last = 'REVOKE ALL ON public.feedback FROM anon, authenticated;';
+  const span = (sql: string) =>
+    sql.slice(sql.indexOf('CREATE TABLE IF NOT EXISTS feedback'), sql.indexOf(last) + last.length);
+  const block = span(schema);
+  const migration = readFileSync(
+    new URL('./migration-2026-12-11-feedback.sql', import.meta.url), 'utf8');
+
+  it('has RLS on and no policies, so only the service role gets in', () => {
+    expect(block).toContain('ALTER TABLE feedback ENABLE ROW LEVEL SECURITY');
+    const policies = block.match(/CREATE POLICY[^;]*;/g) ?? [];
+    expect(policies).toHaveLength(0);
+  });
+
+  it('gives anon and authenticated nothing', () => {
+    expect(block).toContain('REVOKE ALL ON public.feedback FROM anon, authenticated');
+    // No GRANT statement at all: the service role reaches the table through
+    // its default privileges and RLS bypass, so any grant here is a grant
+    // somebody has to reason about for no reason.
+    expect(block).not.toMatch(/GRANT/);
+  });
+
+  it('bounds the snapshot and pins the type and status vocabularies', () => {
+    expect(block).toContain("CHECK (type IN ('bug', 'suggestion', 'other'))");
+    expect(block).toContain("CHECK (status IN ('new', 'worked'))");
+    expect(block).toContain('octet_length(build_snapshot) <= 1048576');
+  });
+
+  it('migrates exactly what schema.sql holds, and is safe to re-run', () => {
+    expect(span(migration)).toBe(block);
+  });
+});
