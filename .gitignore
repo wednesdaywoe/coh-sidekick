@@ -142,3 +142,8 @@ GEMINI.md
 
 # The supabase CLI's project link (`supabase link`): machine-local state, like the beta kept it.
 supabase/.temp/
+
+# The one-time .eml export of existing bug reports (feedback-intake-6): the
+# owner's inbox, exported so agent sessions can read it. Personal data, never
+# committed. Anchored: it is a top-level folder and nothing else.
+/feedback-inbox/
