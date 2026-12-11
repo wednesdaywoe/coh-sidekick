@@ -2,6 +2,7 @@
   {
     "date": "2026-12-10",
     "items": [
+      { "id": "incarnate-pair-choice", "type": "feat", "message": "You can choose which two Rare incarnate powers combine into a Very Rare. A Combines selector in the crafting checklist lists the pairs; the one you pick sets the crafting path and your shopping list. You can also right-click a Very Rare there (or pressing and holding on mobile) cycles through the pairs. Your choice is saved with the build."},
       { "id": "brainstorm-data-2026-12-08", "type": "update", "message": "Brainstorm (open beta) data updated to the December 8 patch. Weapon Mastery and Arsenal Mastery are now Epic pools for every archetype, Radiation Melee, Radiation Blast, Archery, Spines and Sonic Melee reworks, and many control, support and armor powers cast faster. Spines' poison now grows faster with each Poison stack the target carries."},
       { "id": "winter-sets-attuned", "type": "update", "message": "Homecoming: the nine new Winter Sets and their Superior versions are now attuned only, to match the December 7 patch, the same as the older Winter Sets."},
       { "id": "untagged-defiance", "type": "fix", "message": "Homecoming, Rebirth and Thunderspy: Fixed an issue where switching on some attacks added Defiance to your Damage total."}
