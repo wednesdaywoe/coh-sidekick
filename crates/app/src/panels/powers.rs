@@ -6026,9 +6026,17 @@ const CASTER_BUFF_KEYS: &[&str] = &[
     "debuffResistance",
 ];
 
-/// `targetType` values where the power can't be cast on self — buffs land on allies only, so the
-/// caster gets no persistent effect and no toggle (beta `ALLY_ONLY_TARGETS`).
-const ALLY_ONLY_TARGETS: &[&str] = &["ally", "ally (alive)"];
+/// `targetType` values where the power can't be cast on self — the effect lands on allies,
+/// leaguemates or pets only, so the caster gets no persistent effect and no toggle (beta
+/// `ALLY_ONLY_TARGETS`, widened: the beta list stopped at `ally`/`ally (alive)` and so left a
+/// teammate-targeted grant like Grant Invisibility raising a caster toggle it should not).
+const ALLY_ONLY_TARGETS: &[&str] = &[
+    "ally",
+    "ally (alive)",
+    "teammate",
+    "dead teammate",
+    "own pet (alive)",
+];
 
 /// True when the power directly deals damage to enemies (beta `isDamagingAttack`). Used to skip
 /// the per-cast `damageBuff` (a Defiance/Containment proc, not a persistent self-buff) and
@@ -7478,6 +7486,27 @@ mod tests {
         assert!(
             !on("tanker/broad-sword", "Build_Up"),
             "a ten-second click buff"
+        );
+    }
+
+    /// Grant Invisibility grants stealth to teammates and leaguemates; nothing reaches the
+    /// caster, so its card shows no ON/OFF pill (reported 2026-12-09). The ally-only gate has
+    /// to cover every target value that excludes the caster, not just the two `ally` spellings.
+    #[test]
+    fn a_teammate_targeted_grant_shows_no_pill() {
+        let database = homecoming();
+        let build = coh_data::CharacterState::empty(coh_data::DatasetId::Homecoming);
+        let grant =
+            resolve_power_def(&database, "invisibility", "Grant_Invisibility").expect("def");
+        assert!(
+            self_pill_slots(grant, &database, &build).is_none(),
+            "a teammate grant keeps no caster pill"
+        );
+        // The pool's own Stealth is a self toggle and keeps its pill.
+        let stealth = resolve_power_def(&database, "invisibility", "Stealth").expect("def");
+        assert!(
+            self_pill_slots(stealth, &database, &build).is_some(),
+            "the pool's own toggle is untouched"
         );
     }
 
