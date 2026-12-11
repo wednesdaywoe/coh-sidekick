@@ -1,0 +1,12 @@
+Haymaker Test: Level 50 Natural Class_Tanker
+
+Character Profile:
+------------------
+Level 1: Inherent Inherent Brawl
+	EMPTY
+Level 1: Inherent Inherent Sprint
+	EMPTY
+Level 31: Tanker_Melee Super_Strength Haymaker
+	EMPTY
+Level 31: Tanker_Defense Energy_Aura Energize
+	EMPTY
