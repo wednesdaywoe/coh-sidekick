@@ -6,8 +6,11 @@
 //! No version file, no build step, nothing to forget on deploy.
 //! Re-asks every few minutes.
 //!
-//! **Desktop**: Newer live date → the same banner, displays the
-//! releases page on startup, no refresh.
+//! **Desktop**: the newest published release's tag, compared against the version compiled
+//! into this binary — a newer tag is news, an equal one is the build the user already has.
+//! Displays the releases page on startup, no refresh. The site's changelog date is NOT the
+//! signal: it moves with every web push between desktop releases, and a banner that sends
+//! the user to download the release they already run is a loop, not news.
 
 use dioxus::prelude::*;
 
@@ -15,11 +18,12 @@ use dioxus::prelude::*;
 #[cfg(target_arch = "wasm32")]
 const CHECK_EVERY_MS: u32 = 5 * 60 * 1000;
 
-/// The deployed changelog — the file the web bundle is built from and the deploy publishes
-/// beside it (see [`crate::app_info`]'s `include_str!` note). Its first date names the newest
-/// build the site serves.
+/// The newest published release, prereleases included — the same surface the Download button
+/// opens ([`crate::app_actions::DESKTOP_RELEASES_URL`]), so an RC counts as news here too.
+/// `?per_page=1` because only the newest entry can outrank the running build.
 #[cfg(not(target_arch = "wasm32"))]
-const CHANGELOG_URL: &str = "https://coh-sidekick.com/changelog.json";
+const LATEST_RELEASE_URL: &str =
+    "https://api.github.com/repos/wednesdaywoe/coh-sidekick/releases?per_page=1";
 
 /// How long a desktop build waits for that fetch before calling it not-news. Startup should
 /// not visibly wait on a network at all; ten seconds is the far edge of patient.
@@ -88,58 +92,75 @@ pub async fn take_whats_new_request() -> bool {
     )
 }
 
-/// A dated changelog group, read for its date and nothing else — the desktop check never
-/// renders the live file, it only compares the stamp. A file whose groups parse but whose
-/// items are junk still states a date, and a date is all news needs.
+/// A published release, read for its tag and nothing else — the desktop check never renders
+/// the list, it only compares the tag against the version compiled into this binary.
 #[cfg(not(target_arch = "wasm32"))]
 #[cfg_attr(test, allow(dead_code))]
 #[derive(serde::Deserialize)]
-struct DatedStamp {
-    date: String,
+struct ReleaseTag {
+    tag_name: String,
 }
 
-/// `2026-10-20` as `(2026, 10, 20)`. Strict: three numeric segments and nothing else, so
-/// HTML from the SPA fallback (which answers any path the deploy has no file for) can never
-/// out-rank a real date by accident.
-fn parse_date(date: &str) -> Option<(u32, u32, u32)> {
-    let mut parts = date.split('-');
-    let (year, month, day) = (
+/// `v1.2.4` / `1.0.0-rc3` as `(1, 2, 4, None)` / `(1, 0, 0, Some("rc3"))`. Strict: three
+/// numeric segments and nothing after them but a `-suffix`, so a tag that is not a version
+/// can never out-rank the running build by accident.
+fn parse_version(text: &str) -> Option<(u32, u32, u32, Option<&str>)> {
+    let text = text.strip_prefix(['v', 'V']).unwrap_or(text);
+    let (core, pre) = match text.split_once('-') {
+        Some((core, pre)) => (core, Some(pre)),
+        None => (text, None),
+    };
+    let mut parts = core.split('.');
+    let (major, minor, patch) = (
         parts.next()?.parse::<u32>().ok()?,
         parts.next()?.parse::<u32>().ok()?,
         parts.next()?.parse::<u32>().ok()?,
     );
-    if parts.next().is_some() || !matches!(month, 1..=12) || !(1..=31).contains(&day) {
+    if parts.next().is_some() {
         return None;
     }
-    Some((year, month, day))
+    Some((major, minor, patch, pre))
 }
 
-/// Is the live changelog's newest date past the one compiled into this build? Equal is
-/// silence — a desktop build cut from the same commit as the deploy IS the latest release —
-/// and a live date older than this build's own means this binary is ahead of the site (a dev
-/// build), which is news to nobody.
-fn live_date_is_news(live: &str, running: &str) -> bool {
-    match (parse_date(live), parse_date(running)) {
-        (Some(live), Some(running)) => live > running,
-        _ => false,
+/// Is the newest published release newer than the version compiled into this binary? Equal
+/// is silence — the user already runs the newest release, which is the whole point: a
+/// changelog pushed between desktop releases is not a download. A plain version outranks any
+/// prerelease of the same core, and two prereleases rank by their suffix (`rc2` under
+/// `rc3`). Junk on either side is silence, not news.
+fn release_is_newer(latest: &str, running: &str) -> bool {
+    let (Some((lmaj, lmin, lpat, lpre)), Some((rmaj, rmin, rpat, rpre))) =
+        (parse_version(latest), parse_version(running))
+    else {
+        return false;
+    };
+    match (lmaj, lmin, lpat).cmp(&(rmaj, rmin, rpat)) {
+        std::cmp::Ordering::Greater => true,
+        std::cmp::Ordering::Less => false,
+        std::cmp::Ordering::Equal => match (lpre, rpre) {
+            (None, Some(_)) => true,
+            (Some(_), None) => false,
+            (Some(l), Some(r)) => l > r,
+            (None, None) => false,
+        },
     }
 }
 
-/// The newest date the deployed site's changelog carries, or `None` on every failure:
-/// offline, a deploy mid-flight, a non-200, and — because the Worker answers unknown paths
-/// with the SPA's index.html — a non-JSON body. All of them mean "no news", not "broken".
+/// The tag of the newest published release, or `None` on every failure: offline, a rate
+/// limit, a non-200, and a body that is not the release list. All of them mean "no news",
+/// not "broken" — the app never badgers a user it cannot check.
 ///
 /// `dead_code` is allowed for test binaries: the fetch is a component edge — it fires once,
 /// from the startup `use_future`, and no test runs a native component — while the unit tests
 /// grade the pure comparison it feeds. The desktop QA check walks the wired path.
 #[cfg(not(target_arch = "wasm32"))]
 #[cfg_attr(test, allow(dead_code))]
-async fn live_release_date() -> Option<String> {
+async fn live_release_tag() -> Option<String> {
     let body = reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(CHECK_TIMEOUT_SECS))
+        .user_agent("coh-sidekick-update-check")
         .build()
         .ok()?
-        .get(CHANGELOG_URL)
+        .get(LATEST_RELEASE_URL)
         .send()
         .await
         .ok()?
@@ -148,10 +169,10 @@ async fn live_release_date() -> Option<String> {
         .text()
         .await
         .ok()?;
-    serde_json::from_str::<Vec<DatedStamp>>(&body)
+    serde_json::from_str::<Vec<ReleaseTag>>(&body)
         .ok()?
         .first()
-        .map(|stamp| stamp.date.clone())
+        .map(|release| release.tag_name.clone())
 }
 
 #[component]
@@ -177,14 +198,13 @@ pub fn UpdateBanner() -> Element {
             }
         }
         // Desktop asks once per app start — the owner's decision, in the module header —
-        // and the ask is a date, not a build name: there is no live page to reload into,
-        // only a release to go and download.
+        // and the ask is the newest published release's tag against the version compiled
+        // in: there is no live page to reload into, only a release to go and download.
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let running = crate::app_info::latest_changelog_date();
-            if let (Some(live), Some(running)) = (live_release_date().await, running) {
-                if live_date_is_news(&live, &running) {
-                    found.set(Some(live));
+            if let Some(tag) = live_release_tag().await {
+                if release_is_newer(&tag, crate::app_info::APP_VERSION) {
+                    found.set(Some(tag));
                 }
             }
         }
@@ -247,51 +267,56 @@ mod tests {
     use super::*;
 
     /// The comparison the whole desktop check turns on, graded on the shapes the two reads
-    /// actually produce — including the SPA's index.html, the one failure a desktop user
-    /// hits when the deploy has no changelog file yet.
+    /// actually produce — tags off the releases list, the version out of this binary.
     #[test]
-    fn a_newer_live_date_is_news_and_anything_else_is_silence() {
-        assert!(live_date_is_news("2026-10-20", "2026-10-17"));
-        assert!(live_date_is_news("2026-11-19", "2026-10-20"));
-        assert!(live_date_is_news("2027-01-01", "2026-12-31"));
+    fn a_newer_release_is_news_and_anything_else_is_silence() {
+        assert!(release_is_newer("v1.2.5", "1.2.4"));
+        assert!(release_is_newer("v1.3.0", "1.2.4"));
+        assert!(release_is_newer("v2.0.0", "1.9.9"));
         assert!(
-            !live_date_is_news("2026-10-20", "2026-10-20"),
-            "same commit, same release"
+            !release_is_newer("v1.2.4", "1.2.4"),
+            "the release the user already runs is not news — the loop this check exists to end"
         );
         assert!(
-            !live_date_is_news("2026-10-17", "2026-10-20"),
-            "a build ahead of the site (dev) says nothing"
+            !release_is_newer("v1.2.3", "1.2.4"),
+            "a build ahead of the newest release (dev) says nothing"
         );
+        // An RC is downloadable, and the Download button's page shows it: it is news.
+        assert!(release_is_newer("v1.2.5-rc1", "1.2.4"));
+        assert!(!release_is_newer("v1.2.5-rc1", "1.2.5-rc1"));
+        assert!(
+            release_is_newer("v1.2.5", "1.2.5-rc1"),
+            "the plain version outranks its own RC"
+        );
+        assert!(release_is_newer("v1.2.5-rc2", "1.2.5-rc1"));
         for junk in [
             "<!DOCTYPE html>",
             "",
-            "2026-10",
-            "2026-10-20-extra",
-            "2026-13-01",
-            "2026-00-10",
-            "2026-10-32",
+            "v1.2",
+            "v1.2.4.1",
+            "not-a-version",
         ] {
             assert!(
-                !live_date_is_news(junk, "2026-10-17"),
+                !release_is_newer(junk, "1.2.4"),
                 "{junk:?} must be silence"
             );
             assert!(
-                !live_date_is_news("2026-10-20", junk),
-                "own stamp {junk:?} must be silence"
+                !release_is_newer("v1.2.5", junk),
+                "own version {junk:?} must be silence"
             );
         }
     }
 
-    /// The changelog compiled into this very test binary must state a date the check can
-    /// read — if `latest_changelog_date` ever goes `None` (a moved file, a broken parse),
-    /// the desktop banner silently dies, and this is the only place that death is visible.
+    /// The version compiled into this very binary must parse as one the check can read —
+    /// if `APP_VERSION` ever drifts into a shape `parse_version` refuses (a missed bump,
+    /// a stray suffix), the desktop banner silently dies, and this is the only place that
+    /// death is visible.
     #[test]
-    fn the_built_in_changelog_stamps_the_build() {
-        let stamp =
-            crate::app_info::latest_changelog_date().expect("the shipped changelog decodes");
+    fn the_built_in_version_stamps_the_build() {
+        let version = crate::app_info::APP_VERSION;
         assert!(
-            parse_date(&stamp).is_some(),
-            "the changelog's newest date {stamp:?} must parse as YYYY-MM-DD"
+            parse_version(version).is_some(),
+            "the app's own version {version:?} must parse as a version"
         );
     }
 }
