@@ -10,6 +10,11 @@ CREATE TABLE auth.users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email TEXT,
   raw_user_meta_data JSONB DEFAULT '{}'::jsonb,
+  -- schema.sql's "no email in a public name" migration reads
+  -- raw_app_meta_data->>'provider'; the real Supabase auth.users has both
+  -- meta columns, and the fixture was missing this one, so loading schema.sql
+  -- died there. Default '{}' so the provider lookup simply matches nothing.
+  raw_app_meta_data JSONB DEFAULT '{}'::jsonb,
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
