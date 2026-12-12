@@ -1,5 +1,13 @@
 [
   {
+  "date": "2026-12-11",
+  "items": [
+    {"id": "temporal-bomb-recovery", "type": "fix", "message": "Fixed an issue where Temporal Bomb's +Recovery was not applied to totals when switched on."},
+    {"id": "update-banner-loop", "type": "fix", "message": "Desktop: fixed an issue causing the update notice to appear on every launch"},
+    {"id": "grant-invisibility-toggle", "type": "fix", "message": "Fixed an issue giving Grant Invisibility an ON/OFF switch"}
+  ]
+  },
+  {
     "date": "2026-12-10",
     "items": [
       { "id": "incarnate-pair-choice", "type": "feat", "message": "You can choose which two Rare incarnate powers combine into a Very Rare. A Combines selector in the crafting checklist lists the pairs; the one you pick sets the crafting path and your shopping list. You can also right-click a Very Rare there (or pressing and holding on mobile) cycles through the pairs. Your choice is saved with the build."},
