@@ -12,6 +12,12 @@
  * gitignored) and never goes near the Worker — the Worker verifies signatures with the public
  * key alone.
  *
+ * Who may report is gated to the guild's "Member" role (decision 2026-12-12): the Worker
+ * re-checks member.roles against DISCORD_MEMBER_ROLE_ID, so everyone else is refused even if
+ * they find a way to invoke the command. Discord's own per-command permissions — which would
+ * also hide the commands from non-holders — need a Bearer token this script does not have; the
+ * optional hiding is a one-time client step, noted on every run.
+ *
  *   npm run discord:register              # register and print what landed
  *   npm run discord:register -- --dry-run # print the payload; register nothing
  */
@@ -113,6 +119,15 @@ async function main() {
     console.log(`[discord-register] registered ${cmd.type === 3 ? 'context menu' : 'slash'} /${cmd.name} (${cmd.id})`);
   }
   console.log(`[discord-register] ${registered.length} commands on guild ${guildId}.`);
+  // The role gate is enforced by the Worker, which re-checks member.roles
+  // against DISCORD_MEMBER_ROLE_ID (feedback-worker/wrangler.toml). Discord's
+  // own per-command permissions — which would also hide the commands from
+  // non-holders in the UI — cannot be edited with a bot token (Discord requires
+  // a Bearer token from a user with Manage Guild + Manage Roles), so the
+  // optional hiding step is done once in the client:
+  //   Server Settings > Integrations > Sidekick Assistant > Manage,
+  //   then deny @everyone and allow the Member role.
+  console.log('[discord-register] note: to also hide the commands from non-Members, set that override in Server Settings > Integrations (bot tokens cannot edit command permissions).');
 }
 
 main().catch((err) => {

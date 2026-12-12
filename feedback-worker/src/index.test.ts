@@ -636,12 +636,13 @@ describe('the Discord arm', () => {
 
   // Supabase vars ride along so recordFeedback actually inserts — the point of
   // these tests is the row the arm writes, not the skip when config is absent.
-  const discordEnv = (budgetNamespace: unknown = budget().namespace) =>
+  const discordEnv = (budgetNamespace: unknown = budget().namespace, extra: object = {}) =>
     ({
       ...(envWith(limiter().binding, budgetNamespace) as object),
       SUPABASE_URL: 'https://test.supabase.co',
       SUPABASE_SERVICE_ROLE_KEY: 'test-service-key',
       DISCORD_PUBLIC_KEY: PUB_HEX,
+      ...extra,
     }) as never;
 
   /** Stubs the two outbound calls; records what reached each. */
@@ -792,5 +793,79 @@ describe('the Discord arm', () => {
     expect(body.data.content).toContain('Sorry');
     expect(insert).toHaveLength(1);
     expect(err).toHaveBeenCalled();
+  });
+
+  // The role gate: Discord-side permissions are the primary enforcement; these
+  // grade the Worker's own re-check of member.roles, which must refuse without
+  // spending and admit with — and a member object carrying no roles at all
+  // cannot pass a configured gate.
+  const ROLE = '555';
+
+  it('refuses a caller without the Member role when the gate is set', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { insert, mail } = stubFetch();
+    const b = budget();
+    const res = await worker.fetch(
+      discordPost(FEEDBACK_CMD),
+      discordEnv(b.namespace, { DISCORD_MEMBER_ROLE_ID: ROLE }),
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { type: number; data: { content: string; flags: number } };
+    expect(body).toMatchObject({ type: 4, data: { flags: 64 } });
+    expect(body.data.content).toContain('Member');
+    expect(insert).toHaveLength(0);
+    expect(mail).toHaveLength(0);
+    expect(b.calls).toHaveLength(0);
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it('admits a caller carrying the role', async () => {
+    const { insert, mail } = stubFetch();
+    const cmd = {
+      ...FEEDBACK_CMD,
+      member: { user: { id: '99', username: 'alice', global_name: 'Alice' }, roles: ['777', ROLE] },
+    };
+    const res = await worker.fetch(
+      discordPost(cmd),
+      discordEnv(budget().namespace, { DISCORD_MEMBER_ROLE_ID: ROLE }),
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { type: number; data: { content: string; flags: number } };
+    expect(body.data.content).toContain('Reported');
+    expect(insert).toHaveLength(1);
+    expect(mail).toHaveLength(1);
+  });
+
+  it('admits an administrator without the role, as Discord itself would', async () => {
+    const { insert } = stubFetch();
+    const cmd = {
+      ...FEEDBACK_CMD,
+      member: { user: { id: '99', username: 'alice', global_name: 'Alice' }, permissions: '2147483647' },
+    };
+    const res = await worker.fetch(
+      discordPost(cmd),
+      discordEnv(budget().namespace, { DISCORD_MEMBER_ROLE_ID: ROLE }),
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { type: number; data: { content: string; flags: number } };
+    expect(body.data.content).toContain('Reported');
+    expect(insert).toHaveLength(1);
+  });
+
+  it('refuses on a malformed permissions string rather than crashing through', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { insert } = stubFetch();
+    const cmd = {
+      ...FEEDBACK_CMD,
+      member: { user: { id: '99', username: 'alice', global_name: 'Alice' }, permissions: 'not-a-number' },
+    };
+    const res = await worker.fetch(
+      discordPost(cmd),
+      discordEnv(budget().namespace, { DISCORD_MEMBER_ROLE_ID: ROLE }),
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { type: number; data: { content: string; flags: number } };
+    expect(body.data.content).toContain('Member');
+    expect(insert).toHaveLength(0);
   });
 });

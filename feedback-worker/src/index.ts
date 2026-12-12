@@ -65,6 +65,16 @@ interface Env {
    * admitting every caller, like the desktop token above.
    */
   DISCORD_PUBLIC_KEY?: string;
+  /**
+   * The role whose holders may report (owner's decision, 2026-12-12). Discord's
+   * per-command permissions hide the commands from everyone else and never send
+   * their interactions; this re-checks the interaction's member roles (admins
+   * pass, as they do in Discord itself), so a slipped permission edit cannot
+   * open the queue. A role id is public, so it rides in [vars]; unset means no
+   * Worker-side check — the Discord-side permissions are the primary gate
+   * either way.
+   */
+  DISCORD_MEMBER_ROLE_ID?: string;
 }
 
 interface BuildContext {
@@ -576,7 +586,7 @@ interface DiscordInteraction {
   id?: string;
   guild_id?: string;
   channel_id?: string;
-  member?: { user?: { id?: string; username?: string; global_name?: string | null } };
+  member?: { user?: { id?: string; username?: string; global_name?: string | null }; roles?: string[]; permissions?: string };
   user?: { id?: string; username?: string; global_name?: string | null };
   data?: {
     name?: string;
@@ -749,6 +759,25 @@ async function handleDiscord(request: Request, env: Env): Promise<Response> {
   }
   if (interaction.type !== DISCORD_INTERACTION_COMMAND) {
     return discordJson({ error: 'Unknown interaction type' }, 400);
+  }
+
+  // The role gate: reports are for Member-role holders. Discord's own command
+  // permissions are the primary enforcement — non-holders are never offered the
+  // command — and this re-checks the interaction's member.roles so a slipped
+  // permission edit cannot open the queue. A member object without roles cannot
+  // carry the gate, so it refuses too; the var unset means no Worker-side check.
+  // Administrators pass, mirroring Discord's own rule that they can use all
+  // commands, so the two enforcement layers never disagree about who is in.
+  if (env.DISCORD_MEMBER_ROLE_ID) {
+    const roles = interaction.member?.roles ?? [];
+    let admin = false;
+    try {
+      admin = (BigInt(interaction.member?.permissions ?? '0') & 8n) === 8n;
+    } catch { /* a malformed permissions string is no admin */ }
+    if (!roles.includes(env.DISCORD_MEMBER_ROLE_ID) && !admin) {
+      console.warn('discord interaction refused: caller lacks the Member role');
+      return ephemeral('Sidekick feedback is open to Members — the Member role unlocks these commands.');
+    }
   }
 
   const mapped = mapDiscordCommand(interaction);
