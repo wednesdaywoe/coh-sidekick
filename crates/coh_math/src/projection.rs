@@ -120,6 +120,9 @@ pub struct HitChance {
     /// Fraction in `[0.05, 0.95]`: the base ToHit for `level_diff`, plus the build's ToHit
     /// buffs, times this power's final accuracy ([`crate::purple_patch::hit_chance`]).
     pub chance: f64,
+    /// The same product before either clamp — what the roll reads with no 95% ceiling, so a
+    /// capped row can say how far over the cap the build actually is.
+    pub uncapped: f64,
     /// Signed levels the target sits above the caster after the level shift — the
     /// `effective_level_diff` the build-wide hit chance is read at.
     pub level_diff: i32,
@@ -572,6 +575,7 @@ fn project_one(
         ))
         .map(|(accuracy, base_to_hit)| HitChance {
             chance: crate::purple_patch::hit_chance(base_to_hit, g.to_hit, accuracy.r#final),
+            uncapped: (base_to_hit + g.to_hit / 100.0) * accuracy.r#final,
             level_diff: effective_level_diff,
         });
     let cast_base = truthy_stat(shown, "castTime", "castTime");

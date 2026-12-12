@@ -78,6 +78,10 @@ pub fn Quickbar(
     database: Option<crate::shell::Db>,
 ) -> Element {
     let pinned = pins.read().clone();
+    // The visibility modal's only other door is AllPanelsHidden, so while anything is still on
+    // the grid a hidden panel is reachable solely through the Display menu. This is the standing
+    // way back that does not depend on having pinned the panel first.
+    let mut panels_open = use_context::<crate::panel_visibility::PanelVisibilityOpen>().0;
 
     rsx! {
         div { class: "quickbar",
@@ -102,6 +106,14 @@ pub fn Quickbar(
                             database: database.clone(),
                         }
                     }
+                }
+                button {
+                    class: "quickbar-pill",
+                    r#type: "button",
+                    title: "Show or hide panels",
+                    "aria-label": "Show or hide panels",
+                    onclick: move |_| panels_open.set(true),
+                    "Panels"
                 }
                 // The app's own five, at the trailing edge under the brand (2026-09-15,
                 // user-directed). A sibling of the pinned row rather than an entry in it:
