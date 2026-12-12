@@ -35,6 +35,7 @@
     "audit:grid-viewport": "node scripts/audit-grid-viewport-fit.cjs --gate",
     "audit:cloud-target-arms": "node scripts/audit-cloud-target-arms.cjs --gate",
     "changelog:push": "node --env-file-if-exists=.env scripts/push-changelog-discord.cjs",
+     "discord:register": "node --env-file-if-exists=.env scripts/register-discord-commands.cjs",
   "feedback:fetch": "node --env-file-if-exists=.env scripts/fetch-feedback.cjs"
   },
   "author": "Wednesdaywoe",
