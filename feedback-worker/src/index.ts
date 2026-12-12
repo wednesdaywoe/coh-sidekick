@@ -761,13 +761,10 @@ async function handleDiscord(request: Request, env: Env): Promise<Response> {
     return discordJson({ error: 'Unknown interaction type' }, 400);
   }
 
-  // The role gate: reports are for Member-role holders. Discord's own command
-  // permissions are the primary enforcement — non-holders are never offered the
-  // command — and this re-checks the interaction's member.roles so a slipped
-  // permission edit cannot open the queue. A member object without roles cannot
-  // carry the gate, so it refuses too; the var unset means no Worker-side check.
-  // Administrators pass, mirroring Discord's own rule that they can use all
-  // commands, so the two enforcement layers never disagree about who is in.
+  // The role gate, off: DISCORD_MEMBER_ROLE_ID is unset (owner, 2026-12-12), and
+  // Discord-side command permissions carry no overrides — measured, the endpoint
+  // answers [] — so every member is offered the commands. Setting the var re-arms
+  // this check; administrators pass, as Discord itself lets them.
   if (env.DISCORD_MEMBER_ROLE_ID) {
     const roles = interaction.member?.roles ?? [];
     let admin = false;
