@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * SECURITY_AUDIT.md F12 — what it costs to be admitted to the mail relay.
  *
@@ -8,6 +9,7 @@
  * consulted before any mail is spent.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { generateKeyPairSync, sign as edSign, type KeyObject } from 'node:crypto';
 import worker, { isOriginAllowed, isBlockedUser, MAX_BODY_BYTES, feedbackRow } from './index';
 import { decide, dayOf, untilReset, capsFrom, DEFAULT_CAPS, type Ledger } from './budget';
 
@@ -601,5 +603,194 @@ describe('the Worker records each admitted submission in Supabase', () => {
     expect(res.status).toBe(200);
     expect(calls).toHaveLength(2);
     expect(String(err.mock.calls[0]?.[0])).toContain('feedback insert failed');
+  });
+});
+
+/**
+ * discord-intake — the arm that turns interactions into the same rows the
+ * form does. The signatures here are made with node:crypto, an implementation
+ * independent of the tweetnacl the Worker verifies with, so a green run grades
+ * interoperability and not one library agreeing with itself.
+ */
+describe('the Discord arm', () => {
+  const { publicKey: testPub, privateKey: testPriv } = generateKeyPairSync('ed25519');
+  const PUB_HEX = Buffer.from(
+    (testPub.export({ format: 'jwk' }) as { x?: string }).x ?? '',
+    'base64url',
+  ).toString('hex');
+  const { privateKey: otherPriv } = generateKeyPairSync('ed25519');
+
+  const sign = (raw: string, priv: KeyObject, timestamp = String(Math.floor(Date.now() / 1000))) => ({
+    'x-signature-timestamp': timestamp,
+    'x-signature-ed25519': Buffer.from(edSign(null, Buffer.from(timestamp + raw), priv)).toString('hex'),
+  });
+
+  const discordPost = (body: unknown, opts: { priv?: KeyObject; timestamp?: string; stripHeaders?: boolean } = {}) => {
+    const raw = JSON.stringify(body);
+    const headers = new Headers(
+      opts.stripHeaders ? {} : sign(raw, opts.priv ?? testPriv, opts.timestamp),
+    );
+    headers.set('Content-Type', 'application/json');
+    return new Request('https://feedback.example/discord', { method: 'POST', headers, body: raw });
+  };
+
+  // Supabase vars ride along so recordFeedback actually inserts — the point of
+  // these tests is the row the arm writes, not the skip when config is absent.
+  const discordEnv = (budgetNamespace: unknown = budget().namespace) =>
+    ({
+      ...(envWith(limiter().binding, budgetNamespace) as object),
+      SUPABASE_URL: 'https://test.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'test-service-key',
+      DISCORD_PUBLIC_KEY: PUB_HEX,
+    }) as never;
+
+  /** Stubs the two outbound calls; records what reached each. */
+  function stubFetch(resendStatus = 200) {
+    const insert: unknown[] = [];
+    const mail: unknown[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: unknown, init: RequestInit) => {
+      const u = String(url);
+      if (u.includes('/rest/v1/feedback')) {
+        insert.push(JSON.parse(String(init.body)));
+        return new Response('', { status: 201 });
+      }
+      if (u.includes('api.resend.com')) {
+        mail.push(JSON.parse(String(init.body)));
+        return new Response('{}', { status: resendStatus });
+      }
+      throw new Error(`unexpected fetch: ${u}`);
+    }));
+    return { insert, mail };
+  }
+
+  const PING = { type: 1 };
+  const FEEDBACK_CMD = {
+    type: 2, id: '1', token: 't', guild_id: '42', channel_id: '43',
+    member: { user: { id: '99', username: 'alice', global_name: 'Alice' } },
+    data: {
+      name: 'feedback',
+      options: [{ name: 'type', value: 'bug' }, { name: 'description', value: 'the thing broke' }],
+    },
+  };
+  const CTX_MENU_CMD = {
+    type: 2, id: '2', token: 't', guild_id: '42', channel_id: '43',
+    member: { user: { id: '99', username: 'alice', global_name: null } },
+    data: {
+      name: 'report-to-sidekick',
+      target_id: '77',
+      resolved: { messages: { '77': { id: '77', content: 'haymaker missing hecatomb' } } },
+    },
+  };
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('refuses a request signed with the wrong key', async () => {
+    const res = await worker.fetch(discordPost(PING, { priv: otherPriv }), discordEnv());
+    expect(res.status).toBe(401);
+  });
+
+  it('refuses a stale timestamp even when the signature is real', async () => {
+    const stale = String(Math.floor(Date.now() / 1000) - 400);
+    const res = await worker.fetch(discordPost(PING, { timestamp: stale }), discordEnv());
+    expect(res.status).toBe(401);
+  });
+
+  it('refuses everything when the public key is unset, signed or not', async () => {
+    const env = envWith(limiter().binding) as never;
+    const res = await worker.fetch(discordPost(PING), env);
+    expect(res.status).toBe(503);
+  });
+
+  it('answers the portal ping with PONG and spends nothing', async () => {
+    const { insert, mail } = stubFetch();
+    const res = await worker.fetch(discordPost(PING), discordEnv());
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ type: 1 });
+    expect(insert).toHaveLength(0);
+    expect(mail).toHaveLength(0);
+  });
+
+  it('records /feedback as a row and a mail, answering ephemerally', async () => {
+    const b = budget();
+    const { insert, mail } = stubFetch();
+    const res = await worker.fetch(discordPost(FEEDBACK_CMD), discordEnv(b.namespace));
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { type: number; data: { content: string; flags: number } };
+    expect(body).toMatchObject({ type: 4, data: { flags: 64 } });
+    expect(body.data.content).toContain('Reported');
+    // The row: the form's columns, the Discord identity in diagnostics, and no
+    // account_id — a snowflake is not a UUID.
+    expect(insert).toHaveLength(1);
+    expect(insert[0]).toMatchObject({
+      type: 'bug',
+      description: 'the thing broke',
+      global_name: 'Alice',
+      user_name: 'alice',
+      account_id: null,
+    });
+    expect(insert[0]).toHaveProperty('diagnostics.discord.user_id', '99');
+    expect(insert[0]).toHaveProperty('diagnostics.discord.guild_id', '42');
+    expect(mail).toHaveLength(1);
+    // Charged against the global budget under one fixed key, never a per-IP one.
+    expect(b.calls).toEqual(['discord']);
+  });
+
+  it('records the context-menu message as an other report', async () => {
+    const { insert } = stubFetch();
+    const res = await worker.fetch(discordPost(CTX_MENU_CMD), discordEnv());
+    expect(res.status).toBe(200);
+    expect(insert).toHaveLength(1);
+    expect(insert[0]).toMatchObject({
+      type: 'other',
+      description: 'haymaker missing hecatomb',
+      // global_name null falls back to the username.
+      global_name: 'alice',
+    });
+    expect(insert[0]).toHaveProperty('diagnostics.discord.message_id', '77');
+  });
+
+  it('answers an incomplete command ephemerally without spending', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { insert, mail } = stubFetch();
+    const b = budget();
+    const incomplete = {
+      ...FEEDBACK_CMD,
+      data: { name: 'feedback', options: [{ name: 'type', value: 'bug' }] },
+    };
+    const res = await worker.fetch(discordPost(incomplete), discordEnv(b.namespace));
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { type: number; data: { content: string; flags: number } };
+    expect(body).toMatchObject({ type: 4, data: { flags: 64 } });
+    expect(body.data.content).toContain('incomplete');
+    expect(insert).toHaveLength(0);
+    expect(mail).toHaveLength(0);
+    expect(b.calls).toHaveLength(0);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('greets an unknown command without spending', async () => {
+    const { insert, mail } = stubFetch();
+    const unknown = { ...FEEDBACK_CMD, data: { name: 'nonsense', options: [] } };
+    const res = await worker.fetch(discordPost(unknown), discordEnv());
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { type: number; data: { content: string; flags: number } };
+    expect(body).toMatchObject({ type: 4, data: { flags: 64 } });
+    expect(insert).toHaveLength(0);
+    expect(mail).toHaveLength(0);
+  });
+
+  it('says so when the mail fails, even though the row landed', async () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { insert } = stubFetch(500);
+    const res = await worker.fetch(discordPost(FEEDBACK_CMD), discordEnv());
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { type: number; data: { content: string; flags: number } };
+    expect(body).toMatchObject({ type: 4, data: { flags: 64 } });
+    expect(body.data.content).toContain('Sorry');
+    expect(insert).toHaveLength(1);
+    expect(err).toHaveBeenCalled();
   });
 });

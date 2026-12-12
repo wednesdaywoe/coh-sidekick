@@ -7,6 +7,7 @@
  * plus `wrangler secret put DESKTOP_CLIENT_TOKEN` for the desktop arm below.
  */
 
+import nacl from 'tweetnacl';
 import { capsFrom, type Verdict } from './budget';
 
 // Re-exported because `wrangler.toml` names it as the Durable Object's
@@ -58,6 +59,12 @@ interface Env {
    */
   SUPABASE_URL?: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
+  /**
+   * The Discord application's public key, which verifies the Ed25119 signature
+   * every interaction carries. Unset closes the /discord arm rather than
+   * admitting every caller, like the desktop token above.
+   */
+  DISCORD_PUBLIC_KEY?: string;
 }
 
 interface BuildContext {
@@ -80,6 +87,19 @@ interface DiagnosticsSnapshot {
     url?: string;
   };
   ui?: Record<string, unknown>;
+  /**
+   * What the Discord arm attaches: who said it and where. Snowflakes are not
+   * account UUIDs, so they never ride in `account_id` — they live here and in
+   * global_name/user_name.
+   */
+  discord?: {
+    user_id?: string;
+    username?: string;
+    global_name?: string;
+    guild_id?: string;
+    channel_id?: string;
+    message_id?: string;
+  };
 }
 
 interface FeedbackPayload {
@@ -385,15 +405,20 @@ function buildEmailHtml(payload: FeedbackPayload): string {
  * submission that should be relayed, and the handler's outer catch already
  * answers 500 — which is the failing-closed direction.
  */
-async function spend(env: Env, ip: string): Promise<Verdict> {
+async function spend(env: Env, ip: string, perIpCap?: number): Promise<Verdict> {
   const namespace = env.FEEDBACK_BUDGET!;
   const stub = namespace.get(namespace.idFromName('budget'));
   // The caps ride along with the request. See `FeedbackBudget`'s comment: a
   // running Durable Object keeps the env it was constructed with, so a cap
   // read inside the object answers with whatever was deployed when it woke up.
   const caps = capsFrom(env);
+  // `perIpCap` overrides the per-address cap. The Discord arm passes one that
+  // never binds: Discord's egress addresses are shared infrastructure, so a
+  // real per-IP bucket there is meaningless — the fixed 'discord' ledger key
+  // plus the global budget are the bound. See `handleDiscord`.
+  const perIp = perIpCap ?? caps.perIp;
   const response = await stub.fetch(
-    `https://budget/spend?ip=${encodeURIComponent(ip)}&global=${caps.global}&perIp=${caps.perIp}`,
+    `https://budget/spend?ip=${encodeURIComponent(ip)}&global=${caps.global}&perIp=${perIp}`,
   );
   return response.json();
 }
@@ -456,8 +481,320 @@ async function recordFeedback(payload: FeedbackPayload, env: Env): Promise<void>
   }
 }
 
+/**
+ * The admission path both arms share: the row first, then the mail, so a
+ * Discord report records and emails through the same code as a form one.
+ * Returns whether Resend accepted the mail — `false` means the report exists
+ * only in the table, and each caller decides how to say that. A network
+ * failure throws; the callers answer with their own error shapes for it.
+ */
+async function deliver(payload: FeedbackPayload, env: Env): Promise<boolean> {
+  // The row, so a session can pull it. Best effort: recordFeedback logs a
+  // failure and returns, so the email goes out regardless.
+  await recordFeedback(payload, env);
+
+  // Truncate description to prevent abuse
+  const description = payload.description.substring(0, 5000);
+  // Remove newlines from subject (email subjects must be single-line)
+  const subjectPreview = description.substring(0, 60).replace(/[\r\n]+/g, ' ').trim();
+  const subject = `[CoH Planner] ${payload.type}: ${subjectPreview}${description.length > 60 ? '...' : ''}`;
+
+  // Build the email payload
+  const emailPayload: Record<string, unknown> = {
+    from: 'CoH Planner <onboarding@resend.dev>',
+    to: env.FEEDBACK_EMAIL,
+    subject,
+    html: buildEmailHtml({ ...payload, description }),
+  };
+
+  // Attach build snapshot as a .json file if included
+  if (payload.buildSnapshot) {
+    // Generate a filename from the build name or timestamp
+    let buildName = 'build';
+    let parsedSnapshot: Record<string, unknown> | null = null;
+    try {
+      parsedSnapshot = JSON.parse(payload.buildSnapshot);
+      const buildObj = parsedSnapshot && (parsedSnapshot.build as { name?: string } | undefined);
+      if (buildObj?.name) {
+        buildName = buildObj.name.replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 40);
+      }
+    } catch { /* use default */ }
+
+    const timestamp = new Date().toISOString().slice(0, 10);
+    const filename = `${buildName}_${timestamp}.json`;
+
+    // Splice diagnostics into the attached JSON so triage has everything
+    // in one file. The build importer ignores unknown top-level keys, so
+    // re-importing the file still works.
+    let prettyJson: string;
+    if (parsedSnapshot) {
+      if (payload.diagnostics) {
+        parsedSnapshot.diagnostics = payload.diagnostics;
+      }
+      prettyJson = JSON.stringify(parsedSnapshot, null, 2);
+    } else {
+      prettyJson = payload.buildSnapshot;
+    }
+
+    // Resend accepts base64-encoded attachments
+    const base64Content = btoa(unescape(encodeURIComponent(prettyJson)));
+    emailPayload.attachments = [{
+      filename,
+      content: base64Content,
+      type: 'application/json',
+    }];
+  }
+
+  const resendResponse = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(emailPayload),
+  });
+
+  if (!resendResponse.ok) {
+    const error = await resendResponse.text();
+    console.error('Resend error:', error);
+    return false;
+  }
+  return true;
+}
+
+// ---- The Discord arm -------------------------------------------------------
+//
+// Interactions arrive as signed HTTP POSTs at /discord and are answered with
+// interaction responses — no browser origin, no CORS, no gateway, no bot
+// token: responding is the interaction's own token, inline. What a user sees
+// is an ephemeral confirmation; what the owner gets is the same row and the
+// same email as an in-app report.
+
+/** The slice of the interaction object this arm reads. */
+interface DiscordInteraction {
+  type: number;
+  id?: string;
+  guild_id?: string;
+  channel_id?: string;
+  member?: { user?: { id?: string; username?: string; global_name?: string | null } };
+  user?: { id?: string; username?: string; global_name?: string | null };
+  data?: {
+    name?: string;
+    target_id?: string;
+    options?: { name?: string; value?: unknown }[];
+    resolved?: { messages?: Record<string, { id?: string; content?: string }> };
+  };
+}
+
+const DISCORD_INTERACTION_PING = 1;
+const DISCORD_INTERACTION_COMMAND = 2;
+const DISCORD_RESPONSE_PONG = 1;
+const DISCORD_RESPONSE_CHANNEL_MESSAGE = 4;
+const DISCORD_FLAG_EPHEMERAL = 64; // 1 << 6
+// Discord interactions are small; this only stops an unbounded read before
+// the signature check, the same shape as the form arm's body cap.
+const DISCORD_MAX_BODY_BYTES = 262144;
+// A captured request is signed, so the window is what bounds replay.
+const DISCORD_FRESHNESS_SECONDS = 300;
+
+function discordJson(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+/** The confirmation the invoker alone sees; the channel stays clean. */
+function ephemeral(content: string): Response {
+  return discordJson({
+    type: DISCORD_RESPONSE_CHANNEL_MESSAGE,
+    data: { content, flags: DISCORD_FLAG_EPHEMERAL },
+  });
+}
+
+function hexToBytes(hex: string): Uint8Array {
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  return bytes;
+}
+
+/**
+ * Verifies one interaction the way Discord signs them: Ed25119 over
+ * `timestamp + raw body`, plus a freshness window so a captured request
+ * cannot be replayed. tweetnacl is the same primitive discord-interactions'
+ * verifyKey uses on Workers; native WebCrypto Ed25119 is unconfirmed there,
+ * so nothing here depends on it.
+ */
+function verifyDiscord(request: Request, raw: string, publicKey: string): boolean {
+  const signature = request.headers.get('x-signature-ed25519');
+  const timestamp = request.headers.get('x-signature-timestamp');
+  if (!signature || !timestamp) return false;
+  const seconds = Number(timestamp);
+  if (!Number.isFinite(seconds)) return false;
+  if (Math.abs(Date.now() / 1000 - seconds) > DISCORD_FRESHNESS_SECONDS) return false;
+  try {
+    const message = new TextEncoder().encode(timestamp + raw);
+    return nacl.sign.detached.verify(message, hexToBytes(signature), hexToBytes(publicKey));
+  } catch {
+    return false;
+  }
+}
+
+function asFeedbackType(value: unknown): 'bug' | 'suggestion' | 'other' | null {
+  return value === 'bug' || value === 'suggestion' || value === 'other' ? value : null;
+}
+
+interface MappedCommand {
+  ok: boolean;
+  error?: string;
+  payload?: FeedbackPayload;
+}
+
+/**
+ * Maps one application command onto the same FeedbackPayload the form sends.
+ * /feedback carries the type and description; the context menu takes the
+ * message it was invoked on as the description, typed 'other' — classification
+ * is the owner's in the queue, not a guess from the message. Snowflake ids
+ * ride in diagnostics.discord; `userId` stays unset, so `account_id` is null.
+ */
+function mapDiscordCommand(interaction: DiscordInteraction): MappedCommand | null {
+  const data = interaction.data;
+  if (!data?.name) return null;
+  const who = interaction.member?.user ?? interaction.user;
+  const base = {
+    globalName: who?.global_name || who?.username || undefined,
+    userName: who?.username,
+    userAgent: 'discord-interaction',
+    timestamp: new Date().toISOString(),
+    diagnostics: {
+      discord: {
+        user_id: who?.id,
+        username: who?.username,
+        global_name: who?.global_name ?? undefined,
+        guild_id: interaction.guild_id,
+        channel_id: interaction.channel_id,
+      },
+    },
+  };
+
+  if (data.name === 'feedback') {
+    const options = data.options ?? [];
+    const type = asFeedbackType(options.find((o) => o.name === 'type')?.value);
+    const description = options.find((o) => o.name === 'description')?.value;
+    if (!type) {
+      return { ok: false, error: 'That report looks incomplete — /feedback needs a type.' };
+    }
+    if (typeof description !== 'string' || !description.trim()) {
+      return { ok: false, error: 'That report looks incomplete — /feedback needs a description.' };
+    }
+    return { ok: true, payload: { ...base, type, description } };
+  }
+
+  if (data.name === 'report-to-sidekick') {
+    const message = data.target_id ? data.resolved?.messages?.[data.target_id] : undefined;
+    const description = message?.content;
+    if (typeof description !== 'string' || !description.trim()) {
+      return { ok: false, error: 'I could not read that message — try /feedback instead.' };
+    }
+    return {
+      ok: true,
+      payload: {
+        ...base,
+        type: 'other',
+        description,
+        diagnostics: {
+          discord: { ...base.diagnostics.discord, message_id: message?.id ?? data.target_id },
+        },
+      },
+    };
+  }
+
+  return null;
+}
+
+async function handleDiscord(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return discordJson({ error: 'Method not allowed' }, 405);
+
+  // Fails closed, like the desktop arm and the bindings below: an
+  // unconfigured key must not read as "no verification needed".
+  if (!env.DISCORD_PUBLIC_KEY) {
+    console.error('DISCORD_PUBLIC_KEY is missing; refusing interactions rather than trusting them');
+    return discordJson({ error: 'Feedback is temporarily unavailable' }, 503);
+  }
+
+  const declaredLength = Number(request.headers.get('Content-Length') ?? '0');
+  if (declaredLength > DISCORD_MAX_BODY_BYTES) {
+    return discordJson({ error: 'Interaction too large' }, 413);
+  }
+  const raw = await request.text();
+  if (raw.length > DISCORD_MAX_BODY_BYTES) {
+    return discordJson({ error: 'Interaction too large' }, 413);
+  }
+
+  if (!verifyDiscord(request, raw, env.DISCORD_PUBLIC_KEY)) {
+    console.warn('discord interaction refused: bad signature or stale timestamp');
+    return discordJson({ error: 'Bad request signature.' }, 401);
+  }
+
+  let interaction: DiscordInteraction;
+  try {
+    interaction = JSON.parse(raw);
+  } catch {
+    return discordJson({ error: 'Invalid JSON' }, 400);
+  }
+
+  if (interaction.type === DISCORD_INTERACTION_PING) {
+    // The portal's handshake when the Interactions Endpoint URL is saved.
+    return discordJson({ type: DISCORD_RESPONSE_PONG });
+  }
+  if (interaction.type !== DISCORD_INTERACTION_COMMAND) {
+    return discordJson({ error: 'Unknown interaction type' }, 400);
+  }
+
+  const mapped = mapDiscordCommand(interaction);
+  if (mapped === null) {
+    console.warn('discord interaction for an unknown command:', interaction.data?.name);
+    return ephemeral('I could not read that as a report — use /feedback, or a message\'s "Report to Sidekick".');
+  }
+  if (!mapped.ok) return ephemeral(mapped.error!);
+
+  if (!env.FEEDBACK_BUDGET) {
+    console.error('FEEDBACK_BUDGET binding is missing; refusing rather than relaying');
+    return discordJson({ error: 'Feedback is temporarily unavailable' }, 503);
+  }
+  // The global budget is the bound on Resend spend, and it is charged here.
+  // The per-address cap is overridden to a number that never binds: Discord's
+  // egress addresses are shared infrastructure, so a per-IP bucket there
+  // would punish everyone for one busy channel. The fixed 'discord' key keeps
+  // the ledger readable.
+  const verdict = await spend(env, 'discord', Number.MAX_SAFE_INTEGER);
+  if (!verdict.ok) {
+    const error = verdict.refused === 'per-ip'
+      ? 'Sidekick is getting a lot of reports today. Please try again tomorrow.'
+      : 'Feedback has hit its daily limit. Please try again tomorrow.';
+    console.warn(`discord feedback refused by the ${verdict.refused} daily cap`);
+    return ephemeral(error);
+  }
+
+  const failed = ephemeral('Sorry — your report could not be recorded. Please try again, or use the in-app feedback form.');
+  let sent: boolean;
+  try {
+    sent = await deliver(mapped.payload!, env);
+  } catch (err) {
+    console.error('discord feedback delivery error:', err);
+    return failed;
+  }
+  return sent ? ephemeral('Reported — thank you.') : failed;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    // The Discord arm first: interactions arrive signed, not from a browser
+    // origin, and answer with interaction responses rather than CORS JSON.
+    if (new URL(request.url).pathname === '/discord') {
+      return handleDiscord(request, env);
+    }
+
     const origin = request.headers.get('Origin');
     const corsHeaders = getCorsHeaders(origin);
 
@@ -602,85 +939,11 @@ export default {
       });
     }
 
-    // The row, so a session can pull it. Best effort: recordFeedback logs a
-    // failure and returns, so the email goes out regardless.
-    await recordFeedback(payload, env);
-
-    // Truncate description to prevent abuse
-    const description = payload.description.substring(0, 5000);
-    // Remove newlines from subject (email subjects must be single-line)
-    const subjectPreview = description.substring(0, 60).replace(/[\r\n]+/g, ' ').trim();
-    const subject = `[CoH Planner] ${payload.type}: ${subjectPreview}${description.length > 60 ? '...' : ''}`;
-
+    // The row and the mail: deliver() is the path both arms share, so the
+    // Discord arm records and emails through the same code as this one.
+    let sent: boolean;
     try {
-      // Build the email payload
-      const emailPayload: Record<string, unknown> = {
-        from: 'CoH Planner <onboarding@resend.dev>',
-        to: env.FEEDBACK_EMAIL,
-        subject,
-        html: buildEmailHtml({ ...payload, description }),
-      };
-
-      // Attach build snapshot as a .json file if included
-      if (payload.buildSnapshot) {
-        // Generate a filename from the build name or timestamp
-        let buildName = 'build';
-        let parsedSnapshot: Record<string, unknown> | null = null;
-        try {
-          parsedSnapshot = JSON.parse(payload.buildSnapshot);
-          const buildObj = parsedSnapshot && (parsedSnapshot.build as { name?: string } | undefined);
-          if (buildObj?.name) {
-            buildName = buildObj.name.replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 40);
-          }
-        } catch { /* use default */ }
-
-        const timestamp = new Date().toISOString().slice(0, 10);
-        const filename = `${buildName}_${timestamp}.json`;
-
-        // Splice diagnostics into the attached JSON so triage has everything
-        // in one file. The build importer ignores unknown top-level keys, so
-        // re-importing the file still works.
-        let prettyJson: string;
-        if (parsedSnapshot) {
-          if (payload.diagnostics) {
-            parsedSnapshot.diagnostics = payload.diagnostics;
-          }
-          prettyJson = JSON.stringify(parsedSnapshot, null, 2);
-        } else {
-          prettyJson = payload.buildSnapshot;
-        }
-
-        // Resend accepts base64-encoded attachments
-        const base64Content = btoa(unescape(encodeURIComponent(prettyJson)));
-        emailPayload.attachments = [{
-          filename,
-          content: base64Content,
-          type: 'application/json',
-        }];
-      }
-
-      const resendResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${env.RESEND_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(emailPayload),
-      });
-
-      if (!resendResponse.ok) {
-        const error = await resendResponse.text();
-        console.error('Resend error:', error);
-        return new Response(JSON.stringify({ error: 'Failed to send feedback' }), {
-          status: 502,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
-
-      return new Response(JSON.stringify({ success: true }), {
-        status: 200,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      sent = await deliver(payload, env);
     } catch (err) {
       console.error('Worker error:', err);
       return new Response(JSON.stringify({ error: 'Internal error' }), {
@@ -688,5 +951,15 @@ export default {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+    if (!sent) {
+      return new Response(JSON.stringify({ error: 'Failed to send feedback' }), {
+        status: 502,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response(JSON.stringify({ success: true }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
   },
 };
