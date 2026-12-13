@@ -596,7 +596,15 @@ fn execution_rows(projection: &PowerProjection) -> Vec<EffectRow> {
             magnitude: None,
             duration: None,
             mechanic: None,
-            base: format!("{}%", format_precision(hit.chance * 100.0, 1)),
+            base: if hit.uncapped > hit.chance + 1e-9 {
+                format!(
+                    "{}% (capped from {}%)",
+                    format_precision(hit.chance * 100.0, 1),
+                    format_precision(hit.uncapped * 100.0, 1)
+                )
+            } else {
+                format!("{}%", format_precision(hit.chance * 100.0, 1))
+            },
             enhanced: None,
             enhanced_final: None,
             enhanced_changed: false,
@@ -643,7 +651,7 @@ pub(crate) fn level_gap_label(level_diff: i32) -> String {
 /// unplaced row is a gap in this mapping, and Rule 1's habit is to show it where someone will
 /// see it.
 fn execution_groups(rows: Vec<EffectRow>) -> Vec<EffectSection> {
-    const ORDER: [&str; 3] = ["Cost and timing", "Reach", "Other"];
+    const ORDER: [&str; 4] = ["Cost and timing", "Accuracy", "Reach", "Other"];
     ORDER
         .iter()
         .filter_map(|title| {
@@ -673,7 +681,8 @@ fn execution_group(key: &str) -> &'static str {
     match key {
         "enduranceCost" | "recharge" | "castTime" | "arcanaTime" | "buffDuration"
         | "effectDuration" => "Cost and timing",
-        "accuracy" | "hitChance" | "range" | "radius" | "arc" | "maxTargets" => "Reach",
+        "accuracy" | "hitChance" => "Accuracy",
+        "range" | "radius" | "arc" | "maxTargets" => "Reach",
         _ => "Other",
     }
 }

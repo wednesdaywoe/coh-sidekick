@@ -637,6 +637,29 @@ impl PowerDatabase {
             .or_else(|| self.find_inherent_power(power_ident))
     }
 
+    /// Whether any inherent power this build holds carries an atom whose magnitude expression
+    /// reads `key` — the data-derived test for "this build consumes the runtime input `key`", so a
+    /// control the build ignores need not be on screen (Fury's `kRage` is the case that wanted
+    /// it). Reads the expression, never an archetype name (Rule 0): which archetypes qualify is a
+    /// fact of the data, and naming them here would be the proper-noun branch the Combat panel's
+    /// header rules out.
+    pub fn inherent_reads_runtime_key(
+        &self,
+        character: &crate::character::CharacterState,
+        key: &str,
+    ) -> bool {
+        character.inherents.iter().any(|selection| {
+            self.resolve_power(&selection.powerset, &selection.internal_name)
+                .is_some_and(|power| {
+                    power.atoms.iter().any(|atom| {
+                        atom.magnitude_expression
+                            .as_deref()
+                            .is_some_and(|tokens| tokens.iter().any(|token| token.contains(key)))
+                    })
+                })
+        })
+    }
+
     /// A pool or epic power by the aggregate that owns it plus its [`Power::ident`] — the
     /// set-scoped lookup an epic power needs, since the masteries share internal names.
     pub fn find_partition_power(&self, set_id: &str, power_ident: &str) -> Option<&Power> {

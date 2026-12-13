@@ -151,6 +151,12 @@ pub fn target_label(database: &PowerDatabase, class: &str) -> String {
 #[component]
 pub fn Combat(database: Option<Db>) -> Element {
     let session = use_context::<BuildSession>();
+    // Fury is only a control for a build whose inherent actually reads the meter (Brute's Fury,
+    // Sentinel's Opportunity); on every other archetype the slider moves nothing, so it is not
+    // drawn. Data-derived, never an archetype-name branch.
+    let shows_fury = database.as_ref().map_or(true, |db| {
+        db.inherent_reads_runtime_key(&session.build.read(), "kRage")
+    });
     // Exhaustive destructure: a new `CombatContext` field breaks this build until it gets a
     // control (fail-loud — no silently-unreachable calc input).
     let CombatContext {
@@ -550,22 +556,24 @@ pub fn Combat(database: Option<Db>) -> Element {
             }
 
             // Fury — Brute additive-damage meter (0–100); only builds whose inherent reads `kRage` respond.
-            div { class: "combat-row",
-                span { class: "combat-label", "Fury" }
-                div { class: "slider combat-slider",
-                    input {
-                        r#type: "range",
-                        min: "0",
-                        max: "100",
-                        step: "1",
-                        value: "{fury_level}",
-                        onchange: move |evt: Event<FormData>| {
-                            if let Ok(v) = evt.value().parse::<f64>() {
-                                session.commit(move |s| s.combat.fury_level = v.clamp(0.0, 100.0));
-                            }
-                        },
+            if shows_fury {
+                div { class: "combat-row",
+                    span { class: "combat-label", "Fury" }
+                    div { class: "slider combat-slider",
+                        input {
+                            r#type: "range",
+                            min: "0",
+                            max: "100",
+                            step: "1",
+                            value: "{fury_level}",
+                            onchange: move |evt: Event<FormData>| {
+                                if let Ok(v) = evt.value().parse::<f64>() {
+                                    session.commit(move |s| s.combat.fury_level = v.clamp(0.0, 100.0));
+                                }
+                            },
+                        }
+                        span { class: "combat-value mono", "{fury_level:.0}" }
                     }
-                    span { class: "combat-value mono", "{fury_level:.0}" }
                 }
             }
 

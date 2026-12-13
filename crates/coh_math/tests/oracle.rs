@@ -423,6 +423,50 @@ const PET_ONLY_STAMP_DIVERGENCE: [(&str, &str); 4] = [
     ),
 ];
 
+/// The entity-aura self rows (worklog unfiled-162): the frozen record holds nothing for
+/// Time Bomb's bubble, the atoms say otherwise, and the atoms are right. Temporal Bomb
+/// carries the bubble's aura on the power itself: Run/Fly and Recovery at 0.375
+/// `Ranged_Ones` with `owner_targets: ["Foe", "Self"]` — the atom names the caster as a
+/// recipient — beside foe-only −0.5/−0.3 rows the reader declines. The power's own
+/// description says the bubble "speeds up yourself and allies, while slowing down all
+/// enemies inside". The beta's bag-based converter never carried the aura's self rows, so
+/// its `movementBuffValue` is `[]` and its `recoveryBuffValue` null; the atom-native
+/// reader reads them. Same ruling as the paragon-radios sonic-melee adjudication: record
+/// wrong, reader right.
+///
+/// Allowlisted by KEY, re-checked by VALUE: ours must be exactly the pinned row
+/// ([`entity_aura_self_row`]), so neither a reader drift nor a second disagreement on the
+/// same power can hide behind it. The foe-only minus rows stay excluded by
+/// `reaches_caster`, which is what keeps this a buff ruling and not a slow one. Blaster's
+/// "Remote Bomb" carries no aura atoms at all and agrees on both sides; it is not here.
+const ENTITY_AURA_SELF_ROW_DIVERGENCE: [(&str, &str); 6] = [
+    ("movementBuffValue", "powerset/controller/traps/Time_Bomb@0"),
+    ("movementBuffValue", "powerset/corruptor/traps/Time_Bomb@0"),
+    ("movementBuffValue", "powerset/defender/traps/Time_Bomb@0"),
+    ("recoveryBuffValue", "powerset/controller/traps/Time_Bomb@0"),
+    ("recoveryBuffValue", "powerset/corruptor/traps/Time_Bomb@0"),
+    ("recoveryBuffValue", "powerset/defender/traps/Time_Bomb@0"),
+];
+
+/// The answer the Time Bomb ruling pins: the bubble's self row, exactly as the atoms state
+/// it. A reader that drifts off these numbers, or gains a second disagreement on the same
+/// power, fails the re-check and goes red.
+fn entity_aura_self_row(recorded: &str) -> Answer {
+    let cell = || Cell {
+        scale: 0.375,
+        table: Some("Ranged_Ones".to_string()),
+        ..Cell::default()
+    };
+    match recorded {
+        "movementBuffValue" => Answer::Keyed(vec![
+            ("runSpeed".to_string(), cell()),
+            ("flySpeed".to_string(), cell()),
+        ]),
+        "recoveryBuffValue" => Answer::One(cell()),
+        _ => Answer::Absent,
+    }
+}
+
 /// The same answer with every per-target increment dropped — the one transformation
 /// [`KNOWN_DIVERGENCE`] permits.
 fn without_per_target(answer: &Answer) -> Answer {
@@ -752,6 +796,8 @@ fn rewrite(dataset: DatasetId) {
                         same_answer(&ours, &theirs)
                             || KNOWN_DIVERGENCE.contains(&(applier.recorded, key.as_str()))
                             || PET_ONLY_STAMP_DIVERGENCE.contains(&(applier.recorded, key.as_str()))
+                            || ENTITY_AURA_SELF_ROW_DIVERGENCE
+                                .contains(&(applier.recorded, key.as_str()))
                     });
                 match kept {
                     Some(line) => out.push_str(line),
@@ -879,6 +925,17 @@ fn grade(dataset: DatasetId) {
                 && PET_ONLY_STAMP_DIVERGENCE.contains(&(applier.recorded, key.as_str()))
                 && matches!(ours, Answer::Absent)
                 && power.atoms.iter().any(|a| a.not_on_caster == Some(true))
+            {
+                tally.diverged_as_expected.push(key.clone());
+                tally.graded += 1;
+                agrees = true;
+            }
+
+            // The Time Bomb aura ruling, re-checked by value: ours must be exactly the
+            // pinned self row (see ENTITY_AURA_SELF_ROW_DIVERGENCE).
+            if !agrees
+                && ENTITY_AURA_SELF_ROW_DIVERGENCE.contains(&(applier.recorded, key.as_str()))
+                && same_answer(&ours, &entity_aura_self_row(applier.recorded))
             {
                 tally.diverged_as_expected.push(key.clone());
                 tally.graded += 1;

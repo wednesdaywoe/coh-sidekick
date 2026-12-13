@@ -8,6 +8,7 @@ compatibility_date = "2024-01-01"
 # - DESKTOP_CLIENT_TOKEN  (the desktop build's X-Sidekick-Desktop value; unset closes that arm)
 # - BLOCKED_USER_IDS  (account ids refused with a message; comma separated, unset blocks no one)
 # - SUPABASE_SERVICE_ROLE_KEY  (writes the feedback table; unset skips the insert, email unaffected)
+# - DISCORD_PUBLIC_KEY  (verifies interaction signatures on /discord; unset closes that arm)
 #
 # This list is the deployed list, and keeping it so is F89: a fourth secret,
 # `CODE`, sat on production from 2026-02-03 until 2026-09-23 because it was set
@@ -65,3 +66,5 @@ FEEDBACK_DAILY_PER_IP = "10"
 # The feedback table's home. Public — it is in the web build — so a var, not a
 # secret; the service_role key that writes the table is a secret above.
 SUPABASE_URL = "https://utnqoueoiixygoqerfiw.supabase.co"
+# DISCORD_MEMBER_ROLE_ID is deliberately absent: the gate is off (owner,
+# 2026-12-12). Setting it re-arms the Member-role check in handleDiscord.
