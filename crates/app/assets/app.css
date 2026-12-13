@@ -5480,6 +5480,29 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   border: 1px solid var(--seam);
 }
 
+/* The glance line above the strip (info-panel-revamp-3): the power's headline figures, one
+   line that wraps, never tiered. The value carries its family hue through `--stat-hue` the
+   same way `info-line__value` does, so a Res figure here is the same colour as its row below. */
+.info-summary {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 2px 14px;
+  margin-top: var(--gap-section);
+}
+/* The strip's own top margin would double up under the line; the line owns the gap above it. */
+.info-summary + .info-tabs { margin-top: 8px; }
+.info-summary__fig {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  white-space: nowrap;
+}
+.info-summary__label { color: var(--text-dim); font-size: 12px; }
+.info-summary__value {
+  font-size: 13px; font-weight: 600;
+  color: var(--stat-hue, var(--text));
+  font-variant-numeric: tabular-nums;
+}
+.info-summary__unit { color: var(--text-faint); font-size: 11px; }
+.info-summary__more { color: var(--text-faint); font-size: 12px; }
+
 /* ---- the card's three faces ----
    Mids' INFO/EFFECTS/ENHANCE split (see `panels::info::InfoTab`). The strip sits under the
    identity block and the adjusters, because it changes what the card SAYS and neither of those

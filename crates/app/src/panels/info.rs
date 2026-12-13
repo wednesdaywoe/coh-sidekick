@@ -252,6 +252,15 @@ pub fn PowerViewCard(
                 }
             }
 
+            // The glance line (info-panel-revamp-3): what this power amounts to, on both faces,
+            // before any fold is opened. It sits above the strip because the strip changes what
+            // the card SAYS and the headline is true of both sayings.
+            SummaryLine {
+                damage: view.damage.clone(),
+                rows: view.headline_rows.clone(),
+                proc_per_cast,
+            }
+
             // A face with nothing on it is offered disabled rather than dropped: the strip
             // keeps one shape across powers, and a greyed tab answers "does this power debuff
             // anything?" without a click (Rule 1's habit — say the absence, don't hide it).
@@ -849,6 +858,97 @@ fn RankPrompt(
                 for option in options {
                     option { value: "{option.class}", "{option.label}" }
                 }
+            }
+        }
+    }
+}
+
+/// The card's glance line (info-panel-revamp-3): the power's damage as one figure and its
+/// top-line effects as one figure each — never tiered, never broken down — above the tab strip,
+/// so both faces open on the same headline. Lehrerin's sketch from the thread: total damage as
+/// one figure, +def-style effects as one figure each.
+///
+/// The damage figure is the Damage block's own hero read — same metric, same proc switches — so
+/// the line above the tabs and the headline below it can never disagree about what the power
+/// hits for. The effects are the view's own headline rows — what the authored summary names,
+/// plus anything the power does to the reader — deduped and capped so the line stays a line;
+/// the rows past that are one heading under the tabs, and the cap says so rather than hiding
+/// them silently.
+#[component]
+fn SummaryLine(
+    damage: Option<DamageView>,
+    rows: Vec<EffectRow>,
+    /// The slotted procs' average per cast, as the card computes it — the hero read adds it
+    /// exactly when the reader's switches say so, the same rule the Damage block follows.
+    #[props(default)]
+    proc_per_cast: Option<f64>,
+) -> Element {
+    /// How many effect figures the line carries before it stops being a line.
+    const CAP: usize = 3;
+    // The same three reads the Damage block makes, with the same fallbacks for a surface
+    // mounted outside the shell: the glance line must show the reading the block shows.
+    let local_metric = use_signal(DamageMetric::default);
+    let metric = try_use_context::<crate::damage_metric_store::DamageMetricPref>()
+        .map_or(local_metric, |pref| pref.0);
+    let local_procs = use_signal(|| true);
+    let include_procs = try_use_context::<crate::damage_metric_store::ProcDamagePref>()
+        .map_or(local_procs, |pref| pref.0);
+    let local_procs_in_total = use_signal(|| true);
+    let procs_in_total = try_use_context::<crate::damage_metric_store::ProcFoldPref>()
+        .map_or(local_procs_in_total, |pref| pref.0);
+    let procs_shown = proc_per_cast.filter(|_| include_procs()).unwrap_or(0.0);
+    let headline = damage.as_ref().map(|damage| {
+        damage
+            .hero(metric(), if procs_in_total() { procs_shown } else { 0.0 })
+            .map(|hero| hero.headline)
+            .unwrap_or_else(|_| damage.headline.clone())
+    });
+
+    // One figure per (what the row is, what it reads): a second instance of the same buff at
+    // the same number — Soul Drain's `+Damage (others)` — is the glance line repeating itself,
+    // so the first says it and the rest live under the tabs. The stem drops the parenthetical
+    // that names the instance or the duration; the value is the number this build HAS.
+    let mut seen: std::collections::HashSet<(String, String)> = std::collections::HashSet::new();
+    let figures: Vec<&EffectRow> = rows
+        .iter()
+        .filter(|row| {
+            let value = row
+                .enhanced_final
+                .clone()
+                .unwrap_or_else(|| row.base.clone());
+            let stem = row.label.split(" (").next().unwrap_or(&row.label);
+            seen.insert((stem.to_string(), value))
+        })
+        .collect();
+
+    if headline.is_none() && figures.is_empty() {
+        return rsx! {};
+    }
+    let overflow = figures.len().saturating_sub(CAP);
+    rsx! {
+        div { class: "info-summary",
+            if let Some(headline) = headline {
+                span { class: "info-summary__fig",
+                    span {
+                        class: "info-summary__value",
+                        style: hue_style(crate::panels::stat_registry::StatFamily::Damage.token()),
+                        "{headline}"
+                    }
+                    span { class: "info-summary__unit", "dmg" }
+                }
+            }
+            for row in figures.iter().take(CAP) {
+                span { class: "info-summary__fig",
+                    span { class: "info-summary__label", "{row.label}" }
+                    span {
+                        class: "info-summary__value",
+                        style: hue_style(row.token),
+                        {row.enhanced_final.clone().unwrap_or_else(|| row.base.clone())}
+                    }
+                }
+            }
+            if overflow > 0 {
+                span { class: "info-summary__more", "+{overflow} more" }
             }
         }
     }
