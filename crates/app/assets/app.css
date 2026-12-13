@@ -5775,6 +5775,10 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--action-active) 30%, var(--surface-raised));
   color: var(--text);
 }
+/* The ED block's counted/slotted switch (info-panel-revamp-4): the same strip as the damage
+   metric's, but standing alone above its rows, so it takes the left edge and the gap below
+   instead of being pushed to a heading's right. */
+.ed-switch { margin: 0 0 6px; }
 
 /* The damage headline — the hit this build lands, the hit the game ships, and the gap.
    One line, three weights. The value is the only thing here sized to be read from across the

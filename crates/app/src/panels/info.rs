@@ -331,6 +331,23 @@ pub fn PowerViewCard(
                                 fold: fold(crate::info_fold_store::section::execution(group.title)),
                             }
                         }
+                        // How far into ED this power's slotting is (info-panel-revamp-4), with
+                        // the reader's switch between what the slots add up to and what ED lets
+                        // count. Folded by default: a slotting audit is not a headline, and the
+                        // density caveat is the reason it sits here folded rather than open.
+                        if !view.enhancement_breakdown.is_empty() {
+                            FoldedBlock {
+                                title: "Enhancement Diversification",
+                                fold: fold(
+                                    crate::info_fold_store::section::ENHANCEMENT_DIVERSIFICATION_INFO
+                                        .to_string(),
+                                ),
+                                crate::ed_view::EdBreakdown {
+                                    rows: view.enhancement_breakdown.clone(),
+                                    switch: true,
+                                },
+                            }
+                        }
                         // The slotted procs, with what each does and how often it fires here —
                         // the beta's Proc Chance row and its proc controls, as one block. On
                         // this face because "how often does my proc go off in this power" is
@@ -375,7 +392,7 @@ pub fn PowerViewCard(
                         if !view.enhancement_breakdown.is_empty() {
                             FoldedBlock {
                                 title: "Enhancement Diversification",
-                                fold: fold(crate::info_fold_store::section::ENHANCEMENT_DIVERSIFICATION.to_string()),
+                                fold: fold(crate::info_fold_store::section::ENHANCEMENT_DIVERSIFICATION_DETAILS.to_string()),
                                 crate::ed_view::EdBreakdown { rows: view.enhancement_breakdown.clone() }
                             }
                         } else if !view.enhancement_bonuses.is_empty() {

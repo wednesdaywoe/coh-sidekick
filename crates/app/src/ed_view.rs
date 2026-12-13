@@ -169,21 +169,79 @@ pub fn EdTipHost() -> Element {
     }
 }
 
+/// Which of an aspect's two numbers an ED row leads with: what ED lets count (the build's
+/// actual enhancement) or what the slots add up to before ED. `Both` is the full line —
+/// `slotted → counted` — which the hover card and the Details tab keep; the Info tab's block
+/// switches between the two (info-panel-revamp-4).
+#[derive(Clone, Copy, PartialEq, Eq, Default)]
+pub enum EdValue {
+    Counted,
+    Slotted,
+    #[default]
+    Both,
+}
+
+impl EdValue {
+    pub fn label(self) -> &'static str {
+        match self {
+            EdValue::Counted => "Counted",
+            EdValue::Slotted => "Slotted",
+            EdValue::Both => "Both",
+        }
+    }
+    pub fn title(self) -> &'static str {
+        match self {
+            EdValue::Counted => "What ED lets count — what the build gets",
+            EdValue::Slotted => "What the slots add up to, before ED",
+            EdValue::Both => "Both numbers on one line",
+        }
+    }
+}
+
 /// One line per aspect: a bar with the ED steps marked, slotted against what counts, and how
-/// much ED takes.
+/// much ED takes. `switch` gives the block the reader's counted/slotted switch above its rows
+/// (the Info tab's copy, info-panel-revamp-4); the hover card and Details draw the full
+/// `slotted → counted` line with no switch.
 #[component]
-pub fn EdBreakdown(rows: Vec<AspectBreakdown>) -> Element {
+pub fn EdBreakdown(rows: Vec<AspectBreakdown>, #[props(default)] switch: bool) -> Element {
+    // The reader's answer lives with the block that draws the rows, not with the surface that
+    // mounts it: folding the block away and back should not lose which number they chose.
+    let mut mode = use_signal(|| EdValue::Counted);
+    let value = if switch { mode() } else { EdValue::Both };
     rsx! {
         div { class: "ed-breakdown",
+            if switch {
+                div {
+                    class: "damage-metric ed-switch",
+                    role: "radiogroup",
+                    "aria-label": "Which ED number the rows lead with",
+                    for choice in [EdValue::Counted, EdValue::Slotted] {
+                        button {
+                            key: "{choice.label()}",
+                            r#type: "button",
+                            role: "radio",
+                            class: if mode() == choice {
+                                "damage-metric__choice is-active"
+                            } else {
+                                "damage-metric__choice"
+                            },
+                            "aria-checked": mode() == choice,
+                            title: choice.title(),
+                            onclick: move |_| mode.set(choice),
+                            "{choice.label()}"
+                        }
+                    }
+                }
+            }
             for row in rows.iter() {
-                EdRow { key: "{row.aspect}", row: row.clone() }
+                EdRow { key: "{row.aspect}", row: row.clone(), value }
             }
         }
     }
 }
 
 #[component]
-fn EdRow(row: AspectBreakdown) -> Element {
+fn EdRow(row: AspectBreakdown, value: EdValue) -> Element {
     let total = row.slotted + row.alpha;
     // The bar's scale: a little past the last step, or past the total when it goes further.
     let scale = (row.thresholds[2] * 1.25)
@@ -200,9 +258,18 @@ fn EdRow(row: AspectBreakdown) -> Element {
             div { class: "ed-row__head",
                 span { class: "ed-row__name", {aspect_label(row.aspect)} }
                 span { class: "ed-row__values",
-                    "{percent(row.slotted)} slotted → "
-                    span { class: "ed-row__counted", "{percent(row.counted)}" }
-                    " counts"
+                    match value {
+                        EdValue::Both => rsx! {
+                            "{percent(row.slotted)} slotted → "
+                            span { class: "ed-row__counted", "{percent(row.counted)}" }
+                            " counts"
+                        },
+                        EdValue::Counted => rsx! {
+                            span { class: "ed-row__counted", "{percent(row.counted)}" }
+                            " counts"
+                        },
+                        EdValue::Slotted => rsx! { "{percent(row.slotted)} slotted" },
+                    }
                 }
             }
             div { class: "ed-row__bar",

@@ -36,6 +36,10 @@ pub mod section {
     pub const DAMAGE: &str = "info:damage";
     /// The power's headline effects on the Info tab.
     pub const EFFECTS: &str = "info:effects";
+    /// The ED breakdown on the Info tab (info-panel-revamp-4). Not in `OPEN_BY_DEFAULT`: the
+    /// block answers a question about slotting the reader already chose to study, and Gor
+    /// Coron's density caveat is the reason it is not on the first face open.
+    pub const ENHANCEMENT_DIVERSIFICATION_INFO: &str = "info:enhancement-diversification";
     pub const SLOTTED_PROCS: &str = "info:slotted-procs";
     pub const PERMA: &str = "info:perma";
 
@@ -58,7 +62,7 @@ pub mod section {
 
     /// The tier-by-tier damage table on the Details tab.
     pub const DAMAGE_TIERS: &str = "details:damage-tiers";
-    pub const ENHANCEMENT_DIVERSIFICATION: &str = "details:enhancement-diversification";
+    pub const ENHANCEMENT_DIVERSIFICATION_DETAILS: &str = "details:enhancement-diversification";
     pub const ENHANCEMENT_BONUSES: &str = "details:enhancement-bonuses";
 
     /// One of the Info tab's execution groups, keyed by its authored heading
@@ -194,7 +198,8 @@ mod tests {
             &section::effects("Debuffs"),
             &section::effects("Damage"),
             &section::effects("Special"),
-            section::ENHANCEMENT_DIVERSIFICATION,
+            section::ENHANCEMENT_DIVERSIFICATION_DETAILS,
+            section::ENHANCEMENT_DIVERSIFICATION_INFO,
             section::ENHANCEMENT_BONUSES,
             section::ACCEPTS,
         ];
