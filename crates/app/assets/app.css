@@ -5849,6 +5849,13 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
    number is a unit, not a title, and small-caps chrome here would compete with the value. */
 .stat-tile__label { font-size: 11px; color: var(--text-dim); }
 .stat-tile__base { font-size: 10px; color: var(--text-faint); }
+/* The hit-chance tile's "(capped from N)": provenance under the reading, at the same size and
+   ink as the shipped-value annotation, not the value's own 15px. Its own line, because inside a
+   narrow tile it would otherwise wrap mid-phrase against the value. */
+.stat-tile__cap {
+  display: block;
+  font-size: 10px; font-weight: 400; color: var(--text-faint);
+}
 
 /* Damage bar — three nested fills on one build-wide scale (see `DamageBar`). One hue, three
    depths: the eye reads depth as "more of the same thing", which is what the tiers are, where

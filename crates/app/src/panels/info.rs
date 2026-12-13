@@ -1038,6 +1038,15 @@ fn InfoLine(row: EffectRow) -> Element {
     }
 }
 
+/// Split a tile value that states a cap inline — the hit-chance row's
+/// `"47.7% (capped from 96.4%)"` — into the reading and the parenthetical, so the tile can
+/// render the second at the annotation's size. `None` for every other value: the marker is
+/// ours, authored in [`crate::view::power_view`], and nothing else carries it.
+fn split_cap_note(value: &str) -> Option<(&str, &str)> {
+    let at = value.find(" (capped from ")?;
+    Some((value[..at].trim_end(), &value[at + 1..]))
+}
+
 /// What the power costs to fire and where it reaches — a value over the word for it.
 ///
 /// Tiles rather than rows because these are the card's independent facts: nothing here is read
@@ -1064,7 +1073,21 @@ fn StatTiles(
                         // of its own sets nothing and the value falls back to plain ink, which
                         // is what keeps the coloured tiles worth finding.
                         span { class: "stat-tile__value", style: hue_style(row.token),
-                            {row.enhanced_final.clone().unwrap_or_else(|| row.base.clone())}
+                            {
+                                let value =
+                                    row.enhanced_final.clone().unwrap_or_else(|| row.base.clone());
+                                match split_cap_note(&value) {
+                                    // The hit-chance tile states its cap inline ("47.7% (capped
+                                    // from 96.4%)"); the parenthetical is provenance, not the
+                                    // reading, so it drops to the annotation's size instead of
+                                    // shouting with the value.
+                                    Some((main, note)) => rsx! {
+                                        "{main}"
+                                        span { class: "stat-tile__cap", "{note}" }
+                                    },
+                                    None => rsx! { "{value}" },
+                                }
+                            }
                         }
                         span { class: "stat-tile__label", "{row.label}" }
                         if row.enhanced_changed || row.final_changed {
