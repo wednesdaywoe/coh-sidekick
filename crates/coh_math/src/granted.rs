@@ -190,6 +190,12 @@ pub struct GrantedMagnitude {
     /// window says the same thing in words, "Ignores Buffs and Enhancements", so the fact
     /// travels with the row rather than being inferred from three equal numbers (ENT-4).
     pub ignores_strength: bool,
+    /// The row carries the bag's `toWho: "Self"` stamp: a penalty the CASTER suffers (Hasten's
+    /// End Drain, a self -ToHit crash), not something the power inflicts on a foe. The stamp
+    /// is the converter's and the window mirror's penalty mark — buff slots carry no recipient,
+    /// so `false` here means "no self mark", not "foe-facing": a self-only power's buffs are
+    /// reader-facing by the power's own targeting, which no row field states.
+    pub caster_facing: bool,
 }
 
 // ---------------------------------------------------------------------------
@@ -475,6 +481,15 @@ fn tier_for_aspects(
 /// that does: its −ToHit is enhanceable and its −Damage is not (ENT-4).
 fn ignores_strength(value: &Value) -> bool {
     value.get("ignoreStrength").and_then(Value::as_bool) == Some(true)
+}
+
+/// The bag's caster-penalty stamp: `toWho: "Self"` on the value — the converter's
+/// `isSelfTargeting` mark and the window mirror's `self_marked`, on the outer object for a
+/// single-slot family (`damageDebuff`) and on the per-type entry for a by-type one (`slow`,
+/// `resistanceDebuff`). Read off the same authored entry the row's number comes from, the way
+/// [`ignores_strength`] is.
+fn states_self(value: &Value) -> bool {
+    value.get("toWho").and_then(Value::as_str) == Some("Self")
 }
 
 /// The authored entry a row's BASE was actually read from.
@@ -2186,6 +2201,7 @@ pub fn resolve_display_bag(
                 // unresolvable; claiming IgnoreStrength here would state something about the
                 // source template that the source template does not say.
                 ignores_strength: ignores_strength(collapsed_source(value, config)),
+                caster_facing: states_self(value),
             });
             continue;
         }
@@ -2210,6 +2226,9 @@ pub fn resolve_display_bag(
         }
 
         let unenhanceable = from_split_slot || ignores_strength(collapsed_source(value, config));
+        // The recipient mark follows the same authored entry as the enhanceability mark: the
+        // first entry of a collapsed by-type value, the object itself otherwise.
+        let caster_facing = states_self(collapsed_source(value, config));
         let tier = match quantity {
             _ if unenhanceable => ThreeTier::flat(base),
             // A mez and a knockback's distance are scaled by the bonus named by the EFFECT
@@ -2246,6 +2265,7 @@ pub fn resolve_display_bag(
                 .flatten(),
             duration: recorded_duration(effects, bag_key, quantity),
             ignores_strength: unenhanceable,
+            caster_facing,
         });
 
         // The same buff or debuff applied again at a different length (Inner Light's 10s burst
@@ -2281,6 +2301,8 @@ pub fn resolve_display_bag(
                     by_type_label: None,
                     duration: Some(seconds),
                     ignores_strength: unenhanceable,
+                    // The variant clones its parent's value, stamp included.
+                    caster_facing,
                 });
             }
         }
@@ -2369,7 +2391,7 @@ fn mez_face_label(power: &Power, effect_key: &str, value: &Value, label: &str) -
     if spelled && !power.affects_foe() {
         return format!("{label} Prot");
     }
-    if value.get("toWho").and_then(Value::as_str) == Some("Self") {
+    if states_self(value) {
         return format!("{label} (Self)");
     }
     label.to_string()
@@ -2394,7 +2416,8 @@ fn push_expanded_rows(
                 type_key: &str,
                 label: String,
                 tier: ThreeTier,
-                unenhanceable: bool| {
+                unenhanceable: bool,
+                caster_facing: bool| {
         rows.push(GrantedMagnitude {
             row_key: format!("{effect_key}_{type_key}"),
             effect_key: effect_key.to_string(),
@@ -2408,6 +2431,7 @@ fn push_expanded_rows(
             // Keyed `{effect_key}_{type_key}`, which `durations` never holds — see the field.
             duration: None,
             ignores_strength: unenhanceable,
+            caster_facing,
         });
     };
 
@@ -2421,13 +2445,21 @@ fn push_expanded_rows(
                 continue;
             };
             let label = format!("{}: {}", config.label, effect_registry::mez_label(type_key));
-            push(rows, type_key, label, ThreeTier::flat(magnitude), false);
+            // Bare-number entries carry no mark of their own; the slot's own stamp stands.
+            push(
+                rows,
+                type_key,
+                label,
+                ThreeTier::flat(magnitude),
+                false,
+                states_self(value),
+            );
         }
         return true;
     }
 
     if is_by_type_object(value) {
-        for (type_key, label, percent, unenhanceable) in
+        for (type_key, label, percent, unenhanceable, caster_facing) in
             expand_by_type_entries(value, &config.label, scope, db, level)
         {
             if percent == 0.0 {
@@ -2437,7 +2469,7 @@ fn push_expanded_rows(
                 true => ThreeTier::flat(percent),
                 false => tier_for_config(config, percent, enhancement, g, clamps),
             };
-            push(rows, &type_key, label, tier, unenhanceable);
+            push(rows, &type_key, label, tier, unenhanceable, caster_facing);
         }
         return true;
     }
@@ -2452,6 +2484,7 @@ fn push_expanded_rows(
                 config.label.clone(),
                 ThreeTier::flat(percent),
                 ignores_strength(value),
+                states_self(value),
             );
         }
         return true;
@@ -2468,17 +2501,20 @@ fn push_expanded_rows(
 /// templates: Venom Grenade's eight −Resistance types are all `IgnoreStrength`, but nothing
 /// makes that a property of the key. The collapse therefore needs the marks to agree as well
 /// as the numbers: one `(All)` row cannot say two things about whether slotting reaches it.
+/// The recipient mark (`toWho: "Self"`, stamped per entry on the self-penalty families)
+/// follows the same rule — a mixed bag collapses to nothing only on the numbers and the
+/// enhanceability, and its per-type rows keep each entry's own mark.
 fn expand_by_type_entries(
     value: &Value,
     label_prefix: &str,
     scope: TableScope<'_>,
     db: &PowerDatabase,
     level: i32,
-) -> Vec<(String, String, f64, bool)> {
+) -> Vec<(String, String, f64, bool, bool)> {
     let Some(object) = value.as_object() else {
         return Vec::new();
     };
-    let resolved: Vec<(String, f64, bool)> = object
+    let resolved: Vec<(String, f64, bool, bool)> = object
         .iter()
         .filter(|(_, entry)| !entry.is_null() && entry.as_f64() != Some(0.0))
         .map(|(type_key, entry)| {
@@ -2486,6 +2522,7 @@ fn expand_by_type_entries(
                 type_key.clone(),
                 resistance_fraction(db, scope, entry, level) * 100.0,
                 ignores_strength(entry),
+                states_self(entry),
             )
         })
         .collect();
@@ -2495,31 +2532,35 @@ fn expand_by_type_entries(
 
     let all_same = resolved
         .iter()
-        .all(|(_, percent, _)| (percent - resolved[0].1).abs() < 0.001);
+        .all(|(_, percent, _, _)| (percent - resolved[0].1).abs() < 0.001);
     let all_agree_on_strength = resolved
         .iter()
-        .all(|(_, _, unenhanceable)| *unenhanceable == resolved[0].2);
-    let has_all_key = resolved.iter().any(|(type_key, _, _)| type_key == "all");
+        .all(|(_, _, unenhanceable, _)| *unenhanceable == resolved[0].2);
+    let all_agree_on_self = resolved
+        .iter()
+        .all(|(_, _, _, caster_facing)| *caster_facing == resolved[0].3);
+    let has_all_key = resolved.iter().any(|(type_key, _, _, _)| type_key == "all");
     let covers_all_primary = has_all_key
         || ALL_PRIMARY_DAMAGE_TYPES.iter().all(|damage_type| {
             resolved
                 .iter()
-                .any(|(type_key, _, _)| type_key == damage_type)
+                .any(|(type_key, _, _, _)| type_key == damage_type)
         });
-    if all_same && all_agree_on_strength && covers_all_primary {
+    if all_same && all_agree_on_strength && all_agree_on_self && covers_all_primary {
         return vec![(
             "_all".to_string(),
             format!("{label_prefix} (All)"),
             resolved[0].1,
             resolved[0].2,
+            resolved[0].3,
         )];
     }
 
     resolved
         .into_iter()
-        .map(|(type_key, percent, unenhanceable)| {
+        .map(|(type_key, percent, unenhanceable, caster_facing)| {
             let label = format!("{label_prefix}: {}", effect_registry::type_label(&type_key));
-            (type_key, label, percent, unenhanceable)
+            (type_key, label, percent, unenhanceable, caster_facing)
         })
         .collect()
 }

@@ -516,6 +516,11 @@ struct ResourceEntry {
     /// `!reachesCaster` — set only on the four regen/recovery buff slots, exactly as the
     /// converter sets it.
     not_on_caster: bool,
+    /// The atom's recipient is the caster: the drain/debuff slot carries the `toWho: "Self"`
+    /// stamp the penalty slots carry, so a display reading the row can tell the caster's own
+    /// crash (Hasten's End Drain) from a foe drain (Transference). A queue that mixes the two
+    /// drops the mark in the fold, as it drops a mixed `ignoreStrength` (ENT-4).
+    to_self: bool,
     duration: Option<f64>,
 }
 
@@ -546,6 +551,7 @@ fn fold_resource_slot(entries: &[ResourceEntry]) -> (Option<Obj>, Option<f64>) {
     let mut cur_table: Option<String> = None;
     let mut cur_dur: Option<f64> = None;
     let mut cur_ignores = false;
+    let mut cur_self = false;
     for e in entries {
         if e.duration_only {
             if let Some(d) = e.duration {
@@ -559,6 +565,14 @@ fn fold_resource_slot(entries: &[ResourceEntry]) -> (Option<Obj>, Option<f64>) {
             cur.as_mut()
                 .expect("same_table implies a current entry")
                 .remove("ignoreStrength");
+        }
+        // The same all-entries rule on the recipient mark: a mixed queue (one self crash, one
+        // foe drain on the same table) states neither, as it states no ignoreStrength.
+        if same_table && cur_self != e.to_self {
+            cur_self = false;
+            cur.as_mut()
+                .expect("same_table implies a current entry")
+                .remove("toWho");
         }
         if same_table {
             let obj = cur.as_mut().expect("same_table implies a current entry");
@@ -602,6 +616,10 @@ fn fold_resource_slot(entries: &[ResourceEntry]) -> (Option<Obj>, Option<f64>) {
             cur_ignores = e.ignore_strength;
             if cur_ignores {
                 o.insert("ignoreStrength".into(), Value::Bool(true));
+            }
+            cur_self = e.to_self;
+            if cur_self {
+                o.insert("toWho".into(), Value::String("Self".into()));
             }
             cur = Some(o);
             cur_table = e.table.clone();
@@ -2234,7 +2252,7 @@ fn route(
     }
 
     // One resource queue entry, with the fields the converter carries per slot.
-    let resource = |not_on_caster: bool, replace: bool| ResourceEntry {
+    let resource = |not_on_caster: bool, replace: bool, to_self: bool| ResourceEntry {
         duration_only: false,
         scale,
         table: a.modifier_table.as_deref().map(str::to_owned),
@@ -2243,6 +2261,7 @@ fn route(
         ignore_strength: ignores,
         replace,
         not_on_caster,
+        to_self,
         duration: dur,
     };
 
@@ -2496,28 +2515,28 @@ fn route(
                     "maxHPBuff"
                 };
                 let replace = a.stacking == Some(Stacking::Replace);
-                s.queue_resource(key, resource(false, replace));
+                s.queue_resource(key, resource(false, replace, false));
             } else {
-                s.queue_resource("healing", resource(false, false));
+                s.queue_resource("healing", resource(false, false, false));
             }
         }
-        EffectType::MaxEndurance => s.queue_resource("maxEndBuff", resource(false, false)),
+        EffectType::MaxEndurance => s.queue_resource("maxEndBuff", resource(false, false, false)),
         EffectType::Endurance => {
             if asp == Some(Aspect::Res) {
                 s.slot_sub(ddr_key, "endurance", dur, row.effect());
             } else if asp == Some(Aspect::Str) {
                 s.slot_sub("specialBuff", "endurance", dur, row.effect());
             } else if is_debuff || scale < 0.0 {
-                s.queue_resource("enduranceDrain", resource(false, false));
+                s.queue_resource("enduranceDrain", resource(false, false, is_self));
             } else {
-                s.queue_resource("enduranceGain", resource(false, false));
+                s.queue_resource("enduranceGain", resource(false, false, false));
             }
         }
         EffectType::Recovery => {
             if asp == Some(Aspect::Res) {
                 s.slot_sub(ddr_key, "recovery", dur, row.effect());
             } else if is_debuff || scale < 0.0 {
-                s.queue_resource("recoveryDebuff", resource(false, false));
+                s.queue_resource("recoveryDebuff", resource(false, false, is_self));
             } else {
                 let off_caster = !reaches_caster(a, targets);
                 let key = if ignores {
@@ -2525,14 +2544,14 @@ fn route(
                 } else {
                     "recoveryBuff"
                 };
-                s.queue_resource(key, resource(off_caster, false));
+                s.queue_resource(key, resource(off_caster, false, false));
             }
         }
         EffectType::Regeneration => {
             if asp == Some(Aspect::Res) {
                 s.slot_sub(ddr_key, "regeneration", dur, row.effect());
             } else if is_debuff || scale < 0.0 {
-                s.queue_resource("regenDebuff", resource(false, false));
+                s.queue_resource("regenDebuff", resource(false, false, is_self));
             } else if a.stack_by_attrib_and_key == Some(true)
                 && matches!(a.stacking, Some(Stacking::Stack | Stacking::Continuous))
             {
@@ -2560,7 +2579,7 @@ fn route(
                 } else {
                     "regenBuff"
                 };
-                s.queue_resource(key, resource(off_caster, false));
+                s.queue_resource(key, resource(off_caster, false, false));
             }
         }
         EffectType::Absorb => {
@@ -2596,7 +2615,7 @@ fn route(
             } else if asp == Some(Aspect::Str) {
                 s.slot_sub("specialBuff", "absorb", dur, row.effect());
             } else {
-                s.queue_resource("absorb", resource(false, false));
+                s.queue_resource("absorb", resource(false, false, false));
             }
         }
         EffectType::ToHit => {
