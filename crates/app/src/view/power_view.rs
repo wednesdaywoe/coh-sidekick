@@ -1042,21 +1042,23 @@ fn effect_sections(
     ORDER
         .iter()
         .filter_map(|title| {
-            let rows: Vec<EffectRow> = magnitudes
-                .iter()
-                .filter(|magnitude| section_title(magnitude.category) == Some(title))
-                // `None` is the full face. `Some` is the authored summary's own list, and an
-                // empty one means it named nothing — which promotes nothing, not everything.
-                // The list is not the whole rule: a caster-facing row (a self-penalty like
-                // Hasten's End Drain) leads whatever the summary says, because it is something
-                // the power does to the reader (info-panel-revamp-2).
-                .filter(|magnitude| {
-                    headline.is_none_or(|keys| {
-                        keys.contains(magnitude.effect_key.as_str()) || magnitude.caster_facing
+            let rows = merge_typed_rows(
+                magnitudes
+                    .iter()
+                    .filter(|magnitude| section_title(magnitude.category) == Some(title))
+                    // `None` is the full face. `Some` is the authored summary's own list, and an
+                    // empty one means it named nothing — which promotes nothing, not everything.
+                    // The list is not the whole rule: a caster-facing row (a self-penalty like
+                    // Hasten's End Drain) leads whatever the summary says, because it is something
+                    // the power does to the reader (info-panel-revamp-2).
+                    .filter(|magnitude| {
+                        headline.is_none_or(|keys| {
+                            keys.contains(magnitude.effect_key.as_str()) || magnitude.caster_facing
+                        })
                     })
-                })
-                .map(effect_row)
-                .collect();
+                    .map(effect_row)
+                    .collect(),
+            );
             (!rows.is_empty()).then_some(EffectSection { title, rows })
         })
         .collect()
@@ -1173,6 +1175,67 @@ fn effect_row(granted: &GrantedMagnitude) -> EffectRow {
     }
 }
 
+/// Fold by-type rows that read the same into one line, joining their types with commas —
+/// Murky Cloud's `Res: Cold` and `Res: Fire` at the same number are one fact said twice, so
+/// they become `Res: Cold, Fire` and the panel stops making the reader diff two rows to learn
+/// they agree (info-panel-revamp-8).
+///
+/// The fold is display-only and narrow on purpose. It touches a row whose label is `stem:
+/// type` with a PLAIN type — the by-type expansion's own shape — and only folds rows whose
+/// entire rendered face agrees: same stat colour, same tiers, same annotations, same enhance
+/// columns. A row carrying `(All)`, a conditional name, a duration, or a different number is
+/// its own fact and passes through untouched, as does anything not shaped `stem: type`.
+/// Merging is positional-stable: the first row of an agreeing run keeps its place and its key,
+/// and the joined types read in the order the engine listed them.
+fn merge_typed_rows(rows: Vec<EffectRow>) -> Vec<EffectRow> {
+    /// A fingerprint of the rendered face a fold compares, minus the label itself — two rows
+    /// fold only when every column the reader sees between them matches.
+    fn face(row: &EffectRow) -> String {
+        format!(
+            "{:?}|{:?}|{:?}|{:?}|{}|{:?}|{:?}|{}|{}",
+            row.token,
+            row.magnitude,
+            row.duration,
+            row.mechanic,
+            row.base,
+            row.enhanced,
+            row.enhanced_final,
+            row.enhanced_changed,
+            row.final_changed,
+        )
+    }
+
+    let mut out: Vec<EffectRow> = Vec::with_capacity(rows.len());
+    // The first row of each agreeing run, by (stem, face), so a run folds into its own head
+    // rather than into whatever row happens to precede it. The stem is owned because `row` is
+    // moved into `out` on a miss, which would end any borrow of its label.
+    let mut heads: std::collections::HashMap<(String, String), usize> =
+        std::collections::HashMap::new();
+    for row in rows {
+        let Some((stem, types)) = row.label.split_once(": ") else {
+            out.push(row);
+            continue;
+        };
+        // A type that already carries an annotation of its own — `(All)`, `(others)`, a
+        // duration — is not a plain name to join; leave the row standing on its own.
+        if types.contains(|c: char| !c.is_alphanumeric() && c != '-' && c != ' ') {
+            out.push(row);
+            continue;
+        }
+        let key = (stem.to_string(), face(&row));
+        match heads.get(&key) {
+            Some(&head) => {
+                out[head].label = format!("{}, {}", out[head].label, types);
+            }
+            None => {
+                heads.insert(key, out.len());
+                out.push(row);
+            }
+        }
+    }
+    out
+}
+
 /// The post-ED slotted bonuses, as the beta's summary reads them: aspect name, percent.
 fn enhancement_bonus_rows(projection: &PowerProjection) -> Vec<(String, String)> {
     projection
@@ -1286,6 +1349,94 @@ mod tests {
     use super::*;
     use coh_data::{DatasetId, PowerDatabase, PowersetSelection, SelectedPower};
     use std::path::PathBuf;
+
+    /// A bare [`EffectRow`] for the merge tests: only the label and the tiers vary, everything
+    /// else is a fixed stand-in so two rows differ solely on what the test sets.
+    fn row(label: &str, base: &str, enhanced: Option<&str>, final_: Option<&str>) -> EffectRow {
+        EffectRow {
+            key: label.to_string(),
+            label: label.to_string(),
+            token: "res",
+            magnitude: None,
+            duration: None,
+            mechanic: None,
+            base: base.to_string(),
+            enhanced: enhanced.map(str::to_string),
+            enhanced_final: final_.map(str::to_string),
+            enhanced_changed: enhanced.is_some(),
+            final_changed: final_.is_some(),
+        }
+    }
+
+    /// Two by-type rows reading the same fold into one line, types comma-joined in engine order
+    /// (info-panel-revamp-8) — the Murky Cloud case: `Res: Cold` and `Res: Fire` at one number
+    /// are a single fact, so the panel says it once.
+    #[test]
+    fn identical_typed_rows_fold_into_one() {
+        let merged = merge_typed_rows(vec![
+            row("Res: Cold", "47.25%", Some("60%"), Some("71.25%")),
+            row("Res: Fire", "47.25%", Some("60%"), Some("71.25%")),
+        ]);
+        assert_eq!(merged.len(), 1);
+        assert_eq!(merged[0].label, "Res: Cold, Fire");
+        assert_eq!(merged[0].base, "47.25%");
+    }
+
+    /// The real Murky Cloud ordering: four rows, two numbers, interleaved — Cold and Fire share
+    /// 47% with Energy between them, Energy and Neg share 31%. Each run folds into its own head
+    /// across the gap, so the panel shows two lines, not four (info-panel-revamp-8).
+    #[test]
+    fn interleaved_runs_fold_by_value_not_by_adjacency() {
+        let merged = merge_typed_rows(vec![
+            row("Res: Cold", "47.25%", None, None),
+            row("Res: Energy", "31.5%", None, None),
+            row("Res: Fire", "47.25%", None, None),
+            row("Res: Neg", "31.5%", None, None),
+        ]);
+        assert_eq!(merged.len(), 2);
+        assert_eq!(merged[0].label, "Res: Cold, Fire");
+        assert_eq!(merged[0].base, "47.25%");
+        assert_eq!(merged[1].label, "Res: Energy, Neg");
+        assert_eq!(merged[1].base, "31.5%");
+    }
+
+    /// Rows that read differently never fold, however alike their stems — a different tier is a
+    /// different fact.
+    #[test]
+    fn differing_values_stay_separate() {
+        let merged = merge_typed_rows(vec![
+            row("Res: Cold", "47.25%", None, None),
+            row("Res: Neg", "31.5%", None, None),
+        ]);
+        assert_eq!(merged.len(), 2);
+        assert_eq!(merged[0].label, "Res: Cold");
+        assert_eq!(merged[1].label, "Res: Neg");
+    }
+
+    /// A type carrying an annotation of its own — `(All)`, a conditional name — is not a plain
+    /// name to join, so it is left standing even when its number matches a neighbour.
+    #[test]
+    fn annotated_types_are_left_alone() {
+        let merged = merge_typed_rows(vec![
+            row("Res: Cold", "47.25%", None, None),
+            row("Res: Cold (All)", "47.25%", None, None),
+        ]);
+        assert_eq!(merged.len(), 2);
+        assert_eq!(merged[1].label, "Res: Cold (All)");
+    }
+
+    /// Anything not shaped `stem: type` passes through untouched — a headline row, a damage
+    /// component, a mez line: the fold is only for the by-type expansion's own shape.
+    #[test]
+    fn untyped_rows_pass_through() {
+        let merged = merge_typed_rows(vec![
+            row("+Recharge", "70%", None, None),
+            row("-End Drain", "1500%", None, None),
+        ]);
+        assert_eq!(merged.len(), 2);
+        assert_eq!(merged[0].label, "+Recharge");
+        assert_eq!(merged[1].label, "-End Drain");
+    }
 
     fn database(dataset: DatasetId) -> PowerDatabase {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
