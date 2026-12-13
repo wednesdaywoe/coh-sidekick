@@ -434,10 +434,12 @@ pub struct PowerView {
     /// trailing pairs list, with cast time filed away from the recharge it is read against.
     pub execution_groups: Vec<EffectSection>,
     pub sections: Vec<EffectSection>,
-    /// The rows the power's own authored summary names, flattened out of [`Self::sections`] —
-    /// what a surface with limited room leads with. Empty when the summary named nothing this
-    /// registry knows: every row still sits on the full face, so declining to classify costs a
-    /// promotion, never a row.
+    /// The rows a surface with limited room leads with, flattened out of [`Self::sections`]:
+    /// the ones the power's own authored summary names, plus every caster-facing row — a
+    /// self-penalty the summary never mentions (Hasten's End Drain) is still something the
+    /// power does to the reader. Empty when the summary named nothing this registry knows and
+    /// no row carries the self mark: every row still sits on the full face, so declining to
+    /// classify costs a promotion, never a row.
     ///
     /// Flat rather than sectioned because this is the short list by construction — a summary
     /// naming one debuff and one mez earns two headings over two rows, and a heading per row is
@@ -485,6 +487,7 @@ impl PowerView {
         // effect keys. Open — they named nothing we recognise, or wrote "Special" — promotes
         // nothing rather than everything: the rows stay on the full face where they already
         // live, so a gate that cannot classify makes the panel no denser than it is today.
+        // The self-mark promotion rides in `effect_sections`: a fact about the row, not the text.
         let headline_keys = match short_help.as_deref().map(effect_registry::summary_gate) {
             Some(SummaryGate::Named(keys)) => keys,
             _ => BTreeSet::new(),
@@ -1044,8 +1047,13 @@ fn effect_sections(
                 .filter(|magnitude| section_title(magnitude.category) == Some(title))
                 // `None` is the full face. `Some` is the authored summary's own list, and an
                 // empty one means it named nothing — which promotes nothing, not everything.
+                // The list is not the whole rule: a caster-facing row (a self-penalty like
+                // Hasten's End Drain) leads whatever the summary says, because it is something
+                // the power does to the reader (info-panel-revamp-2).
                 .filter(|magnitude| {
-                    headline.is_none_or(|keys| keys.contains(magnitude.effect_key.as_str()))
+                    headline.is_none_or(|keys| {
+                        keys.contains(magnitude.effect_key.as_str()) || magnitude.caster_facing
+                    })
                 })
                 .map(effect_row)
                 .collect();
