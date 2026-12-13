@@ -183,47 +183,10 @@ fn inherent_scope(db: &PowerDatabase) -> Vec<&Power> {
         .unwrap_or_default()
 }
 
-/// The display names this dataset's archetypes DECLARE as their own inherent. Those members
-/// of [`crate::INHERENT_SET`] are handed over by [`crate::inherent_grants`] against this
-/// same list, so the reconcile has to leave them alone.
-///
-/// Read from the archetype catalog, not spelled here. A catalog that
-/// fails to decode yields an empty set, which narrows [`archetype_gated`] to nothing and so
-/// preserves the pre-AUTOISSUE-2 scope rather than widening it on a bad read.
-///
-/// Public because it is half of the reconcile's scope rule, and a guard that wants to
-/// address the OTHER half — the headline inherents this leaves alone — needs the same set
-/// rather than a re-derivation that could drift from it.
-pub fn declared_inherent_names(db: &PowerDatabase) -> BTreeSet<String> {
-    db.archetypes()
-        .map(|archetypes| {
-            archetypes
-                .all()
-                .iter()
-                .map(|archetype| archetype.inherent.name.clone())
-                .collect()
-        })
-        .unwrap_or_default()
-}
-
-/// Does this power's gate read the build's ARCHETYPE rather than anything it had to pick
-/// (DATA-GAP AUTOISSUE-2)?
-///
-/// A fork can move an archetype's signature power out of its powerset into
-/// [`crate::INHERENT_SET`], auto-issue it, and gate it `$archetype @Class_<AT> ==`.
-/// Thunderspy does that with the Stalker's Hide and Placate, the Mastermind's Hold Ground
-/// and eight Kheldian travel powers — and then reuses the vacated powerset name slots for
-/// OTHER powers, so those powers are reachable from nowhere else. An archetype gate names
-/// no power token, so [`pick_gated`] reads false on every one of them and they were never
-/// in scope for the reconcile to grant.
-///
-/// `declared` is what keeps this from granting anything twice: an archetype's own headline
-/// inherent (Vigilance, Containment, Domination …) carries this very gate shape, and
-/// [`crate::inherent_grants`] already hands those over.
-pub fn archetype_gated(power: &Power, declared: &BTreeSet<String>) -> bool {
-    !declared.contains(&power.name) && has_archetype_gate(power)
-}
-
+/// Does this power's gate read the build's ARCHETYPE (`@Class_<AT>`) rather than a pick
+/// (DATA-GAP AUTOISSUE-2)? A fork can move a signature power into [`crate::INHERENT_SET`],
+/// auto-issue it, and reuse the vacated powerset name for OTHERS, so [`pick_gated`] reads
+/// false on it; the scope caller excludes declared inherents by ident so nothing grants twice.
 fn has_archetype_gate(power: &Power) -> bool {
     requires(power).is_some_and(|gate| gate.iter().any(|token| token.starts_with("@Class_")))
 }
