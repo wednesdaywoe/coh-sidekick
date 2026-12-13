@@ -8,8 +8,8 @@
 
 use crate::apply::power_enhancement;
 use crate::enhancement::{
-    apply_ed, filter_alpha_by_allowed_enhancements, raw_power_enhancement_bonuses,
-    schedule_for_aspect,
+    allowed_aspect_keys, apply_ed, filter_alpha_by_allowed_enhancements,
+    raw_power_enhancement_bonuses, schedule_for_aspect,
 };
 use crate::incarnates::AlphaEnhancement;
 use coh_data::{CharacterState, CombatContext, Enhancement, Level, Power, PowerDatabase};
@@ -39,8 +39,9 @@ pub struct AspectBreakdown {
     pub thresholds: [f64; 3],
 }
 
-/// Each aspect the power's slotting enhances, in [`power_enhancement`]'s terms. Empty for a
-/// power with nothing slotted, or a dataset without enhancement curves.
+/// Each aspect the power's slotting enhances, in [`power_enhancement`]'s terms, restricted to
+/// the aspects the power accepts via `allowed_enhancements` (absent ⇒ every aspect). Empty for
+/// a power with nothing slotted, or a dataset without enhancement curves.
 pub fn power_enhancement_breakdown(
     slots: &[Option<Enhancement>],
     power: &Power,
@@ -70,6 +71,10 @@ pub fn power_enhancement_breakdown(
     );
     let counted = power_enhancement(slots, power, alpha, level, combat, db, &mut quiet);
     let allowed = power.allowed_enhancements.as_deref();
+    // Only the aspects the power itself accepts get a row (info-panel-revamp-5): the game's
+    // slot picker enforces the same list, so a slotted unaccepted aspect is a save the game
+    // would not have produced, and its ED stage is noise. Absent list ⇒ every aspect stands.
+    let accepted = allowed_aspect_keys(allowed);
     let (alpha_total, alpha_bypass) = if alpha.active {
         (
             filter_alpha_by_allowed_enhancements(&alpha.bonuses, allowed),
@@ -79,6 +84,7 @@ pub fn power_enhancement_breakdown(
         Default::default()
     };
     raw.iter()
+        .filter(|(aspect, _)| accepted.as_ref().is_none_or(|keys| keys.contains(*aspect)))
         .filter_map(|(aspect, slotted)| {
             let schedule = schedule_for_aspect(aspect, curves)?;
             let thresholds = curves.schedules.get(schedule).ed_thresholds;

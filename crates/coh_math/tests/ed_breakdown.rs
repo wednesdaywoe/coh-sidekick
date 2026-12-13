@@ -190,13 +190,70 @@ fn the_next_point_is_worth_what_the_card_says() {
     );
 }
 
+const ILLUSION: &str = "controller/illusion-control";
+const FLASH: &str = "Flash";
+
+/// A level-50 Controller holding Flash with these slots.
+fn flash_build(slots: Vec<Option<Enhancement>>) -> CharacterState {
+    let mut state = CharacterState::empty(DatasetId::Homecoming);
+    state.level = 50;
+    state.archetype.id = Some("controller".into());
+    state.primary.id = Some(ILLUSION.into());
+    let mut power = SelectedPower::picked(FLASH, ILLUSION, 1);
+    power.slots = slots;
+    state.primary.powers = vec![power];
+    state
+}
+
+/// ED lists only the aspects the power itself accepts (info-panel-revamp-5): Flash allows
+/// Hold, EnduranceReduction, Recharge and Accuracy, so a Confuse/Sleep/Damage IO slotted into
+/// it — a save the game would not have produced — earns no row. A power with no allowed list
+/// accepts everything and is unchanged.
+#[test]
+fn an_unaccepted_aspect_gets_no_row() {
+    let db = load();
+    let state = flash_build(vec![
+        io("Hold"),
+        io("Recharge"),
+        io("Accuracy"),
+        io("EnduranceReduction"),
+        io("Confuse"),
+        io("Sleep"),
+        io("Damage"),
+    ]);
+    let projection = coh_math::recalculate(&state, &db)
+        .power_projection
+        .into_iter()
+        .find(|p| p.power_internal_name == FLASH)
+        .expect("Flash projected");
+    let aspects: Vec<&str> = projection
+        .enhancement_breakdown
+        .iter()
+        .map(|r| r.aspect)
+        .collect();
+    for accepted in ["hold", "recharge", "accuracy", "endurance"] {
+        assert!(
+            aspects.contains(&accepted),
+            "{accepted} missing from {aspects:?}"
+        );
+    }
+    for dropped in ["confuse", "sleep", "damage"] {
+        assert!(
+            !aspects.contains(&dropped),
+            "{dropped} has no row on Flash: {aspects:?}"
+        );
+    }
+}
+
 /// Nothing slotted, nothing to break down.
 #[test]
 fn an_unslotted_power_has_no_breakdown() {
     let db = load();
-    assert!(projected(&build(vec![None], None), &db)
-        .enhancement_breakdown
-        .is_empty());
+    assert!(
+        projected(&build(vec![None], None), &db)
+            .enhancement_breakdown
+            .is_empty()
+    );
 }
 
 /// A preview of slots the build doesn't hold yet reads what a build holding them shows, with and

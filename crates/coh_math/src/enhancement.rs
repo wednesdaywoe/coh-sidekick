@@ -939,13 +939,15 @@ pub fn intern_aspect_key(normalized: &str) -> Option<&'static str> {
         .find(|aspect| *aspect == normalized)
 }
 
-/// The set of aspect keys an Alpha buff may reach on a power, from its `allowed_enhancements`
-/// list (the beta's `allowedAspectKeys`). `None` (the field is ABSENT on the wire) means
-/// "accept every aspect" (the beta's `null` gate); `Some(set)` accepts only the listed
-/// categories' aspects, and an EMPTY list yields an empty set: accept none. Absent ≠ empty is
-/// load-bearing (127 field-less pseudo-pet powers accept everything, an `allowedEnhancements:
-/// []` power accepts nothing), so the caller passes `Option<&[String]>`, not a flattened slice.
-fn allowed_aspect_keys(
+/// The set of aspect keys a power accepts from its `allowed_enhancements` list (the beta's
+/// `allowedAspectKeys`). `None` (the field is ABSENT on the wire) means "accept every aspect"
+/// (the beta's `null` gate); `Some(set)` accepts only the listed categories' aspects, and an
+/// EMPTY list yields an empty set: accept none. Absent ≠ empty is load-bearing (127 field-less
+/// pseudo-pet powers accept everything, an `allowedEnhancements: []` power accepts nothing), so
+/// the caller passes `Option<&[String]>`, not a flattened slice. Gates which Alpha aspects a
+/// power accepts ([`filter_alpha_by_allowed_enhancements`]) and which of a power's slotted
+/// aspects its ED breakdown lists ([`crate::ed_breakdown::power_enhancement_breakdown`]).
+pub(crate) fn allowed_aspect_keys(
     allowed: Option<&[String]>,
 ) -> Option<std::collections::HashSet<&'static str>> {
     let allowed = allowed?;
