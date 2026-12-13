@@ -3,8 +3,8 @@
   "dataset": "brainstorm",
   "inputs": {
     "bundle": "contract/brainstorm/bundle.json.gz",
-    "bundleFnv1a64": "bfd2ef41464fbe6b",
-    "bundleBytes": 2454949,
+    "bundleFnv1a64": "1ea00d4e6c01d686",
+    "bundleBytes": 2454959,
     "builds": "fixtures/totals/brainstorm/synthetic.jsonl",
     "buildsFnv1a64": "d982cef8dfcb9b7f",
     "buildsBytes": 132883
