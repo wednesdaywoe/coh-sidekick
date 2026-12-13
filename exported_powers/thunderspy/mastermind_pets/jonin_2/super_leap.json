@@ -62,7 +62,7 @@
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -109,7 +109,7 @@
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -156,7 +156,7 @@
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -203,7 +203,7 @@
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",

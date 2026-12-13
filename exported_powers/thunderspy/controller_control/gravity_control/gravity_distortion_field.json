@@ -547,7 +547,7 @@
       "templates": [
         {
           "attribs": [
-            "Magic_Carpet"
+            "Token_Add"
           ],
           "type": "Constant",
           "application_type": "OnTick",

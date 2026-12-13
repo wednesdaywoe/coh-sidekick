@@ -199,6 +199,11 @@ fn ProcChance(roll: ProcRoll) -> Element {
             "This power is flagged to fire no procs, so the piece only counts for its set bonuses.".to_string(),
             true,
         ),
+        ProcRoll::Fixed { chance } => (
+            format!("{} per eligible roll", pct(chance)),
+            "The game specifies this probability directly.".to_string(),
+            false,
+        ),
         ProcRoll::Unrated => (
             "no proc rate in the data".to_string(),
             "The proc data names no PPM for this piece, so no chance is stated rather than a guessed one.".to_string(),

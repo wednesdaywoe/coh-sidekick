@@ -1,7 +1,7 @@
 {
   "schema": "bin-crawler-export-manifest/3",
   "note": "parser_fingerprint is the sha256 of the powers exporter (every .py in bin_crawler) at export time. If it disagrees with the current committed exporter source, THIS tree is stale \u2014 re-run export_powers for this dataset and commit. Guarded by audit:export-integrity (staleness). `source` names the assets shard the bytes were read from; guarded by audit:export-integrity (provenance). `content_digest` is the sha256 of the bytes this export WROTE; guarded by audit:export-integrity (contents).",
-  "parser_fingerprint": "c0d8c01708ae623e2b86fa885f9a40127d3d0c12e7a9e4e6660a51deb07218f7",
+  "parser_fingerprint": "c6d47adc3af7c156b424b5cb5c384d76ce2049c0359c1dd15e6cca79c6a27056",
   "source": {
     "assets_dir": "/mnt/games-1tb/Games/coh-sweettea/drive_c/users/jiiwii/AppData/Local/Thunderspy Gaming/Sweet Tea/tspy",
     "shard": "tspy",
@@ -14,8 +14,9 @@
       }
     ]
   },
-  "content_digest": "818b845c46e576866b4d4c138124ef286a188339d5252411a3dcb521b82ba1dd",
+  "content_digest": "822c44811a6c1b575cade873625cfc2613dacbabe5bc301b7a15a8c758a1758c",
   "file_count": 16711,
   "categories": 59,
-  "power_files": 10557
+  "power_files": 10557,
+  "snapshot_note": "The unreleased Stheno's Venom and Strike records are held at their prior revision."
 }

@@ -8,11 +8,13 @@ use coh_data::{CharacterState, DatasetId, Enhancement, PowerDatabase, SelectedPo
 use coh_math::procs::{slotted_procs, ProcRoll};
 use std::path::PathBuf;
 
-fn load() -> PowerDatabase {
-    let path =
-        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../contract/homecoming/bundle.json.gz");
+fn load(dataset: DatasetId) -> PowerDatabase {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../contract")
+        .join(dataset.as_str())
+        .join("bundle.json.gz");
     let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {path:?}: {e}"));
-    PowerDatabase::from_gz_bytes(&bytes).expect("load homecoming")
+    PowerDatabase::from_gz_bytes(&bytes).expect("load power database")
 }
 
 fn proc(set_id: &str, set_name: &str, io_name: &str) -> Enhancement {
@@ -26,11 +28,17 @@ fn proc(set_id: &str, set_name: &str, io_name: &str) -> Enhancement {
 }
 
 /// The PerCheck row for one slotted piece, or the whole ProcRoll if it scored differently.
-fn check(powerset: &str, power: &str, proc: Enhancement) -> ProcRoll {
-    let db = load();
-    let mut state = CharacterState::empty(DatasetId::Homecoming);
+fn check(
+    dataset: DatasetId,
+    archetype: &str,
+    powerset: &str,
+    power: &str,
+    proc: Enhancement,
+) -> ProcRoll {
+    let db = load(dataset);
+    let mut state = CharacterState::empty(dataset);
     state.level = 50;
-    state.archetype.id = Some("defender".to_string());
+    state.archetype.id = Some(archetype.to_string());
     let mut pick = SelectedPower::picked(power, powerset, 1);
     pick.slots = vec![Some(proc)];
     state.primary.powers = vec![pick];
@@ -52,6 +60,8 @@ fn entangling_aura_absorb_proc_reads_18_6_percent() {
     // toggle, so the area denominator is 0.25 + 0.75 × (1 + 15 × 0.15) = 2.6875:
     // 3 × 10 / (60 × 2.6875) = 18.6047%. Forcing single target would give 50%.
     let roll = check(
+        DatasetId::Homecoming,
+        "defender",
         "defender/nature-affinity",
         "Raging_Tempest",
         proc("superior_entomb", "Superior Entomb", "Chance for +Absorb"),
@@ -79,6 +89,8 @@ fn single_target_toggle_proc_keeps_its_denominator() {
     // Performance Shifter's +End is 1.5 PPM on its own 10s period. Stamina is an auto with no
     // radius, so the area denominator stays 1.0 and the chance stays 1.5 × 10 / 60 = 25%.
     let roll = check(
+        DatasetId::Homecoming,
+        "defender",
         "fitness",
         "Stamina",
         proc(
@@ -102,4 +114,21 @@ fn single_target_toggle_proc_keeps_its_denominator() {
     close(ppm_mod, 1.0, "ppm mod");
     close(area_factor, 1.0, "single-target area denominator");
     close(chance, 0.25, "chance per check");
+}
+
+#[test]
+fn thunderspy_lockdown_keeps_its_fixed_chance_on_single_and_area_holds() {
+    for power in ["Dominate", "Total_Domination"] {
+        let roll = check(
+            DatasetId::Thunderspy,
+            "controller",
+            "controller/mind-control",
+            power,
+            proc("lockdown", "Lockdown", "Chance for Hold Mag 2"),
+        );
+        match roll {
+            ProcRoll::Fixed { chance } => close(chance, 0.25, power),
+            other => panic!("{power}: expected a fixed roll, got {other:?}"),
+        }
+    }
 }

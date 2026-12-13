@@ -2385,7 +2385,12 @@ fn route(
         EffectType::Mez => {
             let Some(sub) = a.sub_type else { return };
             if let Some(key) = mez_key(sub) {
-                if dataset == DatasetId::Thunderspy && scale < 0.0 && !table.contains("res_boolean")
+                if dataset == DatasetId::Thunderspy
+                    && scale < 0.0
+                    && !table.contains("res_boolean")
+                    && !(is_self
+                        && asp == Some(Aspect::Cur)
+                        && a.attrib_type == Some(AttribType::Magnitude))
                 {
                     return;
                 }
@@ -2619,6 +2624,17 @@ fn route(
                 );
             } else {
                 s.slot("accuracyBuff", dur, row.effect());
+            }
+        }
+        EffectType::Haste => {
+            if asp == Some(Aspect::Res) {
+                s.slot_sub(ddr_key, "haste", dur, row.effect());
+            } else if asp == Some(Aspect::Str) {
+                if is_debuff {
+                    s.penalty_slot("hasteDebuff", is_self, dur, row.self_marked(row.effect()));
+                } else {
+                    s.slot("hasteBuff", dur, row.effect());
+                }
             }
         }
         EffectType::RechargeTime => {

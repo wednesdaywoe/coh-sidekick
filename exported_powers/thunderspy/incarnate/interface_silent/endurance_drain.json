@@ -115,6 +115,116 @@
           ],
           "flags_raw": 1300
         }
+      ],
+      "child_effects": [
+        {
+          "chance": 1.0,
+          "ppm": 0.0,
+          "delay": 0.0,
+          "radius_inner": -1.0,
+          "radius_outer": -1.0,
+          "requires_expression": [],
+          "tags": [],
+          "flags": [
+            "PVEOnly"
+          ],
+          "is_pvp": "PVE_ONLY",
+          "requires_pv": "EITHER",
+          "requires_default": "SATISFIED",
+          "eval_flags": 0,
+          "templates": [
+            {
+              "attribs": [
+                "Endurance"
+              ],
+              "type": "Magnitude",
+              "application_type": "OnTick",
+              "aspect": "Current",
+              "target": "AnyAffected",
+              "table": "Melee_Ones",
+              "scale": -0.01,
+              "duration": "4.3 seconds",
+              "magnitude": 1.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 1.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Collective",
+              "stack": "StackThenIgnore",
+              "stack_limit": 4,
+              "stack_key": null,
+              "messages": {
+                "display_attacker_hit": "Your {PowerName} drains {PlayerDest} for {Damage} points of Endurance!",
+                "display_victim_hit": "You have been drained by {PowerName} for {Damage} points of Endurance!",
+                "display_float": null,
+                "display_attrib_defense_float": null
+              },
+              "flags": [
+                "IgnoreStrength",
+                "IgnoreResistance"
+              ],
+              "flags_raw": 1072
+            }
+          ]
+        },
+        {
+          "chance": 1.0,
+          "ppm": 0.0,
+          "delay": 0.0,
+          "radius_inner": -1.0,
+          "radius_outer": -1.0,
+          "requires_expression": [],
+          "tags": [],
+          "flags": [
+            "PVPOnly"
+          ],
+          "is_pvp": "PVP_ONLY",
+          "requires_pv": "EITHER",
+          "requires_default": "SATISFIED",
+          "eval_flags": 0,
+          "templates": [
+            {
+              "attribs": [
+                "Endurance"
+              ],
+              "type": "Magnitude",
+              "application_type": "OnTick",
+              "aspect": "Absolute",
+              "target": "AnyAffected",
+              "table": "Melee_Ones",
+              "scale": -0.5,
+              "duration": "4.3 seconds",
+              "magnitude": 1.0,
+              "delay": 0.0,
+              "duration_expression": [],
+              "magnitude_expression": [],
+              "application_period": 1.0,
+              "tick_chance": 1.0,
+              "tick_mag_multiplier": 1.0,
+              "tick_mag_additive": 0.0,
+              "jit_requires": [],
+              "caster_stack": "Collective",
+              "stack": "StackThenIgnore",
+              "stack_limit": 4,
+              "stack_key": null,
+              "messages": {
+                "display_attacker_hit": "Your {PowerName} drains {PlayerDest} for {Damage} points of Endurance!",
+                "display_victim_hit": "You have been drained by {PowerName} for {Damage} points of Endurance!",
+                "display_float": null,
+                "display_attrib_defense_float": null
+              },
+              "flags": [
+                "CancelOnMiss",
+                "IgnoreStrength"
+              ],
+              "flags_raw": 1300
+            }
+          ]
+        }
       ]
     }
   ],

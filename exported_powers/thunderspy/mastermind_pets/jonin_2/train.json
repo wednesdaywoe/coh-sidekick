@@ -60,7 +60,7 @@
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Duration",
           "application_type": "OnTick",
@@ -108,7 +108,7 @@
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Duration",
           "application_type": "OnTick",

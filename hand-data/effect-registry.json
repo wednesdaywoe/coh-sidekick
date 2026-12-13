@@ -186,6 +186,16 @@
         "to-hit"
       ]
     },
+    "hasteDebuff": {
+      "label": "-Haste",
+      "category": "debuff",
+      "format": "percent",
+      "calculation": "debuff",
+      "priority": 4,
+      "summaryTokens": [
+        "haste"
+      ]
+    },
     "accuracyDebuff": {
       "label": "-Accuracy",
       "category": "debuff",
@@ -366,6 +376,16 @@
         "to hit",
         "tohit",
         "to-hit"
+      ]
+    },
+    "hasteBuff": {
+      "label": "+Haste",
+      "category": "buff",
+      "format": "percent",
+      "calculation": "buff",
+      "priority": 4,
+      "summaryTokens": [
+        "haste"
       ]
     },
     "accuracyBuff": {

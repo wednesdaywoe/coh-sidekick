@@ -507,6 +507,20 @@ impl PowerDatabase {
         crate::InherentGrants::from_section(self.sections.get("levels"))
     }
 
+    /// A fork can restrict which character levels may slot an origin tier.
+    pub fn origin_slot_levels(&self, tier: &str) -> Option<std::ops::RangeInclusive<u64>> {
+        let entry = self
+            .sections
+            .get("levels")?
+            .get("ENHANCEMENT_AVAILABILITY")?
+            .get(tier)?;
+        if entry.get("limitsSlotting")?.as_bool()? {
+            Some(entry.get("minLevel")?.as_u64()?..=entry.get("maxLevel")?.as_u64()?)
+        } else {
+            None
+        }
+    }
+
     /// The power that carries an archetype's own inherent, matched by the display NAME the
     /// archetype declares for it (`Archetype::inherent.name`) against the `Inherent`
     /// powerset the converter builds.
@@ -521,6 +535,30 @@ impl PowerDatabase {
             .powers
             .iter()
             .find(|power| power.name == inherent_name)
+    }
+
+    /// Resolve a declared inherent for one archetype. The two Arachnos classes both declare
+    /// Conditioning. Thunderspy's Defender has a second Vigilance under a different internal id.
+    pub fn archetype_inherent_for(&self, archetype: &crate::Archetype) -> Option<&Power> {
+        let name = &archetype.inherent.name;
+        let members = &self.find_powerset(crate::INHERENT_SET)?.powers;
+        let mut named = members.iter().filter(|power| &power.name == name);
+        let first = named.next()?;
+        if named.next().is_none() {
+            return Some(first);
+        }
+        let class = self.class_name_of(&archetype.id)?;
+        let mut eligible = members.iter().filter(|power| {
+            &power.name == name
+                && crate::granted_powers::requires(power).is_some_and(|gate| {
+                    gate.iter()
+                        .any(|token| token.strip_prefix('@') == Some(class))
+                })
+        });
+        eligible
+            .clone()
+            .find(|power| power.ident() == name.as_str())
+            .or_else(|| eligible.next())
     }
 
     /// Every power reachable from this dataset, one shape, any origin.

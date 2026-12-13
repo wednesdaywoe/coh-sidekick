@@ -545,8 +545,8 @@ function emitDataset(dataset) {
   // in, so it is the order the contract's bytes are in. A comment here used to call it
   // levels.ts's declaration order; it never was.
   //
-  // Three inputs, ALL of them this fork's own. The six constants with no upstream sit in the one
-  // shared `hand-data/levels.json` — no fork authors its own. The two inherent lists come off
+  // Shared constants live in hand-data/levels.json, with fork-specific enhancement availability
+  // in hand-data/<dataset>/levels.json where the slotting rules differ. The two inherent lists come off
   // `basic-inherents.json`, split on the `category` the converter curates. The seven schedule
   // constants come off `leveling-schedule.json`.
   //
@@ -558,10 +558,12 @@ function emitDataset(dataset) {
   // the per-fork `leveling-schedule` section for all seven, and `LevelsSection` in
   // `coh_data/src/inherent_grants.rs` deserializes only the three power lists out of here.
   const handLevels = handJson('levels');
+  const forkLevelsPath = path.join(REPO, 'hand-data', dataset, 'levels.json');
+  const forkLevels = fs.existsSync(forkLevelsPath) ? handJson(`${dataset}/levels`) : {};
   const { BASIC_INHERENTS } = datasetJson(dataset, 'basic-inherents');
   sections['levels'] = {
     BASIC_INHERENT_POWERS: BASIC_INHERENTS.filter((p) => p.category === 'basic'),
-    ENHANCEMENT_AVAILABILITY: handLevels.ENHANCEMENT_AVAILABILITY,
+    ENHANCEMENT_AVAILABILITY: { ...handLevels.ENHANCEMENT_AVAILABILITY, ...forkLevels.ENHANCEMENT_AVAILABILITY },
     EPIC_POOL_LEVEL: levelingSchedule.epicPoolLevel,
     EPIC_TIER_REQUIREMENTS: handLevels.EPIC_TIER_REQUIREMENTS,
     INCARNATE_LEVEL: handLevels.INCARNATE_LEVEL,
@@ -579,9 +581,15 @@ function emitDataset(dataset) {
   };
   sections['leveling-schedule'] = levelingSchedule;
 
-  // shared (identical across datasets today; per-dataset in the contract so a future
-  // per-server divergence needs no schema change)
   sections['proc-data'] = PROC_DATABASE;
+  if (dataset === 'thunderspy') {
+    const procs = { ...PROC_DATABASE };
+    const own = datasetJson(dataset, 'proc-overrides').PROC_OVERRIDES;
+    for (const [key, fields] of Object.entries(own)) {
+      procs[key] = { ...procs[key], ...fields };
+    }
+    sections['proc-data'] = procs;
+  }
   // Special-enhancement registries (SOURCE-1 item 9): per-dataset generated
   // from the boost-piece templates — the same bytes the TS engine consumes.
   const specials = datasetJson(dataset, 'special-enhancements').SPECIAL_ENHANCEMENTS;

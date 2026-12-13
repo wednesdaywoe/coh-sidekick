@@ -567,7 +567,7 @@
       "templates": [
         {
           "attribs": [
-            "Magic_Carpet"
+            "Token_Add"
           ],
           "type": "Constant",
           "application_type": "OnTick",
@@ -602,7 +602,7 @@
   ],
   "strengths_disallowed": [
     "RechargeTime",
-    "Unknown(88)"
+    "Haste"
   ],
   "available_level": 0,
   "powerset": "Pets.Singularity"

@@ -68,7 +68,7 @@
       "templates": [
         {
           "attribs": [
-            "Sonic_Dmg"
+            "Unique1_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -187,7 +187,7 @@
       "is_pvp": "PVP_ONLY",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
@@ -250,7 +250,7 @@
       "templates": [
         {
           "attribs": [
-            "Sonic_Dmg"
+            "Unique1_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -369,7 +369,7 @@
       "is_pvp": "PVE_ONLY",
       "requires_pv": "PVE_ONLY",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [

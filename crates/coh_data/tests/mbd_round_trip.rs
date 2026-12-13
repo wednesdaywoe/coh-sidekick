@@ -81,14 +81,9 @@ fn as_the_app_opens(
 
 /// The app's `inherents::archetype_inherent`, which lives in the app crate.
 fn archetype_inherent(state: &CharacterState, db: &PowerDatabase) -> Option<InherentGrant> {
-    let declared = db
-        .archetypes()
-        .ok()?
-        .get(state.archetype.id.as_deref()?)?
-        .inherent
-        .name
-        .clone();
-    let power = db.archetype_inherent(&declared)?;
+    let catalog = db.archetypes().ok()?;
+    let archetype = catalog.get(state.archetype.id.as_deref()?)?;
+    let power = db.archetype_inherent_for(archetype)?;
     Some(InherentGrant {
         internal_name: power.ident().to_string(),
         name: power.name.clone(),

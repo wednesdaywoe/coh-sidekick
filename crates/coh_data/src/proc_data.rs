@@ -85,6 +85,9 @@ pub struct ProcData {
     /// Procs Per Minute (`null` for Globals / Proc120s).
     #[serde(default)]
     pub ppm: Option<f64>,
+    /// Probability per eligible roll for a fixed-chance proc.
+    #[serde(default)]
+    pub fixed_chance: Option<f64>,
     /// The export's one-line account of what the proc does
     /// (`"Buff(Build up (15% ToHit 100% Dam)) for 10s"`). Display only; the calc reads
     /// [`effects`](Self::effects).

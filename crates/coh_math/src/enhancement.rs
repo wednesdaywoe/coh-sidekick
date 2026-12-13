@@ -27,7 +27,7 @@
 use crate::totals::CalcError;
 use coh_data::enhancement_curves::EnhancementCurves;
 pub use coh_data::enhancement_curves::Schedule;
-use coh_data::io_sets::IoSetCatalog;
+use coh_data::io_sets::{IoSetCatalog, IoSetPiece};
 use coh_data::{Enhancement, EnhancementKind, Level};
 use std::collections::BTreeMap;
 
@@ -503,15 +503,14 @@ fn io_value(
 /// times the multi-aspect modifier, with the universal `Mez` aspect expanded to
 /// the six mez keys.
 fn parse_io_set_piece_values(
-    aspects: &[String],
+    piece: &IoSetPiece,
     level: i64,
-    is_proc: bool,
-    total_aspects: Option<i64>,
+    rarity: f64,
     curves: &EnhancementCurves,
     errors: &mut Vec<CalcError>,
 ) -> BTreeMap<&'static str, f64> {
     let mut bonuses: BTreeMap<&'static str, f64> = BTreeMap::new();
-    let count = effective_aspect_count(aspects, is_proc, total_aspects);
+    let count = effective_aspect_count(&piece.aspects, piece.proc, piece.total_aspects);
     let Some(modifier) = multi_aspect_modifier(count, curves) else {
         errors.push(CalcError::new(
             "enhancement",
@@ -519,7 +518,12 @@ fn parse_io_set_piece_values(
         ));
         return bonuses;
     };
-    for aspect in aspects {
+    for aspect in &piece.aspects {
+        let modifier = piece
+            .aspect_scales
+            .get(aspect)
+            .copied()
+            .unwrap_or(modifier * rarity);
         if aspect.trim() == "Mez" {
             for key in UNIVERSAL_MEZ_KEYS {
                 let Some(schedule) = schedule_for_aspect(key, curves) else {
@@ -653,17 +657,11 @@ fn accumulate_raw_io_bonuses(
                     let craft = slot.level.unwrap_or(global_io_level);
                     craft.min(Level::from_i64(set.max_level).unwrap_or(craft))
                 };
-                let piece_bonuses = parse_io_set_piece_values(
-                    &piece.aspects,
-                    i64::from(io_level),
-                    piece.proc,
-                    piece.total_aspects,
-                    curves,
-                    errors,
-                );
+                let piece_bonuses =
+                    parse_io_set_piece_values(piece, i64::from(io_level), rarity, curves, errors);
                 let is_pure_proc = piece.proc && piece.aspects.is_empty();
                 for (aspect, value) in piece_bonuses {
-                    let mut scaled = value * rarity * boost;
+                    let mut scaled = value * boost;
                     if let Some(exemplar_level) = exemplar_level {
                         if !is_attuned && !is_pure_proc {
                             scaled = apply_exemplar_scaling(

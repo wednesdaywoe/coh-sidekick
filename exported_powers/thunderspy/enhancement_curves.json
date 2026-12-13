@@ -119,9 +119,9 @@
             "Toxic_Dmg",
             "Radiation_Dmg",
             "Electrical_Dmg",
-            "Sonic_Dmg",
-            "Quantum_Dmg",
-            "Unique1_Dmg"
+            "Unique1_Dmg",
+            "Unique2_Dmg",
+            "Unique3_Dmg"
           ],
           "attribs_raw": [
             0,

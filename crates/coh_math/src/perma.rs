@@ -452,6 +452,7 @@ fn is_caster_state_family(atom: &AtomicEffect) -> bool {
         | E::Endurance
         | E::EnduranceDiscount
         | E::Enhancement
+        | E::Haste
         | E::MaxEndurance
         | E::MaxHp
         | E::MezResist

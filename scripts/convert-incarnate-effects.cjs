@@ -1160,10 +1160,11 @@ const INTERFACE_MEZ_MAP = {
   'Immobilized': 'Immobilize', 'Sleep': 'Sleep', 'Terrorized': 'Fear',
 };
 
-/** Every template of a silent proc, `child_effects` included (mez lives there). */
+/** Templates of a silent proc outside explicitly PvP-only branches, `child_effects` included (mez lives there). */
 function* interfaceTemplates(data) {
   const walk = function* (effs) {
     for (const e of effs || []) {
+      if (e.flags?.includes('PVPOnly')) continue;
       yield* e.templates || [];
       yield* walk(e.child_effects);
       yield* walk(e.effects);

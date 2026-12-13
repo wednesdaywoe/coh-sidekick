@@ -515,7 +515,7 @@
   "castable_after_death": "DeadOnly",
   "strengths_disallowed": [
     "RechargeTime",
-    "Unknown(88)"
+    "Haste"
   ],
   "available_level": 0,
   "powerset": "Villain_Pets.Traps_Seeker1"

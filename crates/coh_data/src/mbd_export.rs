@@ -911,17 +911,11 @@ impl<'a> Writer<'a> {
     /// The archetype's own inherent, under the name Mids shows for the class (MBDEXPORT-20, -24).
     fn archetype_inherent(&mut self, class: &str) -> Option<MbdPowerEntry> {
         let state = self.state;
-        let declared = self
-            .database
-            .archetypes()
-            .ok()?
-            .get(state.archetype.id.as_deref()?)?
-            .inherent
-            .name
-            .clone();
+        let catalog = self.database.archetypes().ok()?;
+        let archetype = catalog.get(state.archetype.id.as_deref()?)?;
         let ident = self
             .database
-            .archetype_inherent(&declared)?
+            .archetype_inherent_for(archetype)?
             .ident()
             .to_string();
         let path = self.game_path(crate::INHERENT_SET)?;
@@ -929,7 +923,7 @@ impl<'a> Writer<'a> {
             Some(name) => format!("{}.{name}", self.mids_path(path)),
             None => {
                 self.note(
-                    declared.as_str(),
+                    archetype.inherent.name.as_str(),
                     format!("Mids has no inherent for {class}, so it may be skipped"),
                 );
                 self.mids_full_name(path, &ident)

@@ -1704,6 +1704,9 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Endurance": 0.5
+    },
     "aspects": [
      "Damage",
      "Endurance"
@@ -3384,7 +3387,7 @@
     "name": "Chance to Heal Self",
     "num": 6,
     "proc": true,
-    "unique": true
+    "unique": false
    }
   ],
   "rarity": "ECRare",
@@ -4061,6 +4064,9 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Endurance": 0.5
+    },
     "aspects": [
      "Damage",
      "Endurance"
@@ -9015,6 +9021,9 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Endurance": 0.5
+    },
     "aspects": [
      "Damage",
      "Endurance"
@@ -10686,7 +10695,7 @@
    {
     "aspects": [
      "Accuracy",
-     "Recharge"
+     "Terrorize"
     ],
     "name": "Accuracy/Fear",
     "num": 1,
@@ -10696,7 +10705,7 @@
    {
     "aspects": [
      "Endurance",
-     "Terrorize"
+     "Recharge"
     ],
     "name": "Endurance/Recharge",
     "num": 2,
@@ -10705,8 +10714,8 @@
    },
    {
     "aspects": [
-     "Accuracy",
-     "Endurance"
+     "Recharge",
+     "Terrorize"
     ],
     "name": "Fear/Recharge",
     "num": 3,
@@ -10715,7 +10724,8 @@
    },
    {
     "aspects": [
-     "Range",
+     "Endurance",
+     "Recharge",
      "Terrorize"
     ],
     "name": "Fear/Endurance/Recharge",
@@ -11386,7 +11396,7 @@
    {
     "aspects": [
      "Accuracy",
-     "Recharge"
+     "Terrorize"
     ],
     "name": "Accuracy/Fear",
     "num": 1,
@@ -11396,7 +11406,7 @@
    {
     "aspects": [
      "Endurance",
-     "Terrorize"
+     "Recharge"
     ],
     "name": "Endurance/Recharge",
     "num": 2,
@@ -11405,8 +11415,8 @@
    },
    {
     "aspects": [
-     "Accuracy",
-     "Endurance"
+     "Recharge",
+     "Terrorize"
     ],
     "name": "Fear/Recharge",
     "num": 3,
@@ -11415,7 +11425,8 @@
    },
    {
     "aspects": [
-     "Range",
+     "Endurance",
+     "Recharge",
      "Terrorize"
     ],
     "name": "Fear/Endurance/Recharge",
@@ -14938,7 +14949,7 @@
    {
     "aspects": [
      "Accuracy",
-     "Recharge"
+     "Terrorize"
     ],
     "name": "Accuracy/Fear",
     "num": 1,
@@ -14948,7 +14959,7 @@
    {
     "aspects": [
      "Endurance",
-     "Terrorize"
+     "Recharge"
     ],
     "name": "Endurance/Recharge",
     "num": 2,
@@ -14957,8 +14968,8 @@
    },
    {
     "aspects": [
-     "Accuracy",
-     "Endurance"
+     "Recharge",
+     "Terrorize"
     ],
     "name": "Fear/Recharge",
     "num": 3,
@@ -14967,7 +14978,8 @@
    },
    {
     "aspects": [
-     "Range",
+     "Endurance",
+     "Recharge",
      "Terrorize"
     ],
     "name": "Fear/Endurance/Recharge",
@@ -14989,6 +15001,8 @@
    {
     "aspects": [
      "Accuracy",
+     "Endurance",
+     "Recharge",
      "Terrorize"
     ],
     "name": "Accuracy/Fear/Endurance/Recharge",
@@ -15531,7 +15545,7 @@
     "name": "Accuracy/Damage",
     "num": 1,
     "proc": false,
-    "unique": true
+    "unique": false
    },
    {
     "aspects": [
@@ -15541,7 +15555,7 @@
     "name": "Endurance/Recharge",
     "num": 2,
     "proc": false,
-    "unique": true
+    "unique": false
    },
    {
     "aspects": [
@@ -15552,7 +15566,7 @@
     "name": "Accuracy/Damage/Endurance",
     "num": 3,
     "proc": false,
-    "unique": true
+    "unique": false
    },
    {
     "aspects": [
@@ -15563,7 +15577,7 @@
     "name": "Damage/Endurance/Recharge",
     "num": 4,
     "proc": false,
-    "unique": true
+    "unique": false
    },
    {
     "aspects": [
@@ -15575,9 +15589,12 @@
     "name": "Accuracy/Damage/Endurance/Recharge",
     "num": 5,
     "proc": false,
-    "unique": true
+    "unique": false
    },
    {
+    "aspectScales": {
+     "Damage": 0.625
+    },
     "aspects": [
      "Damage",
      "KnockToKnockDown"
@@ -15585,7 +15602,7 @@
     "name": "Damage/Chance for Knockdown/Knockback to Knockdown",
     "num": 6,
     "proc": true,
-    "unique": true
+    "unique": false
    }
   ],
   "rarity": "ECUniversalDamage",
@@ -16905,12 +16922,12 @@
    {
     "effects": [
      {
-      "desc": "+5.25% Smashing and Lethal Resistance",
+      "desc": "+5.25% Damage Resistance (Lethal)",
       "stat": "damage_resistance_(lethal)",
       "value": 5.25
      },
      {
-      "desc": "+5.25% Mez Resistance",
+      "desc": "+8.75% Mez Resistance (All)",
       "mez_types": [
        "confuse",
        "fear",
@@ -16920,7 +16937,7 @@
        "stun"
       ],
       "stat": "mez_resistance_(all)",
-      "value": 5.25
+      "value": 8.75
      }
     ],
     "pieces": 6
@@ -16993,6 +17010,7 @@
     "name": "Recharge/Primal Energy Bonus",
     "num": 6,
     "proc": true,
+    "totalAspects": 4,
     "unique": true
    }
   ],
@@ -20988,6 +21006,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Endurance": 0.6162,
+     "Mez": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Endurance",
@@ -21111,6 +21134,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21122,6 +21150,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -21263,6 +21296,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21274,6 +21312,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Endurance": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21397,6 +21440,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6163,
+     "Damage": 0.6163,
+     "Recharge": 0.6163
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21408,6 +21456,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6163,
+     "Damage": 0.6163,
+     "Endurance": 0.6163
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21549,6 +21602,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21560,6 +21618,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Endurance": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21696,6 +21759,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21707,6 +21775,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -21851,6 +21924,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6167,
+     "Damage": 0.6167,
+     "Recharge": 0.6167
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21862,6 +21940,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6167,
+     "Endurance": 0.6167,
+     "Recharge": 0.6167
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -21985,6 +22068,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -21996,6 +22084,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -22119,6 +22212,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6167,
+     "Endurance": 0.6167,
+     "Recharge": 0.6167
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -22130,6 +22228,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6167,
+     "Damage": 0.6167,
+     "Endurance": 0.6167
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -22153,6 +22256,9 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Recharge": 0.4375
+    },
     "aspects": [
      "Recharge"
     ],
@@ -22253,6 +22359,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6163,
+     "Damage": 0.6163,
+     "Recharge": 0.6163
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -22264,6 +22375,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6163,
+     "Damage": 0.6163,
+     "Endurance": 0.6163
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -22435,6 +22551,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Endurance": 0.6162,
+     "Mez": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Endurance",
@@ -22566,6 +22687,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -22577,6 +22703,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -22600,6 +22731,9 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Recharge": 0.4375
+    },
     "aspects": [
      "Recharge"
     ],
@@ -22728,6 +22862,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Endurance": 0.6162,
+     "Hold": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Endurance",
@@ -22856,6 +22995,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -22867,6 +23011,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -23008,6 +23157,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -23019,6 +23173,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Endurance": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -23173,6 +23332,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -23184,6 +23348,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -23328,6 +23497,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -23339,6 +23513,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -23462,6 +23641,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -23473,6 +23657,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -23770,6 +23959,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -23781,6 +23975,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -23952,6 +24151,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Endurance": 0.6162,
+     "Mez": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Endurance",
@@ -24040,12 +24244,12 @@
    {
     "effects": [
      {
-      "desc": "+6.0% Smashing and Lethal Resistance",
+      "desc": "+6.0% Damage Resistance (Lethal)",
       "stat": "damage_resistance_(lethal)",
       "value": 6
      },
      {
-      "desc": "+6.0% Mez Resistance",
+      "desc": "+10.0% Mez Resistance (All)",
       "mez_types": [
        "confuse",
        "fear",
@@ -24055,7 +24259,7 @@
        "stun"
       ],
       "stat": "mez_resistance_(all)",
-      "value": 6
+      "value": 10
      }
     ],
     "pieces": 6
@@ -24088,6 +24292,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -24099,6 +24308,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -24128,6 +24342,7 @@
     "name": "Recharge/Primal Energy Bonus",
     "num": 6,
     "proc": true,
+    "totalAspects": 4,
     "unique": true
    }
   ],
@@ -24221,6 +24436,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -24232,6 +24452,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -24368,6 +24593,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -24379,6 +24609,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -24502,6 +24737,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -24513,6 +24753,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -24649,6 +24894,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -24660,6 +24910,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -24806,6 +25061,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -24817,6 +25077,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6162,
+     "Endurance": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -24940,6 +25205,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Damage": 0.6167,
+     "Endurance": 0.6167,
+     "Recharge": 0.6167
+    },
     "aspects": [
      "Damage",
      "Endurance",
@@ -24951,6 +25221,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6167,
+     "Damage": 0.6167,
+     "Endurance": 0.6167
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -25109,6 +25384,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Endurance": 0.6162,
+     "Mez": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Endurance",
@@ -25250,6 +25530,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Recharge": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -25261,6 +25546,11 @@
     "unique": true
    },
    {
+    "aspectScales": {
+     "Accuracy": 0.6162,
+     "Damage": 0.6162,
+     "Endurance": 0.6162
+    },
     "aspects": [
      "Accuracy",
      "Damage",
@@ -27592,7 +27882,7 @@
    {
     "aspects": [
      "Accuracy",
-     "Recharge"
+     "Terrorize"
     ],
     "name": "Accuracy/Fear",
     "num": 1,
@@ -27602,7 +27892,7 @@
    {
     "aspects": [
      "Endurance",
-     "Terrorize"
+     "Recharge"
     ],
     "name": "Endurance/Recharge",
     "num": 2,
@@ -27611,8 +27901,8 @@
    },
    {
     "aspects": [
-     "Accuracy",
-     "Endurance"
+     "Recharge",
+     "Terrorize"
     ],
     "name": "Fear/Recharge",
     "num": 3,
@@ -27621,7 +27911,8 @@
    },
    {
     "aspects": [
-     "Range",
+     "Endurance",
+     "Recharge",
      "Terrorize"
     ],
     "name": "Fear/Endurance/Recharge",

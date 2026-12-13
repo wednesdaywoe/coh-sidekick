@@ -1,0 +1,23 @@
+{
+  "_comment": "Character levels permitted by MinSlotLevel and MaxSlotLevel on Thunderspy's origin boost powers (zero-based in the game definitions).",
+  "ENHANCEMENT_AVAILABILITY": {
+    "TO": {
+      "minLevel": 1,
+      "maxLevel": 15,
+      "limitsSlotting": true,
+      "description": "Training Origin - Slottable at character levels 1–15"
+    },
+    "DO": {
+      "minLevel": 15,
+      "maxLevel": 30,
+      "limitsSlotting": true,
+      "description": "Dual Origin - Slottable at character levels 15–30"
+    },
+    "SO": {
+      "minLevel": 30,
+      "maxLevel": 50,
+      "limitsSlotting": true,
+      "description": "Single Origin - Slottable at character levels 30–50"
+    }
+  }
+}

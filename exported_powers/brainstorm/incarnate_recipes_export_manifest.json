@@ -1,6 +1,6 @@
 {
   "schema": "bin-crawler-export-manifest/3",
-  "incarnate_recipes_fingerprint": "c0d8c01708ae623e2b86fa885f9a40127d3d0c12e7a9e4e6660a51deb07218f7",
+  "incarnate_recipes_fingerprint": "c6d47adc3af7c156b424b5cb5c384d76ce2049c0359c1dd15e6cca79c6a27056",
   "source": {
     "assets_dir": "/home/jiiwii/.wine/drive_c/Games/Homecoming/assets/beta",
     "shard": "beta",

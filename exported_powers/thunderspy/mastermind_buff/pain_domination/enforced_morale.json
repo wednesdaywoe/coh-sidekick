@@ -128,7 +128,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 4,
       "templates": [
         {
           "attribs": [
@@ -192,7 +192,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 4,
       "templates": [
         {
           "attribs": [
@@ -243,8 +243,10 @@
         "target.isFriend?"
       ],
       "tags": [],
-      "flags": [],
-      "is_pvp": "EITHER",
+      "flags": [
+        "PVEOnly"
+      ],
+      "is_pvp": "PVE_ONLY",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
       "eval_flags": 0,
@@ -303,8 +305,10 @@
         "target.isFriend?"
       ],
       "tags": [],
-      "flags": [],
-      "is_pvp": "EITHER",
+      "flags": [
+        "PVPOnly"
+      ],
+      "is_pvp": "PVP_ONLY",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
       "eval_flags": 0,
@@ -367,7 +371,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -416,7 +420,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -468,7 +472,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -520,7 +524,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -572,7 +576,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -624,7 +628,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -672,7 +676,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [

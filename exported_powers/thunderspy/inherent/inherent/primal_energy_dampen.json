@@ -92,13 +92,13 @@
           "stack_key": null,
           "suppress_events": [
             {
-              "event": "Event_3",
+              "event": "AttackedNoException",
               "event_id": 3,
               "duration": 5.0,
               "always": 1
             },
             {
-              "event": "Event_8",
+              "event": "AttackedByOther",
               "event_id": 8,
               "duration": 5.0,
               "always": 1

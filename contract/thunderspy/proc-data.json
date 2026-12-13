@@ -191,7 +191,7 @@
   "setName": "Call of the Sandman",
   "ioName": "Chance for Heal Self",
   "ppm": 2,
-  "mechanics": "Buff(Heal 5%)",
+  "mechanics": "Heals the caster for 5% of base health outside PvP maps.",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "20--50",
@@ -200,7 +200,7 @@
   "effects": [
    {
     "category": "Heal",
-    "value": 15
+    "value": 5
    }
   ],
   "activatePeriod": 10,
@@ -1659,7 +1659,7 @@
   "setName": "Winter's Bite",
   "ioName": "Chance for Recharge Slow",
   "ppm": 4,
-  "mechanics": "Foe(-Recharge 20%) for 20s",
+  "mechanics": "Reduces the target's resistance to slows and recharge debuffs by 20% for 20 seconds.",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "10--50",
@@ -1677,10 +1677,17 @@
   "effects": [
    {
     "category": "Debuff",
+    "effectType": "Recharge Debuff Resistance",
+    "target": "foe",
     "value": -20,
-    "effectType": "Recharge",
-    "duration": 20,
-    "target": "foe"
+    "duration": 20
+   },
+   {
+    "category": "Debuff",
+    "effectType": "Movement Debuff Resistance",
+    "target": "foe",
+    "value": -20,
+    "duration": 20
    }
   ]
  },
@@ -1900,8 +1907,8 @@
  "Lockdown: Chance for Hold Mag 2": {
   "setName": "Lockdown",
   "ioName": "Chance for Hold Mag 2",
-  "ppm": 2.5,
-  "mechanics": "Hold (Mag 2) for 8s PvE / 6s PvP",
+  "ppm": null,
+  "mechanics": "Hold eligible enemy critters for 8 seconds at magnitude 2.",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "20--50",
@@ -1924,7 +1931,8 @@
    "Magic",
    "Mutation",
    "Science"
-  ]
+  ],
+  "fixedChance": 0.25
  },
  "Gravitational Anchor: Chance for Hold": {
   "setName": "Gravitational Anchor",
@@ -2133,7 +2141,7 @@
   "setName": "Energy Manipulator",
   "ioName": "Chance for Disorient",
   "ppm": 2,
-  "mechanics": "Foe(Disorient Mag 2) for 8s",
+  "mechanics": "Stuns eligible enemy critters at magnitude 2 for 8 seconds.",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "10--20",
@@ -2144,7 +2152,7 @@
     "category": "Control",
     "value": 2,
     "effectType": "Stun",
-    "duration": 1,
+    "duration": 8,
     "target": "foe"
    }
   ],
@@ -2306,7 +2314,7 @@
  "Chance for Knockdown": {
   "setName": "Kinetic Combat",
   "ioName": "Chance for Knockdown",
-  "ppm": 2.5,
+  "ppm": 3,
   "mechanics": "Foe(Knockback Mag .67 = Knockdown)",
   "pvpNotes": "",
   "type": "Proc",
@@ -3114,7 +3122,7 @@
   "setName": "Assassin's Mark",
   "ioName": "Chance to Recharge Build Up",
   "ppm": null,
-  "mechanics": "Gives 4% Chance to Recharge Build Up by most damaging powers",
+  "mechanics": "Most damaging attacks can recharge Build Up, Focus Chi or Concentration outside PvP maps.",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "10--50",
@@ -3125,6 +3133,15 @@
    {
     "category": "Special"
    }
+  ],
+  "fixedChance": 0.04,
+  "boostsAllowed": [
+   "Damage",
+   "Natural",
+   "Technology",
+   "Magic",
+   "Mutation",
+   "Science"
   ]
  },
  "Chance for Minor PBAoE Heal": {
@@ -3240,7 +3257,7 @@
  "Chance for Fiery Orb": {
   "setName": "Dominating Grasp",
   "ioName": "Chance for Fiery Orb",
-  "ppm": 2,
+  "ppm": 1,
   "mechanics": "Pet(Damage and Disorient)",
   "pvpNotes": "",
   "type": "Proc",
@@ -3270,7 +3287,7 @@
  "Chance for Energy Font": {
   "setName": "Overpowering Presence",
   "ioName": "Chance for Energy Font",
-  "ppm": 2,
+  "ppm": 1,
   "mechanics": "Chance for Energy Font Pet(Stun & Damage)",
   "pvpNotes": "",
   "type": "Proc",
@@ -4006,8 +4023,8 @@
  "Superior Assassin's Mark: Recharge/Chance for Recharge Power": {
   "setName": "Superior Assassin's Mark",
   "ioName": "Recharge/Chance for Recharge Power",
-  "ppm": 2,
-  "mechanics": "Buff(Recharge Assassin's Strike) after defeating foe",
+  "ppm": null,
+  "mechanics": "Most damaging attacks can recharge Build Up, Focus Chi or Concentration outside PvP maps.",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "50",
@@ -4026,7 +4043,8 @@
    {
     "category": "Special"
    }
-  ]
+  ],
+  "fixedChance": 0.05
  },
  "Superior Defender's Bastion: Recharge/Chance for +Health": {
   "setName": "Superior Defender's Bastion",
@@ -4111,7 +4129,7 @@
  "Superior Dominating Grasp: Recharge/Chance for Fiery Orb": {
   "setName": "Superior Dominating Grasp",
   "ioName": "Recharge/Chance for Fiery Orb",
-  "ppm": 3,
+  "ppm": 2,
   "mechanics": "Pet(Damage and Disorient)",
   "pvpNotes": "",
   "type": "Proc",
@@ -4141,7 +4159,7 @@
  "Superior Overpowering Presence: Recharge/Chance for Energy Font": {
   "setName": "Superior Overpowering Presence",
   "ioName": "Recharge/Chance for Energy Font",
-  "ppm": 3,
+  "ppm": 2,
   "mechanics": "Chance for Energy Font Pet(Stun & Damage)",
   "pvpNotes": "",
   "type": "Proc",
@@ -4396,7 +4414,7 @@
   "setName": "Superior Winter's Bite",
   "ioName": "Recharge/Chance for -Recharge,Slow",
   "ppm": 5,
-  "mechanics": "Foe(-Recharge 20%, -Speed 20%) for 10s",
+  "mechanics": "Reduces the target's resistance to slows and recharge debuffs by 20% for 20 seconds.",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "50",
@@ -4414,17 +4432,17 @@
   "effects": [
    {
     "category": "Debuff",
+    "effectType": "Recharge Debuff Resistance",
+    "target": "foe",
     "value": -20,
-    "effectType": "Recharge",
-    "duration": 10,
-    "target": "foe"
+    "duration": 20
    },
    {
     "category": "Debuff",
+    "effectType": "Movement Debuff Resistance",
+    "target": "foe",
     "value": -20,
-    "effectType": "Speed",
-    "duration": 10,
-    "target": "foe"
+    "duration": 20
    }
   ]
  },
@@ -4460,13 +4478,13 @@
  "Overwhelming Force: Damage/Chance for Knockdown/Knockback to Knockdown": {
   "setName": "Overwhelming Force",
   "ioName": "Damage/Chance for Knockdown/Knockback to Knockdown",
-  "ppm": 2.5,
-  "mechanics": "Foe(Knockdown + KB to KD conversion)",
+  "ppm": null,
+  "mechanics": "Knock down eligible enemy critters. Converts knockback to knockdown.",
   "pvpNotes": "",
   "type": "Proc",
   "levelRange": "10--50",
   "pool": "",
-  "unique": "Unique",
+  "unique": "",
   "effects": [
    {
     "category": "Control",
@@ -4483,7 +4501,8 @@
    "Magic",
    "Mutation",
    "Science"
-  ]
+  ],
+  "fixedChance": 0.2
  },
  "Analyze Weakness: Chance for +ToHit": {
   "setName": "Analyze Weakness",

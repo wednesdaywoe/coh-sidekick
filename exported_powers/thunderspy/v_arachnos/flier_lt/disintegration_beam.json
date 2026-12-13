@@ -63,7 +63,7 @@
       "templates": [
         {
           "attribs": [
-            "Quantum_Dmg"
+            "Unique2_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",

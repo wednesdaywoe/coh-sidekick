@@ -69,15 +69,9 @@ fn load_reconcile(state: &mut CharacterState, db: &PowerDatabase) {
 
 /// `app::inherents::archetype_inherent`, to the extent this gate needs it.
 fn archetype_inherent(state: &CharacterState, db: &PowerDatabase) -> Option<InherentGrant> {
-    let archetype_id = state.archetype.id.as_deref()?;
-    let declared = db
-        .archetypes()
-        .ok()?
-        .get(archetype_id)?
-        .inherent
-        .name
-        .clone();
-    let power = db.archetype_inherent(&declared)?;
+    let catalog = db.archetypes().ok()?;
+    let archetype = catalog.get(state.archetype.id.as_deref()?)?;
+    let power = db.archetype_inherent_for(archetype)?;
     Some(InherentGrant {
         internal_name: power.ident().to_string(),
         name: power.name.clone(),
@@ -450,4 +444,46 @@ fn an_inherent_switched_on_but_never_slotted_is_written() {
     );
     assert!(graded >= 400, "only {graded} inherents graded");
     println!("{graded} inherents kept an unslotted toggle across a save");
+}
+
+#[test]
+fn thunderspy_defenders_receive_both_vigilance_powers_at_level_one() {
+    let dataset = DatasetId::Thunderspy;
+    let db = load(dataset);
+    let mut state = CharacterState::empty(dataset);
+    state.level = 1;
+    state.archetype = ArchetypeSelection {
+        id: Some("defender".into()),
+        name: "Defender".into(),
+    };
+    load_reconcile(&mut state, &db);
+    let back = round_trip(&state, &db);
+    for (ident, category) in [
+        ("Vigilance", InherentCategory::Archetype),
+        ("Vigilance_PerTeamEndAdjustment", InherentCategory::Granted),
+    ] {
+        let held: Vec<_> = back
+            .inherents
+            .iter()
+            .filter(|power| power.internal_name == ident)
+            .collect();
+        assert_eq!(held.len(), 1, "{ident}");
+        assert_eq!(held[0].inherent_category, Some(category));
+        assert!(held[0].is_locked);
+    }
+}
+
+#[test]
+fn both_arachnos_classes_resolve_their_own_conditioning() {
+    let db = load(DatasetId::Thunderspy);
+    for (class, ident) in [
+        ("arachnos-soldier", "Spider_Conditioning"),
+        ("arachnos-widow", "Widow_Conditioning"),
+    ] {
+        let catalog = db.archetypes().unwrap();
+        let power = db
+            .archetype_inherent_for(catalog.get(class).unwrap())
+            .unwrap();
+        assert_eq!(power.ident(), ident);
+    }
 }

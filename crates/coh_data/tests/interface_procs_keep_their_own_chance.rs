@@ -125,3 +125,13 @@ fn every_dataset_ships_per_proc_chances() {
         );
     }
 }
+
+#[test]
+fn thunderspy_preemptive_interface_shows_the_pve_recovery_debuff() {
+    let db = bundle(DatasetId::Thunderspy);
+    let effects = procs(&db, "preemptive_core_flawless_interface");
+    let debuff = effects.iter().find(|p| p.kind == "debuff").unwrap();
+    assert_eq!(debuff.label, "-Recovery");
+    assert_eq!(debuff.magnitude, Some(0.05));
+    assert_eq!(chance(debuff), 0.75);
+}

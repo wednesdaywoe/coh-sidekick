@@ -151,7 +151,7 @@ export type EffectType =
   | 'Endurance' | 'EnduranceDiscount' | 'Recovery' | 'Regeneration'
   | 'MaxHP' | 'MaxEndurance'
   // utility stats
-  | 'RechargeTime' | 'InterruptTime' | 'Range' | 'ThreatLevel' | 'Perception' | 'Stealth'
+  | 'RechargeTime' | 'InterruptTime' | 'Haste' | 'Range' | 'ThreatLevel' | 'Perception' | 'Stealth'
   // movement (subType: Run|Fly|FlyMode|Jump|JumpHeight|Control|Friction).
   // `Fly` is the FlyingSpeed buff; `FlyMode` is the kFly flight-mode grant
   // (magnitude = "can fly"), a different attrib entirely — see MOVEMENT_AXIS.
@@ -955,7 +955,7 @@ const SCALAR_EFFECT: Record<string, EffectType> = {
   // InterruptTime surfaced 2026-07-20 when ATTRIB_NAME id 91 stopped
   // misdecoding (incarnate alpha_silent interrupt boosts are its only HC
   // carriers) — scalar activation-interrupt window, RechargeTime's sibling.
-  rechargetime: 'RechargeTime', interrupttime: 'InterruptTime', endurance: 'Endurance',
+  haste: 'Haste', rechargetime: 'RechargeTime', interrupttime: 'InterruptTime', endurance: 'Endurance',
   endurancediscount: 'EnduranceDiscount', recovery: 'Recovery',
   regeneration: 'Regeneration', hitpoints: 'MaxHP', accuracy: 'Accuracy',
   tohit: 'ToHit', range: 'Range', threatlevel: 'ThreatLevel',
@@ -1022,7 +1022,7 @@ const META_EFFECT: Record<string, EffectType> = {
   global_chance_mod: 'GlobalChanceMod',
   set_mode: 'Meta', set_token: 'Meta', add_behavior: 'Meta',
   cancel_effects: 'Meta', designer_status: 'Meta', meter: 'Meta',
-  rage: 'Meta', null: 'Meta', 'jump pack': 'Meta', stealth: 'Stealth',
+  rage: 'Meta', null: 'Meta', nullbool: 'Meta', 'jump pack': 'Meta', stealth: 'Stealth',
   // Engine / script markers surfaced by the 2026-07-07 export refresh (mode-system
   // parsing + the attrib-118 byte-granular sub-index fix, which stopped collapsing
   // several of these onto Set_Mode). None is a numeric player stat — all are

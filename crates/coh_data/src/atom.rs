@@ -54,6 +54,7 @@ wire_enum!(
         ExecutePower => "ExecutePower",
         GlobalChanceMod => "GlobalChanceMod",
         GrantPower => "GrantPower",
+        Haste => "Haste",
         Heal => "Heal",
         HealResistance => "HealResistance",
         MaxEndurance => "MaxEndurance",
@@ -133,6 +134,9 @@ wire_enum!(
         Terrorized => "Terrorized",
         Toxic => "Toxic",
         Translucency => "Translucency",
+        Unique1 => "Unique1",
+        Unique2 => "Unique2",
+        Unique3 => "Unique3",
         Untouchable => "Untouchable",
     }
 );
@@ -141,7 +145,7 @@ impl SubType {
     /// Every sub type, so a lookup over the vocabulary cannot drift from the enum: a variant
     /// added to `wire_enum!` above breaks the declared array length until it is admitted here,
     /// and an admitted variant missing from the array breaks it in the other direction.
-    const VARIANTS: [Self; 45] = [
+    const VARIANTS: [Self; 48] = [
         Self::Afraid,
         Self::All,
         Self::AoE,
@@ -186,6 +190,9 @@ impl SubType {
         Self::Terrorized,
         Self::Toxic,
         Self::Translucency,
+        Self::Unique1,
+        Self::Unique2,
+        Self::Unique3,
         Self::Untouchable,
     ];
 

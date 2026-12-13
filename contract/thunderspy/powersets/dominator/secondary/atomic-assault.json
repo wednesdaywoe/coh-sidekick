@@ -365,7 +365,7 @@
      null,
      "Ones",
      null,
-     "token_add"
+     "token_set"
     ],
     [
      "Meta",
@@ -778,7 +778,7 @@
      null,
      "Ones",
      null,
-     "token_add"
+     "token_set"
     ],
     [
      "Meta",
@@ -1189,7 +1189,7 @@
      null,
      "Ones",
      null,
-     "token_add"
+     "token_set"
     ],
     [
      "Meta",
@@ -3640,7 +3640,7 @@
      null,
      "Ones",
      null,
-     "token_add",
+     "token_set",
      null,
      null,
      null,
@@ -4210,7 +4210,7 @@
      null,
      "Ones",
      null,
-     "token_add"
+     "token_set"
     ],
     [
      "Meta",
@@ -4854,7 +4854,7 @@
      null,
      "Ones",
      null,
-     "token_add"
+     "token_set"
     ]
    ],
    "conditionalEffects": [

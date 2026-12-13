@@ -652,7 +652,7 @@
      null,
      "Ones",
      null,
-     "token_add"
+     "token_set"
     ]
    ],
    "specialEffects": [
@@ -1308,7 +1308,7 @@
      null,
      "Ones",
      null,
-     "token_add"
+     "token_set"
     ]
    ],
    "specialEffects": [
@@ -3295,7 +3295,7 @@
      null,
      "Ones",
      null,
-     "token_add"
+     "token_set"
     ]
    ],
    "specialEffects": [

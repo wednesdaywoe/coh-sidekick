@@ -42,7 +42,7 @@ use crate::expr::{eval_bool, SourceContext};
 use crate::totals::CalcError;
 use coh_data::{
     caster_class_name, reaches_caster, AtomicEffect, CharacterState, EffectType, Enhancement,
-    InherentCategory, Power, PowerDatabase,
+    InherentCategory, Power, PowerDatabase, PvMode,
 };
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
@@ -148,12 +148,35 @@ pub fn gather_active_powers<'a>(
     // modes (mirrors `drop_mode_suppressed`'s pre-suppression `live` set).
     let source_modes = collect_source_modes(&powers);
     let target_modes = collect_modes(&powers, "targetModes");
+    let mut powers = drop_mode_suppressed(powers);
+    powers.retain(|p| !effects_blocked_by_mode(p.def, &source_modes));
     GatheredPowers {
-        powers: drop_mode_suppressed(powers),
+        powers,
         unresolved,
         source_modes,
         target_modes,
     }
+}
+
+/// Some shields keep running in Nova form but apply none of their effects there.
+/// All their atoms inherit the same negated source-mode condition, including both PvE/PvP arms.
+/// Keep mixed powers intact: an unconditional sibling can still apply in that mode.
+pub(crate) fn effects_blocked_by_mode(power: &Power, source_modes: &HashSet<String>) -> bool {
+    let Some(mode) = power.atoms.first().and_then(excluded_source_mode) else {
+        return false;
+    };
+    source_modes.contains(mode)
+        && power
+            .atoms
+            .iter()
+            .all(|atom| excluded_source_mode(atom) == Some(mode))
+}
+
+fn excluded_source_mode(atom: &AtomicEffect) -> Option<&str> {
+    let [mode, reader, op] = atom.requires_expression.as_deref()? else {
+        return None;
+    };
+    (reader.eq_ignore_ascii_case("source.mode?") && op.as_ref() == "!").then_some(mode)
 }
 
 /// The active source modes/stances for `<mode> source.Mode?` gates, collected from every active
@@ -417,6 +440,8 @@ pub fn active_conditional_powers(
             .atoms
             .iter()
             .filter(|a| a.gated == Some(true) && a.not_on_caster != Some(true))
+            // A default (mode-off) shield already contributes its PvE arm to the base power.
+            .filter(|a| a.pv_mode != Some(PvMode::PvP) || excluded_source_mode(a).is_none())
             .filter_map(|a| {
                 let expr = a.requires_expression.as_deref().filter(|e| !e.is_empty())?;
                 matches!(eval_bool(expr, &ctx), Ok(true)).then(|| {

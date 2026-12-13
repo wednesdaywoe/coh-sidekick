@@ -653,7 +653,7 @@
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",

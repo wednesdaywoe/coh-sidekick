@@ -78,7 +78,7 @@
       "templates": [
         {
           "attribs": [
-            "Unique1_Dmg"
+            "Unique3_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",

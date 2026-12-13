@@ -162,12 +162,22 @@ fn grant_candidates(state: &CharacterState, db: &PowerDatabase) -> usize {
 /// account-product idiom, and the sub-powers a stance parent hands out) is never
 /// materialized here — the first is account state, the second the parent's options.
 fn inherent_scope(db: &PowerDatabase) -> Vec<&Power> {
-    let declared = declared_inherent_names(db);
+    let declared: BTreeSet<_> = db
+        .archetypes()
+        .unwrap_or_default()
+        .all()
+        .iter()
+        .filter_map(|at| db.archetype_inherent_for(at))
+        .map(Power::ident)
+        .collect();
     db.find_powerset(crate::INHERENT_SET)
         .map(|set| {
             set.powers
                 .iter()
-                .filter(|power| pick_gated(power) || archetype_gated(power, &declared))
+                .filter(|power| {
+                    pick_gated(power)
+                        || (!declared.contains(power.ident()) && has_archetype_gate(power))
+                })
                 .collect()
         })
         .unwrap_or_default()
@@ -211,8 +221,11 @@ pub fn declared_inherent_names(db: &PowerDatabase) -> BTreeSet<String> {
 /// inherent (Vigilance, Containment, Domination …) carries this very gate shape, and
 /// [`crate::inherent_grants`] already hands those over.
 pub fn archetype_gated(power: &Power, declared: &BTreeSet<String>) -> bool {
-    !declared.contains(&power.name)
-        && requires(power).is_some_and(|gate| gate.iter().any(|token| token.starts_with("@Class_")))
+    !declared.contains(&power.name) && has_archetype_gate(power)
+}
+
+fn has_archetype_gate(power: &Power) -> bool {
+    requires(power).is_some_and(|gate| gate.iter().any(|token| token.starts_with("@Class_")))
 }
 
 /// Does this power's gate read the build's own picks — name a power outside

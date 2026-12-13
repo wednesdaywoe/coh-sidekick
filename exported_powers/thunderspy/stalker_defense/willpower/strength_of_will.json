@@ -1067,7 +1067,7 @@
   ],
   "strengths_disallowed": [
     "RechargeTime",
-    "Unknown(88)"
+    "Haste"
   ],
   "modes_disallowed": [
     "Disable_All"

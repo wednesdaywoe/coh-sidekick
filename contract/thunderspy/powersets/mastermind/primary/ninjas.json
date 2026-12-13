@@ -968,8 +968,8 @@
      "Ones"
     ],
     [
-     "Mez",
-     "Evade",
+     "Meta",
+     null,
      100,
      1,
      5,
@@ -1009,7 +1009,9 @@
      null,
      null,
      null,
-     "Ones"
+     "Ones",
+     null,
+     "nullbool"
     ]
    ],
    "mechanicType": "parentMechanic"
@@ -2207,8 +2209,8 @@
      "Ones"
     ],
     [
-     "Mez",
-     "Evade",
+     "Meta",
+     null,
      100,
      1,
      7,
@@ -2248,7 +2250,9 @@
      null,
      null,
      null,
-     "Ones"
+     "Ones",
+     null,
+     "nullbool"
     ]
    ],
    "mechanicType": "parentMechanic"

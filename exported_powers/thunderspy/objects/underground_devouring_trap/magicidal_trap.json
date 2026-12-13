@@ -68,7 +68,7 @@
       "templates": [
         {
           "attribs": [
-            "Sonic_Dmg"
+            "Unique1_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",

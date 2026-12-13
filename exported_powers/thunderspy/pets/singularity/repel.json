@@ -110,7 +110,7 @@
             "type": "Knock"
           },
           "cancel_events": [
-            "Event_33"
+            "Teleported"
           ],
           "flags": [
             "IgnoreCombatMods"

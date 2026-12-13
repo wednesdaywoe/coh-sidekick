@@ -1532,7 +1532,9 @@ pub enum ProcRoll {
     /// The power is flagged `ProcAllowed: none`, so the piece never rolls against it. With
     /// `via_pet` the summon copies its slotting, and the piece fires off the pet instead.
     Never { via_pet: bool },
-    /// The proc data names no PPM for this piece, so there is no chance to state.
+    /// A direct chance on each eligible roll, independent of the PPM formula.
+    Fixed { chance: f64 },
+    /// The proc data gives neither a fixed chance nor a PPM.
     Unrated,
     /// The engine could not score it; the text says why.
     Unknown(String),
@@ -1574,9 +1576,9 @@ fn proc_roll(
     if proc.is_always_on() {
         return ProcRoll::AlwaysOn;
     }
-    let Some(ppm) = proc.ppm else {
+    if proc.fixed_chance.is_none() && proc.ppm.is_none() {
         return ProcRoll::Unrated;
-    };
+    }
     let site = match proc_fires_in(def, proc, set_name, io_name) {
         Err(e) => return ProcRoll::Unknown(e.detail.to_string()),
         Ok(None) => {
@@ -1587,6 +1589,12 @@ fn proc_roll(
             return ProcRoll::Never { via_pet };
         }
         Ok(Some(site)) => site,
+    };
+    if let Some(chance) = proc.fixed_chance {
+        return ProcRoll::Fixed { chance };
+    }
+    let Some(ppm) = proc.ppm else {
+        return ProcRoll::Unrated;
     };
     let ptype = power_type_lower(def);
     if ptype == "auto" || ptype == "toggle" {

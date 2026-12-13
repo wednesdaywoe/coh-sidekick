@@ -4035,6 +4035,7 @@ const RESOURCE_TYPES = {
 
 // Combat modifier attributes
 const COMBAT_MODIFIERS = {
+  haste: 'haste',
   'tohit': 'toHit', 'to_hit': 'toHit',
   'accuracy': 'accuracy',
   'base_defense': 'defense', 'defense': 'defense',
@@ -4063,7 +4064,7 @@ const CONTROL_TYPES = {
 
 // Special/meta attributes we generally skip (not create_entity - we handle that separately)
 const SPECIAL_ATTRIBS = new Set([
-  'null', 'grant_power', 'grant_boosted_power',
+  'null', 'nullbool', 'grant_power', 'grant_boosted_power',
   'execute_power', 'revoke_power', 'cancel_effects', 'set_mode',
   'set_costume', 'add_token', 'designer_status', 'debt_protection',
   'silent_kill', 'global_chance_mod', 'recharge_power', 'jump pack',
@@ -7820,6 +7821,17 @@ function projectAtomsToEffects(atoms, powerName, targetsAffected) {
         }
       } else if (modType === 'defense') {
         // handled by BASE_DEFENSE above
+      } else if (modType === 'haste') {
+        if (aspect === 'resistance') {
+          if (!effects.debuffResistance) effects.debuffResistance = {};
+          effects.debuffResistance.haste = makeEffect();
+          recordDuration('debuffResistance');
+        } else if (aspect === 'strength') {
+          const key = isDebuff ? 'hasteDebuff' : 'hasteBuff';
+          effects[key] = makeEffect();
+          if (isDebuff && isSelfTargeting) effects[key].toWho = 'Self';
+          recordDuration(key);
+        }
       } else if (modType === 'rechargeTime') {
         if (aspect === 'resistance') {
           if (!effects.debuffResistance) effects.debuffResistance = {};
@@ -8338,8 +8350,8 @@ function classifyTemplateForStacking(template, { treatAsCaster = false } = {}) {
     // specialBuff routing) — e.g. Entropy Shield's per-foe +recharge. Routing it
     // to specialBuff here would mis-key the stacking/perTarget patch and drop the
     // (calc-relevant) recharge buff. Let it fall through to rechargeBuff.
-    const isRecharge = template.attribs.some(a => a?.toLowerCase() === 'rechargetime');
-    if (!isDamageStrength && !isAccuracy && !isRecharge) return [{ effectKey: 'specialBuff' }];
+    const isSpeed = template.attribs.some(a => ['rechargetime', 'haste'].includes(a?.toLowerCase()));
+    if (!isDamageStrength && !isAccuracy && !isSpeed) return [{ effectKey: 'specialBuff' }];
   }
 
   const results = [];
@@ -8428,6 +8440,7 @@ function classifyTemplateForStacking(template, { treatAsCaster = false } = {}) {
       if (aspect === 'resistance') { pushDebuffRes(); continue; }
       if (modType === 'toHit' && !isDebuff) return [{ effectKey: 'tohitBuff' }];
       if (modType === 'accuracy' && !isDebuff) return [{ effectKey: 'accuracyBuff' }];
+      if (modType === 'haste' && aspect === 'strength') return [{ effectKey: 'hasteBuff' }];
       if (modType === 'rechargeTime' && !isDebuff && !tableLower.includes('slow')) return [{ effectKey: 'rechargeBuff' }];
       if (modType === 'threatLevel') return [{ effectKey: 'threatBuff' }];
       if (modType === 'enduranceDiscount') return [{ effectKey: 'enduranceDiscount' }];

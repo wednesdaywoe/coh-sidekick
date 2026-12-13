@@ -353,7 +353,7 @@
       "is_pvp": "PVE_ONLY",
       "requires_pv": "PVE_ONLY",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
@@ -420,7 +420,7 @@
       "is_pvp": "PVP_ONLY",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
@@ -460,7 +460,7 @@
           },
           "suppress_events": [
             {
-              "event": "Event_24",
+              "event": "Confused",
               "event_id": 24,
               "duration": 10.0,
               "always": 0
@@ -505,7 +505,7 @@
       "is_pvp": "PVE_ONLY",
       "requires_pv": "PVE_ONLY",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
@@ -578,7 +578,7 @@
       "is_pvp": "PVP_ONLY",
       "requires_pv": "PVP_ONLY",
       "requires_default": "UNSATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [

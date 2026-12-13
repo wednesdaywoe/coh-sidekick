@@ -1386,17 +1386,20 @@
   "TO": {
    "minLevel": 1,
    "maxLevel": 15,
-   "description": "Training Origin - Basic enhancements available at level 1"
+   "limitsSlotting": true,
+   "description": "Training Origin - Slottable at character levels 1–15"
   },
   "DO": {
-   "minLevel": 12,
-   "maxLevel": 25,
-   "description": "Dual Origin - Available at level 12, stronger than TO"
+   "minLevel": 15,
+   "maxLevel": 30,
+   "limitsSlotting": true,
+   "description": "Dual Origin - Slottable at character levels 15–30"
   },
   "SO": {
-   "minLevel": 22,
+   "minLevel": 30,
    "maxLevel": 50,
-   "description": "Single Origin - Available at level 22, standard endgame enhancement"
+   "limitsSlotting": true,
+   "description": "Single Origin - Slottable at character levels 30–50"
   },
   "IO": {
    "minLevel": 10,

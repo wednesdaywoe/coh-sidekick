@@ -173,7 +173,7 @@
   ],
   "strengths_disallowed": [
     "RechargeTime",
-    "Unknown(88)"
+    "Haste"
   ],
   "available_level": 17,
   "powerset": "Pets.DarkServant"

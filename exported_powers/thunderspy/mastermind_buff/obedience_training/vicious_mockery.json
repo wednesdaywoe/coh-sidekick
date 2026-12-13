@@ -127,7 +127,9 @@
       "eval_flags": 0,
       "templates": [
         {
-          "attribs": [],
+          "attribs": [
+            "Haste"
+          ],
           "type": "Magnitude",
           "application_type": "OnTick",
           "aspect": "Strength",

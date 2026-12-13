@@ -870,11 +870,7 @@ def _piece_name_from_display(display: str) -> str | None:
     Brute's Fury: ...". No piece name on any fork contains a colon, so the last
     one is always the separator.
 
-    None means the export carries no name here, and the caller keeps whatever it
-    derived. Returning the whole string instead would salvage nothing: the only
-    separator-less display names in any fork are the two Thunderspy Scourging
-    Blast procs, whose display_name is an unresolved clientmessages id
-    ("P455782297") — a hash to print at the player, not a name.
+    Use the derived piece name when the display string has no set prefix.
     """
     text = (display or '').strip()
     _head, sep, tail = text.rpartition(':')
@@ -1906,24 +1902,9 @@ def _apply_homecoming_overrides(out_sets: dict[str, dict], hc_sets: dict[str, di
 # ---------------------------------------------------------------------------
 # Thunderspy-only set derivation (display-name based)
 #
-# Thunderspy's powers.bin uses an older AttribMod schema that DOESN'T carry the
-# enum `aspect` field HC/Rebirth store — so build_sets' aspect-based derivation
-# discards every tspy boost piece ("Chance"/"Empty", no aspects) and every set
-# bonus resolves empty. But Thunderspy DOES ship the authoritative display
-# strings in clientmessages, and those fully specify the data:
-#   - each boost piece's display_name → "SetName: Accuracy/Damage/Endurance"
-#   - each Set_Bonus power's internal name → the standard CoH bonus + its scale.
-# So for the (few) Thunderspy-only sets we rebuild pieces + bonuses from those
-# strings instead of the missing aspect enum. Shared sets still reuse HC's
-# curated entry, so this path only runs for genuinely tspy-only sets.
+# The ordinary piece extractor reads the decoded Thunderspy boost templates.
+# These fork-only sets use the bonus handling below.
 # ---------------------------------------------------------------------------
-
-# Enhancement-aspect vocabulary (matches HC piece `aspects` tokens).
-_TSPY_ASPECT_TOKENS = {
-    'accuracy': 'Accuracy', 'damage': 'Damage', 'endurance': 'Endurance',
-    'recharge': 'Recharge', 'defense': 'Defense', 'tohit': 'ToHit',
-    'range': 'Range', 'heal': 'Healing', 'mez': 'Mez',
-}
 
 # Thunderspy stores each set bonus' scale on the 'Ones'/'HealSelf' pseudo-attrib;
 # the actual stat lives only in the Set_Bonus power's internal name. Map the
@@ -1940,10 +1921,6 @@ _TSPY_BONUS_STEMS: dict[str, list[tuple[str, float]]] = {
     'Increased_Health':                [('maximum_hitpoints', 10.0)],
     'Increased_Energy_Neg_Ranged_Def': [('defense_(energy)', 100.0), ('defense_(ranged)', 50.0)],
     'Improved_Recharge_Time':          [('recharge', 100.0)],
-    # Only the alpha-first of a paired resist (lethal↔smashing) — the planner's
-    # set-bonus math auto-adds the paired member, so emitting both double-counts.
-    'Lethal_Smash_Mez_Res':            [('damage_resistance_(lethal)', 100.0),
-                                        ('mez_resistance_(all)', 100.0)],
     'Endurance_Drain_Resistance':      [('endurance_drain_resistance', 100.0)],
     'Improved_Knockback':              [('knockback_strength', 100.0)],
     # 'KB_Combo' — Slammed combo counter, no stat effect (intentionally absent).
@@ -1955,16 +1932,13 @@ _TSPY_STAT_DESC = {
     'defense_(energy)': 'Energy and Negative Energy',
     'defense_(ranged)': 'Ranged Defense',
     'recharge': 'Recharge Time',
-    'damage_resistance_(lethal)': 'Smashing and Lethal Resistance',
-    'damage_resistance_(smashing)': 'Smashing Resistance',
-    'mez_resistance_(all)': 'Mez Resistance',
     'endurance_drain_resistance': 'Endurance Drain Resistance',
     'knockback_strength': 'Knockback',
 }
 
 # Sets no other fork ships, so no hand-curated Homecoming entry can supply their
-# pieces or bonus values. They take the rebuild path below, which reads both out of
-# tspy's own display strings and scales. Everything else about them — the slotting
+# pieces or bonus values. They take the rebuild path below, which reads bonus values from
+# the Thunderspy set-bonus powers. Everything else about them — the slotting
 # `type` included — is an ordinary read of the record.
 _TSPY_ONLY_SETS: frozenset[str] = frozenset({
     'kb',
@@ -1978,39 +1952,6 @@ def _power_display_name(power) -> str:
     return getattr(power, 'display_name', '') if power else ''
 
 
-def _tspy_piece_from_boost(boost_full_name: str, num: int, power_index) -> dict | None:
-    """Build one io-set piece from a Thunderspy boost power's authoritative
-    display name (e.g. 'Subaluwa: Accuracy/Damage/Endurance' → aspects
-    [Accuracy, Damage, Endurance]). Proc / special-global pieces ('Chance for
-    Knockback', 'Recharge/Primal Energy Bonus') are flagged proc=true."""
-    piece_power = power_index.get(boost_full_name)
-    disp = _power_display_name(piece_power)
-    part = _piece_name_from_display(disp)
-    if not part:
-        _PIECE_NAME_UNAVAILABLE.append(f'{boost_full_name} (tspy-only set #{num}): {disp!r}')
-        return None
-    low = part.lower()
-    is_proc = ('chance for' in low) or low.endswith('bonus')
-    aspects: list[str] = []
-    for tok in part.split('/'):
-        key = _TSPY_ASPECT_TOKENS.get(tok.strip().lower())
-        if key:
-            aspects.append(key)
-    # The unique flag off the SAME `slot_requires` the main path reads (see
-    # `_extract_sets`), not a default. Hardcoding False here said "freely
-    # slottable" about the only sets that take this path — the Primalist ATOs,
-    # whose pieces each carry two `BoostsSlotted>` tests — and the beta then grew
-    # a rarity guess to override the export it had been handed (IOUNIQUE-1).
-    slot_req = _requires_text(piece_power.slot_requires).lower() if piece_power else ''
-    return {
-        'num': num,
-        'name': part,
-        'aspects': _sort_aspects_canonical(aspects) if aspects else [],
-        'proc': is_proc,
-        'unique': 'boostsslotted>' in slot_req,
-    }
-
-
 def _tspy_bonus_effects(bonus_full_name: str, power_index) -> list[dict]:
     """Derive a Thunderspy set bonus' planner effects from its internal name
     (the stat) + its readable binary scale (the value). Returns [] for
@@ -2019,6 +1960,9 @@ def _tspy_bonus_effects(bonus_full_name: str, power_index) -> list[dict]:
     if not p:
         return []
     stem = re.sub(r'_\d+$', '', bonus_full_name.split('.')[-1])
+    if stem == 'Lethal_Smash_Mez_Res':
+        # The damage and mez resistance are separate templates with different scales.
+        return _resolve_bonus_effects(p)
     mapping = _TSPY_BONUS_STEMS.get(stem)
     if not mapping:
         return []
@@ -2037,31 +1981,16 @@ def _tspy_bonus_effects(bonus_full_name: str, power_index) -> list[dict]:
         value = round(scale * mult, 4)
         label = _TSPY_STAT_DESC.get(stat, stat.replace('_', ' ').title())
         effect = {'stat': stat, 'value': value, 'desc': f'+{value}% {label}'}
-        # The stat came from the name stem, but the types it stands for still come
-        # from the power's own attribs — same warrant as the main collapse (all six
-        # present), so there is one rule for what `(all)` means, not two.
-        if stat == 'mez_resistance_(all)':
-            types = _mez_types_of(p)
-            if types:
-                effect['mez_types'] = types
         effects.append(effect)
     return effects
 
 
 def _tspy_build_only_set(set_id: str, record, power_index, prior: dict) -> dict:
-    """Rebuild a Thunderspy-only set entry from authoritative display strings."""
+    """Apply the fork-specific bonus mapping to a Thunderspy-only set."""
     display = _power_display_name(
         next((power_index.get(bl.boosts[0]) for bl in record.boostlists if bl.boosts), None),
     )
     set_name = prior.get('name') or (display.split(':', 1)[0].strip() if ':' in display else record.name.replace('_', ' '))
-
-    pieces = []
-    for i, bl in enumerate(record.boostlists):
-        if not bl.boosts:
-            continue
-        piece = _tspy_piece_from_boost(bl.boosts[0], i + 1, power_index)
-        if piece:
-            pieces.append(piece)
 
     bonuses = []
     for b in record.bonuses:
@@ -2085,7 +2014,7 @@ def _tspy_build_only_set(set_id: str, record, power_index, prior: dict) -> dict:
         # another's set of the same shape.
         'attunedOnly': _attuned_only(record),
         'bonuses': bonuses,
-        'pieces': pieces,
+        'pieces': prior['pieces'],
         # ICON_OVERRIDES first: tspy-only sets have no HC set_id to inherit an
         # icon from, so without an entry here there is nothing to inherit and
         # _resolve_icon stops the run naming the set.
@@ -2093,18 +2022,56 @@ def _tspy_build_only_set(set_id: str, record, power_index, prior: dict) -> dict:
     }
 
 
+def _apply_piece_scales(entry, record, powers):
+    """Keep any boost strength that the rarity and aspect-count ladder can't express."""
+    rarity = 1.25 if entry['rarity'] in SUPERIOR_RARITIES else 1.0
+    for piece in entry['pieces']:
+        members = record.boostlists[piece['num'] - 1].boosts
+        power = next((powers[n.casefold()] for n in members if n.casefold() in powers), None)
+        if power is None:
+            continue
+        by_scale = {}
+        for group in power.effects:
+            for t in group.templates:
+                if t.aspect == 'Strength' and t.scale > 0 and t.table.endswith(('_20', '_33', '_40', '_60')):
+                    by_scale.setdefault(round(t.scale, 4), []).extend(t.attribs)
+        aspects = set(piece['aspects'])
+        count = piece.get('totalAspects', len(aspects) + piece['proc'] - ({'Heal', 'Absorb'} <= aspects))
+        if count <= 0:
+            continue
+        default = _MULTI_ASPECT_MODIFIER[min(count, 4)] * rarity
+        overrides = {}
+        for scale, attrs in by_scale.items():
+            # The exports round the authored scales to four decimal places.
+            if abs(scale - default) > 0.000051:
+                for aspect in _collapse_aspects(attrs, entry['type'])[0]:
+                    if aspect in aspects:
+                        overrides[aspect] = scale
+        if overrides:
+            piece['aspectScales'] = overrides
+
+
 def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, dict], ctx: dict | None = None) -> dict:
     """Thunderspy post-build passes. Mirrors Rebirth's shared-set reuse (HC's
     piece aspect lists win for any set that also exists on HC; bonus tiers stay
-    tspy's own where its build resolved any — BOOST-5), then REBUILDS the
-    Thunderspy-only sets (Subaluwa, the Primalist ATOs) from their authoritative
-    clientmessages display strings, since tspy's AttribMod format doesn't carry
-    the enum aspect field build_sets relies on. The 4 sets that shouldn't be on
+    tspy's own where its build resolved any — BOOST-5), then rebuilds the
+    bonuses on Subaluwa and the Primalist ATOs. Their pieces retain the
+    enhancement scales from their own boost templates. The 4 sets that shouldn't be on
     Thunderspy (Sudden Acceleration, Synapse's Shock, Power Transfer, Hypersonic)
     plus 13 other HC-only sets are absent automatically — they aren't in tspy's
     boostsets.bin."""
+    # The game enforces uniqueness through a boost's slot requirements.
+    # Keep those results even for sets whose curated pieces supply the aspects.
+    unique_by_set = {
+        set_id: {p['num']: p['unique'] for p in entry['pieces']}
+        for set_id, entry in out_sets.items()
+    }
     shared_overridden = 0
     for set_id in list(out_sets.keys()):
+        # Thunderspy reworked the Fear pieces. Their boost templates provide
+        # the aspects and scales that belong to this fork.
+        if out_sets[set_id]['type'] == 'Fear':
+            continue
         hc_entry = hc_sets.get(set_id)
         if hc_entry:
             _reuse_hand_entry(out_sets, set_id, hc_entry)
@@ -2129,6 +2096,7 @@ def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, di
             hand = hc_sets.get(set_id)
             if hand and set_id in by_id:
                 out_sets[set_id] = dict(hand)
+                out_sets[set_id]['pieces'] = [dict(piece) for piece in hand['pieces']]
                 # The tspy record states no conversion groups, so it carries no
                 # rarity of its own; stamp the tier the set actually belongs to.
                 out_sets[set_id]['rarity'] = 'ECUniversalDamage'
@@ -2147,6 +2115,16 @@ def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, di
                 set_id, record, ctx['power_index'], out_sets.get(set_id, {}),
             )
             rebuilt.append(set_id)
+
+    for set_id, flags in unique_by_set.items():
+        for piece in out_sets[set_id]['pieces']:
+            if piece['num'] in flags:
+                piece['unique'] = flags[piece['num']]
+
+    if ctx:
+        powers = {name.casefold(): power for name, power in ctx['power_index'].items()}
+        for set_id, entry in out_sets.items():
+            _apply_piece_scales(entry, by_id[set_id], powers)
 
     return {'shared_overridden': shared_overridden, 'wholeset': wholeset,
             'rebuilt_tspy_only': rebuilt}
@@ -2204,10 +2182,7 @@ DATASET_CONFIG = {
             ' * Thunderspy (Sudden Acceleration, Synapse\'s Shock, Power Transfer,\n'
             ' * Hypersonic) plus 13 other HC-only sets are absent because they aren\'t\n'
             ' * in tspy\'s boostsets.bin. Thunderspy-only sets (Subaluwa, the Primalist\n'
-            ' * ATOs) are rebuilt from their clientmessages display strings — tspy\'s\n'
-            ' * AttribMod format lacks the enum aspect field, so piece aspects come\n'
-            ' * from the boost display names and bonus values from the Set_Bonus names\n'
-            ' * + binary scales (see _apply_thunderspy_overrides).\n'
+            ' * ATOs) use the boost templates for piece aspects and scales.\n'
         ),
     },
 }

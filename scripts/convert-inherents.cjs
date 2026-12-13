@@ -335,6 +335,7 @@ function main() {
   //   (c) an autoIssue member whose gate names only the build's ARCHETYPE
   //       (AUTOISSUE-2) — see `archetypeGranted` below for the four terms and
   //       why each is there.
+  const declaredPowers = powers.slice();
   const emitted = new Set(powers.map((p) => p.internalName.toLowerCase()));
   const setId = 'Inherent';
   const powerTokens = (requires) =>
@@ -392,13 +393,9 @@ function main() {
   //      the NPC classes (`Rescued_Devoured`, `Hyper-Advanced_Clockwork`) and
   //      the dead legacy variants (`Class_BlasterOLD`'s Defiance copies) that
   //      share this directory.
-  //   2. slottable, or a `Toggle`. An unslottable `Auto` here is either engine
-  //      bookkeeping (`Domination_Meter`, `Rage_Dampen`,
-  //      `Vigilance_PerTeamEndAdjustment`) or the archetype's headline
-  //      inherent — and the headline one is already emitted above, by name,
-  //      from `ARCHETYPES[at].inherent`. A `Toggle` is neither: it is something
-  //      the player switches on, so it has to arrive whether or not it slots.
-  //      Thunderspy's `Hold_Ground` is the only one across all three forks.
+  //   2. slottable, a Toggle, or a Click sharing the name of a declared inherent.
+  //      Thunderspy's Vigilance has a passive and a separately activated buff;
+  //      other forks use a hidden Auto for the same internal id.
   //
   //      That either/or presumes the by-name emission FIRED, and for one
   //      archetype it does not: Thunderspy's Primalist declares `Primal Energy`
@@ -446,7 +443,8 @@ function main() {
     );
     if (!classes.length || !classes.every((c) => playerClasses.has(c))) return false; // 1
     const slottable = Array.isArray(rawJson.boosts_allowed) && rawJson.boosts_allowed.length > 0;
-    if (!slottable && rawJson.type !== 'Toggle') return false; // 2
+    const activeInherent = rawJson.type === 'Click' && declaredPowers.some((power) => power.name === rawJson.display_name);
+    if (!slottable && rawJson.type !== 'Toggle' && !activeInherent) return false; // 2
     return !powersetDisplayNames.has(String(rawJson.display_name).toLowerCase()); // 3
   };
 
@@ -538,7 +536,7 @@ function main() {
   for (const [archetypeId, at] of Object.entries(ARCHETYPES)) {
     const declaredName = at.inherent && at.inherent.name;
     if (!declaredName) continue;
-    const named = powers.filter((p) => p.name === declaredName);
+    const named = declaredPowers.filter((p) => p.name === declaredName);
     const wanted = archetypeId.toLowerCase().replace(/-/g, '_');
     const resolved = named.length <= 1 ? named : named.filter((p) => classGateOf(p).has(wanted));
     if (resolved.length !== 1) unbackedArchetypes.push({ archetypeId, declaredName });

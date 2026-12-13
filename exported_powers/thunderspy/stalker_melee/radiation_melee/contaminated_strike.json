@@ -413,7 +413,7 @@
       "templates": [
         {
           "attribs": [
-            "Token_Add"
+            "Token_Set"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -463,7 +463,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -528,7 +528,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -733,7 +733,7 @@
       "is_pvp": "PVE_ONLY",
       "requires_pv": "PVE_ONLY",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 4,
       "templates": [
         {
           "attribs": [

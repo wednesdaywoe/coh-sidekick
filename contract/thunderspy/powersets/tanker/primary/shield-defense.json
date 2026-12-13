@@ -3671,7 +3671,7 @@
    ],
    "strengthsDisallowed": [
     "RechargeTime",
-    "Unknown(88)"
+    "Haste"
    ],
    "targetsAffected": [
     "Self"

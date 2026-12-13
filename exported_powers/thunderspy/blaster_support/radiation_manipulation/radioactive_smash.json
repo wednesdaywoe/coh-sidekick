@@ -611,7 +611,7 @@
       "templates": [
         {
           "attribs": [
-            "Token_Add"
+            "Token_Set"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",

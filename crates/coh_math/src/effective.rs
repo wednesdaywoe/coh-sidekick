@@ -91,6 +91,9 @@ pub fn effective_power<'a>(
     if !active.is_empty() {
         effective = Cow::Owned(with_active_conditionals(&effective, state.dataset, &active));
     }
+    if crate::gather::effects_blocked_by_mode(&effective, &gate.source_modes) {
+        effective.to_mut().atoms.clear();
+    }
     effective
 }
 

@@ -60,11 +60,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -128,11 +128,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -196,11 +196,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -264,11 +264,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -332,11 +332,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -400,11 +400,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -468,11 +468,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -536,11 +536,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -600,11 +600,11 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [
-            "Evade"
+            "NullBool"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",

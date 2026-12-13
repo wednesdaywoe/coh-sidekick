@@ -105,6 +105,7 @@
   "thunderspy|FAMILY_GAP|hurl_boulder::hurl_boulder|epic|Movement|FlyMode|",
   "thunderspy|FAMILY_GAP|indomitable_will::indomitable_will|epic|Mez|Immobilized+Mez|Knockback+Mez|Knockup|",
   "thunderspy|FAMILY_GAP|knockout_blow::knockout_blow|epic|Mez|Taunt|",
+  "thunderspy|FAMILY_GAP|melt_armor::melt_armor|epic|Haste||",
   "thunderspy|FAMILY_GAP|ring_of_fire::ring_of_fire|epic|Movement|FlyMode|",
   "thunderspy|FAMILY_GAP|stone_armor::rock_armor|epic|Defense|All|",
   "thunderspy|FAMILY_GAP|targeting_drone::targeting_drone|epic|Meta||",

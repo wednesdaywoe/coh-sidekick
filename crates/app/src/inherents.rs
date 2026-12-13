@@ -56,8 +56,9 @@ pub fn archetype_inherent(
     state: &CharacterState,
     database: &PowerDatabase,
 ) -> Option<InherentGrant> {
-    let name = declared_inherent_name(state, database)?;
-    let power = database.archetype_inherent(&name)?;
+    let catalog = database.archetypes().ok()?;
+    let archetype = catalog.get(state.archetype.id.as_deref()?)?;
+    let power = database.archetype_inherent_for(archetype)?;
     Some(InherentGrant {
         internal_name: power.ident().to_string(),
         name: power.name.clone(),

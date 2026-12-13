@@ -6,7 +6,7 @@
    "description": "Ranged damage specialist with high offensive power but low defenses",
    "inherent": {
     "name": "Defiance",
-    "description": "Attacking grants stacking damage bonus. First two Primary and first Secondary power usable while mezzed."
+    "description": "Attacking grants a stacking damage bonus. Early attacks remain usable while mezzed. Ranged primary attacks slow foes for 3 seconds and briefly immobilize eligible non-player enemies."
    },
    "stats": {
     "className": "Class_Blaster",
@@ -2350,7 +2350,7 @@
    "description": "Support specialist with powerful buffs, debuffs, and healing",
    "inherent": {
     "name": "Vigilance",
-    "description": "Solo/small teams: +6-30% damage (scales with level). Endurance discount when teammates are injured. 3+ teammates = no damage bonus."
+    "description": "Vigilance grants a level-scaled damage bonus on teams of up to three, largest when solo. Activate Vigilance to restore endurance and strengthen secondary effects, including heals and controls, for 10 seconds. It recharges in 30 seconds."
    },
    "stats": {
     "className": "Class_Defender",
@@ -4716,7 +4716,7 @@
    "description": "Extremely tough with highest HP and strong defensive powers",
    "inherent": {
     "name": "Gauntlet",
-    "description": "PunchVoke: ST attacks taunt target + 4 nearby, AoE taunts all. +50% AoE radius/range, +50% cone arc. PBAoE hits bonus targets at 33% damage."
+    "description": "Tanker attacks taunt enemies. Gauntlet also increases resistance to all eight damage types as health falls, granting 11% resistance at half health."
    },
    "stats": {
     "className": "Class_Tanker",
@@ -9426,7 +9426,7 @@
    "description": "Pet commander with support abilities for minions",
    "inherent": {
     "name": "Supremacy",
-    "description": "Henchmen within 60ft gain +25% Damage and +10% ToHit. Bodyguard Mode (Defensive/Follow) splits damage: 66% to you, 33% to pets."
+    "description": "Henchmen within 60 feet gain 5% to-hit. In Bodyguard mode, each eligible henchman takes one share of incoming damage and the Mastermind takes two."
    },
    "stats": {
     "className": "Class_Mastermind",
@@ -11772,7 +11772,7 @@
    "description": "Kheldian shapeshifter with access to multiple forms. Can transform between human, nova (ranged), and dwarf (melee/tank) forms.",
    "inherent": {
     "name": "Cosmic Balance",
-    "description": "Peacebringers bring balance to their team. Damage increases per nearby Tanker/Mastermind/Corruptor/Defender. Damage Resistance increases per nearby Scrapper/Sentinel/Brute/Stalker/Blaster. Control protection per nearby Controller/Dominator. Slow resistance per nearby Kheldian/Arachnos teammate."
+    "description": "Peacebringers bring balance to their team. Damage increases per nearby Tanker/Mastermind/Corruptor/Defender. Damage Resistance increases per nearby Scrapper/Brute/Stalker/Blaster. Control protection per nearby Controller/Dominator. Slow resistance per nearby Kheldian/Arachnos teammate."
    },
    "stats": {
     "className": "Class_Peacebringer",
@@ -12922,7 +12922,7 @@
    "description": "Kheldian shapeshifter that feeds on defeated enemies. Can summon pets from fallen foes and transform between forms.",
    "inherent": {
     "name": "Dark Sustenance",
-    "description": "Warshades draw on the power of their teammates. Damage Resistance increases per nearby Tanker/Mastermind/Corruptor/Defender. Damage increases per nearby Scrapper/Sentinel/Stalker/Brute/Blaster. Control protection per nearby Controller/Dominator. Slow resistance per nearby Kheldian/Arachnos teammate.",
+    "description": "Warshades draw on the power of their teammates. Damage Resistance increases per nearby Tanker/Mastermind/Corruptor/Defender. Damage increases per nearby Scrapper/Stalker/Brute/Blaster. Control protection per nearby Controller/Dominator. Slow resistance per nearby Kheldian/Arachnos teammate.",
     "icon": "inherent_peacebringer_interspaciallink.png"
    },
    "stats": {
@@ -14073,7 +14073,7 @@
    "description": "Versatile soldier with branching power choices. Can specialize as a Crab Spider (pets/support) or Bane Spider (stealth/melee).",
    "inherent": {
     "name": "Conditioning",
-    "description": "Increased maximum HP and inherent resistance to status effects."
+    "description": "Conditioning increases accuracy, regeneration, and endurance recovery. It also grants resistance to to-hit debuffs."
    },
    "stats": {
     "className": "Class_Arachnos_Soldier",
@@ -15235,7 +15235,7 @@
    "description": "Versatile operative with branching power choices. Can specialize as a Fortunata (psychic powers) or Night Widow (melee assassin).",
    "inherent": {
     "name": "Conditioning",
-    "description": "Increased maximum HP and inherent resistance to status effects."
+    "description": "Conditioning increases accuracy, regeneration, and endurance recovery. It also grants resistance to to-hit debuffs."
    },
    "stats": {
     "className": "Class_Arachnos_Widow",

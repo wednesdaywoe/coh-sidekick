@@ -66,7 +66,7 @@
       "templates": [
         {
           "attribs": [
-            "Sonic_Dmg"
+            "Unique1_Dmg"
           ],
           "type": "Magnitude",
           "application_type": "OnTick",
@@ -184,7 +184,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 2,
       "templates": [
         {
           "attribs": [

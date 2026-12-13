@@ -781,6 +781,7 @@ mod tests {
                 aspects: vec![],
                 proc: false,
                 total_aspects: None,
+                aspect_scales: Default::default(),
                 unique: false,
             }],
             bonuses: vec![],

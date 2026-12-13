@@ -272,36 +272,8 @@ jobs:
       - run: npm run regen
       - name: regen-diff (datasets + contract + fixtures must be clean)
         run: git diff --exit-code --stat
-      # THIS JOB'S GATE IS THE STEP ABOVE. Everything that used to follow it was a test step with
-      # no subject in this repository, and both had been failing since the first commit.
-      #
-      #   `data guards (vitest)` ran `npm test`. `package.json` has never carried a `test` script --
-      #   checked at `d4eaf49ae` and at every commit since -- and `vitest` has never been a
-      #   dependency here. `Missing script: "test"`, every run. The ~130 guards it names were the
-      #   beta's; they came with this file, not with a suite.
-      #
-      #   `bin-crawler parser tests` looped `tools/bin-crawler/tests/test_*.py`. That directory has
-      #   never existed here. An unmatched glob is passed through unchanged, so the loop ran
-      #   `python3 tools/bin-crawler/tests/test_*.py` once and failed on the literal name.
-      #
-      # The first had no `continue-on-error`, so it killed the job and the second never ran. Neither
-      # could have passed: this repository has no test files in any language, and the only two
-      # `#[test]` hits under `crates/` are inside doc comments.
-      #
-      # They are replaced by a step that SAYS so and exits 0, rather than deleted silently. A job
-      # red on every push cannot distinguish a real failure from the standing one, which is
-      # `stated-skip-beats-silent-skip` (see the beta-ref steps below) turned on this file itself.
-      # The slot stays visible so that wiring a suite is an obvious edit here rather than an
-      # archaeology problem.
-      #
-      # The `vitest-canonical` artifact upload went with them. It existed for
-      # `shared-pipeline-surface`, which was deleted on 2026-09-25 with the cross-repo machinery,
-      # and `npm test` never produced the file it uploaded.
-      - name: no test suite for the pipeline, stated rather than skipped
-        run: |
-          echo "::notice::the pipeline has no tests. No npm 'test' script at the top, no tools/bin-crawler/tests/. The regen-diff step above is this job's gate. (feedback-worker/ has its own suite, run by the feedback-worker job.)"
-          echo "Add a suite and replace this step -- that is what it is here for."
-
+      - name: Thunderspy power parser regression tests
+        run: python3 -m unittest discover -s tools/bin-crawler/tests
 
   # The feedback form's Cloudflare worker, moved here from the beta on 2026-11-25. Its own
   # package and its own vitest suite; deploys stay by hand (`npx wrangler deploy` in the folder).

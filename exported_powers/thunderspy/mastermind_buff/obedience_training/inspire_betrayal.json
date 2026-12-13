@@ -154,7 +154,7 @@
           "stack_key": null,
           "suppress_events": [
             {
-              "event": "Event_24",
+              "event": "Confused",
               "event_id": 24,
               "duration": 15.0,
               "always": 0

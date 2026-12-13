@@ -158,7 +158,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 9,
       "templates": [
         {
           "attribs": [
@@ -217,7 +217,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 9,
       "templates": [
         {
           "attribs": [
@@ -267,7 +267,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 9,
       "templates": [
         {
           "attribs": [
@@ -326,7 +326,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "SATISFIED",
-      "eval_flags": 0,
+      "eval_flags": 9,
       "templates": [
         {
           "attribs": [

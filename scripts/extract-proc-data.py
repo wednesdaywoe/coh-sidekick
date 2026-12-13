@@ -1036,6 +1036,102 @@ def _emit_effects_json(path: Path, const_name: str, generated: dict[str, list[di
     _emit_json(path, const_name, ordered)
 
 
+def thunderspy_proc_overrides():
+    """Read Thunderspy's rates where one piece in a set supplies its PPM."""
+    base = EXPORT_ROOT / 'thunderspy'
+    sets = load_boostsets(base)
+    powers = {p.full_name.casefold(): p for p in load_boost_powers(base)}
+    rates = {}
+    for record in sets:
+        piece_rates = []
+        for member in record.boostlists:
+            variants = [powers[n.casefold()] for n in member.boosts]
+            variant_rates = {
+                max((group.ppm for group in piece.effects), default=0)
+                for piece in variants
+            }
+            if len(variant_rates) != 1:
+                break
+            rate = variant_rates.pop()
+            if rate:
+                piece_rates.append(rate)
+        else:
+            if len(piece_rates) == 1:
+                rates[sid(record.name)] = piece_rates[0]
+
+    eligible = [e for e in hand_entries() if e['type'] == 'Proc']
+    proc_counts = Counter(sid(e['setName']) for e in eligible)
+    overrides = {}
+    for entry in eligible:
+        set_id = sid(entry['setName'])
+        rate = rates.get(set_id)
+        if proc_counts[set_id] == 1 and rate and entry['ppm'] is not None:
+            overrides[entry['key']] = {'ppm': rate}
+    # Lockdown, Overwhelming Force, and Assassin's Mark roll direct
+    # probabilities on this fork. Assassin's Mark rolls in a granted power.
+    fixed_procs = (
+        ('Lockdown: Chance for Hold Mag 2', 'Boosts.Crafted_Lockdown_F.Crafted_Lockdown_F',
+         'Hold eligible enemy critters for 8 seconds at magnitude 2.'),
+        ('Overwhelming Force: Damage/Chance for Knockdown/Knockback to Knockdown',
+         'Boosts.Attuned_Overwhelming_Force_F.Attuned_Overwhelming_Force_F',
+         'Knock down eligible enemy critters. Converts knockback to knockdown.'),
+        ('Chance to Recharge Build Up', 'Set_Bonus.Set_Bonus.Assassins_Mark',
+         'Most damaging attacks can recharge Build Up, Focus Chi or Concentration outside PvP maps.'),
+        ("Superior Assassin's Mark: Recharge/Chance for Recharge Power",
+         'Set_Bonus.Set_Bonus.Superior_Assassins_Mark',
+         'Most damaging attacks can recharge Build Up, Focus Chi or Concentration outside PvP maps.'),
+    )
+    for key, power_name, description in fixed_procs:
+        group, = (g for g in powers[power_name.casefold()].effects if 0 < g.chance < 1)
+        overrides[key] = {
+            'ppm': None,
+            'fixedChance': round(group.chance, 6),
+            'boostsAllowed': powers[power_name.casefold()].boosts_allowed,
+            'mechanics': description,
+        }
+    # Thunderspy removed the Overwhelming Force slot restrictions.
+    knockdown = 'Overwhelming Force: Damage/Chance for Knockdown/Knockback to Knockdown'
+    overrides[knockdown]['unique'] = ''
+    sandman = powers['boosts.crafted_call_of_the_sandman_f.crafted_call_of_the_sandman_f']
+    heal, = resolve_proc_payload(sandman, {})
+    overrides['Chance for Heal Self'] = {
+        **overrides.get('Chance for Heal Self', {}),
+        'effects': [heal],
+        'mechanics': f"Heals the caster for {heal['value']:g}% of base health outside PvP maps.",
+    }
+    disorient = powers['boosts.crafted_energy_manipulator_c.crafted_energy_manipulator_c']
+    stun, = resolve_proc_payload(disorient, {})
+    overrides['Energy Manipulator: Chance for Disorient'] = {
+        **overrides.get('Energy Manipulator: Chance for Disorient', {}),
+        'effects': [stun],
+        'mechanics': f"Stuns eligible enemy critters at magnitude {stun['value']:g} "
+                     f"for {stun['duration']:g} seconds.",
+    }
+    # Both versions apply one resistance modifier to recharge and four
+    # movement attributes. Their shared records describe direct slows.
+    for key, boost in (
+        ("Winter's Bite: Chance for Recharge Slow", 'attuned_winters_bite_f'),
+        ("Superior Winter's Bite: Recharge/Chance for -Recharge,Slow", 'superior_attuned_winters_bite_f'),
+    ):
+        piece = powers[f'boosts.{boost}.{boost}']
+        modifier, = (t for g in piece.effects for t in g.templates
+                     if t.aspect == 'Resistance' and 'RechargeTime' in t.attribs)
+        value = round(modifier.scale * 100, 4)
+        effects = []
+        for name, attrib in (('Recharge Debuff Resistance', 'RechargeTime'),
+                             ('Movement Debuff Resistance', 'RunningSpeed')):
+            if attrib in modifier.attribs:
+                effects.append({'category': 'Debuff', 'effectType': name, 'target': 'foe',
+                                'value': value, 'duration': modifier.duration})
+        overrides[key] = {
+            **overrides.get(key, {}),
+            'effects': effects,
+            'mechanics': f"Reduces the target's resistance to slows and recharge debuffs "
+                         f"by {abs(value):g}% for {modifier.duration:g} seconds.",
+        }
+    return overrides
+
+
 def main() -> int:
     emit = '--check' not in sys.argv[1:]
     check_hand_shape()
@@ -1285,6 +1381,8 @@ def main() -> int:
         # Per-proc PPM off the piece's own proc group, which overlays the authored value. The
         # authored numbers had drift, most of it Superior ATOs carrying the base PPM.
         _emit_json(OUT_PPM, 'PROC_PPM', ppm_gen)
+        _emit_json(PROJECT_ROOT / 'pipeline' / 'thunderspy' / 'proc-overrides.json',
+                   'PROC_OVERRIDES', thunderspy_proc_overrides())
         # The PIECE's own fActivatePeriod, read off the boost power that carries the templates
         # — never the host toggle's. `CalculateModChance` multiplies PPM by this term, and
         # `power_IncrementBoostTimers` re-arms on this interval, so it sets both the per-check

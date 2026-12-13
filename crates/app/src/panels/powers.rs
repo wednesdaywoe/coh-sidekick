@@ -842,7 +842,10 @@ pub fn SlotTooltipHost(database: Db) -> Element {
                 .map(|proc| {
                     let rate = match (proc.proc_type, proc.ppm) {
                         (coh_data::ProcType::Proc, Some(ppm)) => format!("{ppm} PPM"),
-                        (coh_data::ProcType::Proc, None) => String::new(),
+                        (coh_data::ProcType::Proc, None) => proc
+                            .fixed_chance
+                            .map(|chance| format!("{:.0}% per eligible roll", chance * 100.0))
+                            .unwrap_or_default(),
                         (coh_data::ProcType::Global | coh_data::ProcType::Proc120s, _) => {
                             "Always on".to_string()
                         }
@@ -5573,12 +5576,16 @@ fn EnhancementPickerModal(
                                 // Read once per render rather than per icon — every button and
                                 // overlay frame below wants the same build fact.
                                 let character_origin = session.build.read().origin.clone();
+                                let tiers = ORIGIN_TIERS.iter().copied().filter(|(_, tier)| {
+                                    !level_up_mode() || database.origin_slot_levels(tier)
+                                        .is_none_or(|range| range.contains(&u64::from(character_level)))
+                                });
                                 rsx! {
                                     div { class: "picker-body",
                                         if stats.is_empty() {
                                             div { class: "picker-empty", "This power accepts no origin enhancements." }
                                         } else {
-                                            for (label, tier) in ORIGIN_TIERS {
+                                            for (label, tier) in tiers {
                                                 div { key: "{tier}", class: "picker-set-group",
                                                     div { class: "picker-set-name", "{label} ({tier})" }
                                                     div { class: "picker-icon-row",

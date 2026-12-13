@@ -42,6 +42,9 @@ pub struct IoSetPiece {
     /// effects (e.g. +Critical Hit%), when present.
     #[serde(default, rename = "totalAspects")]
     pub total_aspects: Option<i64>,
+    /// Authored per-aspect scales that differ from the usual rarity and dilution.
+    #[serde(default, rename = "aspectScales")]
+    pub aspect_scales: BTreeMap<String, f64>,
     /// Whether only one copy of this piece may be slotted across the whole build.
     /// The picker carries it onto the slotted [`crate::EnhancementKind::IoSet`]
     /// (`is_unique`) so the uniqueness rule has the fact at hand.

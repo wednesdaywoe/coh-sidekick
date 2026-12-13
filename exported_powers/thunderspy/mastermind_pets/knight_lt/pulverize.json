@@ -161,7 +161,7 @@
   "strengths_disallowed": [
     "Range",
     "RechargeTime",
-    "Unknown(88)"
+    "Haste"
   ],
   "procs_only_on_main_target": true,
   "modes_disallowed": [

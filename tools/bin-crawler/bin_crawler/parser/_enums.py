@@ -585,6 +585,21 @@ def special_attrib_table(base: int) -> dict[int, str]:
     return {base + k: name for k, name in enumerate(SPECIAL_ATTRIB_BAND)}
 
 
+# CoX develop, Common/entity/character_attribs.h, ESpecialAttrib. Parse7
+# moved PowerRedirect out of the contiguous range on Thunderspy. Rebirth
+# still uses the i24 numbering above.
+_TSPY_SPECIAL_BAND = SPECIAL_ATTRIB_BAND[:36] + (
+    "Magic_Carpet", "Token_Add", "Token_Set", "Token_Clear", "Lua_Exec",
+    "Force_Move", "Parkour_Run", "Cancel_Mods", "Execute_Power", "Scale_Character",
+)
+
+
+def thunderspy_special_attrib_table(base: int) -> dict[int, str]:
+    table = {base + k: name for k, name in enumerate(_TSPY_SPECIAL_BAND)}
+    table[base + 1000] = "Power_Redirect"
+    return table
+
+
 # The two struct generations seen in the wild. A 116-attrib struct puts the band
 # at 464, a 117-attrib one at 468.
 SPECIAL_ATTRIB_BASE_CANDIDATES: tuple[int, ...] = (464, 468)
@@ -653,17 +668,16 @@ def select_special_attrib_base(raw_counts: dict[int, int],
             "SPECIAL_ATTRIB_BASE_CANDIDATES rather than editing the band."
         )
 
-    named = sum(n for v, n in unaligned.items()
-                if base <= v < base + len(SPECIAL_ATTRIB_BAND))
+    special = thunderspy_special_attrib_table(base)
+    named = sum(n for v, n in unaligned.items() if v in special)
     if named / total < min_coverage:
-        outside = sorted(((n, v) for v, n in unaligned.items()
-                          if not (base <= v < base + len(SPECIAL_ATTRIB_BAND))),
+        outside = sorted(((n, v) for v, n in unaligned.items() if v not in special),
                          reverse=True)[:6]
         raise ValueError(
             f"special-attrib base {base} names only {named / total:.1%} of this "
             f"build's byte-granular attrib uses. Most-used raws outside the "
             f"band: {[v for _, v in outside]}. The band itself may have grown — "
-            "extend SPECIAL_ATTRIB_BAND rather than moving the base."
+            "extend the Thunderspy special-attrib table rather than moving the base."
         )
     return base
 
@@ -716,8 +730,15 @@ _TSPY_ATTRIB_SHIFT_FROM = 89
 _TSPY_BAND_INDEX_BASE = 116
 
 _ATTRIB_NAME_THUNDERSPY_BASE: dict[int, str] = {
-    **{i: n for i, n in ATTRIB_NAME.items() if i < _TSPY_ATTRIB_SHIFT_FROM},
+    # Thunderspy's attrib_names.bin has fifteen damage types. The three
+    # Unique types follow Electrical directly. Sonic and Quantum are HC-only.
+    **{i: n for i, n in ATTRIB_NAME.items()
+       if i < _TSPY_ATTRIB_SHIFT_FROM and not 12 <= i <= 16},
+    12: "Unique1_Dmg", 13: "Unique2_Dmg", 14: "Unique3_Dmg",
     **{i - 1: n for i, n in ATTRIB_NAME.items() if i > _TSPY_ATTRIB_SHIFT_FROM},
+    80: "NullBool",  # fNullBool is a timed marker on pet training powers.
+    88: "Haste",  # kHaste is the fTimeToActivate strength axis on Thunderspy.
+    115: "FallingImpactSpeed",
 }
 
 
@@ -731,8 +752,12 @@ def thunderspy_attrib_table(special_base: int) -> dict[int, str]:
     shift = special_base // 4 - _TSPY_BAND_INDEX_BASE
     if not shift:
         return dict(_ATTRIB_NAME_THUNDERSPY_BASE)
-    return {(i + shift if i >= _TSPY_BAND_INDEX_BASE else i): n
-            for i, n in _ATTRIB_NAME_THUNDERSPY_BASE.items()}
+    table = {(i + shift if i >= _TSPY_BAND_INDEX_BASE else i): n
+             for i, n in _ATTRIB_NAME_THUNDERSPY_BASE.items()}
+    # fReflectDamage was appended after fFallingImpactSpeed in the 468-byte
+    # CharacterAttributes. At base 464 this offset starts the special band.
+    table[116] = "ReflectDamage"
+    return table
 
 
 ATTRIB_NAME_THUNDERSPY: dict[int, str] = thunderspy_attrib_table(464)
@@ -979,6 +1004,19 @@ EVENT_NAME_PARSE6: dict[int, str] = {
     29: "Knocked",
     31: "MissionObjectClick",
 }
+
+# PowerEvent from Thunderspy's Common/entity/attribmod.h. Most of its IDs
+# share the i24 layout. Teleported was inserted between Moved and Defiant.
+EVENT_NAME_THUNDERSPY = dict(enumerate((
+    "Activate", "ActivateAttackClick", "Attacked", "AttackedNoException", "Helped",
+    "Hit", "Miss", "EndActivate", "AttackedByOther", "AttackedByOtherClick",
+    "HelpedByOther", "HitByOther", "HitByFriend", "HitByFoe", "MissByOther",
+    "MissByFriend", "MissByFoe", "Damaged", "Healed", "Stunned", "Immobilized",
+    "Held", "Sleep", "Terrorized", "Confused", "Untouchable", "Intangible",
+    "OnlyAffectsSelf", "AnyStatus", "Knocked", "Defeated", "MissionObjectClick",
+    "Moved", "Teleported", "Defiant",
+)))
+
 
 # AttribModParam Knock vec_start/vec_end reference points. Derived by pairing
 # every live Knock params record against the CoD2 oracle (2026-07-20, 165

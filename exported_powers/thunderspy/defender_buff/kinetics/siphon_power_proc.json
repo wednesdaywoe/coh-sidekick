@@ -81,7 +81,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [
@@ -152,7 +152,7 @@
       "is_pvp": "EITHER",
       "requires_pv": "EITHER",
       "requires_default": "INDETERMINATE",
-      "eval_flags": 0,
+      "eval_flags": 1,
       "templates": [
         {
           "attribs": [

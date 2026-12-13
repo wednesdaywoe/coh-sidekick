@@ -33,13 +33,13 @@ from ._gate_default import evaluate as gate_evaluate
 from ._requires import entity_scope
 from ._enums import (
     BOOST_TYPE, BOOST_TYPE_REBIRTH, ATTRIB_NAME,
-    EVENT_NAME, EVENT_NAME_PARSE6, resolve_attrib,
+    EVENT_NAME, EVENT_NAME_PARSE6, EVENT_NAME_THUNDERSPY, resolve_attrib,
     resolve_attrib_rebirth, select_event_table, event_id_from_name,
     ATTRIB_MOD_TYPE, ATTRIB_MOD_ASPECT, ATTRIB_MOD_APPLICATION,
     ATTRIB_MOD_TARGET, ATTRIB_MOD_STACK, ATTRIB_MOD_CASTER_STACK,
     KNOCK_VEC_POSITION, NOTIFY_EVENT,
     SPECIAL_ATTRIB_MIN_REBIRTH,
-    special_attrib_table, select_special_attrib_base, thunderspy_attrib_table,
+    thunderspy_special_attrib_table, select_special_attrib_base, thunderspy_attrib_table,
 )
 
 
@@ -865,8 +865,7 @@ def _read_event_records(r: BinReader, *, event_names: dict[int, str] = EVENT_NAM
     the numbering is per-fork: Homecoming renumbers this enum on patch — which
     is why `recalibrate_event_names` exists — so resolving a fork that never
     had HC's numbering through `EVENT_NAME` names the neighbouring event.
-    Thunderspy passes `EVENT_NAME_PARSE6`, the numbering it shares with the
-    rest of the Parse6 lineage (WRAP-3 derives it there). The id is the datum;
+    Thunderspy passes its own PowerEvent table. The id is the datum;
     an id absent from the chosen table stays `Event_<n>`.
 
     `seconds_as_int` reads the post-event window as a u4 rather than an f4, the
@@ -1216,6 +1215,8 @@ def _read_params_payload(kind: str, r: BinReader, *,
             "height": r.read_f4(),
             "height_mag": r.read_f4(),
         }
+    elif kind == "ScaleCharacter":
+        out = {"body_parts": checked_u4_array(), "priority": r.read_s4()}
     elif kind == "ScriptNotify":
         out = {
             "channel": string_or_none(),
@@ -1258,7 +1259,9 @@ def _read_params_union(r: BinReader, *,
     ptype = r.read_u4()
     if ptype == 0:
         return (None, True) if r.remaining() == 0 else rewind()
-    kind = _PARAMS_TYPE_NAMES.get(ptype)
+    # Common/entity/attribmod.h: Thunderspy assigns union tag 12 to body
+    # scaling. Homecoming uses the same tag for ScriptNotify.
+    kind = "ScaleCharacter" if thunderspy and ptype == 12 else _PARAMS_TYPE_NAMES.get(ptype)
     if kind is None or r.remaining() < 4:
         return rewind()
     payload_length = r.read_u4()
@@ -2608,7 +2611,7 @@ def _tspy_hybrid_aspect_class(attrib: str, *, melee: bool = False) -> str | None
 # BAND NEIGHBOUR, which is a real attrib that real powers carry, so the result
 # looks plausible. That is DATA-GAP TSPY-6 and TSPY-7 both.
 _TSPY_BAND_BASE = 464
-_TSPY_SPECIAL_BY_RAW: dict[int, str] = special_attrib_table(_TSPY_BAND_BASE)
+_TSPY_SPECIAL_BY_RAW: dict[int, str] = thunderspy_special_attrib_table(_TSPY_BAND_BASE)
 _TSPY_ATTRIB_NAME: dict[int, str] = thunderspy_attrib_table(_TSPY_BAND_BASE)
 
 # Raw attrib values seen in Thunderspy index arrays during the current parse —
@@ -2625,7 +2628,7 @@ def _set_tspy_band_base(base: int) -> None:
     """
     global _TSPY_BAND_BASE, _TSPY_SPECIAL_BY_RAW, _TSPY_ATTRIB_NAME
     _TSPY_BAND_BASE = base
-    _TSPY_SPECIAL_BY_RAW = special_attrib_table(base)
+    _TSPY_SPECIAL_BY_RAW = thunderspy_special_attrib_table(base)
     _TSPY_ATTRIB_NAME = thunderspy_attrib_table(base)
 
 
@@ -2673,44 +2676,6 @@ def _attach_thunderspy_redirects(templates: list) -> None:
             t.params['redirects'] = redirects
 
 
-def _tspy_submods(strtab_data, elem_start: int, elem_end: int) -> list[tuple[int, int]]:
-    """The (start, end) of every AttribMod sub-record in a Thunderspy effect element.
-
-    A tspy effect element is HC's EffectGroup: header (front attribs, magnitude and
-    duration defaults, requires-RPN) followed by a plain struct_array of AttribMods
-    — `[count][ (len, bytes) × count ]`. The parser long read only sub-record 0,
-    silently dropping 22,288 siblings across 8,537 powers (the knockback half of
-    attacks, per-type damage, mez, `Set_Mode`/`Grant_Power`/`Revoke_Power`). Shape
-    proven by walking it corpus-wide: the length chain closes on a constant 4-byte
-    element tail for 54,999 of 55,004 elements, and adding the siblings moves the
-    tspy attrib bag toward its Rebirth twin on 4,085 powers vs away on 207.
-
-    Returns [] when the count is implausible — a misalignment signal, not data.
-    """
-    try:
-        n = struct.unpack_from('<I', strtab_data, elem_start)[0]
-        hpos = elem_start + 4 + 4 * n + 20
-        rn = struct.unpack_from('<I', strtab_data, hpos)[0]
-        # Two pad words sit between the requires array and the sub-record count.
-        cpos = hpos + 4 + 4 * rn + 8
-        count = struct.unpack_from('<I', strtab_data, cpos)[0]
-    except Exception:
-        return []
-    if not 0 < count <= 64:
-        return []
-    out: list[tuple[int, int]] = []
-    pos = cpos + 4
-    for _ in range(count):
-        if pos + 4 > elem_end:
-            return []
-        length = struct.unpack_from('<I', strtab_data, pos)[0]
-        if length < 4 or pos + 4 + length > elem_end:
-            return []
-        out.append((pos + 4, pos + 4 + length))
-        pos += 4 + length
-    return out
-
-
 # Thunderspy AttribMod sub-records whose tail past the stack quadruple didn't match
 # the layout below. Same loud-at-parse-end contract as the Parse7 counters.
 _undecoded_thunderspy_tails = 0
@@ -2735,7 +2700,7 @@ def _read_thunderspy_template_tail(
         Suppress         struct_array   (12-byte records, HC's shape, with the
                                          Parse6 lineage's integer seconds; both
                                          arrays' ids resolve through
-                                         EVENT_NAME_PARSE6, which is also this
+                                         EVENT_NAME_THUNDERSPY, this
                                          fork's numbering — see WRAP-3 there)
         BoostModAllowed  u4
         Flags            u4
@@ -2772,7 +2737,7 @@ def _read_thunderspy_template_tail(
                   _offset=start, _length=end - start)
     try:
         cancel_event_ids = r.read_u4_array()
-        suppress_events = _read_event_records(r, event_names=EVENT_NAME_PARSE6,
+        suppress_events = _read_event_records(r, event_names=EVENT_NAME_THUNDERSPY,
                                               seconds_as_int=True)
         boost_mod_allowed_id = r.read_u4()
         flags_raw = r.read_u4()
@@ -2791,7 +2756,7 @@ def _read_thunderspy_template_tail(
         _undecoded_thunderspy_tails += 1
         return None
     return {
-        'cancel_events': [EVENT_NAME_PARSE6.get(v, f"Event_{v}")
+        'cancel_events': [EVENT_NAME_THUNDERSPY.get(v, f"Event_{v}")
                           for v in cancel_event_ids],
         'suppress_events': suppress_events,
         'boost_mod_allowed_id': boost_mod_allowed_id,
@@ -2803,28 +2768,11 @@ def _read_thunderspy_template_tail(
     }
 
 
-def _parse_effect_template_thunderspy(r: BinReader, strtab_data, strtab_base,
-                                      *, incarnate_scope: str | None = None,
-                                      sub_index: int = 0) -> tuple[EffectTemplate, dict]:
-    """Parse a Thunderspy AttribMod template.
+def _parse_effect_template_thunderspy(r: BinReader, tags: list[str], *,
+                                      incarnate_scope: str | None = None) -> EffectTemplate:
+    """Decode one length-delimited Thunderspy AttribMod."""
+    strtab_data, strtab_base = r._data, r._strtab_base
 
-    Thunderspy predates the enum-coded AttribMod format used by HC (Parse7) and
-    Parse6/Rebirth. Attribs are stored as STRING NAMES (string-table offsets)
-    rather than enum indices, and the tail block beyond `requires` has a
-    variable layout the source spec doesn't document publicly.
-
-    Strategy: parse the well-defined element header (Tag-position attribs, then
-    HC's EffectGroup block of Chance/PPM/Delay/RadiusInner/RadiusOuter and the
-    requires-RPN) deterministically, then SCAN the remaining bytes for the
-    modifier table name (`Melee_Damage`, `Ranged_Damage`, …) and pull the
-    table-scale + duration that immediately follow it. This loses some of the
-    rarely-used flags but recovers the load-bearing damage/heal/mez numbers the
-    planner needs.
-
-    Returns (template, group_extras): the element is HC's EffectGroup, so its
-    header fields belong on the synthetic group the caller builds, not on the
-    AttribMod — the same contract `_parse_effect_template_parse6` uses.
-    """
     def _resolve_str(off: int) -> str | None:
         # Bound by the actual string-table length, not an arbitrary cap.
         # Thunderspy's string table is ~38 MB, so legitimate attrib strings
@@ -2852,67 +2800,8 @@ def _parse_effect_template_thunderspy(r: BinReader, strtab_data, strtab_base,
             return None
         return s
 
-    # Element bounds (r is a sub_reader scoped to this one effect element) — used by
-    # the Buff_Def index-array recovery below to scan the whole element for the real
-    # displaced defense array.
-    _elem_start = r._pos
-
-    # The element's name, at the position HC's Parse7 EffectGroup opens with `Tag`.
-    # It is the string the global chance-mod system matches on: i24's
-    # `ChanceModAccumulate` (MapServer/src/entity/character_combat.c:103) compares
-    # `ptemplate->pchName` against each accumulated mod's filter name, which is the
-    # role HC later moved onto the group's `Tag`. tspy descends from that schema and
-    # hoists the name to the element, exactly one per element corpus-wide (79,308 of
-    # 79,703 carry one, none carry two), so it rides `group_extras` onto the
-    # synthetic group as `tags` — the field every consumer already asks for the
-    # chance-mod bucket by.
-    #
-    # Read as a group-level attrib CATEGORY token until now, and used only as a
-    # fallback attrib source, which is why the fork exported ZERO tagged groups
-    # while carrying 218 distinct names here — `ColdDamage` 862, `ToxicDamage` 1102,
-    # `FieryEmbrace` 1080, `PerfectionofBody/Mind/Soul` 430 each, i.e. precisely the
-    # names this fork's own `Global_Chance_Mod` rows filter on.
-    #
-    # It is no longer an attrib fallback. Corpus-wide only 117 of 79,718 templates
-    # decode no attrib index at all, and the 3 of those with a non-empty name all
-    # read `Ones`, which is a mod name and never an attrib. The fallback's whole
-    # remaining yield was one fabricated attrib.
-    tag_offs = r.read_u4_array()
-    tags = [n for n in (_resolve_str(o) for o in tag_offs) if n]
+    _sub_start, _sub_end = r._pos, r._end
     attribs: list[str] = []
-
-    # The five header floats are HC's EffectGroup header, field for field
-    # (Chance/PPM/Delay/RadiusInner/RadiusOuter), not the per-AttribMod defaults
-    # they were long read as (RB5-b2). What pins each one is its own corpus shape,
-    # graded against the Rebirth and Homecoming exports over the aligned templates:
-    #   chance        99.77% inside [0,1]; equals Rebirth's chance on 94.6%
-    #   ppm           zero on 99.56%, and every non-zero one is a whole/half
-    #                 procs-per-minute rate carried by a proc enhancement
-    #   group_delay   zero corpus-wide
-    #   radius_inner  −1.0 (HC's own default) on 96.3%
-    #   radius_outer  −1.0 on 95.8%, the rest real radii in feet
-    # Frag Grenade is the anchor: its Knockback element reads 0.5 here, which is
-    # the `Chance 0.5` Homecoming and Rebirth both author — and which this parser
-    # exported as `magnitude: 0.5` for as long as it has read the record.
-    chance = r.read_f4()
-    ppm = r.read_f4()
-    group_delay = r.read_f4()
-    radius_inner = r.read_f4()
-    radius_outer = r.read_f4()
-    # The ELEMENT's Requires — the cast-time gate on HC's EffectGroup, which a
-    # tspy element is. It rides `group_extras` to the synthetic group the caller
-    # builds; the template's own `jit_requires` is the AttribMod-level
-    # DelayedRequires read further down, as it is on the other two forks.
-    req_offs = r.read_u4_array()
-    req_parts = [n for n in (_resolve_str(o) for o in req_offs) if n]
-    group_requires = req_parts
-
-    # This element's AttribMod sub-records; everything below reads the one
-    # `sub_index` names. Falling back to the rest of the element keeps the
-    # implausible-count case parsing exactly as it did before the walk existed.
-    _subs = _tspy_submods(strtab_data, _elem_start, r._end)
-    _sub_start, _sub_end = (_subs[sub_index] if sub_index < len(_subs)
-                            else (r._pos + 16, r._end))
 
     # Attribs (index form) — the CANONICAL affected-attribute list, and the one this
     # AttribMod actually modifies. Each sub-record opens with
@@ -3371,18 +3260,7 @@ def _parse_effect_template_thunderspy(r: BinReader, strtab_data, strtab_base,
         fx=fx,
         params=params,
     )
-    # The element's own fields, for the synthetic group the caller wraps this in
-    # — the same (template, group_extras) contract the Parse6 path uses.
-    group_extras = {
-        'chance': chance,
-        'ppm': ppm,
-        'delay': group_delay,
-        'radius_inner': radius_inner,
-        'radius_outer': radius_outer,
-        'requires_expression': group_requires,
-        'tags': tags,
-    }
-    return template, group_extras
+    return template
 
 
 # Rebirth templates whose post-magnitude tail didn't match the validated
@@ -3854,28 +3732,37 @@ def _parse_effects_parse6(r: BinReader, *, thunderspy: bool = False,
         elem_len = r.read_u4()
         if elem_len > r.remaining():
             raise ValueError(f"Parse6 effect elem_len {elem_len} > remaining")
-        elem_start = r._pos  # sub_reader is a view; r._pos stays at the element start
         elem_reader = r.sub_reader(elem_len)
         try:
-            sibling_templates: list[EffectTemplate] = []
+            children = []
             if thunderspy:
-                tmpl, group_extras = _parse_effect_template_thunderspy(
-                    elem_reader, r._data, r._strtab_base, incarnate_scope=incarnate_scope
-                )
-                # A tspy element is HC's EffectGroup: one header over a struct_array
-                # of AttribMods (see `_tspy_submods`). Parse every sibling past the
-                # first — each needs its own reader, since the template parser reads
-                # the shared header before seeking to its sub-record. The siblings
-                # re-read that shared header, so their group_extras are the same
-                # values this one already carries.
-                for _sub in range(1, len(_tspy_submods(r._data, elem_start,
-                                                       elem_start + elem_len))):
-                    sibling_templates.append(_parse_effect_template_thunderspy(
-                        r.sub_reader(elem_len), r._data, r._strtab_base,
-                        incarnate_scope=incarnate_scope, sub_index=_sub,
-                    )[0])
+                # ParseEffectGroup in Common/entity/attribmod.h ends in TWO
+                # struct arrays. A group can have templates, child groups, or both.
+                tags = elem_reader.read_string_array()
+                group_extras = dict(chance=elem_reader.read_f4(), ppm=elem_reader.read_f4(),
+                                    delay=elem_reader.read_f4(), radius_inner=elem_reader.read_f4(),
+                                    radius_outer=elem_reader.read_f4(),
+                                    requires_expression=elem_reader.read_string_array(), tags=tags)
+                flag_bits = elem_reader.read_u4()
+                group_extras['flags'] = [name for bit, name in
+                                         ((1, "PVEOnly"), (2, "PVPOnly"), (4, "Fallback"))
+                                         if flag_bits & bit]
+                group_extras['eval_flags'] = elem_reader.read_u4()
+                templates = []
+                for _ in range(elem_reader.read_u4()):
+                    size = elem_reader.read_u4()
+                    if size > elem_reader.remaining():
+                        raise ValueError(f"Thunderspy AttribMod size {size} exceeds its group")
+                    templates.append(_parse_effect_template_thunderspy(
+                        elem_reader.sub_reader(size), tags, incarnate_scope=incarnate_scope))
+                    elem_reader.skip(size)
+                children, _ = _parse_effects_parse6(
+                    elem_reader, thunderspy=True, incarnate_scope=incarnate_scope,
+                    power_name=power_name, player_classes=player_classes)
+                _attach_thunderspy_redirects(templates)
             else:
                 tmpl, group_extras = _parse_effect_template_parse6(elem_reader)
+                templates = [tmpl]
             # Synthetic group — Parse6 stores conditional gates (PvE vs PvP,
             # mode-active variants, drowning checks, etc.) on the
             # per-template `jit_requires` field, since there's no
@@ -3896,7 +3783,7 @@ def _parse_effects_parse6(r: BinReader, *, thunderspy: bool = False,
             # Rebirth has no group to carry one, which is why its AttribMod gate
             # is what gets lifted here.
             req = (group_extras.pop('requires_expression') if thunderspy
-                   else list(tmpl.jit_requires))
+                   else list(templates[0].jit_requires))
             # A SELF-targeted AttribMod whose requires carries the self-exclusion
             # clause `entref target> entref source> eq !` ("target != self") is a
             # proximity / ally-counting self-buff — it applies +X to the caster
@@ -3924,7 +3811,12 @@ def _parse_effects_parse6(r: BinReader, *, thunderspy: bool = False,
             # what COND-8 was about; a substring probe is safe, because a token
             # boundary can neither create nor destroy this clause.
             self_exclusion = 'entref target> entref source> eq !' in ' '.join(req).lower()
-            if tmpl.target == 'Self' and self_exclusion:
+            declared_flags = group_extras.get('flags', ())
+            if "PVEOnly" in declared_flags:
+                is_pvp = "PVE_ONLY"
+            elif "PVPOnly" in declared_flags:
+                is_pvp = "PVP_ONLY"
+            elif templates and templates[0].target == 'Self' and self_exclusion:
                 is_pvp = 'EITHER'
             elif requires_pv in ('PVE_ONLY', 'PVP_ONLY'):
                 is_pvp = requires_pv
@@ -3977,39 +3869,26 @@ def _parse_effects_parse6(r: BinReader, *, thunderspy: bool = False,
             # zero never fires, and rewriting one to 1.0 turned every inert
             # component into a certain hit (RB5-b1).
             group_chance = (group_extras.pop('chance') if thunderspy
-                            else tmpl.tick_chance)
-            _note_chances(power_name, group_chance, [tmpl] + sibling_templates)
-            effects.append(EffectGroup(
-                chance=group_chance,
-                requires_expression=req,
-                is_pvp=_pvp_of(tmpl),
-                requires_pv=requires_pv,
-                requires_default=gate.verdict,
-                requires_archetypes=list(gate.archetypes),
-                templates=[tmpl],
-                **group_extras,
-            ))
-            # A pet's redirect powers are not in its own EntCreate payload —
-            # they are the `power_names` of a Power payload on a SIBLING
-            # AttribMod of the same element, which is where the byte-scan this
-            # replaced used to find them, by proximity rather than by field.
-            # `resolvePetLifespan` reads them off the Create_Entity template, so
-            # carry them across the element to keep that cascade whole.
-            if thunderspy:
-                _attach_thunderspy_redirects([tmpl] + sibling_templates)
-            # Sibling AttribMods share the element header, so they carry the same
-            # gate and PvE/PvP split as the first.
-            for sibling in sibling_templates:
-                effects.append(EffectGroup(
-                    chance=group_chance,
-                    requires_expression=req,
-                    is_pvp=_pvp_of(sibling),
-                    requires_pv=requires_pv,
-                    requires_default=gate.verdict,
-                    requires_archetypes=list(gate.archetypes),
-                    templates=[sibling],
-                    **group_extras,
-                ))
+                            else templates[0].tick_chance)
+            _note_chances(power_name, group_chance, templates)
+            group_fields = dict(chance=group_chance, requires_expression=req,
+                                requires_pv=requires_pv, requires_default=gate.verdict,
+                                requires_archetypes=list(gate.archetypes), **group_extras)
+            if children:
+                # Keep the parent chance and Requires around every nested roll.
+                # A template-specific PvP restriction only guards that template.
+                parent = EffectGroup(is_pvp=is_pvp, child_groups=children, **group_fields)
+                for template in templates:
+                    scope = _pvp_of(template)
+                    if scope == is_pvp:
+                        parent.templates.append(template)
+                    else:
+                        parent.child_groups.append(EffectGroup(is_pvp=scope, templates=[template]))
+                effects.append(parent)
+            else:
+                # Flat groups retain the existing one-record-per-template format.
+                effects.extend(EffectGroup(is_pvp=_pvp_of(t), templates=[t], **group_fields)
+                               for t in templates)
         except Exception as e:
             _warn_dropped(power_name, f"AttribMod parse failed ({e})")
         r.skip(elem_len)
