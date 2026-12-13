@@ -452,6 +452,12 @@ pub struct PowerView {
     /// slotted, or for a power the build does not hold.
     pub enhancement_breakdown: Vec<coh_math::ed_breakdown::AspectBreakdown>,
     pub allowed_enhancements: Vec<String>,
+    /// The power's own AoE shape as raw numbers — radius in feet, arc in degrees — the authored
+    /// values the Reach block formats, read off the same rows. The shape popup
+    /// ([`crate::shape_popup`]) draws these against the standard ladder; `None` where the
+    /// power states neither, which is every single-target power.
+    pub radius: Option<f64>,
+    pub arc: Option<f64>,
     /// Set when the engine could not project this power though the dataset carries its
     /// definition — the two resolvers disagreeing is a defect, so it shows rather than
     /// leaving a card with an unexplained absence of numbers (Rule 1).
@@ -483,6 +489,18 @@ impl PowerView {
         });
 
         let short_help = string_field("shortHelp");
+        // The authored shape number for one execution key, read off the projection's rows:
+        // the base tier is what the export states, before slotting or globals touch it.
+        let shape_number = |key: &str| {
+            projection
+                .and_then(|projection| {
+                    projection
+                        .granted_magnitudes
+                        .iter()
+                        .find(|magnitude| magnitude.effect_key == key)
+                })
+                .map(|magnitude| magnitude.value.base)
+        };
         // The designers' own one-line answer to "what is this power for", read as a set of
         // effect keys. Open — they named nothing we recognise, or wrote "Special" — promotes
         // nothing rather than everything: the rows stay on the full face where they already
@@ -547,6 +565,9 @@ impl PowerView {
                 .map(|projection| projection.enhancement_breakdown.clone())
                 .unwrap_or_default(),
             allowed_enhancements: power.allowed_enhancements.clone().unwrap_or_default(),
+            // The shape popup's raw numbers, off the same rows the Reach block formats.
+            radius: shape_number("radius"),
+            arc: shape_number("arc"),
             fault: projection
                 .is_none()
                 .then(|| format!("{} could not be projected against this build.", power.name)),

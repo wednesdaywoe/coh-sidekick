@@ -412,6 +412,10 @@ pub fn Shell() -> Element {
     // The ED mark under the pointer; the power cards set it, the card host reads it.
     let ed_hover = use_signal(|| Option::<crate::ed_view::EdHoverTarget>::None);
     use_context_provider(|| crate::ed_view::EdHover(ed_hover));
+    // The Reach block's shape popup; its trigger tile sets it, the host at the shell root draws
+    // the card for the same clipping reason the ED card gets.
+    let shape_popup = use_signal(|| Option::<crate::shape_popup::ShapePopupTarget>::None);
+    use_context_provider(|| crate::shape_popup::ShapePopup(shape_popup));
     use_context_provider(|| crate::archetype_convert_dialog::ConvertOpen(convert_open));
     // Compare Slotting: the open flag, the power under comparison, and the session-scoped
     // comparison rows. Deliberately unpersisted — see `compare_slotting::CompareSlottingState`.
@@ -1492,6 +1496,9 @@ pub fn Shell() -> Element {
 
         // The ED card, hosted OUTSIDE both layout roots for the same reason.
         crate::ed_view::EdTipHost {}
+
+        // The shape popup, hosted for the same reason.
+        crate::shape_popup::ShapePopupHost {}
 
         // The archetype conversion, hosted OUTSIDE both layout roots for the same reason.
         if let Some(Ok(database)) = &*db.read() {

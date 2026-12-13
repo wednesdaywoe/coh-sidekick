@@ -329,6 +329,11 @@ pub fn PowerViewCard(
                                 title: group.title,
                                 rows: group.rows.clone(),
                                 fold: fold(crate::info_fold_store::section::execution(group.title)),
+                                // The shape trigger rides the group that carries the radius
+                                // and arc rows — Reach, by construction.
+                                shape: (group.title == "Reach")
+                                    .then(|| crate::shape_popup::ShapeNumbers::of(view.radius, view.arc))
+                                    .flatten(),
                             }
                         }
                         // How far into ED this power's slotting is (info-panel-revamp-4), with
@@ -542,7 +547,13 @@ pub fn PowerTooltipCard(view: PowerView, slotted_procs: Vec<SlottedProcRow>) -> 
                 EffectLines { title: "Effects", rows: view.headline_rows.clone() }
             }
             for group in &view.execution_groups {
-                StatTiles { title: group.title, rows: group.rows.clone() }
+                StatTiles {
+                    title: group.title,
+                    rows: group.rows.clone(),
+                    shape: (group.title == "Reach")
+                        .then(|| crate::shape_popup::ShapeNumbers::of(view.radius, view.arc))
+                        .flatten(),
+                }
             }
         }
     }
@@ -1061,6 +1072,10 @@ fn StatTiles(
     title: String,
     rows: Vec<EffectRow>,
     #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
+    /// The Reach group's shape trigger (info-panel-revamp-6): `Some` when the power states a
+    /// radius or an arc, the one group where a shape diagram has something to draw.
+    #[props(default = None)]
+    shape: Option<crate::shape_popup::ShapeNumbers>,
 ) -> Element {
     rsx! {
         FoldedBlock { title, fold,
@@ -1093,6 +1108,12 @@ fn StatTiles(
                         if row.enhanced_changed || row.final_changed {
                             span { class: "stat-tile__base", "base {row.base}" }
                         }
+                    }
+                }
+                if let Some(shape) = shape {
+                    crate::shape_popup::ShapeTrigger {
+                        radius: shape.radius,
+                        arc: shape.arc,
                     }
                 }
             }
