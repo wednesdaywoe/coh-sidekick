@@ -54,6 +54,11 @@ pub mod section {
     /// Which enhancement sets this power takes. True on both faces, so it rides outside the pane.
     pub const ACCEPTS: &str = "card:accepts";
 
+    /// The Reach block's shape subsection (info-panel-revamp-6, owner review 2026-12-13): the
+    /// diagram opens with the block it lives in, because the owner wants it open while they
+    /// toggle — Reach itself starts folded, so a fresh card pays nothing for it.
+    pub const SHAPE: &str = "info:reach-shape";
+
     /// The Incarnate panel's stage scrubs — the Destiny time and the Hybrid's foe count —
     /// under the `incarnate:` namespace: they belong to neither the card nor a tab, and each
     /// can sit on two surfaces at once, so the state is one answer for both.
@@ -94,6 +99,10 @@ const OPEN_BY_DEFAULT: &[&str] = &[
     section::DAMAGE,
     section::EFFECTS,
     "info:cost-and-timing",
+    // The Reach block's shape subsection: it opens with the block it lives in, and Reach
+    // itself starts folded — a fresh card pays nothing for it (owner review 2026-12-13: the
+    // diagram is meant to stay open while the reader toggles).
+    section::SHAPE,
     section::INCARNATE_DESTINY_TIME,
     section::INCARNATE_HYBRID_FOES,
 ];
@@ -177,15 +186,17 @@ pub async fn load() -> Option<std::collections::BTreeMap<String, bool>> {
 mod tests {
     use super::*;
 
-    /// The damage-first card: Damage, Effects and Cost and timing open, everything else —
-    /// Reach, procs, perma, the whole Details tab — folded. If this drifts, a fresh profile
-    /// changes shape with no store behind it.
+    /// The damage-first card: Damage, Effects and Cost and timing open, the Reach block's
+    /// shape subsection opens with it (Reach itself starts folded, so the fresh card hides
+    /// both), everything else — procs, perma, the whole Details tab — folded. If this drifts,
+    /// a fresh profile changes shape with no store behind it.
     #[test]
-    fn only_damage_effects_and_cost_and_timing_open_the_card() {
+    fn damage_effects_cost_and_the_reach_shape_open_the_card() {
         let open = [
             section::DAMAGE,
             section::EFFECTS,
             "info:cost-and-timing",
+            section::SHAPE,
             "info:reach",
             "info:other",
             section::SLOTTED_PROCS,
@@ -206,7 +217,12 @@ mod tests {
         let open: Vec<_> = open.into_iter().filter(|id| !default_folded(id)).collect();
         assert_eq!(
             open,
-            vec![section::DAMAGE, section::EFFECTS, "info:cost-and-timing"]
+            vec![
+                section::DAMAGE,
+                section::EFFECTS,
+                "info:cost-and-timing",
+                section::SHAPE
+            ]
         );
     }
 

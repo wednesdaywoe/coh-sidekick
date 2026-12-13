@@ -77,7 +77,7 @@ mod proc_potential_store;
 mod quickbar;
 mod reorder_menu;
 mod save_file;
-mod shape_popup;
+mod shape;
 mod shell;
 mod slot_colour;
 mod slot_level_store;

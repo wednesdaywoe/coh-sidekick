@@ -5856,37 +5856,16 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   display: block;
   font-size: 10px; font-weight: 400; color: var(--text-faint);
 }
-/* The Reach block's shape trigger (info-panel-revamp-6): a button in the tile grammar, so the
-   diagram sits beside the numbers it draws. Dashed seam says "opens something" without the
-   raised surface of a fact tile. */
-.stat-tile--button {
-  border: 1px dashed var(--seam-raised); background: none; cursor: pointer;
-  font: inherit; color: inherit;
-  transition: border-color var(--ease), color var(--ease);
-}
-.stat-tile--button:hover { border-color: var(--action-active); }
-.shape-glyph svg { stroke: currentColor; fill: none; }
-.shape-glyph svg path { fill: currentColor; stroke: none; opacity: .8; }
-/* The shape popup's card. The `power-tooltip` class on the root carries the fixed placement,
-   the z-index and the on-screen flip, so this only overrides what a hover card does not want
-   (a hover card takes no clicks) and draws the card itself. */
-.shape-popup { pointer-events: auto; }
-.shape-popup__card {
-  width: 260px; padding: 8px 10px;
-  border: 1px solid var(--seam-raised); border-radius: 8px;
-  background: var(--surface-panel); box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+/* The Reach block's shape subsection (info-panel-revamp-6, owner review 2026-12-13): the
+   diagram lives under the tiles it draws, folded with the card's own persisted fold so it
+   stays open across power switches while the reader toggles. The heading is the block's
+   `InfoHeading` h4, so it carries the app's one fold mark; the subsection only adds the gap
+   that separates it from the tiles and the caption under the drawing. */
+.shape-subsection { margin-top: 10px; }
+.shape-subsection__caption {
+  color: var(--text-dim); text-align: center;
   font-size: 12px; line-height: 1.4;
 }
-.shape-popup__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.shape-popup__title {
-  font-family: var(--font-chrome); letter-spacing: .5px; color: var(--text-dim);
-}
-.shape-popup__close {
-  background: none; border: none; cursor: pointer;
-  font-size: 11px; color: var(--text-dim);
-}
-.shape-popup__close:hover { color: var(--text); }
-.shape-popup__caption { color: var(--text-dim); text-align: center; }
 .shape-diagram { display: block; width: 100%; height: auto; }
 .shape-ring { fill: none; stroke: var(--seam-raised); }
 .shape-ring.is-own {
@@ -5898,8 +5877,18 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   stroke: var(--action-active);
   fill: color-mix(in srgb, var(--action-active) 12%, transparent);
 }
+/* The composite's original reach: an accent outline with no fill, drawn OVER the power's own
+   fill, so the shipped rim reads inside the reach the build has. Where nothing moved the two
+   rims coincide and this never draws (the `moved` guard in ConeDiagram). */
+.shape-fan.is-base { fill: none; stroke: var(--action-active); stroke-width: 1.2; }
 .shape-label { font-size: 9px; fill: var(--text-faint); }
 .shape-label.is-own { fill: var(--action-active); }
+/* The sphere's range bar: the DamageBar's depth grammar on one axis — the build's value solid
+   behind, the base lightest in front — so a flat range reads as one block and a moved one
+   shows exactly how far the build reaches past (or short of) the shipped number. */
+.shape-range__track { fill: color-mix(in srgb, var(--action-active) 12%, var(--surface-raised)); }
+.shape-range__fill { fill: var(--action-active); }
+.shape-range__fill--base { fill: color-mix(in srgb, var(--action-active) 30%, white); }
 
 /* Damage bar — three nested fills on one build-wide scale (see `DamageBar`). One hue, three
    depths: the eye reads depth as "more of the same thing", which is what the tiers are, where

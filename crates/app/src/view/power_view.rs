@@ -453,11 +453,18 @@ pub struct PowerView {
     pub enhancement_breakdown: Vec<coh_math::ed_breakdown::AspectBreakdown>,
     pub allowed_enhancements: Vec<String>,
     /// The power's own AoE shape as raw numbers — radius in feet, arc in degrees — the authored
-    /// values the Reach block formats, read off the same rows. The shape popup
-    /// ([`crate::shape_popup`]) draws these against the standard ladder; `None` where the
+    /// values the Reach block formats, read off the same rows. The shape subsection
+    /// ([`crate::shape`]) draws these against the standard ladder; `None` where the
     /// power states neither, which is every single-target power.
     pub radius: Option<f64>,
     pub arc: Option<f64>,
+    /// The `range` row's `(base, final)` in feet — the reach the power shipped with and the
+    /// value this build has (its own slotting plus the build's +Range folded in). The one
+    /// Reach number the shape diagram can composite against a toggle: radius and arc are flat
+    /// tiers the registry gives no aspect, so range is what moves. `None` where the power
+    /// states no range — a melee attack, a self-centred cone — which leaves the cone's fan at
+    /// its radius and the sphere no bar.
+    pub range: Option<(f64, f64)>,
     /// Set when the engine could not project this power though the dataset carries its
     /// definition — the two resolvers disagreeing is a defect, so it shows rather than
     /// leaving a card with an unexplained absence of numbers (Rule 1).
@@ -491,7 +498,7 @@ impl PowerView {
         let short_help = string_field("shortHelp");
         // The authored shape number for one execution key, read off the projection's rows:
         // the base tier is what the export states, before slotting or globals touch it.
-        let shape_number = |key: &str| {
+        let shape_tier = |key: &str| {
             projection
                 .and_then(|projection| {
                     projection
@@ -499,7 +506,7 @@ impl PowerView {
                         .iter()
                         .find(|magnitude| magnitude.effect_key == key)
                 })
-                .map(|magnitude| magnitude.value.base)
+                .map(|magnitude| magnitude.value)
         };
         // The designers' own one-line answer to "what is this power for", read as a set of
         // effect keys. Open — they named nothing we recognise, or wrote "Special" — promotes
@@ -565,9 +572,10 @@ impl PowerView {
                 .map(|projection| projection.enhancement_breakdown.clone())
                 .unwrap_or_default(),
             allowed_enhancements: power.allowed_enhancements.clone().unwrap_or_default(),
-            // The shape popup's raw numbers, off the same rows the Reach block formats.
-            radius: shape_number("radius"),
-            arc: shape_number("arc"),
+            // The shape subsection's raw numbers, off the same rows the Reach block formats.
+            radius: shape_tier("radius").map(|tier| tier.base),
+            arc: shape_tier("arc").map(|tier| tier.base),
+            range: shape_tier("range").map(|tier| (tier.base, tier.r#final)),
             fault: projection
                 .is_none()
                 .then(|| format!("{} could not be projected against this build.", power.name)),
