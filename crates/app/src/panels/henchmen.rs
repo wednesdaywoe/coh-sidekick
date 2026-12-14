@@ -29,6 +29,10 @@ pub fn HenchmanView(
     /// damage, so the roster folds with the meter and not beside it.
     #[props(default = None)]
     fold: Option<crate::info_fold_store::InfoFold>,
+    /// The pin the roster rides with: the Damage block's. The mark toggles that block —
+    /// the same unit the meter above answers to — so both heads carry it.
+    #[props(default = None)]
+    pin: Option<crate::info_pin_store::Pin>,
 ) -> Element {
     let session = use_context::<BuildSession>();
     let folded = fold.as_ref().is_some_and(|f| f.folded());
@@ -104,7 +108,12 @@ pub fn HenchmanView(
             } else {
                 div { class: "info-block",
                     div { class: "info-block__head",
-                        crate::panels::info::InfoHeading { title: "Henchmen", fold }
+                        div { class: "info-block__title",
+                            crate::panels::info::InfoHeading { title: "Henchmen", fold }
+                            if let Some(pin) = pin {
+                                crate::panels::info::PinButton { pin }
+                            }
+                        }
                     }
                 if !folded {
                 div { class: "damage-hero",

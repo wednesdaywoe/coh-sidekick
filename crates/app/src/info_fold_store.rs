@@ -14,35 +14,29 @@
 //! [`default_folded`]'s answer, so a fresh profile opens on the damage-first card the sprawl
 //! work asked for, and the first fold or expand writes the memory.
 //!
-//! **Keys are authored constants, not derived from prose.** `section` names every foldable
-//! section once; the only derived keys are the execution-group and effect-section ids, which
-//! slugify headings this crate authors ([`section::execution`], [`section::effects`]) — a
-//! renamed heading silently resets that section's memory, the reason the fixed keys are fixed.
+//! **Keys are the card's block ids, shared with the pin store** (info-panel-revamp-9). The
+//! card's faces were restructured around a named block registry, so a fold is keyed by the
+//! block it folds: the fixed blocks take `info_pin_store::block`'s constants (one unit, two
+//! memories — the pin store asks "is this on the first face", this store asks "is its body
+//! open"), and the derived keys slugify headings this crate authors
+//! ([`block::execution`], [`block::grid`]) — a renamed heading silently resets that
+//! section's memory, the reason the fixed keys are fixed. The re-key drops whatever the old
+//! `info:` / `details:` keys remembered, by design: the two faces it named no longer exist.
 
 use dioxus::prelude::*;
+
+use crate::info_pin_store::block;
 
 const KEY_INFO_FOLDS: &str = "sk-info-folds";
 
 /// The stable id of every foldable section of the Info card.
 ///
-/// Namespaced by tab (`info:` / `details:`) because both tabs carry a "Damage" section with
-/// different content — the meter on one, the tier table on the other — and folding one says
-/// nothing about the other. Sections outside the tab pane take `card:`: the description,
-/// Accepts and adjusters are true on every face, so an `info:` prefix would falsely claim
-/// they are Info-tab sections.
+/// Block keys are the pin store's own — a block and its pin are the same unit, so a heading
+/// rename resets both memories together rather than splitting them. Callers name them at
+/// [`crate::info_pin_store::block`]; this module keeps only the keys that are NOT blocks.
+/// Sections outside the card pane take `card:`: the description, Accepts and adjusters are
+/// true on every face, so a block key would falsely claim they are one.
 pub mod section {
-    /// The hit: hero number, bar, component rows. A summon's henchmen fold with it — the
-    /// roster is that power's damage, drawn where the Damage block sits.
-    pub const DAMAGE: &str = "info:damage";
-    /// The power's headline effects on the Info tab.
-    pub const EFFECTS: &str = "info:effects";
-    /// The ED breakdown on the Info tab (info-panel-revamp-4). Not in `OPEN_BY_DEFAULT`: the
-    /// block answers a question about slotting the reader already chose to study, and Gor
-    /// Coron's density caveat is the reason it is not on the first face open.
-    pub const ENHANCEMENT_DIVERSIFICATION_INFO: &str = "info:enhancement-diversification";
-    pub const SLOTTED_PROCS: &str = "info:slotted-procs";
-    pub const PERMA: &str = "info:perma";
-
     /// The authored prose at the foot of the card, on every face — with the `shortHelp`
     /// fallback folded in beside it, because a power with no authored description occupies
     /// the same slot and a section that folds but leaves its fallback standing would lie
@@ -56,35 +50,15 @@ pub mod section {
 
     /// The Reach block's shape subsection (info-panel-revamp-6, owner review 2026-12-13): the
     /// diagram opens with the block it lives in, because the owner wants it open while they
-    /// toggle — Reach itself starts folded, so a fresh card pays nothing for it.
-    pub const SHAPE: &str = "info:reach-shape";
+    /// toggle — Reach itself starts folded, so a fresh card pays nothing for it. Namespaced
+    /// under the block it is a sub-fold of, since it is one, not a unit of its own.
+    pub const SHAPE: &str = "block:execution:reach:shape";
 
     /// The Incarnate panel's stage scrubs — the Destiny time and the Hybrid's foe count —
-    /// under the `incarnate:` namespace: they belong to neither the card nor a tab, and each
+    /// under the `incarnate:` namespace: they belong to neither the card nor a face, and each
     /// can sit on two surfaces at once, so the state is one answer for both.
     pub const INCARNATE_DESTINY_TIME: &str = "incarnate:destiny-time";
     pub const INCARNATE_HYBRID_FOES: &str = "incarnate:hybrid-foes";
-
-    /// The tier-by-tier damage table on the Details tab.
-    pub const DAMAGE_TIERS: &str = "details:damage-tiers";
-    pub const ENHANCEMENT_DIVERSIFICATION_DETAILS: &str = "details:enhancement-diversification";
-    pub const ENHANCEMENT_BONUSES: &str = "details:enhancement-bonuses";
-
-    /// One of the Info tab's execution groups, keyed by its authored heading
-    /// (`Cost and timing`, `Reach`, `Other`).
-    pub fn execution(title: &str) -> String {
-        namespaced("info", title)
-    }
-
-    /// One of the Details tab's effect sections, keyed by its authored heading (`Mez`,
-    /// `Buffs`, `Debuffs`, `Damage`, `Special`).
-    pub fn effects(title: &str) -> String {
-        namespaced("details", title)
-    }
-
-    fn namespaced(tab: &str, title: &str) -> String {
-        format!("{tab}:{}", title.to_lowercase().replace(' ', "-"))
-    }
 }
 
 /// The sections a card shows before the reader has touched a fold: the number the power is
@@ -96,9 +70,9 @@ pub mod section {
 /// my Destiny across its stages" and open on a fresh profile. `Cost and timing` is spelled
 /// here rather than derived; a test pins it so a slug move cannot silently drop a section.
 const OPEN_BY_DEFAULT: &[&str] = &[
-    section::DAMAGE,
-    section::EFFECTS,
-    "info:cost-and-timing",
+    block::DAMAGE,
+    block::EFFECTS,
+    "block:execution:cost-and-timing",
     // The Reach block's shape subsection: it opens with the block it lives in, and Reach
     // itself starts folded — a fresh card pays nothing for it (owner review 2026-12-13: the
     // diagram is meant to stay open while the reader toggles).
@@ -188,42 +162,65 @@ mod tests {
 
     /// The damage-first card: Damage, Effects and Cost and timing open, the Reach block's
     /// shape subsection opens with it (Reach itself starts folded, so the fresh card hides
-    /// both), everything else — procs, perma, the whole Details tab — folded. If this drifts,
-    /// a fresh profile changes shape with no store behind it.
+    /// both), everything else — tiers, the grid, ED, bonuses, procs, perma — folded. If this
+    /// drifts, a fresh profile changes shape with no store behind it.
     #[test]
     fn damage_effects_cost_and_the_reach_shape_open_the_card() {
-        let open = [
-            section::DAMAGE,
-            section::EFFECTS,
-            "info:cost-and-timing",
+        let all = [
+            block::DAMAGE,
+            block::EFFECTS,
+            "block:execution:cost-and-timing",
             section::SHAPE,
-            "info:reach",
-            "info:other",
-            section::SLOTTED_PROCS,
-            section::PERMA,
+            "block:execution:reach",
+            "block:execution:other",
+            block::PROCS,
+            block::PERMA,
             section::DESCRIPTION,
             section::ADJUSTERS,
-            section::DAMAGE_TIERS,
-            &section::effects("Mez"),
-            &section::effects("Buffs"),
-            &section::effects("Debuffs"),
-            &section::effects("Damage"),
-            &section::effects("Special"),
-            section::ENHANCEMENT_DIVERSIFICATION_DETAILS,
-            section::ENHANCEMENT_DIVERSIFICATION_INFO,
-            section::ENHANCEMENT_BONUSES,
+            block::TIERS,
+            &block::grid("Mez"),
+            &block::grid("Buffs"),
+            &block::grid("Debuffs"),
+            &block::grid("Damage"),
+            &block::grid("Special"),
+            block::ED,
+            block::BONUSES,
             section::ACCEPTS,
         ];
-        let open: Vec<_> = open.into_iter().filter(|id| !default_folded(id)).collect();
+        let open: Vec<_> = all.into_iter().filter(|id| !default_folded(id)).collect();
         assert_eq!(
             open,
             vec![
-                section::DAMAGE,
-                section::EFFECTS,
-                "info:cost-and-timing",
+                block::DAMAGE,
+                block::EFFECTS,
+                "block:execution:cost-and-timing",
                 section::SHAPE
             ]
         );
+    }
+
+    /// Every block beyond the leading open set ships folded — the tier table, the grid
+    /// sections, the ED breakdown (Gor Coron's density caveat is why it never opens on a
+    /// fresh card), the bonuses fallback, procs and perma. New foldable blocks must join
+    /// this list folded, one click away, not open.
+    #[test]
+    fn every_block_beyond_the_leading_set_starts_folded() {
+        for id in [
+            block::TIERS,
+            block::ED,
+            block::BONUSES,
+            block::PROCS,
+            block::PERMA,
+            "block:execution:reach",
+            "block:execution:other",
+            &block::grid("Mez"),
+            &block::grid("Buffs"),
+            &block::grid("Debuffs"),
+            &block::grid("Damage"),
+            &block::grid("Special"),
+        ] {
+            assert!(default_folded(id), "{id} must start folded");
+        }
     }
 
     /// The Incarnate panel's stage rows open on a fresh profile — they answer "where do I
@@ -239,26 +236,26 @@ mod tests {
         }
     }
 
-    /// The description, the adjusters and Accepts ride OUTSIDE the tab pane — the prose is
+    /// The description, the adjusters and Accepts ride OUTSIDE the card pane — the prose is
     /// true on both faces, the inputs resolve the numbers on every face, the slotting list
-    /// answers on either — so their keys carry the `card:` namespace, no tab's, and all three
-    /// start folded: the fresh card stays damage-first (owner, 2026-11-24).
+    /// answers on either — so their keys carry the `card:` namespace, no block's, and all
+    /// three start folded: the fresh card stays damage-first (owner, 2026-11-24).
     #[test]
-    fn the_card_sections_are_outside_both_tab_namespaces_and_folded() {
+    fn the_card_sections_are_outside_the_pane_and_folded() {
         for id in [section::DESCRIPTION, section::ADJUSTERS, section::ACCEPTS] {
-            assert!(id.starts_with("card:"), "{id} must not claim a tab");
+            assert!(id.starts_with("card:"), "{id} must not claim a block");
             assert!(default_folded(id), "{id} must start folded");
         }
     }
 
     /// The default list's one derived-looking key IS the derived key for the heading the
-    /// Info tab draws. A rename of `Cost and timing` that moves the slug must red here,
+    /// card draws. A rename of `Cost and timing` that moves the slug must red here,
     /// not quietly fold a section the fresh card promised to show.
     #[test]
     fn the_cost_and_timing_key_matches_its_derived_key() {
         assert_eq!(
-            section::execution("Cost and timing"),
-            "info:cost-and-timing",
+            block::execution("Cost and timing"),
+            "block:execution:cost-and-timing",
             "the open-by-default key and the slug must agree"
         );
     }
@@ -268,12 +265,12 @@ mod tests {
     #[test]
     fn stored_fold_wins_and_missing_section_keeps_the_default() {
         let mut folds = std::collections::BTreeMap::new();
-        folds.insert(section::DAMAGE.to_string(), true);
+        folds.insert(block::DAMAGE.to_string(), true);
         folds.insert(section::ACCEPTS.to_string(), false);
-        assert!(folded(&folds, section::DAMAGE));
+        assert!(folded(&folds, block::DAMAGE));
         assert!(!folded(&folds, section::ACCEPTS));
-        assert!(!folded(&folds, section::EFFECTS));
-        assert!(folded(&folds, section::PERMA));
+        assert!(!folded(&folds, block::EFFECTS));
+        assert!(folded(&folds, block::PERMA));
     }
 
     /// The map round-trips through the JSON it is stored as — the contract [`load`] reads
@@ -281,24 +278,24 @@ mod tests {
     #[test]
     fn the_map_round_trips_through_its_stored_json() {
         let mut folds = std::collections::BTreeMap::new();
-        folds.insert(section::PERMA.to_string(), false);
-        folds.insert(section::effects("Mez"), true);
+        folds.insert(block::PERMA.to_string(), false);
+        folds.insert(block::grid("Mez"), true);
         let json = serde_json::to_string(&folds).expect("a map of string keys");
         let back: std::collections::BTreeMap<String, bool> =
             serde_json::from_str(&json).expect("the stored shape");
         assert_eq!(back, folds);
         assert!(
-            json.contains("\"details:mez\":true"),
-            "tab-namespaced keys must survive: {json}"
+            json.contains("\"block:grid:mez\":true"),
+            "derived keys must survive: {json}"
         );
     }
 
-    /// The two tabs' "Damage" sections are different keys — folding the meter does not fold
-    /// the tier table, and vice versa.
+    /// The damage hero and the tier table are different keys — folding one says nothing
+    /// about the other, and neither is the grid's own "Damage" section.
     #[test]
-    fn the_two_damage_sections_are_separate_keys() {
-        assert_ne!(section::DAMAGE, section::DAMAGE_TIERS);
-        assert_ne!(section::DAMAGE, section::effects("Damage"));
-        assert_ne!(section::DAMAGE_TIERS, section::effects("Damage"));
+    fn the_damage_blocks_are_separate_keys() {
+        assert_ne!(block::DAMAGE, block::TIERS);
+        assert_ne!(block::DAMAGE, block::grid("Damage"));
+        assert_ne!(block::TIERS, block::grid("Damage"));
     }
 }

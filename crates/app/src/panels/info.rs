@@ -22,25 +22,6 @@ use coh_data::Power;
 use coh_math::perma::PermaInfo;
 use dioxus::prelude::*;
 
-/// Which face of a power's card is showing.
-///
-/// Some split is needed at all because the single-column card measured 1228px into a 791px
-/// panel: a third of every power sat below the fold, and the authored description was
-/// unreachable at y≈1083.
-///
-/// Two faces rather than Mids' three. Info is the answer — what this power hits for, what it
-/// does to whoever it lands on, what it costs to fire — and it is the face that is open by
-/// default, so it earns the room. Details is everything a reader goes looking for on purpose:
-/// the full effect list with its Base/Slotted/Total columns, and what the slotting in this
-/// power is worth. Enhance was a face of its own and did not deserve one — it is two short
-/// lists, and a tab whose whole job is to hide two blocks costs a click to save nothing. The
-/// slotted procs sit on Info, beside the stats that set how often they fire.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum InfoTab {
-    Info,
-    Details,
-}
-
 /// A section heading that doubles as a fold band when the caller passes a persisted fold
 /// ([`crate::info_fold_store`]).
 ///
@@ -114,12 +95,26 @@ pub(crate) fn InfoHeading(
 pub(crate) fn FoldedBlock(
     title: String,
     #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
+    /// The block's pin, when the surface draws pin controls (info-panel-revamp-10). The mark
+    /// rides BESIDE the heading, never inside it: the heading is the fold band, and a button
+    /// inside a button is not markup.
+    #[props(default = None)]
+    pin: Option<crate::info_pin_store::Pin>,
     children: Element,
 ) -> Element {
     let folded = fold.as_ref().is_some_and(|f| f.folded());
     rsx! {
         div { class: "info-block",
-            InfoHeading { title, fold }
+            if let Some(pin) = pin {
+                div { class: "info-block__head",
+                    div { class: "info-block__title",
+                        InfoHeading { title, fold }
+                        PinButton { pin }
+                    }
+                }
+            } else {
+                InfoHeading { title, fold }
+            }
             if !folded {
                 {children}
             }
@@ -127,8 +122,56 @@ pub(crate) fn FoldedBlock(
     }
 }
 
+/// The pin mark on a block heading (info-panel-revamp-10): toggles the block on or off the
+/// leading face. Drawn only where the caller passes a [`Pin`] — the pool picker's preview and
+/// the slotting compare show the pinned face without the controls that would change it.
+#[component]
+pub(crate) fn PinButton(pin: crate::info_pin_store::Pin) -> Element {
+    let pinned_now = pin.pinned();
+    rsx! {
+        button {
+            r#type: "button",
+            class: if pinned_now { "info-pin is-pinned" } else { "info-pin" },
+            "aria-pressed": pinned_now,
+            "aria-label": if pinned_now {
+                "Unpin from the Info face"
+            } else {
+                "Pin to the Info face"
+            },
+            title: if pinned_now {
+                "Pinned — this block shows on the Info face. Click to remove it."
+            } else {
+                "Not pinned — the Info face hides this block. Click to pin it there."
+            },
+            onclick: move |_| pin.clone().toggle(),
+            PinMark {}
+        }
+    }
+}
+
+/// The pin glyph: a pushpin, stroked so it takes the mark's colour like every other control.
+#[component]
+fn PinMark() -> Element {
+    rsx! {
+        svg {
+            class: "info-pin__mark",
+            view_box: "0 0 24 24",
+            width: "11",
+            height: "11",
+            "aria-hidden": "true",
+            fill: "none",
+            stroke: "currentColor",
+            stroke_width: "1.8",
+            stroke_linecap: "round",
+            stroke_linejoin: "round",
+            path { d: "M12 17v5" }
+            path { d: "M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h12v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 13 10.76V6h1a2 2 0 0 0 0-4H6a2 2 0 0 0 0 4h1z" }
+        }
+    }
+}
+
 /// One power rendered from its [`PowerView`] — identity, tags, execution stats, the effects it
-/// grants, its perma tracking and its slotted bonuses, across three tabs ([`InfoTab`]).
+/// grants, its perma tracking and its slotted bonuses, on the one face the reader shapes.
 ///
 /// A component rather than markup inlined in [`Info`] because two surfaces show it: this
 /// panel, and the pool picker's preview pane
@@ -157,8 +200,13 @@ pub fn PowerViewCard(
     /// A summon power's pets, drawn where the Damage section sits. Only the Info panel passes it.
     #[props(default)]
     henchmen: Option<(Db, Power)>,
+    /// Draw the pin controls (info-panel-revamp-10): the mark on every block head and the
+    /// "Hidden from this face" foot under the leading list. The Info panel and the phone sheet
+    /// pass true; the pool picker's preview and the slotting compare show the pinned blocks
+    /// without the controls that would change them — same reasoning as `perma_track`.
+    #[props(default)]
+    pin_controls: bool,
 ) -> Element {
-    let mut tab = use_signal(|| InfoTab::Info);
     // What the slotted damage procs add to one cast on average, before the reader's switch:
     // `None` when nothing slotted here deals damage per cast, so the switch is not offered.
     let proc_per_cast = proc_per_cast(&slotted_procs);
@@ -168,19 +216,60 @@ pub fn PowerViewCard(
     // memory to be honest about, and without one every section is only ever open.
     let folds = try_use_context::<crate::info_fold_store::InfoFolds>().map(|f| f.0);
     let fold = |id: String| folds.map(|folds| crate::info_fold_store::InfoFold::new(folds, id));
-
-    let has_details =
-        view.damage.is_some() || !view.sections.is_empty() || !view.enhancement_bonuses.is_empty();
-
-    // The chosen tab survives a change of power — someone comparing two powers' debuffs should
-    // not be dropped back to Info on every click. What it must never do is show a blank pane,
-    // so a tab the CURRENT power has nothing for falls back for that power alone and is still
-    // the chosen one when a power that fills it comes back. Derived rather than written back
-    // into the signal, which is what keeps the fallback from eating the choice.
-    let active = match tab() {
-        InfoTab::Details if !has_details => InfoTab::Info,
-        chosen => chosen,
+    // The same reading for the pin store: which blocks lead the face is one preference for
+    // every power, from the shell root. A card outside the shell falls back to the authored
+    // default set — the pre-pin Info face — rather than showing nothing.
+    let pins = try_use_context::<crate::info_pin_store::InfoPins>().map(|p| p.0);
+    let is_pinned = move |id: &str| match pins {
+        Some(pins) => crate::info_pin_store::pinned(&pins.read(), id),
+        None => crate::info_pin_store::default_pinned(id),
     };
+
+    // The hidden foot's two counts: how many blocks the power holds, and how many of them
+    // the face hides. When the two are equal the leading list drew nothing and the foot is
+    // the whole pane, which needs saying. Only built where the controls are drawn, since
+    // without them the foot does not exist.
+    let mut present_count = 0usize;
+    let mut hidden_count = 0usize;
+    if pin_controls {
+        let mut offer = |present: bool, id: &str| {
+            if !present {
+                return;
+            }
+            present_count += 1;
+            if !is_pinned(id) {
+                hidden_count += 1;
+            }
+        };
+        offer(
+            view.damage.is_some() || henchmen.is_some(),
+            crate::info_pin_store::block::DAMAGE,
+        );
+        offer(
+            !view.headline_rows.is_empty(),
+            crate::info_pin_store::block::EFFECTS,
+        );
+        offer(view.damage.is_some(), crate::info_pin_store::block::TIERS);
+        for section in &view.sections {
+            offer(true, &crate::info_pin_store::block::grid(section.title));
+        }
+        for group in &view.execution_groups {
+            offer(true, &crate::info_pin_store::block::execution(group.title));
+        }
+        offer(
+            !view.enhancement_breakdown.is_empty(),
+            crate::info_pin_store::block::ED,
+        );
+        offer(
+            view.enhancement_breakdown.is_empty() && !view.enhancement_bonuses.is_empty(),
+            crate::info_pin_store::block::BONUSES,
+        );
+        offer(
+            !slotted_procs.is_empty(),
+            crate::info_pin_store::block::PROCS,
+        );
+        offer(view.perma.is_some(), crate::info_pin_store::block::PERMA);
+    }
 
     rsx! {
         div { class: "info-power",
@@ -252,184 +341,57 @@ pub fn PowerViewCard(
                 }
             }
 
-            // The glance line (info-panel-revamp-3): what this power amounts to, on both faces,
-            // before any fold is opened. It sits above the strip because the strip changes what
-            // the card SAYS and the headline is true of both sayings.
+            // The glance line (info-panel-revamp-3): what this power amounts to, before any
+            // fold is opened.
             SummaryLine {
                 damage: view.damage.clone(),
                 rows: view.headline_rows.clone(),
                 proc_per_cast,
             }
 
-            // A face with nothing on it is offered disabled rather than dropped: the strip
-            // keeps one shape across powers, and a greyed tab answers "does this power debuff
-            // anything?" without a click (Rule 1's habit — say the absence, don't hide it).
-            nav { class: "info-tabs", role: "tablist",
-                button {
-                    class: if active == InfoTab::Info { "info-tab is-active" } else { "info-tab" },
-                    role: "tab",
-                    "aria-selected": active == InfoTab::Info,
-                    title: "What this power costs and deals",
-                    onclick: move |_| tab.set(InfoTab::Info),
-                    "Info"
+            // The one face (info-panel-revamp-10, owner 2026-12-13): the blocks the reader
+            // pinned, in the registry's order, then — where the surface draws pin controls —
+            // every block the face hides, each with its mark, folded under "Hidden from this
+            // face". The Everything tab is gone: the foot answers "where is the rest" without
+            // a second taxonomy to learn, and the pin marks are the whole of the pin UI.
+            // Both lists are one component drawn twice, so the two read the same — same
+            // order, same heads, same marks — the way the two old tab panes did not.
+            div { class: "info-pane",
+                FaceBlockList {
+                    view: view.clone(),
+                    rank_options: rank_options.clone(),
+                    proc_per_cast,
+                    henchmen: henchmen.clone(),
+                    slotted_procs: slotted_procs.clone(),
+                    perma_track,
+                    pin_controls,
+                    want_pinned: true,
                 }
-                button {
-                    class: if active == InfoTab::Details { "info-tab is-active" } else { "info-tab" },
-                    role: "tab",
-                    "aria-selected": active == InfoTab::Details,
-                    disabled: !has_details,
-                    title: if has_details {
-                        "Every effect tier by tier, and what this power's slotting is worth"
-                    } else {
-                        "This power grants nothing, and holds nothing"
-                    },
-                    onclick: move |_| tab.set(InfoTab::Details),
-                    "Details"
+                if pin_controls && present_count > 0 && hidden_count == present_count {
+                    div { class: "info-hidden__empty",
+                        "Nothing is pinned to this face — every block it holds is folded below."
+                    }
+                }
+                if pin_controls && hidden_count > 0 {
+                    div { class: "info-hidden",
+                        span { class: "info-hidden__label", "Hidden from this face" }
+                        FaceBlockList {
+                            view: view.clone(),
+                            rank_options: rank_options.clone(),
+                            proc_per_cast,
+                            henchmen: henchmen.clone(),
+                            slotted_procs: slotted_procs.clone(),
+                            perma_track,
+                            pin_controls,
+                            want_pinned: false,
+                        }
+                    }
                 }
             }
 
-            div { class: "info-pane", role: "tabpanel",
-                match active {
-                    // The answer, in the order the questions get asked: what does it hit for,
-                    // what does it do to them, what does it cost me. Damage leads because it is
-                    // the number the power is picked for; the effects under it are the ones the
-                    // power's OWN authored summary names, so the lead is the designers' answer
-                    // rather than this panel's guess at one.
-                    //
-                    // Perma sits at the foot of this face. The authored description sits below
-                    // the whole pane rather than under it, because it is true on Details too.
-                    InfoTab::Info => rsx! {
-                        if let Some(damage) = &view.damage {
-                            DamageBlock {
-                                damage: damage.clone(),
-                                rank_options: rank_options.clone(),
-                                proc_per_cast,
-                                fold: fold(crate::info_fold_store::section::DAMAGE.to_string()),
-                            }
-                        }
-                        // A summon's pets are its damage, so they take the Damage slot — and
-                        // fold with it: one key, two headings, one answer to "do I look at
-                        // this power's damage".
-                        if let Some((database, power)) = &henchmen {
-                            crate::panels::henchmen::HenchmanView {
-                                database: database.clone(),
-                                power: power.clone(),
-                                fold: fold(crate::info_fold_store::section::DAMAGE.to_string()),
-                            }
-                        }
-                        if !view.headline_rows.is_empty() {
-                            EffectLines {
-                                title: "Effects",
-                                rows: view.headline_rows.clone(),
-                                fold: fold(crate::info_fold_store::section::EFFECTS.to_string()),
-                            }
-                        }
-                        for group in &view.execution_groups {
-                            StatTiles {
-                                title: group.title,
-                                rows: group.rows.clone(),
-                                fold: fold(crate::info_fold_store::section::execution(group.title)),
-                                // The shape subsection rides the group that carries the radius
-                                // and arc rows — Reach, by construction.
-                                shape: (group.title == "Reach")
-                                    .then(|| {
-                                        crate::shape::ShapeNumbers::of(
-                                            view.radius,
-                                            view.arc,
-                                            view.range,
-                                        )
-                                    })
-                                    .flatten(),
-                                shape_fold: (group.title == "Reach")
-                                    .then(|| {
-                                        fold(crate::info_fold_store::section::SHAPE.to_string())
-                                    })
-                                    .flatten(),
-                            }
-                        }
-                        // How far into ED this power's slotting is (info-panel-revamp-4), with
-                        // the reader's switch between what the slots add up to and what ED lets
-                        // count. Folded by default: a slotting audit is not a headline, and the
-                        // density caveat is the reason it sits here folded rather than open.
-                        if !view.enhancement_breakdown.is_empty() {
-                            FoldedBlock {
-                                title: "Enhancement Diversification",
-                                fold: fold(
-                                    crate::info_fold_store::section::ENHANCEMENT_DIVERSIFICATION_INFO
-                                        .to_string(),
-                                ),
-                                crate::ed_view::EdBreakdown {
-                                    rows: view.enhancement_breakdown.clone(),
-                                    switch: true,
-                                },
-                            }
-                        }
-                        // The slotted procs, with what each does and how often it fires here —
-                        // the beta's Proc Chance row and its proc controls, as one block. On
-                        // this face because "how often does my proc go off in this power" is
-                        // asked of the power, not of its slotting ledger.
-                        if !slotted_procs.is_empty() {
-                            SlottedProcBlock {
-                                rows: slotted_procs.clone(),
-                                fold: fold(crate::info_fold_store::section::SLOTTED_PROCS.to_string()),
-                            }
-                        }
-                        if let Some(perma) = view.perma {
-                            PermaTracker {
-                                perma,
-                                track: perma_track,
-                                internal_name: view.internal_name.clone(),
-                                fold: fold(crate::info_fold_store::section::PERMA.to_string()),
-                            }
-                        }
-                    },
-                    // Everything the first face summarised, tier by tier, plus what is in the
-                    // slots. The effect rows come back as the Base/Slotted/Total grid here —
-                    // that grid is why this face exists, since the compact lines on Info state
-                    // the number a build HAS and this is where "what did my slotting buy" is
-                    // answered. The section ORDER is the view's, not this panel's — mez first
-                    // because it decides whether the power lands at all.
-                    InfoTab::Details => rsx! {
-                        if let Some(damage) = &view.damage {
-                            DamageTiers {
-                                damage: damage.clone(),
-                                fold: fold(crate::info_fold_store::section::DAMAGE_TIERS.to_string()),
-                            }
-                        }
-                        for section in &view.sections {
-                            EffectTable {
-                                title: section.title,
-                                rows: section.rows.clone(),
-                                fold: fold(crate::info_fold_store::section::effects(section.title)),
-                            }
-                        }
-                        // Slotted aspects get the ED breakdown; what is left (an Alpha-only aspect,
-                        // a power with nothing slotted) keeps the plain after-ED list.
-                        if !view.enhancement_breakdown.is_empty() {
-                            FoldedBlock {
-                                title: "Enhancement Diversification",
-                                fold: fold(crate::info_fold_store::section::ENHANCEMENT_DIVERSIFICATION_DETAILS.to_string()),
-                                crate::ed_view::EdBreakdown { rows: view.enhancement_breakdown.clone() }
-                            }
-                        } else if !view.enhancement_bonuses.is_empty() {
-                            FoldedBlock {
-                                title: "Enhancement bonuses (after ED)",
-                                fold: fold(crate::info_fold_store::section::ENHANCEMENT_BONUSES.to_string()),
-                                dl { class: "info-pairs",
-                                    for (aspect , value) in &view.enhancement_bonuses {
-                                        dt { "{aspect}" }
-                                        dd { class: "is-buffed", "{value}" }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                }
-            }
 
             // Accepts rides outside the pane for the reason Description does: which sets a
-            // power takes is true on both faces, and the slotting decision that reads it is
-            // made while reading either one.
+            // power takes is the power's furniture, not a block the face pins or hides.
             if !view.allowed_enhancements.is_empty() {
                 FoldedBlock {
                     title: "Accepts",
@@ -445,11 +407,11 @@ pub fn PowerViewCard(
             // The power in its own words, at the foot — the beta's order, and for the beta's
             // reason: prose is the least dense thing on the card and the least often read
             // twice, so it yields the space above the fold to the numbers someone opened the
-            // panel for. It sits OUTSIDE the pane rather than under Info's last block, because
-            // it is the one piece of the card that is true on every face. Since 2026-11-24 it
-            // folds like the rest of the card (owner), and folding it is what this seat was
-            // always conceding: the heading costs one row, the folded prose hands back
-            // several.
+            // panel for. It sits OUTSIDE the pane rather than under the last block, because
+            // it is the one piece of the card that is true whatever the face pins. Since
+            // 2026-11-24 it folds like the rest of the card (owner), and folding it is what
+            // this seat was always conceding: the heading costs one row, the folded prose
+            // hands back several.
             //
             // The authored description, and not `shortHelp` beside it. `shortHelp`
             // is the designers' shorthand — `Ranged, DMG(Negative), Foe -To Hit` — and every
@@ -484,6 +446,170 @@ pub fn PowerViewCard(
     }
 }
 
+/// The card's blocks, in the registry's fixed order, filtered by pin state:
+/// `want_pinned` true draws the blocks the face pins (the leading list), false the ones it
+/// hides (the folded foot under "Hidden from this face"). One component drawn twice is what
+/// keeps the two lists reading the same — same order, same heads, same marks — the way the
+/// two old tab panes did not.
+#[component]
+fn FaceBlockList(
+    view: PowerView,
+    rank_options: Vec<crate::panels::combat::TargetOption>,
+    /// Average slotted proc damage per cast, for the Damage block's proc switch.
+    proc_per_cast: Option<f64>,
+    henchmen: Option<(Db, Power)>,
+    slotted_procs: Vec<SlottedProcRow>,
+    perma_track: bool,
+    /// Draw the pin marks (the surface's `pin_controls`). The hidden list is only drawn
+    /// where controls exist, so its marks are always some there; the leading list's are
+    /// none without controls, the pool-preview pattern.
+    pin_controls: bool,
+    /// Which seat this list draws: the pinned blocks, or the hidden ones.
+    want_pinned: bool,
+) -> Element {
+    let folds = try_use_context::<crate::info_fold_store::InfoFolds>().map(|f| f.0);
+    let fold = |id: String| folds.map(|folds| crate::info_fold_store::InfoFold::new(folds, id));
+    let pins = try_use_context::<crate::info_pin_store::InfoPins>().map(|p| p.0);
+    let pin = move |id: String| pins.map(|pins| crate::info_pin_store::Pin::new(pins, id));
+    let is_pinned = move |id: &str| match pins {
+        Some(pins) => crate::info_pin_store::pinned(&pins.read(), id),
+        None => crate::info_pin_store::default_pinned(id),
+    };
+    // The mark, only where the surface draws pin controls.
+    let mark = move |id: &str| {
+        let id = id.to_string();
+        pin_controls.then(|| pin(id)).flatten()
+    };
+    // This list's seat test: a block belongs here exactly when its pin state matches.
+    let seat = move |id: &str| is_pinned(id) == want_pinned;
+
+    rsx! {
+        // Damage — a summon's pets are its damage, so they take its seat and its mark:
+        // one unit, two headings, one answer to "do I look at this power's damage".
+        if (view.damage.is_some() || henchmen.is_some()) && seat(crate::info_pin_store::block::DAMAGE) {
+            if let Some(damage) = &view.damage {
+                DamageBlock {
+                    damage: damage.clone(),
+                    rank_options: rank_options.clone(),
+                    proc_per_cast,
+                    fold: fold(crate::info_pin_store::block::DAMAGE.to_string()),
+                    pin: mark(crate::info_pin_store::block::DAMAGE),
+                }
+            }
+            if let Some((database, power)) = &henchmen {
+                crate::panels::henchmen::HenchmanView {
+                    database: database.clone(),
+                    power: power.clone(),
+                    fold: fold(crate::info_pin_store::block::DAMAGE.to_string()),
+                    pin: mark(crate::info_pin_store::block::DAMAGE),
+                }
+            }
+        }
+        if !view.headline_rows.is_empty() && seat(crate::info_pin_store::block::EFFECTS) {
+            EffectLines {
+                title: "Effects",
+                rows: view.headline_rows.clone(),
+                fold: fold(crate::info_pin_store::block::EFFECTS.to_string()),
+                pin: mark(crate::info_pin_store::block::EFFECTS),
+            }
+        }
+        if view.damage.is_some() && seat(crate::info_pin_store::block::TIERS) {
+            if let Some(damage) = &view.damage {
+                DamageTiers {
+                    damage: damage.clone(),
+                    fold: fold(crate::info_pin_store::block::TIERS.to_string()),
+                    pin: mark(crate::info_pin_store::block::TIERS),
+                }
+            }
+        }
+        // The full effect grid, section by section — the Base/Slotted/Total form.
+        for section in &view.sections {
+            if seat(&crate::info_pin_store::block::grid(section.title)) {
+                EffectTable {
+                    title: section.title,
+                    rows: section.rows.clone(),
+                    fold: fold(crate::info_pin_store::block::grid(section.title)),
+                    pin: mark(&crate::info_pin_store::block::grid(section.title)),
+                }
+            }
+        }
+        for group in &view.execution_groups {
+            if seat(&crate::info_pin_store::block::execution(group.title)) {
+                StatTiles {
+                    title: group.title,
+                    rows: group.rows.clone(),
+                    fold: fold(crate::info_pin_store::block::execution(group.title)),
+                    pin: mark(&crate::info_pin_store::block::execution(group.title)),
+                    // The shape subsection rides the group that carries the radius
+                    // and arc rows — Reach, by construction.
+                    shape: (group.title == "Reach")
+                        .then(|| {
+                            crate::shape::ShapeNumbers::of(
+                                view.radius,
+                                view.arc,
+                                view.range,
+                            )
+                        })
+                        .flatten(),
+                    shape_fold: (group.title == "Reach")
+                        .then(|| {
+                            fold(crate::info_fold_store::section::SHAPE.to_string())
+                        })
+                        .flatten(),
+                }
+            }
+        }
+        // How far into ED this power's slotting is (info-panel-revamp-4), with the
+        // reader's switch between counted, slotted and both. Folded by default:
+        // a slotting audit is not a headline.
+        if !view.enhancement_breakdown.is_empty() && seat(crate::info_pin_store::block::ED) {
+            FoldedBlock {
+                title: "Enhancement Diversification",
+                fold: fold(crate::info_pin_store::block::ED.to_string()),
+                pin: mark(crate::info_pin_store::block::ED),
+                crate::ed_view::EdBreakdown {
+                    rows: view.enhancement_breakdown.clone(),
+                    switch: true,
+                },
+            }
+        }
+        // What is left when no aspect was slotted: the plain after-ED list.
+        if view.enhancement_breakdown.is_empty()
+            && !view.enhancement_bonuses.is_empty()
+            && seat(crate::info_pin_store::block::BONUSES)
+        {
+            FoldedBlock {
+                title: "Enhancement bonuses (after ED)",
+                fold: fold(crate::info_pin_store::block::BONUSES.to_string()),
+                pin: mark(crate::info_pin_store::block::BONUSES),
+                dl { class: "info-pairs",
+                    for (aspect , value) in &view.enhancement_bonuses {
+                        dt { "{aspect}" }
+                        dd { class: "is-buffed", "{value}" }
+                    }
+                }
+            }
+        }
+        if !slotted_procs.is_empty() && seat(crate::info_pin_store::block::PROCS) {
+            SlottedProcBlock {
+                rows: slotted_procs.clone(),
+                fold: fold(crate::info_pin_store::block::PROCS.to_string()),
+                pin: mark(crate::info_pin_store::block::PROCS),
+            }
+        }
+        if let Some(perma) = view.perma {
+            if seat(crate::info_pin_store::block::PERMA) {
+                PermaTracker {
+                    perma,
+                    track: perma_track,
+                    internal_name: view.internal_name.clone(),
+                    fold: fold(crate::info_pin_store::block::PERMA.to_string()),
+                    pin: mark(crate::info_pin_store::block::PERMA),
+                }
+            }
+        }
+    }
+}
 /// The proc pieces slotted in `selected`, each paired with what the last recalculate measured
 /// it contributing. Shared by the Info panel and the floating power card, so the two can never
 /// disagree about a power's procs.
@@ -603,6 +729,9 @@ fn DamageBlock(
     /// still has to say what it is hiding — and everything under the head folds.
     #[props(default = None)]
     fold: Option<crate::info_fold_store::InfoFold>,
+    /// The block's pin, when the surface draws pin controls (info-panel-revamp-10).
+    #[props(default = None)]
+    pin: Option<crate::info_pin_store::Pin>,
 ) -> Element {
     let session = use_context::<crate::build_session::BuildSession>();
     let folded = fold.as_ref().is_some_and(|f| f.folded());
@@ -634,7 +763,12 @@ fn DamageBlock(
     rsx! {
         div { class: "info-block",
             div { class: "info-block__head",
-                InfoHeading { title: "Damage", fold }
+                div { class: "info-block__title",
+                    InfoHeading { title: "Damage", fold }
+                    if let Some(pin) = pin {
+                        PinButton { pin }
+                    }
+                }
                 if damage.capped {
                     span { class: "info-flag", "at the archetype cap" }
                 }
@@ -1007,9 +1141,10 @@ fn EffectLines(
     title: String,
     rows: Vec<EffectRow>,
     #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
+    #[props(default = None)] pin: Option<crate::info_pin_store::Pin>,
 ) -> Element {
     rsx! {
-        FoldedBlock { title, fold,
+        FoldedBlock { title, fold, pin,
             div { class: "info-lines",
                 for row in rows.iter() {
                     InfoLine { key: "{row.key}", row: row.clone() }
@@ -1083,6 +1218,7 @@ fn StatTiles(
     title: String,
     rows: Vec<EffectRow>,
     #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
+    #[props(default = None)] pin: Option<crate::info_pin_store::Pin>,
     /// The Reach group's shape subsection (info-panel-revamp-6): `Some` when the power states a
     /// radius or an arc, the one group where a diagram has something to draw.
     #[props(default = None)]
@@ -1093,7 +1229,7 @@ fn StatTiles(
     shape_fold: Option<crate::info_fold_store::InfoFold>,
 ) -> Element {
     rsx! {
-        FoldedBlock { title, fold,
+        FoldedBlock { title, fold, pin,
             div { class: "stat-tiles",
                 for row in rows.iter() {
                     div { key: "{row.key}", class: "stat-tile",
@@ -1211,9 +1347,10 @@ fn DamageBar(damage: DamageView, #[props(default)] procs: f64) -> Element {
 fn DamageTiers(
     damage: DamageView,
     #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
+    #[props(default = None)] pin: Option<crate::info_pin_store::Pin>,
 ) -> Element {
     rsx! {
-        FoldedBlock { title: "Damage", fold,
+        FoldedBlock { title: "Damage tiers", fold, pin,
             if !damage.certain.is_empty() || damage.total.is_some() {
                 div { class: "info-rows",
                     div { class: "info-rows__head",
@@ -1318,9 +1455,10 @@ fn EffectTable(
     title: String,
     rows: Vec<EffectRow>,
     #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
+    #[props(default = None)] pin: Option<crate::info_pin_store::Pin>,
 ) -> Element {
     rsx! {
-        FoldedBlock { title, fold,
+        FoldedBlock { title, fold, pin,
             if !rows.is_empty() {
             div { class: "info-rows",
                 div { class: "info-rows__head",
@@ -1388,6 +1526,9 @@ fn PermaTracker(
     /// deciding to follow a power is not something the fold should hide behind.
     #[props(default = None)]
     fold: Option<crate::info_fold_store::InfoFold>,
+    /// The block's pin, when the surface draws pin controls (info-panel-revamp-10).
+    #[props(default = None)]
+    pin: Option<crate::info_pin_store::Pin>,
 ) -> Element {
     let folded = fold.as_ref().is_some_and(|f| f.folded());
     let recharge_in_hand = (perma.total_recharge * 100.0).round();
@@ -1406,7 +1547,12 @@ fn PermaTracker(
     rsx! {
         div { class: "info-block",
             div { class: "perma-track-head",
-                InfoHeading { title: "Perma tracker", fold }
+                div { class: "info-block__title",
+                    InfoHeading { title: "Perma tracker", fold }
+                    if let Some(pin) = pin {
+                        PinButton { pin }
+                    }
+                }
                 if track {
                     if let Some(internal_name) = internal_name {
                         PermaTrackButton { internal_name }
@@ -1613,6 +1759,7 @@ pub fn Info(
                         perma_track: true,
                         rank_options: crate::panels::combat::target_options(&database),
                         henchmen: henchman_power().map(|power| (database.clone(), power)),
+                        pin_controls: true,
                     }
                 },
                 Some(Err(power)) => rsx! {

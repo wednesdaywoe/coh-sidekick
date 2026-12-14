@@ -169,10 +169,11 @@ pub fn EdTipHost() -> Element {
     }
 }
 
-/// Which of an aspect's two numbers an ED row leads with: what ED lets count (the build's
+/// Which of an aspect's numbers an ED row leads with: what ED lets count (the build's
 /// actual enhancement) or what the slots add up to before ED. `Both` is the full line —
-/// `slotted → counted` — which the hover card and the Details tab keep; the Info tab's block
-/// switches between the two (info-panel-revamp-4).
+/// `slotted → counted` — which the hover card keeps with no switch, and which the card's
+/// merged ED block offers as its third position (info-panel-revamp-9: the block that used
+/// to live on Details and the one on Info are one block now, so neither reading is lost).
 #[derive(Clone, Copy, PartialEq, Eq, Default)]
 pub enum EdValue {
     Counted,
@@ -199,9 +200,10 @@ impl EdValue {
 }
 
 /// One line per aspect: a bar with the ED steps marked, slotted against what counts, and how
-/// much ED takes. `switch` gives the block the reader's counted/slotted switch above its rows
-/// (the Info tab's copy, info-panel-revamp-4); the hover card and Details draw the full
-/// `slotted → counted` line with no switch.
+/// much ED takes. `switch` gives the block the reader's counted/slotted/both switch above its
+/// rows — three positions, because the block merged the two copies it used to have (the
+/// switched one on Info, the full `slotted → counted` line on Details); the hover card draws
+/// the full line with no switch.
 #[component]
 pub fn EdBreakdown(rows: Vec<AspectBreakdown>, #[props(default)] switch: bool) -> Element {
     // The reader's answer lives with the block that draws the rows, not with the surface that
@@ -215,7 +217,7 @@ pub fn EdBreakdown(rows: Vec<AspectBreakdown>, #[props(default)] switch: bool) -
                     class: "damage-metric ed-switch",
                     role: "radiogroup",
                     "aria-label": "Which ED number the rows lead with",
-                    for choice in [EdValue::Counted, EdValue::Slotted] {
+                    for choice in [EdValue::Counted, EdValue::Slotted, EdValue::Both] {
                         button {
                             key: "{choice.label()}",
                             r#type: "button",

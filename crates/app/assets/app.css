@@ -5480,7 +5480,7 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   border: 1px solid var(--seam);
 }
 
-/* The glance line above the strip (info-panel-revamp-3): the power's headline figures, one
+/* The glance line (info-panel-revamp-3): the power's headline figures, one
    line that wraps, never tiered. The value carries its family hue through `--stat-hue` the
    same way `info-line__value` does, so a Res figure here is the same colour as its row below. */
 .info-summary {
@@ -5488,8 +5488,6 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   gap: 2px 14px;
   margin-top: var(--gap-section);
 }
-/* The strip's own top margin would double up under the line; the line owns the gap above it. */
-.info-summary + .info-tabs { margin-top: 8px; }
 .info-summary__fig {
   display: inline-flex; align-items: baseline; gap: 5px;
   white-space: nowrap;
@@ -5503,10 +5501,11 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 .info-summary__unit { color: var(--text-faint); font-size: 11px; }
 .info-summary__more { color: var(--text-faint); font-size: 12px; }
 
-/* ---- the card's three faces ----
-   Mids' INFO/EFFECTS/ENHANCE split (see `panels::info::InfoTab`). The strip sits under the
-   identity block and the adjusters, because it changes what the card SAYS and neither of those
-   changes with it.
+/* ---- the app's tab strip ----
+   Shared chrome: the henchman roster's upgrade-tier strip draws it today (the power card's
+   Info | Everything strip is gone — info-panel-revamp-10, owner 2026-12-13). The strip sits
+   under whatever furniture precedes it, because it changes what the surface SAYS and neither
+   of those changes with it.
 
    A disabled tab is drawn faint rather than removed: the strip keeps one shape from power to
    power, so the eye stops re-finding it, and the grey itself answers "does this one debuff
@@ -5536,8 +5535,8 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 .info-tab:disabled { color: var(--text-faint); cursor: default; }
 .info-tab:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus-ring); }
 
-/* The strip's own rule is the pane's top edge, so the first block inside drops the one it
-   would draw for itself — two lines 6px apart read as a mistake rather than a boundary. */
+/* The pane's first block drops the rule it would draw for itself — two lines close above the
+   card's own furniture read as a mistake rather than a boundary. */
 .info-pane > *:first-child {
   margin-top: 8px;
   padding-top: 0;
@@ -5756,6 +5755,49 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 }
 .info-block__head h4 { margin-bottom: 0; }
 .info-block__head .damage-chips { margin: 0; }
+
+/* ---- the pin mark (info-panel-revamp-10) ----
+   The mark toggles a block on or off the leading face — the whole of the pin UI since the
+   Everything tab went. It sits BESIDE the title in its own
+   group rather than at the head's far edge: on the heads that carry chips or switches the
+   edge is spoken for, and a mark that moves with the crowd it belongs to is read as part of
+   the heading, which is what it toggles. Faint when the block is off the face, full-dim when
+   it is on — the mark's job is to be findable, not to compete with the number beside it. */
+.info-block__title {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  min-width: 0;
+}
+.info-pin {
+  display: inline-flex; align-items: center;
+  padding: 1px 3px;
+  background: none; border: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: color var(--ease);
+}
+.info-pin.is-pinned { color: var(--text-dim); }
+.info-pin:hover { color: var(--action-hover); }
+.info-pin__mark { display: block; }
+
+/* The foot under the leading list (info-panel-revamp-10): every block this power holds that
+   the face hides, drawn as folded blocks with their pin marks, under one quiet label. It
+   reads as the face's own furniture — the answer to "where is the rest", not a second face. */
+.info-hidden {
+  margin-top: var(--gap-section);
+}
+.info-hidden__label {
+  display: block;
+  color: var(--text-faint);
+  font-family: var(--font-chrome); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+/* The face drew nothing of its own: the foot is the whole pane, and silence there would read
+   as a broken panel rather than an unpinned one. */
+.info-hidden__empty {
+  color: var(--text-faint);
+  font-size: 12px; line-height: 1.5;
+  margin-top: var(--gap-section);
+}
 /* The DMG / DPA / DPS / DPE switch — one joined strip, so it reads as one setting with four
    positions rather than four buttons. Pushed to the right edge of the heading. */
 .damage-metric {

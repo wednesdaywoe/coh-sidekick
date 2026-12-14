@@ -63,9 +63,12 @@ pub fn SlottedProcBlock(
     /// The section's persisted fold, threaded from the card. `None` draws it static.
     #[props(default = None)]
     fold: Option<crate::info_fold_store::InfoFold>,
+    /// The block's pin, threaded from the card (info-panel-revamp-10). `None` draws no mark.
+    #[props(default = None)]
+    pin: Option<crate::info_pin_store::Pin>,
 ) -> Element {
     rsx! {
-        crate::panels::info::FoldedBlock { title: "Slotted procs", fold,
+        crate::panels::info::FoldedBlock { title: "Slotted procs", fold, pin,
             for row in rows.iter() {
                 SlottedProcRowView { key: "{row.proc.key}", row: row.clone() }
             }

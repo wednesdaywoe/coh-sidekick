@@ -597,6 +597,29 @@ pub fn Shell() -> Element {
         }
         crate::info_fold_store::persist(&folds);
     });
+    // Which blocks of the power card lead the Info face — one preference for every power and
+    // every surface, seeded with the pre-pin default set. Held here for the same reason as
+    // the folds: the Info panel, the pool picker preview and the slotting compare all draw
+    // the same card, and a pin that reset on reload would reset the answer to "what do I
+    // read first". A separate memory from the folds: a pinned block can be folded, and the
+    // two stores never read each other.
+    let info_pins = use_signal(std::collections::BTreeMap::<String, bool>::new);
+    use_context_provider(|| crate::info_pin_store::InfoPins(info_pins));
+    let mut info_pins_restored = use_signal(|| false);
+    use_future(move || async move {
+        let mut pins = info_pins;
+        if let Some(saved) = crate::info_pin_store::load().await {
+            pins.set(saved);
+        }
+        info_pins_restored.set(true);
+    });
+    use_effect(move || {
+        let pins = info_pins.read().clone();
+        if !*info_pins_restored.read() {
+            return;
+        }
+        crate::info_pin_store::persist(&pins);
+    });
     // Whether picked powers under the 95% hit cap are badged — an Options preference, off by
     // default.
     let hit_chance_alert = use_signal(|| false);
