@@ -49,9 +49,7 @@
    ],
    "allowedSetCategories": [
     "Defense Sets",
-    "Resist Damage",
-    "Running",
-    "Universal Travel"
+    "Resist Damage"
    ],
    "maxSlots": 6,
    "atoms": [
@@ -272,9 +270,7 @@
    ],
    "allowedSetCategories": [
     "Defense Sets",
-    "Leaping",
-    "Resist Damage",
-    "Universal Travel"
+    "Resist Damage"
    ],
    "maxSlots": 6,
    "atoms": [

@@ -1307,7 +1307,6 @@
     "ToHit"
    ],
    "allowedSetCategories": [
-    "Scrapper Archetype Sets",
     "To Hit Buff"
    ],
    "maxSlots": 6,
@@ -2077,7 +2076,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Scrapper Archetype Sets",
     "Taunt"
    ],
    "maxSlots": 6,

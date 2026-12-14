@@ -1898,8 +1898,7 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Holds",
-    "Soldiers of Arachnos Archetype Sets"
+    "Holds"
    ],
    "maxSlots": 6,
    "atoms": [

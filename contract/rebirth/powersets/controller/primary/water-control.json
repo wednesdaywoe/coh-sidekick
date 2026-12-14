@@ -3229,12 +3229,10 @@
    "allowedSetCategories": [
     "Controller Archetype Sets",
     "Knockback",
-    "Slow Movement",
     "Stuns",
     "Targeted AoE Damage",
     "Universal Control Duration Sets",
-    "Universal Damage Sets",
-    "Universal Debuff"
+    "Universal Damage Sets"
    ],
    "maxSlots": 6,
    "damage": [

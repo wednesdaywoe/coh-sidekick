@@ -5550,10 +5550,7 @@
    ],
    "allowedSetCategories": [
     "Knockback",
-    "PBAoE Damage",
-    "Stalker Archetype Sets",
-    "Stuns",
-    "Universal Damage Sets"
+    "Stuns"
    ],
    "maxSlots": 6,
    "atoms": [

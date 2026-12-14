@@ -868,7 +868,6 @@
    "allowedSetCategories": [
     "Dominator Archetype Sets",
     "Immobilize",
-    "Slow Movement",
     "Targeted AoE Damage",
     "Universal Damage Sets"
    ],
@@ -3457,7 +3456,6 @@
     "ToHit Debuff"
    ],
    "allowedSetCategories": [
-    "Dominator Archetype Sets",
     "Slow Movement",
     "To Hit Debuff"
    ],

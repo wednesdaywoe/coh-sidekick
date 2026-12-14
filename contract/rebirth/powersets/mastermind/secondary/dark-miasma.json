@@ -2547,9 +2547,6 @@
     "Recharge",
     "Accuracy"
    ],
-   "allowedSetCategories": [
-    "Immobilize"
-   ],
    "maxSlots": 6,
    "summon": {
     "duration": 30,

@@ -372,14 +372,12 @@
     "Accurate Defense Debuff",
     "Accurate To-Hit Debuff",
     "Defense Debuff",
-    "Healing",
     "Knockback",
     "Mastermind Archetype Sets",
     "Pet Damage",
     "Recharge Intensive Pets",
     "Running",
     "Running & Sprints",
-    "To Hit Buff",
     "To Hit Debuff",
     "Universal Damage Sets"
    ],
@@ -2876,8 +2874,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Accurate Defense Debuff",
-    "Defense Debuff",
     "Fear",
     "Mastermind Archetype Sets",
     "Pet Damage",

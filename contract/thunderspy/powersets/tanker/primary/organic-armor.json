@@ -10107,10 +10107,7 @@
    "allowedSetCategories": [
     "Endurance Modification",
     "Healing",
-    "PBAoE Damage",
-    "Tanker Archetype Sets",
-    "Taunt",
-    "Universal Damage Sets"
+    "Taunt"
    ],
    "maxSlots": 6,
    "atoms": [

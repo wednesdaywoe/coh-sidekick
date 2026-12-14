@@ -4424,8 +4424,7 @@
     "Recharge"
    ],
    "allowedSetCategories": [
-    "Resist Damage",
-    "Taunt"
+    "Resist Damage"
    ],
    "maxSlots": 6,
    "atoms": [
@@ -9924,10 +9923,7 @@
    ],
    "allowedSetCategories": [
     "Endurance Modification",
-    "Healing",
-    "PBAoE Damage",
-    "Scrapper Archetype Sets",
-    "Universal Damage Sets"
+    "Healing"
    ],
    "maxSlots": 6,
    "atoms": [

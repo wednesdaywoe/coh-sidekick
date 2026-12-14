@@ -1306,7 +1306,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Knockback",
     "PBAoE Damage",
     "Ranged Damage",
     "Recharge Intensive Pets",

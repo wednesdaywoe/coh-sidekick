@@ -1146,7 +1146,6 @@
     "Dominator Archetype Sets",
     "Immobilize",
     "Ranged AoE Damage",
-    "Slow Movement",
     "Universal Damage Sets"
    ],
    "maxSlots": 6,
@@ -2086,7 +2085,6 @@
     "ToHit Debuff"
    ],
    "allowedSetCategories": [
-    "Dominator Archetype Sets",
     "Slow Movement",
     "To Hit Debuff"
    ],

@@ -54,7 +54,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Healing",
     "Melee Damage",
     "Soldiers of Arachnos Archetype Sets",
     "Stuns",
@@ -1769,7 +1768,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Healing",
     "Melee Damage",
     "Soldiers of Arachnos Archetype Sets",
     "Stuns",
@@ -2334,7 +2332,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Healing",
     "Knockback",
     "Melee Damage",
     "Soldiers of Arachnos Archetype Sets",
@@ -2778,7 +2775,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Healing",
     "Knockback",
     "PBAoE Damage",
     "Soldiers of Arachnos Archetype Sets",

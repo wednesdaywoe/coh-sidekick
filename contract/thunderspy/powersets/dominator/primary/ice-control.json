@@ -1416,7 +1416,6 @@
    "allowedSetCategories": [
     "Confuse",
     "Dominator Archetype Sets",
-    "Fear",
     "PBAoE Damage",
     "Slow Movement",
     "Universal Damage Sets"
@@ -2465,9 +2464,7 @@
    "allowedSetCategories": [
     "Dominator Archetype Sets",
     "Immobilize",
-    "Ranged Damage",
-    "Slow Movement",
-    "Universal Damage Sets"
+    "Slow Movement"
    ],
    "maxSlots": 6,
    "atoms": [

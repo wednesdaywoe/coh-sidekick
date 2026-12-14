@@ -1063,7 +1063,6 @@
    ],
    "allowedSetCategories": [
     "Immobilize",
-    "PBAoE Damage",
     "Slow Movement",
     "Taunt"
    ],
@@ -2418,7 +2417,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Knockback",
     "Melee Damage",
     "Tanker Archetype Sets",
     "Taunt",

@@ -394,8 +394,7 @@
    "allowedSetCategories": [
     "Mastermind Archetype Sets",
     "Pet Damage",
-    "Recharge Intensive Pets",
-    "Slow Movement"
+    "Recharge Intensive Pets"
    ],
    "maxSlots": 6,
    "summon": {
@@ -2641,8 +2640,7 @@
     "Defense Sets",
     "Mastermind Archetype Sets",
     "Pet Damage",
-    "Recharge Intensive Pets",
-    "Resist Damage"
+    "Recharge Intensive Pets"
    ],
    "maxSlots": 6,
    "summon": {
@@ -2796,7 +2794,6 @@
    "allowedSetCategories": [
     "Accurate Healing",
     "Defense Sets",
-    "Endurance Modification",
     "Healing",
     "Mastermind Archetype Sets",
     "Pet Damage",

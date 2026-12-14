@@ -2387,10 +2387,7 @@
     "EnduranceModification"
    ],
    "allowedSetCategories": [
-    "Dominator Archetype Sets",
-    "Endurance Modification",
-    "Ranged Damage",
-    "Universal Damage Sets"
+    "Endurance Modification"
    ],
    "maxSlots": 6,
    "atoms": [

@@ -921,7 +921,6 @@
    "allowedSetCategories": [
     "Controller Archetype Sets",
     "Immobilize",
-    "Slow Movement",
     "Targeted AoE Damage",
     "Universal Damage Sets"
    ],
@@ -2648,7 +2647,6 @@
     "ToHit Debuff"
    ],
    "allowedSetCategories": [
-    "Controller Archetype Sets",
     "Slow Movement",
     "To Hit Debuff"
    ],

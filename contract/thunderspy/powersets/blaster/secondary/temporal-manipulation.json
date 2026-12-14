@@ -3386,8 +3386,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Fear",
-    "Knockback",
     "Stuns",
     "Teleport",
     "Universal Travel"
@@ -4667,7 +4665,6 @@
    "allowedSetCategories": [
     "Healing",
     "Holds",
-    "Immobilize",
     "Slow Movement",
     "To Hit Debuff"
    ],

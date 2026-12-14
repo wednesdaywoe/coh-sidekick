@@ -1448,7 +1448,6 @@
     "ToHit"
    ],
    "allowedSetCategories": [
-    "Taunt",
     "To Hit Buff"
    ],
    "maxSlots": 6,

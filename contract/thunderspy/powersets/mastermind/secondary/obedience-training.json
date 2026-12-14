@@ -3922,9 +3922,6 @@
     "Range",
     "Recharge"
    ],
-   "allowedSetCategories": [
-    "To Hit Buff"
-   ],
    "maxSlots": 6,
    "damage": {
     "type": "Heal",

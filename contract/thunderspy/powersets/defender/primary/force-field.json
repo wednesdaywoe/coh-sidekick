@@ -3951,9 +3951,6 @@
     "EnduranceReduction",
     "Recharge"
    ],
-   "allowedSetCategories": [
-    "Knockback"
-   ],
    "maxSlots": 6,
    "atoms": [
     [

@@ -3147,7 +3147,6 @@
    ],
    "allowedSetCategories": [
     "Holds",
-    "Ranged Damage",
     "Slow Movement"
    ],
    "maxSlots": 6,

@@ -586,6 +586,40 @@ function getAtoIndex() {
   return _atoIndexCache;
 }
 
+// Set category -> the enhancement kinds its pieces slot as. A set piece's own `boosts_allowed`
+// is its slotting kind, the set's type and not what it enhances: every Exploited Vulnerability
+// piece is `Debuff_Defense`, the Recharge ones included. The game slots a piece only where the
+// power accepts that kind, so a category the power lists but accepts none of is unslottable:
+// Greater Fire Sword lost Debuff_Defense on Homecoming and kept the defense-debuff categories.
+let _setKindIndexCache = null;
+function setCategoryKinds() {
+  if (_setKindIndexCache) return _setKindIndexCache;
+  const { aspectTokens } = require('./_boost-stats.cjs');
+  const boostsets = JSON.parse(fs.readFileSync(path.join(RAW_DATA_PATH, 'boostsets.json'), 'utf-8'));
+  const kinds = new Map(); // category -> Set(boosts_allowed token)
+  for (const record of boostsets) {
+    if (!kinds.has(record.group_name)) kinds.set(record.group_name, new Set());
+    const into = kinds.get(record.group_name);
+    for (const list of record.boostlists || []) {
+      for (const boost of list.boosts || []) {
+        const name = boost.split('.').pop().toLowerCase();
+        const file = path.join(RAW_DATA_PATH, 'boosts', name, `${name}.json`);
+        if (!fs.existsSync(file)) throw new Error(`set ${record.name}: piece ${boost} has no boosts/ record`);
+        for (const token of aspectTokens(JSON.parse(fs.readFileSync(file, 'utf-8')).boosts_allowed)) into.add(token);
+      }
+    }
+  }
+  _setKindIndexCache = kinds;
+  return kinds;
+}
+
+/** Whether any piece of `category` slots as a kind `boostsAllowed` (the power's) accepts. */
+function setCategorySlots(category, boostsAllowed) {
+  const kinds = setCategoryKinds().get(category);
+  if (!kinds) throw new Error(`set category "${category}" names no set in boostsets.json`);
+  return (boostsAllowed || []).some(kind => kinds.has(kind));
+}
+
 /** The AT ATO categories this power's own AT sets actually slot into it. */
 function ownAtoCategories(fullName) {
   if (!fullName) return new Set();
@@ -9983,8 +10017,8 @@ function convertPower(powerJson, availableLevel, archetypeId, powerType, provena
       const filtered = powerJson.allowed_set_categories.filter(cat => {
         if (!allCategories.has(cat)) return true; // not an AT ATO at all — keep
         return ownAtos.has(cat); // keep only ATOs whose set actually slots here
-      });
-      power.allowedSetCategories = [...new Set(filtered)].sort();
+      }).filter(cat => setCategorySlots(cat, powerJson.boosts_allowed));
+      if (filtered.length > 0) power.allowedSetCategories = [...new Set(filtered)].sort();
     }
     // else: leave allowedSetCategories unset — no IO sets slot here.
   } else {

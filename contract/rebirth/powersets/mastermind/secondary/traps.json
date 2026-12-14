@@ -45,9 +45,7 @@
    ],
    "allowedSetCategories": [
     "Immobilize",
-    "Slow Movement",
-    "Universal Control Duration Sets",
-    "Universal Debuff"
+    "Universal Control Duration Sets"
    ],
    "maxSlots": 6,
    "atoms": [

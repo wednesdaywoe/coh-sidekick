@@ -1679,8 +1679,7 @@
     "Defense Debuff"
    ],
    "allowedSetCategories": [
-    "Defense Debuff",
-    "To Hit Buff"
+    "Defense Debuff"
    ],
    "maxSlots": 6,
    "atoms": [

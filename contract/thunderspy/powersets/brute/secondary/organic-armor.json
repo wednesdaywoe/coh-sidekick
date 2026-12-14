@@ -10105,12 +10105,9 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Brute Archetype Sets",
     "Endurance Modification",
     "Healing",
-    "PBAoE Damage",
-    "Taunt",
-    "Universal Damage Sets"
+    "Taunt"
    ],
    "maxSlots": 6,
    "atoms": [

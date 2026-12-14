@@ -9522,8 +9522,7 @@
     "Healing"
    ],
    "allowedSetCategories": [
-    "Healing",
-    "Kheldian Archetype Sets"
+    "Healing"
    ],
    "maxSlots": 6,
    "damage": {
@@ -10404,7 +10403,6 @@
     "Accuracy"
    ],
    "allowedSetCategories": [
-    "Flight",
     "Kheldian Archetype Sets",
     "Knockback",
     "PBAoE Damage",
