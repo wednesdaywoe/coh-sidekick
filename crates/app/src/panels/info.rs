@@ -201,7 +201,7 @@ pub fn PowerViewCard(
     #[props(default)]
     henchmen: Option<(Db, Power)>,
     /// Draw the pin controls (info-panel-revamp-10): the mark on every block head and the
-    /// "Hidden from this face" foot under the leading list. The Info panel and the phone sheet
+    /// pill strip under the leading list. The Info panel and the phone sheet
     /// pass true; the pool picker's preview and the slotting compare show the pinned blocks
     /// without the controls that would change them — same reasoning as `perma_track`.
     #[props(default)]
@@ -225,18 +225,21 @@ pub fn PowerViewCard(
         None => crate::info_pin_store::default_pinned(id),
     };
 
-    // The hidden foot's two counts: how many blocks the power holds, and how many of them
-    // the face hides. When the two are equal the leading list drew nothing and the foot is
-    // the whole pane, which needs saying. Only built where the controls are drawn, since
-    // without them the foot does not exist.
+    // The pill strip's walk: every block the power holds, in the registry's order, with the
+    // title its block draws itself under — the strip shows all of them, lit or grey. The two
+    // counts come from the same walk: when nothing is pinned the leading list drew nothing and
+    // the strip is the whole pane, which needs saying. Only built where the controls are drawn,
+    // since without them the strip does not exist.
+    let mut blocks: Vec<(String, String)> = Vec::new();
     let mut present_count = 0usize;
     let mut hidden_count = 0usize;
     if pin_controls {
-        let mut offer = |present: bool, id: &str| {
+        let mut offer = |present: bool, id: &str, title: &str| {
             if !present {
                 return;
             }
             present_count += 1;
+            blocks.push((id.to_string(), title.to_string()));
             if !is_pinned(id) {
                 hidden_count += 1;
             }
@@ -244,32 +247,55 @@ pub fn PowerViewCard(
         offer(
             view.damage.is_some() || henchmen.is_some(),
             crate::info_pin_store::block::DAMAGE,
+            "Damage",
         );
         offer(
             !view.headline_rows.is_empty(),
             crate::info_pin_store::block::EFFECTS,
+            "Effects",
         );
-        offer(view.damage.is_some(), crate::info_pin_store::block::TIERS);
+        offer(
+            view.damage.is_some(),
+            crate::info_pin_store::block::TIERS,
+            "Damage tiers",
+        );
         for section in &view.sections {
-            offer(true, &crate::info_pin_store::block::grid(section.title));
+            offer(
+                true,
+                &crate::info_pin_store::block::grid(section.title),
+                section.title,
+            );
         }
         for group in &view.execution_groups {
-            offer(true, &crate::info_pin_store::block::execution(group.title));
+            offer(
+                true,
+                &crate::info_pin_store::block::execution(group.title),
+                group.title,
+            );
         }
         offer(
             !view.enhancement_breakdown.is_empty(),
             crate::info_pin_store::block::ED,
+            "Enhancement Diversification",
         );
         offer(
             view.enhancement_breakdown.is_empty() && !view.enhancement_bonuses.is_empty(),
             crate::info_pin_store::block::BONUSES,
+            "Enhancement bonuses (after ED)",
         );
         offer(
             !slotted_procs.is_empty(),
             crate::info_pin_store::block::PROCS,
+            "Slotted procs",
         );
-        offer(view.perma.is_some(), crate::info_pin_store::block::PERMA);
+        offer(
+            view.perma.is_some(),
+            crate::info_pin_store::block::PERMA,
+            "Perma tracker",
+        );
     }
+    // The strip's toggle: one block's pin, written through the shared map.
+    let pin = move |id: String| pins.map(|pins| crate::info_pin_store::Pin::new(pins, id));
 
     rsx! {
         div { class: "info-power",
@@ -351,11 +377,11 @@ pub fn PowerViewCard(
 
             // The one face (info-panel-revamp-10, owner 2026-12-13): the blocks the reader
             // pinned, in the registry's order, then — where the surface draws pin controls —
-            // every block the face hides, each with its mark, folded under "Hidden from this
-            // face". The Everything tab is gone: the foot answers "where is the rest" without
-            // a second taxonomy to learn, and the pin marks are the whole of the pin UI.
-            // Both lists are one component drawn twice, so the two read the same — same
-            // order, same heads, same marks — the way the two old tab panes did not.
+            // one row of pills at the foot, one per block the power holds: lit when the block
+            // leads the face, grey when it hides it, and clicking one moves it between the
+            // two. The Everything tab is gone, and with it the folded blocks the foot once
+            // drew: the strip is the answer to "where is the rest" and the one place pinning
+            // is managed, the head marks toggling the same pins from the blocks themselves.
             div { class: "info-pane",
                 FaceBlockList {
                     view: view.clone(),
@@ -365,25 +391,35 @@ pub fn PowerViewCard(
                     slotted_procs: slotted_procs.clone(),
                     perma_track,
                     pin_controls,
-                    want_pinned: true,
                 }
                 if pin_controls && present_count > 0 && hidden_count == present_count {
-                    div { class: "info-hidden__empty",
-                        "Nothing is pinned to this face — every block it holds is folded below."
+                    div { class: "info-pills__empty",
+                        "Nothing is pinned to this face — click a grey pill below to put its block on."
                     }
                 }
-                if pin_controls && hidden_count > 0 {
-                    div { class: "info-hidden",
-                        span { class: "info-hidden__label", "Hidden from this face" }
-                        FaceBlockList {
-                            view: view.clone(),
-                            rank_options: rank_options.clone(),
-                            proc_per_cast,
-                            henchmen: henchmen.clone(),
-                            slotted_procs: slotted_procs.clone(),
-                            perma_track,
-                            pin_controls,
-                            want_pinned: false,
+                if pin_controls {
+                    div { class: "info-pills",
+                        span { class: "info-pills__label", "Blocks on this face" }
+                        for (id, title) in blocks.iter() {
+                            button {
+                                key: "{id}",
+                                class: if is_pinned(id) { "info-pill is-on" } else { "info-pill" },
+                                "aria-pressed": is_pinned(id),
+                                title: if is_pinned(id) {
+                                    "On this face — click to hide it."
+                                } else {
+                                    "Hidden from this face — click to show it."
+                                },
+                                onclick: {
+                                    let id = id.clone();
+                                    move |_| {
+                                        if let Some(pin) = pin(id.clone()) {
+                                            pin.toggle();
+                                        }
+                                    }
+                                },
+                                "{title}"
+                            }
                         }
                     }
                 }
@@ -446,11 +482,9 @@ pub fn PowerViewCard(
     }
 }
 
-/// The card's blocks, in the registry's fixed order, filtered by pin state:
-/// `want_pinned` true draws the blocks the face pins (the leading list), false the ones it
-/// hides (the folded foot under "Hidden from this face"). One component drawn twice is what
-/// keeps the two lists reading the same — same order, same heads, same marks — the way the
-/// two old tab panes did not.
+/// The card's blocks the face pins, in the registry's fixed order — the leading list. The
+/// foot's pill strip (drawn by the card, not here) shows every block the power holds, lit or
+/// grey; this is the list the lit ones draw as.
 #[component]
 fn FaceBlockList(
     view: PowerView,
@@ -460,12 +494,9 @@ fn FaceBlockList(
     henchmen: Option<(Db, Power)>,
     slotted_procs: Vec<SlottedProcRow>,
     perma_track: bool,
-    /// Draw the pin marks (the surface's `pin_controls`). The hidden list is only drawn
-    /// where controls exist, so its marks are always some there; the leading list's are
-    /// none without controls, the pool-preview pattern.
+    /// Draw the pin marks (the surface's `pin_controls`). The pool preview and the slotting
+    /// compare draw this list without them, the pool-preview pattern.
     pin_controls: bool,
-    /// Which seat this list draws: the pinned blocks, or the hidden ones.
-    want_pinned: bool,
 ) -> Element {
     let folds = try_use_context::<crate::info_fold_store::InfoFolds>().map(|f| f.0);
     let fold = |id: String| folds.map(|folds| crate::info_fold_store::InfoFold::new(folds, id));
@@ -480,13 +511,11 @@ fn FaceBlockList(
         let id = id.to_string();
         pin_controls.then(|| pin(id)).flatten()
     };
-    // This list's seat test: a block belongs here exactly when its pin state matches.
-    let seat = move |id: &str| is_pinned(id) == want_pinned;
 
     rsx! {
         // Damage — a summon's pets are its damage, so they take its seat and its mark:
         // one unit, two headings, one answer to "do I look at this power's damage".
-        if (view.damage.is_some() || henchmen.is_some()) && seat(crate::info_pin_store::block::DAMAGE) {
+        if (view.damage.is_some() || henchmen.is_some()) && is_pinned(crate::info_pin_store::block::DAMAGE) {
             if let Some(damage) = &view.damage {
                 DamageBlock {
                     damage: damage.clone(),
@@ -505,7 +534,7 @@ fn FaceBlockList(
                 }
             }
         }
-        if !view.headline_rows.is_empty() && seat(crate::info_pin_store::block::EFFECTS) {
+        if !view.headline_rows.is_empty() && is_pinned(crate::info_pin_store::block::EFFECTS) {
             EffectLines {
                 title: "Effects",
                 rows: view.headline_rows.clone(),
@@ -513,7 +542,7 @@ fn FaceBlockList(
                 pin: mark(crate::info_pin_store::block::EFFECTS),
             }
         }
-        if view.damage.is_some() && seat(crate::info_pin_store::block::TIERS) {
+        if view.damage.is_some() && is_pinned(crate::info_pin_store::block::TIERS) {
             if let Some(damage) = &view.damage {
                 DamageTiers {
                     damage: damage.clone(),
@@ -524,7 +553,7 @@ fn FaceBlockList(
         }
         // The full effect grid, section by section — the Base/Slotted/Total form.
         for section in &view.sections {
-            if seat(&crate::info_pin_store::block::grid(section.title)) {
+            if is_pinned(&crate::info_pin_store::block::grid(section.title)) {
                 EffectTable {
                     title: section.title,
                     rows: section.rows.clone(),
@@ -534,7 +563,7 @@ fn FaceBlockList(
             }
         }
         for group in &view.execution_groups {
-            if seat(&crate::info_pin_store::block::execution(group.title)) {
+            if is_pinned(&crate::info_pin_store::block::execution(group.title)) {
                 StatTiles {
                     title: group.title,
                     rows: group.rows.clone(),
@@ -562,7 +591,7 @@ fn FaceBlockList(
         // How far into ED this power's slotting is (info-panel-revamp-4), with the
         // reader's switch between counted, slotted and both. Folded by default:
         // a slotting audit is not a headline.
-        if !view.enhancement_breakdown.is_empty() && seat(crate::info_pin_store::block::ED) {
+        if !view.enhancement_breakdown.is_empty() && is_pinned(crate::info_pin_store::block::ED) {
             FoldedBlock {
                 title: "Enhancement Diversification",
                 fold: fold(crate::info_pin_store::block::ED.to_string()),
@@ -576,7 +605,7 @@ fn FaceBlockList(
         // What is left when no aspect was slotted: the plain after-ED list.
         if view.enhancement_breakdown.is_empty()
             && !view.enhancement_bonuses.is_empty()
-            && seat(crate::info_pin_store::block::BONUSES)
+            && is_pinned(crate::info_pin_store::block::BONUSES)
         {
             FoldedBlock {
                 title: "Enhancement bonuses (after ED)",
@@ -590,7 +619,7 @@ fn FaceBlockList(
                 }
             }
         }
-        if !slotted_procs.is_empty() && seat(crate::info_pin_store::block::PROCS) {
+        if !slotted_procs.is_empty() && is_pinned(crate::info_pin_store::block::PROCS) {
             SlottedProcBlock {
                 rows: slotted_procs.clone(),
                 fold: fold(crate::info_pin_store::block::PROCS.to_string()),
@@ -598,7 +627,7 @@ fn FaceBlockList(
             }
         }
         if let Some(perma) = view.perma {
-            if seat(crate::info_pin_store::block::PERMA) {
+            if is_pinned(crate::info_pin_store::block::PERMA) {
                 PermaTracker {
                     perma,
                     track: perma_track,

@@ -5779,21 +5779,35 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 .info-pin:hover { color: var(--action-hover); }
 .info-pin__mark { display: block; }
 
-/* The foot under the leading list (info-panel-revamp-10): every block this power holds that
-   the face hides, drawn as folded blocks with their pin marks, under one quiet label. It
-   reads as the face's own furniture — the answer to "where is the rest", not a second face. */
-.info-hidden {
+/* The pill strip at the foot (info-panel-revamp-10, owner 2026-12-13): one pill per block
+   the power holds, in the registry's order — lit when the block leads the face, grey when
+   the face hides it. The one place pinning is managed; the head marks toggle the same pins
+   from the blocks themselves. */
+.info-pills {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
   margin-top: var(--gap-section);
 }
-.info-hidden__label {
-  display: block;
+.info-pills__label {
   color: var(--text-faint);
   font-family: var(--font-chrome); font-size: 11px; font-weight: 600;
   letter-spacing: 0.06em; text-transform: uppercase;
+  margin-right: 2px;
 }
-/* The face drew nothing of its own: the foot is the whole pane, and silence there would read
+.info-pill {
+  font-size: 11px; line-height: 1;
+  padding: 3px 9px; border-radius: 999px;
+  color: var(--text-faint);
+  background: var(--surface-raised);
+  border: 1px solid var(--seam);
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+}
+.info-pill:hover { color: var(--text-dim); border-color: var(--seam-raised); }
+.info-pill.is-on { color: var(--text); border-color: var(--action-active); }
+.info-pill:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus-ring); }
+/* The face drew nothing of its own: the strip is the whole pane, and silence there would read
    as a broken panel rather than an unpinned one. */
-.info-hidden__empty {
+.info-pills__empty {
   color: var(--text-faint);
   font-size: 12px; line-height: 1.5;
   margin-top: var(--gap-section);
