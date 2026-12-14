@@ -22,20 +22,8 @@ use dioxus::prelude::*;
 /// The Info panel's henchman face: the damage headline over the roster one summon power
 /// fields, and the drill-in a roster row opens.
 #[component]
-pub fn HenchmanView(
-    database: Db,
-    power: Power,
-    /// The fold this roster rides with: the Damage section's. A summon's pets are its
-    /// damage, so the roster folds with the meter and not beside it.
-    #[props(default = None)]
-    fold: Option<crate::info_fold_store::InfoFold>,
-    /// The pin the roster rides with: the Damage block's. The mark toggles that block —
-    /// the same unit the meter above answers to — so both heads carry it.
-    #[props(default = None)]
-    pin: Option<crate::info_pin_store::Pin>,
-) -> Element {
+pub fn HenchmanView(database: Db, power: Power) -> Element {
     let session = use_context::<BuildSession>();
-    let folded = fold.as_ref().is_some_and(|f| f.folded());
     let mut selected = use_signal(|| Option::<String>::None);
 
     // `holds` is the build's own picked powers: an upgrade granter is held exactly when the
@@ -107,15 +95,7 @@ pub fn HenchmanView(
                 }
             } else {
                 div { class: "info-block",
-                    div { class: "info-block__head",
-                        div { class: "info-block__title",
-                            crate::panels::info::InfoHeading { title: "Henchmen", fold }
-                            if let Some(pin) = pin {
-                                crate::panels::info::PinButton { pin }
-                            }
-                        }
-                    }
-                if !folded {
+                    h4 { "Henchmen" }
                 div { class: "damage-hero",
                     span { class: "damage-hero__value", "{headline:.2}" }
                     span { class: "damage-hero__base",
@@ -183,7 +163,6 @@ pub fn HenchmanView(
                             }
                         }
                     }
-                }
                 }
                 if let Some((entity, count)) = open {
                     PetDrillIn {

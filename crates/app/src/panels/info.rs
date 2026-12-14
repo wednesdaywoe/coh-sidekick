@@ -16,7 +16,8 @@ use crate::pinned_powers::PermaTrackButton;
 use crate::shell::Db;
 use crate::shell::Selection;
 use crate::view::power_view::{
-    resolve_power_def, resolve_selected_view, DamageMetric, DamageView, EffectRow, PowerView,
+    resolve_power_def, resolve_selected_view, DamageMetric, DamageView, EffectRow, EffectSection,
+    PowerView,
 };
 use coh_data::Power;
 use coh_math::perma::PermaInfo;
@@ -87,34 +88,19 @@ pub(crate) fn InfoHeading(
     }
 }
 
-/// The shape the simple Info blocks share: `info-block` over a foldable heading and a body
-/// that is nothing else — no chips, no switches, no second control on the heading row. The
-/// blocks with a fuller head (Damage, the perma tracker, the henchmen roster) assemble the
-/// same pieces by hand around their own head markup.
+/// The shape the simple blocks share: `info-block` over a heading and a body that is nothing
+/// else. The power card passes no fold (its sections are on or off, never folded); the
+/// Incarnate panel's stage scrubs still do.
 #[component]
 pub(crate) fn FoldedBlock(
     title: String,
     #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
-    /// The block's pin, when the surface draws pin controls (info-panel-revamp-10). The mark
-    /// rides BESIDE the heading, never inside it: the heading is the fold band, and a button
-    /// inside a button is not markup.
-    #[props(default = None)]
-    pin: Option<crate::info_pin_store::Pin>,
     children: Element,
 ) -> Element {
     let folded = fold.as_ref().is_some_and(|f| f.folded());
     rsx! {
         div { class: "info-block",
-            if let Some(pin) = pin {
-                div { class: "info-block__head",
-                    div { class: "info-block__title",
-                        InfoHeading { title, fold }
-                        PinButton { pin }
-                    }
-                }
-            } else {
-                InfoHeading { title, fold }
-            }
+            InfoHeading { title, fold }
             if !folded {
                 {children}
             }
@@ -122,74 +108,28 @@ pub(crate) fn FoldedBlock(
     }
 }
 
-/// The pin mark on a block heading (info-panel-revamp-10): toggles the block on or off the
-/// leading face. Drawn only where the caller passes a [`Pin`] — the pool picker's preview and
-/// the slotting compare show the pinned face without the controls that would change it.
-#[component]
-pub(crate) fn PinButton(pin: crate::info_pin_store::Pin) -> Element {
-    let pinned_now = pin.pinned();
-    rsx! {
-        button {
-            r#type: "button",
-            class: if pinned_now { "info-pin is-pinned" } else { "info-pin" },
-            "aria-pressed": pinned_now,
-            "aria-label": if pinned_now {
-                "Unpin from the Info face"
-            } else {
-                "Pin to the Info face"
-            },
-            title: if pinned_now {
-                "Pinned — this block shows on the Info face. Click to remove it."
-            } else {
-                "Not pinned — the Info face hides this block. Click to pin it there."
-            },
-            onclick: move |_| pin.clone().toggle(),
-            PinMark {}
-        }
-    }
-}
-
-/// The pin glyph: a pushpin, stroked so it takes the mark's colour like every other control.
-#[component]
-fn PinMark() -> Element {
-    rsx! {
-        svg {
-            class: "info-pin__mark",
-            view_box: "0 0 24 24",
-            width: "11",
-            height: "11",
-            "aria-hidden": "true",
-            fill: "none",
-            stroke: "currentColor",
-            stroke_width: "1.8",
-            stroke_linecap: "round",
-            stroke_linejoin: "round",
-            path { d: "M12 17v5" }
-            path { d: "M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h12v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 13 10.76V6h1a2 2 0 0 0 0-4H6a2 2 0 0 0 0 4h1z" }
-        }
-    }
-}
-
-/// One power rendered from its [`PowerView`] — identity, tags, execution stats, the effects it
-/// grants, its perma tracking and its slotted bonuses, on the one face the reader shapes.
+/// One power rendered from its [`PowerView`], on the one face the reader shapes.
 ///
-/// A component rather than markup inlined in [`Info`] because two surfaces show it: this
-/// panel, and the pool picker's preview pane
-/// ([`crate::panels::pool_picker`]). Sharing the component is what keeps the promise
-/// `PowerView` exists to make — a power reads the same wherever it is shown.
+/// A component rather than markup inlined in [`Info`] because several surfaces show it: this
+/// panel, the pool picker's preview ([`crate::panels::pool_picker`]) and the slotting compare.
+/// Sharing it is what keeps the promise `PowerView` exists to make — a power reads the same
+/// wherever it is shown.
 ///
-/// `adjusters` and `slotted_procs` are what the two surfaces differ on, and both are props
-/// rather than derivations so the difference is stated: the picker is deciding whether to TAKE
-/// a power, and a control there would write build state for a power the build does not own.
+/// The card reads in zones, top to bottom (owner, 2026-12-14): a header that says what the
+/// power is, a settings area for the controls that change how its numbers read, the sections
+/// on the card, and the strip of section buttons. A section is on the card and open, or off it
+/// and a grey button in the strip; nothing folds.
+///
+/// `adjusters` and `slotted_procs` are props rather than derivations so the surfaces' difference
+/// is stated: the picker is deciding whether to TAKE a power, and a control there would write
+/// build state for a power the build does not own.
 #[component]
 pub fn PowerViewCard(
     view: PowerView,
     adjusters: PowerAdjusters,
     #[props(default)] slotted_procs: Vec<SlottedProcRow>,
-    /// The Track toggle in the perma tracker. The Info panel offers it (a tracked power is a
-    /// build-level interest, and the panel is where the player studies one power); the pool
-    /// picker's preview does not — it is deciding whether to TAKE a power, and a pin there
-    /// would track a power the build does not own.
+    /// The Track toggle in the perma tracker. The Info panel offers it; the pool picker's
+    /// preview does not — a pin there would track a power the build does not own.
     #[props(default)]
     perma_track: bool,
     /// The target ranks to offer where damage waits on one. The Info panel passes them, since
@@ -200,188 +140,96 @@ pub fn PowerViewCard(
     /// A summon power's pets, drawn where the Damage section sits. Only the Info panel passes it.
     #[props(default)]
     henchmen: Option<(Db, Power)>,
-    /// Draw the pin controls (info-panel-revamp-10): the mark on every block head and the
-    /// pill strip under the leading list. The Info panel and the phone sheet
-    /// pass true; the pool picker's preview and the slotting compare show the pinned blocks
-    /// without the controls that would change them — same reasoning as `perma_track`.
+    /// Draw the section strip at the foot. The Info panel and the phone sheet pass true; the
+    /// pool picker's preview and the slotting compare show the chosen sections without the
+    /// control that would change them — same reasoning as `perma_track`.
     #[props(default)]
     pin_controls: bool,
 ) -> Element {
     // What the slotted damage procs add to one cast on average, before the reader's switch:
     // `None` when nothing slotted here deals damage per cast, so the switch is not offered.
     let proc_per_cast = proc_per_cast(&slotted_procs);
-    // Each section's persisted fold — one preference for every power and every surface,
-    // from the shell root. A card mounted somewhere the shell is not (a future surface,
-    // an example) reads `None` and draws its sections as static headings: a fold needs a
-    // memory to be honest about, and without one every section is only ever open.
-    let folds = try_use_context::<crate::info_fold_store::InfoFolds>().map(|f| f.0);
-    let fold = |id: String| folds.map(|folds| crate::info_fold_store::InfoFold::new(folds, id));
-    // The same reading for the pin store: which blocks lead the face is one preference for
-    // every power, from the shell root. A card outside the shell falls back to the authored
-    // default set — the pre-pin Info face — rather than showing nothing.
+    // Which sections are on the card is one preference for every power, from the shell root.
+    // A card outside the shell falls back to the authored default set.
     let pins = try_use_context::<crate::info_pin_store::InfoPins>().map(|p| p.0);
     let is_pinned = move |id: &str| match pins {
         Some(pins) => crate::info_pin_store::pinned(&pins.read(), id),
         None => crate::info_pin_store::default_pinned(id),
     };
-
-    // The pill strip's walk: every block the power holds, in the registry's order, with the
-    // title its block draws itself under — the strip shows all of them, lit or grey. The two
-    // counts come from the same walk: when nothing is pinned the leading list drew nothing and
-    // the strip is the whole pane, which needs saying. Only built where the controls are drawn,
-    // since without them the strip does not exist.
-    let mut blocks: Vec<(String, String)> = Vec::new();
-    let mut present_count = 0usize;
-    let mut hidden_count = 0usize;
-    if pin_controls {
-        let mut offer = |present: bool, id: &str, title: &str| {
-            if !present {
-                return;
-            }
-            present_count += 1;
-            blocks.push((id.to_string(), title.to_string()));
-            if !is_pinned(id) {
-                hidden_count += 1;
-            }
-        };
-        offer(
-            view.damage.is_some() || henchmen.is_some(),
-            crate::info_pin_store::block::DAMAGE,
-            "Damage",
-        );
-        offer(
-            !view.headline_rows.is_empty(),
-            crate::info_pin_store::block::EFFECTS,
-            "Effects",
-        );
-        offer(
-            view.damage.is_some(),
-            crate::info_pin_store::block::TIERS,
-            "Damage tiers",
-        );
-        for section in &view.sections {
-            offer(
-                true,
-                &crate::info_pin_store::block::grid(section.title),
-                section.title,
-            );
-        }
-        for group in &view.execution_groups {
-            offer(
-                true,
-                &crate::info_pin_store::block::execution(group.title),
-                group.title,
-            );
-        }
-        offer(
-            !view.enhancement_breakdown.is_empty(),
-            crate::info_pin_store::block::ED,
-            "Enhancement Diversification",
-        );
-        offer(
-            view.enhancement_breakdown.is_empty() && !view.enhancement_bonuses.is_empty(),
-            crate::info_pin_store::block::BONUSES,
-            "Enhancement bonuses (after ED)",
-        );
-        offer(
-            !slotted_procs.is_empty(),
-            crate::info_pin_store::block::PROCS,
-            "Slotted procs",
-        );
-        offer(
-            view.perma.is_some(),
-            crate::info_pin_store::block::PERMA,
-            "Perma tracker",
-        );
-    }
-    // The strip's toggle: one block's pin, written through the shared map.
     let pin = move |id: String| pins.map(|pins| crate::info_pin_store::Pin::new(pins, id));
+    let sections = card_sections(&view, &slotted_procs, henchmen.is_some());
+    let all_off = !sections.is_empty() && sections.iter().all(|(id, _)| !is_pinned(id));
+    // The glance line carries only what the card is not already showing: with Damage on the
+    // card its big number sits right below, and repeating it there was noise.
+    let glance_damage = view
+        .damage
+        .clone()
+        .filter(|_| !is_pinned(crate::info_pin_store::block::DAMAGE));
+    let glance_rows = match is_pinned(crate::info_pin_store::block::EFFECTS) {
+        true => Vec::new(),
+        false => view.headline_rows.clone(),
+    };
+    let has_numbers = view.damage.is_some() || !view.sections.is_empty();
+    let has_settings = has_numbers || !adjusters.is_empty();
 
     rsx! {
         div { class: "info-power",
-            // Identity rides above the tabs, on every face: a number read without knowing which
-            // power it belongs to is worse than a number not shown, and the tab strip is the one
-            // control here that changes what the card says without changing what it is about.
-            // The export's own ident rides in the title rather than on a line of its own. It is
-            // a key for the data work — the thing `exported_powers/` and the contract are filed
-            // under — and worth one hover to anyone checking a number against the source, but it
-            // is not something a player reads, and it was spending a line of the card's best
-            // space saying so.
-            // The name leads, with the power's own art beside it. The card is the one surface
-            // that answers "what IS this power", and it was the only one naming a power without
-            // showing it — so a reader arriving from a row they recognized by its picture had
-            // to re-identify it by its words.
-            //
-            // The art and the name share a line rather than the art taking one of its own: this
-            // card is read in a panel the free grid lets you shrink, and every line the head
-            // spends is one the numbers under it don't get.
-            div { class: "info-power__head",
-                img {
-                    class: "info-power__icon",
-                    src: crate::view::icons::power_icon_url(view.icon.as_deref()),
-                    alt: "",
-                }
-                h3 { title: view.internal_name.clone().unwrap_or_default(), "{view.name}" }
-            }
-            if !view.tags.is_empty() {
-                div { class: "info-tags",
-                    for tag in &view.tags {
-                        span { class: "info-tag", "{tag}" }
+            // The header: what this power is. The export's ident rides in the title, a key for
+            // anyone checking a number against the source but not something a player reads.
+            div { class: "info-card__header",
+                div { class: "info-power__head",
+                    img {
+                        class: "info-power__icon",
+                        src: crate::view::icons::power_icon_url(view.icon.as_deref()),
+                        alt: "",
                     }
+                    h3 { title: view.internal_name.clone().unwrap_or_default(), "{view.name}" }
                 }
-            }
-            // The chips ride on the Damage heading, where they answer the question the number
-            // beside them raises — 46.99 of WHAT. They only get there if there is a damage block
-            // to put them on; a power the converter typed but the engine resolved no damage for
-            // keeps them here rather than losing them, and a malformed field is a visible marker
-            // either way (Rule 1).
-            match &view.damage_types {
-                Ok(damage_types) if !damage_types.is_empty() && view.damage.is_none() => rsx! {
-                    div { class: "damage-chips",
-                        for damage_type in damage_types {
-                            span { class: "damage-chip", "data-damage": "{damage_type}", "{damage_type}" }
+                if !view.tags.is_empty() {
+                    div { class: "info-tags",
+                        for tag in &view.tags {
+                            span { class: "info-tag", "{tag}" }
                         }
                     }
-                },
-                Ok(_) => rsx! {},
-                Err(e) => rsx! {
-                    div { class: "load-state error", "{e}" }
-                },
+                }
+                // The damage-type chips ride on the Damage heading, where they answer "46.99 of
+                // WHAT". A power with types but no resolved damage keeps them here rather than
+                // losing them, and a malformed field is a visible marker either way (Rule 1).
+                match &view.damage_types {
+                    Ok(damage_types) if !damage_types.is_empty() && view.damage.is_none() => rsx! {
+                        div { class: "damage-chips",
+                            for damage_type in damage_types {
+                                span { class: "damage-chip", "data-damage": "{damage_type}", "{damage_type}" }
+                            }
+                        }
+                    },
+                    Ok(_) => rsx! {},
+                    Err(e) => rsx! {
+                        div { class: "load-state error", "{e}" }
+                    },
+                }
+                if let Some(fault) = &view.fault {
+                    div { class: "load-state error", "{fault}" }
+                }
+                SummaryLine { damage: glance_damage, rows: glance_rows, proc_per_cast }
             }
 
-            if let Some(fault) = &view.fault {
-                div { class: "load-state error", "{fault}" }
-            }
-
-            // Above the rows they move, so a number is never read before the state it was read
-            // under — the beta's order for the same reason. That is also why they stay OUTSIDE
-            // the tabs: an adjuster resolves the numbers on every face, and one parked inside
-            // Info would silently be the state an Effects row was read under. Folding the block
-            // (folded by default since the owner asked for collapsible sections, 2026-11-24)
-            // hides the controls, not their effect — the state they set keeps moving every
-            // number below, exactly as it did unfolded.
-            if !adjusters.is_empty() {
-                AdjusterBlock {
-                    adjusters: adjusters.clone(),
-                    fold: fold(crate::info_fold_store::section::ADJUSTERS.to_string()),
+            // Settings: the controls that change how the numbers below read. Above every
+            // number they move, so a number is never read before the state it was read under.
+            if has_settings {
+                div { class: "info-settings",
+                    if view.damage.is_some() {
+                        DamageReading { proc_per_cast }
+                    }
+                    if has_numbers {
+                        BreakdownSwitch {}
+                    }
+                    if !adjusters.is_empty() {
+                        AdjusterBlock { adjusters: adjusters.clone() }
+                    }
                 }
             }
 
-            // The glance line (info-panel-revamp-3): what this power amounts to, before any
-            // fold is opened.
-            SummaryLine {
-                damage: view.damage.clone(),
-                rows: view.headline_rows.clone(),
-                proc_per_cast,
-            }
-
-            // The one face (info-panel-revamp-10, owner 2026-12-13): the blocks the reader
-            // pinned, in the registry's order, then — where the surface draws pin controls —
-            // one row of pills at the foot, one per block the power holds: lit when the block
-            // leads the face, grey when it hides it, and clicking one moves it between the
-            // two. The Everything tab is gone, and with it the folded blocks the foot once
-            // drew: the strip is the answer to "where is the rest" and the one place pinning
-            // is managed, the head marks toggling the same pins from the blocks themselves.
             div { class: "info-pane",
                 FaceBlockList {
                     view: view.clone(),
@@ -390,91 +238,37 @@ pub fn PowerViewCard(
                     henchmen: henchmen.clone(),
                     slotted_procs: slotted_procs.clone(),
                     perma_track,
-                    pin_controls,
                 }
-                if pin_controls && present_count > 0 && hidden_count == present_count {
-                    div { class: "info-pills__empty",
-                        "Nothing is pinned to this face — click a grey pill below to put its block on."
+            }
+            if pin_controls {
+                div { class: "info-pills",
+                    if all_off {
+                        div { class: "info-pills__empty",
+                            "No sections are on the card. Click one below to add it."
+                        }
                     }
-                }
-                if pin_controls {
-                    div { class: "info-pills",
-                        span { class: "info-pills__label", "Blocks on this face" }
-                        for (id, title) in blocks.iter() {
-                            button {
-                                key: "{id}",
-                                class: if is_pinned(id) { "info-pill is-on" } else { "info-pill" },
-                                "aria-pressed": is_pinned(id),
-                                title: if is_pinned(id) {
-                                    "On this face — click to hide it."
-                                } else {
-                                    "Hidden from this face — click to show it."
-                                },
-                                onclick: {
-                                    let id = id.clone();
-                                    move |_| {
-                                        if let Some(pin) = pin(id.clone()) {
-                                            pin.toggle();
-                                        }
+                    span { class: "info-pills__label", "Sections" }
+                    for (id, title) in sections.iter() {
+                        button {
+                            key: "{id}",
+                            r#type: "button",
+                            class: if is_pinned(id) { "info-pill is-on" } else { "info-pill" },
+                            "aria-pressed": is_pinned(id),
+                            title: if is_pinned(id) {
+                                "On the card. Click to take it off."
+                            } else {
+                                "Off the card. Click to add it."
+                            },
+                            onclick: {
+                                let id = id.clone();
+                                move |_| {
+                                    if let Some(pin) = pin(id.clone()) {
+                                        pin.toggle();
                                     }
-                                },
-                                "{title}"
-                            }
-                        }
-                    }
-                }
-            }
-
-
-            // Accepts rides outside the pane for the reason Description does: which sets a
-            // power takes is the power's furniture, not a block the face pins or hides.
-            if !view.allowed_enhancements.is_empty() {
-                FoldedBlock {
-                    title: "Accepts",
-                    fold: fold(crate::info_fold_store::section::ACCEPTS.to_string()),
-                    div { class: "info-tags",
-                        for allowed in &view.allowed_enhancements {
-                            span { class: "info-tag", "{allowed}" }
-                        }
-                    }
-                }
-            }
-
-            // The power in its own words, at the foot — the beta's order, and for the beta's
-            // reason: prose is the least dense thing on the card and the least often read
-            // twice, so it yields the space above the fold to the numbers someone opened the
-            // panel for. It sits OUTSIDE the pane rather than under the last block, because
-            // it is the one piece of the card that is true whatever the face pins. Since
-            // 2026-11-24 it folds like the rest of the card (owner), and folding it is what
-            // this seat was always conceding: the heading costs one row, the folded prose
-            // hands back several.
-            //
-            // The authored description, and not `shortHelp` beside it. `shortHelp`
-            // is the designers' shorthand — `Ranged, DMG(Negative), Foe -To Hit` — and every
-            // clause in it is said again, better, further up the card: `Ranged` is already a
-            // tag, the damage type is a chip on the Damage heading, and the debuff is a row
-            // under Effects. It still does the work it is good at, one layer down, where
-            // [`PowerView`] reads it to decide WHICH effects lead. A power the export gave no
-            // description keeps it as the fallback rather than showing nothing — and the
-            // fallback folds under the same key: the one slot, one fold; a section that
-            // claimed to fold but left its fallback standing would lie for exactly the
-            // powers that need it most.
-            if !view.description.is_empty() || view.short_help.is_some() {
-                FoldedBlock {
-                    title: "Description".to_string(),
-                    fold: fold(crate::info_fold_store::section::DESCRIPTION.to_string()),
-                    match (view.description.is_empty(), &view.short_help) {
-                        (false, _) => rsx! {
-                            div { class: "info-description",
-                                for (index , paragraph) in view.description.iter().enumerate() {
-                                    p { key: "{index}", "{paragraph}" }
                                 }
-                            }
-                        },
-                        (true, Some(help)) => rsx! {
-                            p { class: "short-help", "{help}" }
-                        },
-                        (true, None) => rsx! {},
+                            },
+                            "{title}"
+                        }
                     }
                 }
             }
@@ -482,135 +276,124 @@ pub fn PowerViewCard(
     }
 }
 
-/// The card's blocks the face pins, in the registry's fixed order — the leading list. The
-/// foot's pill strip (drawn by the card, not here) shows every block the power holds, lit or
-/// grey; this is the list the lit ones draw as.
+/// Every section this power has, in the card's fixed order, as (id, title). The strip shows
+/// all of them; [`FaceBlockList`] draws the ones that are on.
+fn card_sections(
+    view: &PowerView,
+    slotted_procs: &[SlottedProcRow],
+    has_henchmen: bool,
+) -> Vec<(String, String)> {
+    use crate::info_pin_store::block;
+    let mut out = Vec::new();
+    let mut offer = |present: bool, id: String, title: &str| {
+        if present {
+            out.push((id, title.to_string()));
+        }
+    };
+    offer(
+        view.damage.is_some() || has_henchmen,
+        block::DAMAGE.into(),
+        "Damage",
+    );
+    offer(!view.sections.is_empty(), block::EFFECTS.into(), "Effects");
+    for group in &view.execution_groups {
+        offer(true, block::execution(group.title), group.title);
+    }
+    offer(
+        !view.enhancement_breakdown.is_empty(),
+        block::ED.into(),
+        "Enhancement Diversification",
+    );
+    offer(
+        view.enhancement_breakdown.is_empty() && !view.enhancement_bonuses.is_empty(),
+        block::BONUSES.into(),
+        "Enhancement bonuses (after ED)",
+    );
+    offer(
+        !slotted_procs.is_empty(),
+        block::PROCS.into(),
+        "Slotted procs",
+    );
+    offer(view.perma.is_some(), block::PERMA.into(), "Perma tracker");
+    offer(
+        !view.allowed_enhancements.is_empty(),
+        block::ACCEPTS.into(),
+        "Accepts",
+    );
+    offer(
+        !view.description.is_empty() || view.short_help.is_some(),
+        block::DESCRIPTION.into(),
+        "Description",
+    );
+    out
+}
+
+/// The card's sections that are on, in the fixed order [`card_sections`] lists.
 #[component]
 fn FaceBlockList(
     view: PowerView,
     rank_options: Vec<crate::panels::combat::TargetOption>,
-    /// Average slotted proc damage per cast, for the Damage block's proc switch.
+    /// Average slotted proc damage per cast, for the Damage block's proc reading.
     proc_per_cast: Option<f64>,
     henchmen: Option<(Db, Power)>,
     slotted_procs: Vec<SlottedProcRow>,
     perma_track: bool,
-    /// Draw the pin marks (the surface's `pin_controls`). The pool preview and the slotting
-    /// compare draw this list without them, the pool-preview pattern.
-    pin_controls: bool,
 ) -> Element {
-    let folds = try_use_context::<crate::info_fold_store::InfoFolds>().map(|f| f.0);
-    let fold = |id: String| folds.map(|folds| crate::info_fold_store::InfoFold::new(folds, id));
+    use crate::info_pin_store::block;
     let pins = try_use_context::<crate::info_pin_store::InfoPins>().map(|p| p.0);
-    let pin = move |id: String| pins.map(|pins| crate::info_pin_store::Pin::new(pins, id));
     let is_pinned = move |id: &str| match pins {
         Some(pins) => crate::info_pin_store::pinned(&pins.read(), id),
         None => crate::info_pin_store::default_pinned(id),
     };
-    // The mark, only where the surface draws pin controls.
-    let mark = move |id: &str| {
-        let id = id.to_string();
-        pin_controls.then(|| pin(id)).flatten()
-    };
+    let breakdown = try_use_context::<crate::damage_metric_store::BreakdownPref>()
+        .is_some_and(|pref| (pref.0)());
 
     rsx! {
-        // Damage — a summon's pets are its damage, so they take its seat and its mark:
-        // one unit, two headings, one answer to "do I look at this power's damage".
-        if (view.damage.is_some() || henchmen.is_some()) && is_pinned(crate::info_pin_store::block::DAMAGE) {
+        // Damage — a summon's pets are its damage, so they take its seat: one section, one
+        // answer to "do I look at this power's damage".
+        if (view.damage.is_some() || henchmen.is_some()) && is_pinned(block::DAMAGE) {
             if let Some(damage) = &view.damage {
                 DamageBlock {
                     damage: damage.clone(),
                     rank_options: rank_options.clone(),
                     proc_per_cast,
-                    fold: fold(crate::info_pin_store::block::DAMAGE.to_string()),
-                    pin: mark(crate::info_pin_store::block::DAMAGE),
+                    breakdown,
                 }
             }
             if let Some((database, power)) = &henchmen {
-                crate::panels::henchmen::HenchmanView {
-                    database: database.clone(),
-                    power: power.clone(),
-                    fold: fold(crate::info_pin_store::block::DAMAGE.to_string()),
-                    pin: mark(crate::info_pin_store::block::DAMAGE),
-                }
+                crate::panels::henchmen::HenchmanView { database: database.clone(), power: power.clone() }
             }
         }
-        if !view.headline_rows.is_empty() && is_pinned(crate::info_pin_store::block::EFFECTS) {
-            EffectLines {
-                title: "Effects",
-                rows: view.headline_rows.clone(),
-                fold: fold(crate::info_pin_store::block::EFFECTS.to_string()),
-                pin: mark(crate::info_pin_store::block::EFFECTS),
-            }
-        }
-        if view.damage.is_some() && is_pinned(crate::info_pin_store::block::TIERS) {
-            if let Some(damage) = &view.damage {
-                DamageTiers {
-                    damage: damage.clone(),
-                    fold: fold(crate::info_pin_store::block::TIERS.to_string()),
-                    pin: mark(crate::info_pin_store::block::TIERS),
-                }
-            }
-        }
-        // The full effect grid, section by section — the Base/Slotted/Total form.
-        for section in &view.sections {
-            if is_pinned(&crate::info_pin_store::block::grid(section.title)) {
-                EffectTable {
-                    title: section.title,
-                    rows: section.rows.clone(),
-                    fold: fold(crate::info_pin_store::block::grid(section.title)),
-                    pin: mark(&crate::info_pin_store::block::grid(section.title)),
-                }
-            }
+        // Every effect row, once (info-panel-revamp-14): the groups that used to be their own
+        // sections are subheadings here, and Breakdown picks lines or columns.
+        if !view.sections.is_empty() && is_pinned(block::EFFECTS) {
+            EffectsBlock { sections: view.sections.clone(), breakdown }
         }
         for group in &view.execution_groups {
-            if is_pinned(&crate::info_pin_store::block::execution(group.title)) {
+            if is_pinned(&block::execution(group.title)) {
                 StatTiles {
                     title: group.title,
                     rows: group.rows.clone(),
-                    fold: fold(crate::info_pin_store::block::execution(group.title)),
-                    pin: mark(&crate::info_pin_store::block::execution(group.title)),
-                    // The shape subsection rides the group that carries the radius
-                    // and arc rows — Reach, by construction.
+                    // The shape drawing rides the group that carries the radius and arc
+                    // rows — Reach, by construction.
                     shape: (group.title == "Reach")
-                        .then(|| {
-                            crate::shape::ShapeNumbers::of(
-                                view.radius,
-                                view.arc,
-                                view.range,
-                            )
-                        })
-                        .flatten(),
-                    shape_fold: (group.title == "Reach")
-                        .then(|| {
-                            fold(crate::info_fold_store::section::SHAPE.to_string())
-                        })
+                        .then(|| crate::shape::ShapeNumbers::of(view.radius, view.arc, view.range))
                         .flatten(),
                 }
             }
         }
-        // How far into ED this power's slotting is (info-panel-revamp-4), with the
-        // reader's switch between counted, slotted and both. Folded by default:
-        // a slotting audit is not a headline.
-        if !view.enhancement_breakdown.is_empty() && is_pinned(crate::info_pin_store::block::ED) {
-            FoldedBlock {
-                title: "Enhancement Diversification",
-                fold: fold(crate::info_pin_store::block::ED.to_string()),
-                pin: mark(crate::info_pin_store::block::ED),
-                crate::ed_view::EdBreakdown {
-                    rows: view.enhancement_breakdown.clone(),
-                    switch: true,
-                },
+        // How far into ED this power's slotting is (info-panel-revamp-4), with the reader's
+        // switch between counted, slotted and both.
+        if !view.enhancement_breakdown.is_empty() && is_pinned(block::ED) {
+            FoldedBlock { title: "Enhancement Diversification",
+                crate::ed_view::EdBreakdown { rows: view.enhancement_breakdown.clone(), switch: true }
             }
         }
         // What is left when no aspect was slotted: the plain after-ED list.
-        if view.enhancement_breakdown.is_empty()
-            && !view.enhancement_bonuses.is_empty()
-            && is_pinned(crate::info_pin_store::block::BONUSES)
+        if view.enhancement_breakdown.is_empty() && !view.enhancement_bonuses.is_empty()
+            && is_pinned(block::BONUSES)
         {
-            FoldedBlock {
-                title: "Enhancement bonuses (after ED)",
-                fold: fold(crate::info_pin_store::block::BONUSES.to_string()),
-                pin: mark(crate::info_pin_store::block::BONUSES),
+            FoldedBlock { title: "Enhancement bonuses (after ED)",
                 dl { class: "info-pairs",
                     for (aspect , value) in &view.enhancement_bonuses {
                         dt { "{aspect}" }
@@ -619,26 +402,46 @@ fn FaceBlockList(
                 }
             }
         }
-        if !slotted_procs.is_empty() && is_pinned(crate::info_pin_store::block::PROCS) {
-            SlottedProcBlock {
-                rows: slotted_procs.clone(),
-                fold: fold(crate::info_pin_store::block::PROCS.to_string()),
-                pin: mark(crate::info_pin_store::block::PROCS),
+        if !slotted_procs.is_empty() && is_pinned(block::PROCS) {
+            SlottedProcBlock { rows: slotted_procs.clone() }
+        }
+        if let Some(perma) = view.perma.filter(|_| is_pinned(block::PERMA)) {
+            PermaTracker { perma, track: perma_track, internal_name: view.internal_name.clone() }
+        }
+        if !view.allowed_enhancements.is_empty() && is_pinned(block::ACCEPTS) {
+            FoldedBlock { title: "Accepts",
+                div { class: "info-tags",
+                    for allowed in &view.allowed_enhancements {
+                        span { class: "info-tag", "{allowed}" }
+                    }
+                }
             }
         }
-        if let Some(perma) = view.perma {
-            if is_pinned(crate::info_pin_store::block::PERMA) {
-                PermaTracker {
-                    perma,
-                    track: perma_track,
-                    internal_name: view.internal_name.clone(),
-                    fold: fold(crate::info_pin_store::block::PERMA.to_string()),
-                    pin: mark(crate::info_pin_store::block::PERMA),
+        // The power in its own words, last: prose is the least dense thing on the card and the
+        // least often read twice. The authored description, not `shortHelp` beside it —
+        // `shortHelp` is the designers' shorthand (`Ranged, DMG(Negative), Foe -To Hit`), and
+        // every clause in it is said again, better, further up. A power the export gave no
+        // description keeps it as the fallback rather than showing nothing.
+        if (!view.description.is_empty() || view.short_help.is_some()) && is_pinned(block::DESCRIPTION) {
+            FoldedBlock { title: "Description",
+                match (view.description.is_empty(), &view.short_help) {
+                    (false, _) => rsx! {
+                        div { class: "info-description",
+                            for (index , paragraph) in view.description.iter().enumerate() {
+                                p { key: "{index}", "{paragraph}" }
+                            }
+                        }
+                    },
+                    (true, Some(help)) => rsx! {
+                        p { class: "short-help", "{help}" }
+                    },
+                    (true, None) => rsx! {},
                 }
             }
         }
     }
 }
+
 /// The proc pieces slotted in `selected`, each paired with what the last recalculate measured
 /// it contributing. Shared by the Info panel and the floating power card, so the two can never
 /// disagree about a power's procs.
@@ -753,17 +556,12 @@ fn DamageBlock(
     /// Average slotted proc damage per cast, or `None` when the power holds no damage proc.
     #[props(default)]
     proc_per_cast: Option<f64>,
-    /// The section's persisted fold. The head row stays whole when folded — the chips and
-    /// the reading switches are the answer to "a number of what", and a folded section
-    /// still has to say what it is hiding — and everything under the head folds.
-    #[props(default = None)]
-    fold: Option<crate::info_fold_store::InfoFold>,
-    /// The block's pin, when the surface draws pin controls (info-panel-revamp-10).
-    #[props(default = None)]
-    pin: Option<crate::info_pin_store::Pin>,
+    /// Show each component as Base, Slotted and Total columns (the reader's Breakdown switch)
+    /// rather than one line. The hover card leaves it off.
+    #[props(default)]
+    breakdown: bool,
 ) -> Element {
     let session = use_context::<crate::build_session::BuildSession>();
-    let folded = fold.as_ref().is_some_and(|f| f.folded());
     let target_class = session.build.read().combat.target_class.clone();
     let target_held = session.build.read().combat.target_held;
     // The per-component rows only earn their space where there is more than one component to
@@ -771,16 +569,16 @@ fn DamageBlock(
     // under itself reads as a second hit rather than the same one named. `total` is `Some`
     // exactly when there were two or more, which is the same question, already answered.
     let itemised = damage.total.is_some();
-    // The reading is a shell-wide preference so it holds across powers, like the beta's. A
-    // surface mounted outside the shell keeps a local one rather than failing.
+    // The reader's switches live in the card's settings row ([`DamageReading`]); this reads
+    // them. A surface mounted outside the shell keeps local defaults rather than failing.
     let local_metric = use_signal(DamageMetric::default);
-    let mut metric = try_use_context::<crate::damage_metric_store::DamageMetricPref>()
+    let metric = try_use_context::<crate::damage_metric_store::DamageMetricPref>()
         .map_or(local_metric, |pref| pref.0);
     let local_procs = use_signal(|| true);
-    let mut include_procs = try_use_context::<crate::damage_metric_store::ProcDamagePref>()
+    let include_procs = try_use_context::<crate::damage_metric_store::ProcDamagePref>()
         .map_or(local_procs, |pref| pref.0);
     let local_procs_in_total = use_signal(|| true);
-    let mut procs_in_total = try_use_context::<crate::damage_metric_store::ProcFoldPref>()
+    let procs_in_total = try_use_context::<crate::damage_metric_store::ProcFoldPref>()
         .map_or(local_procs_in_total, |pref| pref.0);
     let fold_procs = procs_in_total();
     // Per cast, in damage units — what the bar draws. Zero when switched off or nothing fires.
@@ -792,12 +590,7 @@ fn DamageBlock(
     rsx! {
         div { class: "info-block",
             div { class: "info-block__head",
-                div { class: "info-block__title",
-                    InfoHeading { title: "Damage", fold }
-                    if let Some(pin) = pin {
-                        PinButton { pin }
-                    }
-                }
+                h4 { "Damage" }
                 if damage.capped {
                     span { class: "info-flag", "at the archetype cap" }
                 }
@@ -812,56 +605,11 @@ fn DamageBlock(
                         }
                     }
                 }
-                if proc_per_cast.is_some() {
-                    button {
-                        r#type: "button",
-                        class: "damage-procs",
-                        "aria-pressed": include_procs(),
-                        title: "Include the slotted damage procs' average damage, here and in the attack chain",
-                        onclick: move |_| {
-                            let on = include_procs();
-                            include_procs.set(!on);
-                        },
-                        "Procs"
-                    }
-                    // Only while procs are counted: with them off there is nothing to add in.
-                    if include_procs() {
-                        button {
-                            r#type: "button",
-                            class: "damage-procs",
-                            "aria-pressed": fold_procs,
-                            title: "Add the proc average into the damage number, rather than only listing it below. The % gain leaves it out either way, since proc damage is flat",
-                            onclick: move |_| procs_in_total.set(!fold_procs),
-                            "In total"
-                        }
-                    }
-                }
-                // The beta's DMG / DPA / DPS / DPE switch. It changes the hero line only: the
-                // bar and the component rows stay in damage per hit, which is the one unit every
-                // power shares and the bar's common scale is measured in.
-                div {
-                    class: "damage-metric",
-                    role: "radiogroup",
-                    "aria-label": "Damage reading",
-                    for choice in DamageMetric::ALL {
-                        button {
-                            key: "{choice.label()}",
-                            r#type: "button",
-                            role: "radio",
-                            class: if metric() == choice { "damage-metric__choice is-active" } else { "damage-metric__choice" },
-                            "aria-checked": metric() == choice,
-                            title: choice.title(),
-                            onclick: move |_| metric.set(choice),
-                            "{choice.label()}"
-                        }
-                    }
-                }
             }
             // The hit this build lands, the hit the game ships, and the gap. One line, because
             // they are one number read three ways — the base is an anchor for the headline, not
             // a second figure competing with it, and the weights say so.
-            if !folded {
-                match hero {
+            match hero {
                 Ok(hero) => rsx! {
                     div { class: "damage-hero",
                         // The card's biggest scan target takes the hue the dashboard gives the same
@@ -893,7 +641,10 @@ fn DamageBlock(
             if damage.reference > 0.0 {
                 DamageBar { damage: damage.clone(), procs: procs_shown }
             }
-            if itemised {
+            if breakdown {
+                DamageTable { damage: damage.clone() }
+            }
+            if itemised && !breakdown {
                 h5 { "Components" }
                 div { class: "info-lines",
                     for row in damage.certain.iter() {
@@ -901,7 +652,7 @@ fn DamageBlock(
                     }
                 }
             }
-            if !damage.conditional.is_empty() {
+            if !damage.conditional.is_empty() && !breakdown {
                 h5 { "Only on a roll" }
                 div { class: "info-lines",
                     for row in damage.conditional.iter() {
@@ -909,7 +660,7 @@ fn DamageBlock(
                     }
                 }
             }
-            if !damage.situational.is_empty() {
+            if !damage.situational.is_empty() && !breakdown {
                 h5 { "Only in some situations" }
                 div { class: "info-lines",
                     for row in damage.situational.iter() {
@@ -946,6 +697,99 @@ fn DamageBlock(
                 for (index , note) in damage.unresolved.iter().enumerate() {
                     p { key: "{index}", class: "info-gap", "{note}" }
                 }
+        }
+    }
+}
+
+/// The damage reading switches, in the card's settings row: the beta's DMG / DPA / DPS / DPE
+/// strip, and the Procs and In total switches where slotted procs deal damage. They change how
+/// the damage reads (the glance line and the Damage section's big number), so they sit with
+/// the other settings rather than on the Damage heading.
+#[component]
+fn DamageReading(proc_per_cast: Option<f64>) -> Element {
+    // Shell-wide preferences, so the reading holds across powers like the beta's. A surface
+    // mounted outside the shell keeps local ones rather than failing.
+    let local_metric = use_signal(DamageMetric::default);
+    let mut metric = try_use_context::<crate::damage_metric_store::DamageMetricPref>()
+        .map_or(local_metric, |pref| pref.0);
+    let local_procs = use_signal(|| true);
+    let mut include_procs = try_use_context::<crate::damage_metric_store::ProcDamagePref>()
+        .map_or(local_procs, |pref| pref.0);
+    let local_procs_in_total = use_signal(|| true);
+    let mut procs_in_total = try_use_context::<crate::damage_metric_store::ProcFoldPref>()
+        .map_or(local_procs_in_total, |pref| pref.0);
+    let fold_procs = procs_in_total();
+    rsx! {
+        div { class: "info-settings__row",
+            span { class: "info-settings__label", "Damage" }
+            // It changes the big number only: the bar and the component rows stay in damage
+            // per hit, the one unit every power shares.
+            div {
+                class: "damage-metric",
+                role: "radiogroup",
+                "aria-label": "Damage reading",
+                for choice in DamageMetric::ALL {
+                    button {
+                        key: "{choice.label()}",
+                        r#type: "button",
+                        role: "radio",
+                        class: if metric() == choice { "damage-metric__choice is-active" } else { "damage-metric__choice" },
+                        "aria-checked": metric() == choice,
+                        title: choice.title(),
+                        onclick: move |_| metric.set(choice),
+                        "{choice.label()}"
+                    }
+                }
+            }
+            if proc_per_cast.is_some() {
+                button {
+                    r#type: "button",
+                    class: "damage-procs",
+                    "aria-pressed": include_procs(),
+                    title: "Include the slotted damage procs' average damage, here and in the attack chain",
+                    onclick: move |_| {
+                        let on = include_procs();
+                        include_procs.set(!on);
+                    },
+                    "Procs"
+                }
+                // Only while procs are counted: with them off there is nothing to add in.
+                if include_procs() {
+                    button {
+                        r#type: "button",
+                        class: "damage-procs",
+                        "aria-pressed": fold_procs,
+                        title: "Add the proc average into the damage number, rather than only listing it below. The % gain leaves it out either way, since proc damage is flat",
+                        onclick: move |_| procs_in_total.set(!fold_procs),
+                        "In total"
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// The Breakdown switch, in the card's settings row: off, Damage and Effects read as one clean
+/// line per number; on, each number shows Base, Slotted and Total columns. One preference for
+/// every power, like the damage reading beside it.
+#[component]
+fn BreakdownSwitch() -> Element {
+    let local = use_signal(|| false);
+    let mut on =
+        try_use_context::<crate::damage_metric_store::BreakdownPref>().map_or(local, |pref| pref.0);
+    rsx! {
+        div { class: "info-settings__row",
+            span { class: "info-settings__label", "Numbers" }
+            button {
+                r#type: "button",
+                class: "info-switch",
+                "aria-pressed": on(),
+                title: "Show each number as Base, Slotted and Total: what the game ships, what this power's slotting makes it, and what the whole build makes it",
+                onclick: move |_| {
+                    let was = on();
+                    on.set(!was);
+                },
+                "Breakdown"
             }
         }
     }
@@ -1166,14 +1010,9 @@ fn SummaryLine(
 /// showing "−9.38% base −9.38%" spends a line saying the same number twice; a row that did move
 /// needs the anchor, and its presence is itself the signal that something here is enhanced.
 #[component]
-fn EffectLines(
-    title: String,
-    rows: Vec<EffectRow>,
-    #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
-    #[props(default = None)] pin: Option<crate::info_pin_store::Pin>,
-) -> Element {
+fn EffectLines(title: String, rows: Vec<EffectRow>) -> Element {
     rsx! {
-        FoldedBlock { title, fold, pin,
+        FoldedBlock { title,
             div { class: "info-lines",
                 for row in rows.iter() {
                     InfoLine { key: "{row.key}", row: row.clone() }
@@ -1246,19 +1085,13 @@ fn split_cap_note(value: &str) -> Option<(&str, &str)> {
 fn StatTiles(
     title: String,
     rows: Vec<EffectRow>,
-    #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
-    #[props(default = None)] pin: Option<crate::info_pin_store::Pin>,
     /// The Reach group's shape subsection (info-panel-revamp-6): `Some` when the power states a
     /// radius or an arc, the one group where a diagram has something to draw.
     #[props(default = None)]
     shape: Option<crate::shape::ShapeNumbers>,
-    /// The subsection's own persisted fold — a key inside the Reach block, so the reader can
-    /// keep the diagram open while the tiles fold away from it, or the reverse.
-    #[props(default = None)]
-    shape_fold: Option<crate::info_fold_store::InfoFold>,
 ) -> Element {
     rsx! {
-        FoldedBlock { title, fold, pin,
+        FoldedBlock { title,
             div { class: "stat-tiles",
                 for row in rows.iter() {
                     div { key: "{row.key}", class: "stat-tile",
@@ -1292,7 +1125,7 @@ fn StatTiles(
                 }
             }
             if let Some(shape) = shape {
-                crate::shape::ShapeSubsection { shape, fold: shape_fold }
+                crate::shape::ShapeSubsection { shape }
             }
         }
     }
@@ -1368,18 +1201,12 @@ fn DamageBar(damage: DamageView, #[props(default)] procs: f64) -> Element {
 /// The damage components tier by tier — what the game ships, what this power's slotting did to
 /// it, and what the build's globals made of that.
 ///
-/// The Info face states the hit as one headline number because that is the question a power is
-/// opened for; this is the same hit taken apart, and it is the only place the MIDDLE tier of a
-/// component survives. The headline's delta compares the two ends, and the bar draws all three
-/// in aggregate — neither can say which of two components your slotting reached.
+/// Drawn inside the Damage section, in place of its one-line rows, while the reader's
+/// Breakdown switch is on. The headline's delta compares the two ends, and the bar draws all
+/// three in aggregate — neither can say which of two components your slotting reached.
 #[component]
-fn DamageTiers(
-    damage: DamageView,
-    #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
-    #[props(default = None)] pin: Option<crate::info_pin_store::Pin>,
-) -> Element {
+fn DamageTable(damage: DamageView) -> Element {
     rsx! {
-        FoldedBlock { title: "Damage tiers", fold, pin,
             if !damage.certain.is_empty() || damage.total.is_some() {
                 div { class: "info-rows",
                     div { class: "info-rows__head",
@@ -1409,7 +1236,6 @@ fn DamageTiers(
                     }
                 }
             }
-        }
     }
 }
 
@@ -1461,80 +1287,85 @@ fn DamageRow(row: EffectRow) -> Element {
     }
 }
 
-/// One titled block of effect rows, three-tier: base · with this power's slotting · with the
-/// build's globals folded in.
-///
-/// The three numeric columns are three CLAIMS — what the game ships, what this power's slotting
-/// did, what the build gets — and a row no enhancement aspect reaches has only one claim, true
-/// in all three. So it renders as one figure spanning them, carried over by a leader, rather
-/// than as a base and two em dashes. Two cells saying "not here" is the same defect the
-/// execution block had: the pair used to be a second `facts` list beside this one, two thirds
-/// of whose cells were that dash, and PR4 answered it there by making those rows tiles
-/// ([`StatTiles`]) grouped by meaning.
-///
-/// What does NOT follow from that is splitting a section into an enhanceable half and a fixed
-/// half. That is the enhancement system wearing a heading again — the thing PR4 took OUT of the
-/// execution block — and inside Debuffs it would file a −Regen away from the −Recovery a reader
-/// compares it against. The rows stay in one list in the view's order; only the shape of the
-/// untouched row's own cells changes.
-///
-/// The Details face's form, and only its form.
+/// Every effect row the power has, once (info-panel-revamp-14). The groups (Mez, Buffs,
+/// Debuffs, Special) are subheadings here rather than sections of their own, which repeated
+/// these same rows; a power with one group gets no subheading. The reader's Breakdown switch
+/// picks the form: one clean line per row, or Base, Slotted and Total columns.
 #[component]
-fn EffectTable(
-    title: String,
-    rows: Vec<EffectRow>,
-    #[props(default = None)] fold: Option<crate::info_fold_store::InfoFold>,
-    #[props(default = None)] pin: Option<crate::info_pin_store::Pin>,
-) -> Element {
+fn EffectsBlock(sections: Vec<EffectSection>, breakdown: bool) -> Element {
+    let grouped = sections.len() > 1;
     rsx! {
-        FoldedBlock { title, fold, pin,
-            if !rows.is_empty() {
-            div { class: "info-rows",
-                div { class: "info-rows__head",
-                    span { "" }
-                    span { "Base" }
-                    span { "Slotted" }
-                    span { "Total" }
-                }
-                for row in rows.iter() {
-                    div { key: "{row.key}", class: "info-row",
-                        span { class: "info-row__label", style: "color: {row.token};",
-                            "{row.label}"
-                            if let Some(magnitude) = &row.magnitude {
-                                span { class: "info-row__mag", "{magnitude}" }
-                            }
-                            if let Some(duration) = &row.duration {
-                                span { class: "info-row__duration", "{duration}" }
-                            }
+        FoldedBlock { title: "Effects",
+            if breakdown {
+                div { class: "info-rows",
+                    div { class: "info-rows__head",
+                        span { "" }
+                        span { "Base" }
+                        span { "Slotted" }
+                        span { "Total" }
+                    }
+                    for section in sections.iter() {
+                        if grouped {
+                            h5 { key: "{section.title}", "{section.title}" }
                         }
-                        // `enhanced` and `enhanced_final` are set together by `effect_row` —
-                        // one `enhanceable.then()` each off the same flag — so the row is
-                        // wholly tiered or wholly fixed, and this reads the pair off the
-                        // first. A future shape where only one resolves would need its own
-                        // arm rather than falling into the fixed one, which is why the match
-                        // is on the tuple.
-                        match (&row.enhanced, &row.enhanced_final) {
-                            (Some(value), Some(total)) => rsx! {
-                                span { class: "info-row__base", "{row.base}" }
-                                span { class: if row.enhanced_changed { "info-row__tier is-buffed" } else { "info-row__tier" }, "{value}" }
-                                span { class: if row.final_changed { "info-row__total is-global" } else { "info-row__total" }, "{total}" }
-                            },
-                            // The leader spans the columns this row has no separate answer
-                            // for, and the figure lands in Total — so the column a reader
-                            // scans for "what do I have" is answered on every row in the
-                            // block, which is what two em dashes cost it. `title` carries the
-                            // reason for anyone who wonders why the run is empty; the game's
-                            // own words for it are "Ignores Buffs and Enhancements".
-                            _ => rsx! {
-                                span { class: "info-row__fixed", title: "Slotting cannot move this",
-                                    span { class: "leader" }
-                                    span { class: "info-row__total", "{row.base}" }
-                                }
-                            },
+                        for row in section.rows.iter() {
+                            EffectTableRow { key: "{row.key}", row: row.clone() }
+                        }
+                    }
+                }
+            } else {
+                for section in sections.iter() {
+                    if grouped {
+                        h5 { key: "{section.title}", "{section.title}" }
+                    }
+                    div { class: "info-lines",
+                        for row in section.rows.iter() {
+                            InfoLine { key: "{row.key}", row: row.clone() }
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+/// One effect row in the three-column form: base · with this power's slotting · with the
+/// build's globals folded in.
+///
+/// A row no enhancement aspect reaches has only one claim, true in all three columns. So it
+/// renders as one figure spanning them, carried over by a leader, rather than as a base and
+/// two em dashes. The rows stay in the view's order; only an untouched row's cells change.
+#[component]
+fn EffectTableRow(row: EffectRow) -> Element {
+    rsx! {
+        div { class: "info-row",
+            span { class: "info-row__label", style: "color: {row.token};",
+                "{row.label}"
+                if let Some(magnitude) = &row.magnitude {
+                    span { class: "info-row__mag", "{magnitude}" }
+                }
+                if let Some(duration) = &row.duration {
+                    span { class: "info-row__duration", "{duration}" }
+                }
+            }
+            // `enhanced` and `enhanced_final` are set together by `effect_row`, so the row is
+            // wholly tiered or wholly fixed; the match is on the pair so a future half-shape
+            // needs its own arm rather than falling into the fixed one.
+            match (&row.enhanced, &row.enhanced_final) {
+                (Some(value), Some(total)) => rsx! {
+                    span { class: "info-row__base", "{row.base}" }
+                    span { class: if row.enhanced_changed { "info-row__tier is-buffed" } else { "info-row__tier" }, "{value}" }
+                    span { class: if row.final_changed { "info-row__total is-global" } else { "info-row__total" }, "{total}" }
+                },
+                // The figure lands in Total, so the column a reader scans for "what do I
+                // have" is answered on every row; the game's own words for the empty run
+                // are "Ignores Buffs and Enhancements".
+                _ => rsx! {
+                    span { class: "info-row__fixed", title: "Slotting cannot move this",
+                        span { class: "leader" }
+                        span { class: "info-row__total", "{row.base}" }
+                    }
+                },
             }
         }
     }
@@ -1551,15 +1382,7 @@ fn PermaTracker(
     perma: PermaInfo,
     #[props(default)] track: bool,
     #[props(default)] internal_name: Option<String>,
-    /// The section's persisted fold. The Track button stays on the head row when folded:
-    /// deciding to follow a power is not something the fold should hide behind.
-    #[props(default = None)]
-    fold: Option<crate::info_fold_store::InfoFold>,
-    /// The block's pin, when the surface draws pin controls (info-panel-revamp-10).
-    #[props(default = None)]
-    pin: Option<crate::info_pin_store::Pin>,
 ) -> Element {
-    let folded = fold.as_ref().is_some_and(|f| f.folded());
     let recharge_in_hand = (perma.total_recharge * 100.0).round();
     let recharge_needed = (perma.recharge_needed * 100.0).round();
     let gap = match perma.is_perma {
@@ -1576,19 +1399,13 @@ fn PermaTracker(
     rsx! {
         div { class: "info-block",
             div { class: "perma-track-head",
-                div { class: "info-block__title",
-                    InfoHeading { title: "Perma tracker", fold }
-                    if let Some(pin) = pin {
-                        PinButton { pin }
-                    }
-                }
+                h4 { "Perma tracker" }
                 if track {
                     if let Some(internal_name) = internal_name {
                         PermaTrackButton { internal_name }
                     }
                 }
             }
-            if !folded {
                 div { class: "perma-bar",
                     div {
                         class: "perma-bar__fill",
@@ -1616,7 +1433,6 @@ fn PermaTracker(
                         dd { "{recast}" }
                     }
                 }
-            }
         }
     }
 }

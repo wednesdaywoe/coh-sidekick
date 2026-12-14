@@ -58,17 +58,9 @@ pub fn rows(procs: Vec<SlottedProc>, breakdown: &[ProcBreakdownSource]) -> Vec<S
 }
 
 #[component]
-pub fn SlottedProcBlock(
-    rows: Vec<SlottedProcRow>,
-    /// The section's persisted fold, threaded from the card. `None` draws it static.
-    #[props(default = None)]
-    fold: Option<crate::info_fold_store::InfoFold>,
-    /// The block's pin, threaded from the card (info-panel-revamp-10). `None` draws no mark.
-    #[props(default = None)]
-    pin: Option<crate::info_pin_store::Pin>,
-) -> Element {
+pub fn SlottedProcBlock(rows: Vec<SlottedProcRow>) -> Element {
     rsx! {
-        crate::panels::info::FoldedBlock { title: "Slotted procs", fold, pin,
+        crate::panels::info::FoldedBlock { title: "Slotted procs",
             for row in rows.iter() {
                 SlottedProcRowView { key: "{row.proc.key}", row: row.clone() }
             }

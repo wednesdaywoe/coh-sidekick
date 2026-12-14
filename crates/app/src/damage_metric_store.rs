@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 const KEY_DAMAGE_METRIC: &str = "sk-damage-metric";
 const KEY_PROC_DAMAGE: &str = "sk-include-proc-damage";
 const KEY_PROC_FOLD: &str = "sk-fold-proc-damage";
+const KEY_BREAKDOWN: &str = "sk-info-breakdown";
 
 /// The chosen reading, provided at the shell root. A surface rendered outside the shell (a
 /// preview with no provider) falls back to [`DamageMetric::Damage`] rather than failing.
@@ -28,6 +29,11 @@ pub struct ProcDamagePref(pub Signal<bool>);
 /// [`ProcDamagePref`] is on.
 #[derive(Clone, Copy, PartialEq)]
 pub struct ProcFoldPref(pub Signal<bool>);
+
+/// Whether the card's Damage and Effects sections show each number as Base, Slotted and Total
+/// columns rather than one clean line. Off by default.
+#[derive(Clone, Copy, PartialEq)]
+pub struct BreakdownPref(pub Signal<bool>);
 
 #[derive(Serialize, Deserialize)]
 #[serde(tag = "schema_version", content = "data")]
@@ -83,6 +89,16 @@ pub fn persist_proc_fold(fold: bool) {
 /// The persisted fold switch, or `None` (→ keep the default) for missing or corrupt state.
 pub async fn load_proc_fold() -> Option<bool> {
     load_switch(KEY_PROC_FOLD).await
+}
+
+/// Persist the Breakdown switch (fire-and-forget).
+pub fn persist_breakdown(on: bool) {
+    persist_switch(KEY_BREAKDOWN, on);
+}
+
+/// The persisted Breakdown switch, or `None` (→ keep the default) for missing or corrupt state.
+pub async fn load_breakdown() -> Option<bool> {
+    load_switch(KEY_BREAKDOWN).await
 }
 
 fn persist_switch(key: &str, include: bool) {

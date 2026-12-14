@@ -327,6 +327,8 @@ pub fn Shell() -> Element {
     use_context_provider(|| crate::damage_metric_store::ProcDamagePref(proc_damage));
     let proc_fold = use_signal(|| true);
     use_context_provider(|| crate::damage_metric_store::ProcFoldPref(proc_fold));
+    let breakdown = use_signal(|| false);
+    use_context_provider(|| crate::damage_metric_store::BreakdownPref(breakdown));
     // Which surfaces are on the grid at all. The flag itself rides in `desktop_layout` (see
     // `GridItem::hidden`); only the modal's open state lives here, provided as context so the
     // Options entry and the all-hidden prompt in either layout root can both raise it.
@@ -1035,6 +1037,21 @@ pub fn Shell() -> Element {
             return;
         }
         crate::damage_metric_store::persist_proc_fold(fold);
+    });
+    let mut breakdown_restored = use_signal(|| false);
+    use_future(move || async move {
+        let mut on = breakdown;
+        if let Some(saved) = crate::damage_metric_store::load_breakdown().await {
+            on.set(saved);
+        }
+        breakdown_restored.set(true);
+    });
+    use_effect(move || {
+        let on = *breakdown.read();
+        if !*breakdown_restored.read() {
+            return;
+        }
+        crate::damage_metric_store::persist_breakdown(on);
     });
 
     // Restore the persisted picker defaults once on mount, then open the persist gate.

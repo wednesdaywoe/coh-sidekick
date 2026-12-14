@@ -1,25 +1,20 @@
-//! Which blocks of the power card show on the first face, kept across reloads on the same
-//! `localStorage` channel as [`crate::info_fold_store`].
+//! Which sections of the power card are on it, kept across reloads in `localStorage`.
 //!
-//! **A preference, not build state** — as the fold store argues: which blocks a reader wants
-//! on the leading face is a statement about the reader, not the power or the build.
+//! **The card's one hiding control** (owner, 2026-12-14). A section is on the card and open,
+//! or off it and a grey pill at the foot; nothing on the card folds. The fold store used to
+//! be a second answer to the same question, and two ways to hide a section was the clutter.
 //!
-//! **One preference overall, not one per power**: the blocks repeat across every power, so
-//! "do I read the tier table on my first face?" has one answer.
+//! **A preference, not build state**: which sections a reader wants is a statement about the
+//! reader, not the power or the build. **One preference overall, not one per power**: the
+//! sections repeat across every power, so "do I read the tier table?" has one answer.
 //!
-//! **A separate preference from folds.** A pinned block can be folded and a folded block can
-//! be unpinned; the two stores never read each other.
+//! **Seeded with the authored defaults.** A section the store says nothing about keeps
+//! [`default_pinned`]'s answer, and the first toggle writes the memory.
 //!
-//! **Seeded with the authored defaults.** A block the store says nothing about keeps
-//! [`default_pinned`]'s answer — the set the Info face showed before pinning existed (damage,
-//! effects headline, every execution group, ED, procs, perma) — so a fresh profile's first
-//! face reads exactly as it did, and the first pin or unpin writes the memory.
-//!
-//! **Pin units are headings.** One unit per block heading on the card: the fixed ones are
-//! authored constants in [`block`]; the effect-grid sections and the execution groups take the
-//! fold store's slug of their authored heading (`block:grid:mez`, `block:execution:reach`), so
-//! a renamed heading silently resets that unit's pin memory — the same trade the fold store
-//! makes, for the same reason.
+//! **Ids are headings.** The fixed ones are constants in [`block`]; the execution groups slug
+//! their authored heading (`block:execution:reach`), so a renamed heading resets that
+//! section's memory. Ids a retired section left in a stored map (`block:tiers`, the old
+//! `block:grid:*` effect groups) are simply never read.
 
 use dioxus::prelude::*;
 
@@ -30,9 +25,7 @@ pub mod block {
     /// The damage hero block; a summon's henchmen roster rides it (one unit, the pets are the
     /// power's damage).
     pub const DAMAGE: &str = "block:damage";
-    /// The tier-by-tier damage table.
-    pub const TIERS: &str = "block:tiers";
-    /// The headline effects block.
+    /// Every effect row the power has, grouped (info-panel-revamp-14).
     pub const EFFECTS: &str = "block:effects";
     /// The merged ED breakdown block (info-panel-revamp-9).
     pub const ED: &str = "block:ed";
@@ -42,12 +35,10 @@ pub mod block {
     pub const PROCS: &str = "block:procs";
     /// The perma tracker.
     pub const PERMA: &str = "block:perma";
-
-    /// One of the full effect grid's sections, keyed by its authored heading (`Mez`, `Buffs`,
-    /// `Debuffs`, `Damage`, `Special`).
-    pub fn grid(title: &str) -> String {
-        namespaced("grid", title)
-    }
+    /// Which enhancement sets the power takes.
+    pub const ACCEPTS: &str = "block:accepts";
+    /// The power's authored description, or its shortHelp where it has none.
+    pub const DESCRIPTION: &str = "block:description";
 
     /// One of the execution groups (`Cost and timing`, `Reach`, `Other`).
     pub fn execution(title: &str) -> String {
@@ -59,21 +50,21 @@ pub mod block {
     }
 }
 
-/// The blocks pinned on a fresh profile: what the Info face showed before pinning existed
-/// (decided 2026-12-13, owner: preselect a default set). Every execution group is in by the
-/// prefix rule — the face showed all of them — and the grid sections, the tier table and the
-/// bonuses fallback were Details-only, so they start unpinned.
+/// The sections on a fresh profile's card: the number the power is picked for, what it does,
+/// what it costs, and where it reaches. The first three are the sections the card used to show
+/// OPEN before the fold went (owner, 2026-11-24: most players "are mostly just interested in
+/// seeing the damage meter"); Reach joined them so the shape drawing is seen (owner,
+/// 2026-12-14). Everything else is one pill away.
 const DEFAULT_PINNED: &[&str] = &[
     block::DAMAGE,
     block::EFFECTS,
-    block::ED,
-    block::PROCS,
-    block::PERMA,
+    "block:execution:cost-and-timing",
+    "block:execution:reach",
 ];
 
-/// Whether a block is pinned when nothing is stored.
+/// Whether a section is on the card when nothing is stored.
 pub fn default_pinned(id: &str) -> bool {
-    DEFAULT_PINNED.contains(&id) || id.starts_with("block:execution:")
+    DEFAULT_PINNED.contains(&id)
 }
 
 /// The pin state, provided once at the shell root. `true` = pinned. A block missing from the
@@ -144,34 +135,29 @@ pub async fn load() -> Option<std::collections::BTreeMap<String, bool>> {
 mod tests {
     use super::*;
 
-    /// The fresh-profile first face is the pre-pin Info face: damage (henchmen riding), the
-    /// effects headline, every execution group, ED, procs and perma open — and the three
-    /// Details-only units (the tier table, the grid sections, the bonuses fallback) not. If
-    /// this drifts, a fresh profile's first face changes shape with no store behind it.
+    /// A fresh card shows Damage, Effects, Cost and timing and Reach, and nothing else. If this
+    /// drifts, a fresh profile's card changes shape with no store behind it.
     #[test]
-    fn the_default_set_is_the_pre_pin_info_face() {
+    fn a_fresh_card_shows_damage_effects_cost_and_reach() {
         for id in [
             block::DAMAGE,
             block::EFFECTS,
+            &block::execution("Cost and timing"),
+            &block::execution("Reach"),
+        ] {
+            assert!(default_pinned(id), "{id} must be on a fresh card");
+        }
+        for id in [
+            block::BONUSES,
             block::ED,
             block::PROCS,
             block::PERMA,
-            &block::execution("Cost and timing"),
-            &block::execution("Reach"),
+            block::ACCEPTS,
+            block::DESCRIPTION,
+            &block::execution("Accuracy"),
             &block::execution("Other"),
         ] {
-            assert!(default_pinned(id), "{id} must pin on a fresh profile");
-        }
-        for id in [
-            block::TIERS,
-            block::BONUSES,
-            &block::grid("Mez"),
-            &block::grid("Buffs"),
-            &block::grid("Debuffs"),
-            &block::grid("Damage"),
-            &block::grid("Special"),
-        ] {
-            assert!(!default_pinned(id), "{id} must start unpinned");
+            assert!(!default_pinned(id), "{id} must start off the card");
         }
     }
 
@@ -181,15 +167,12 @@ mod tests {
     fn stored_pin_wins_and_missing_block_keeps_the_default() {
         let mut pins = std::collections::BTreeMap::new();
         pins.insert(block::DAMAGE.to_string(), false);
-        pins.insert(block::TIERS.to_string(), true);
-        pins.insert(block::execution("Reach").to_string(), false);
+        pins.insert(block::PERMA.to_string(), true);
+        pins.insert(block::execution("Cost and timing").to_string(), false);
         assert!(!pinned(&pins, block::DAMAGE));
-        assert!(pinned(&pins, block::TIERS));
-        assert!(
-            !pinned(&pins, &block::execution("Reach")),
-            "the unpin of a default-pinned group must win over the prefix rule"
-        );
-        assert!(pinned(&pins, &block::execution("Other")));
+        assert!(pinned(&pins, block::PERMA));
+        assert!(!pinned(&pins, &block::execution("Cost and timing")));
+        assert!(!pinned(&pins, &block::execution("Other")));
         assert!(pinned(&pins, block::EFFECTS));
     }
 
@@ -199,13 +182,13 @@ mod tests {
     fn the_map_round_trips_through_its_stored_json() {
         let mut pins = std::collections::BTreeMap::new();
         pins.insert(block::PERMA.to_string(), false);
-        pins.insert(block::grid("Mez").to_string(), true);
+        pins.insert(block::execution("Reach").to_string(), true);
         let json = serde_json::to_string(&pins).expect("a map of string keys");
         let back: std::collections::BTreeMap<String, bool> =
             serde_json::from_str(&json).expect("the stored shape");
         assert_eq!(back, pins);
         assert!(
-            json.contains("\"block:grid:mez\":true"),
+            json.contains("\"block:execution:reach\":true"),
             "derived ids must survive: {json}"
         );
     }

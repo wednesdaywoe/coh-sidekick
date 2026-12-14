@@ -2,11 +2,9 @@
 //! standard ladder, the applicable one highlighted, so a reader sees where their pick stands
 //! among the shapes the game actually uses.
 //!
-//! A collapsible subsection of the Reach block, not a popup (owner review, 2026-12-13): the
-//! reader wants it open WHILE they modify the power or toggle buffs to watch the drawing
-//! change, and a popup anchored to a click closes under the pointer. Its fold is the card's
-//! own persisted one ([`crate::info_fold_store`]), so opening it once keeps it open across
-//! power switches.
+//! A subsection of the Reach block, not a popup (owner review, 2026-12-13): the reader wants
+//! it open WHILE they modify the power or toggle buffs to watch the drawing change, and a
+//! popup anchored to a click closes under the pointer. It shows whenever Reach is on the card.
 //!
 //! The reach composite (owner review, 2026-12-13): radius and arc are flat tiers — no
 //! enhancement, slot or buff moves them, the registry gives them no aspect — so the one Reach
@@ -54,25 +52,14 @@ impl ShapeNumbers {
     }
 }
 
-/// The Reach block's shape subsection: the foldable heading over the diagram, folded with the
-/// card's own persisted fold so it stays open across power switches while the reader toggles.
-///
-/// The heading is the card's [`InfoHeading`], not a heading of its own: the fold grammar —
-/// caret, button semantics, keyboard — is the app's one mark for a foldable section, and the
-/// diagram hangs under it exactly as rows hang under a block heading.
+/// The Reach block's shape subsection: a subheading over the diagram and its caption.
 #[component]
-pub fn ShapeSubsection(
-    shape: ShapeNumbers,
-    fold: Option<crate::info_fold_store::InfoFold>,
-) -> Element {
-    let folded = fold.as_ref().is_some_and(|f| f.folded());
+pub fn ShapeSubsection(shape: ShapeNumbers) -> Element {
     rsx! {
         div { class: "shape-subsection",
-            crate::panels::info::InfoHeading { title: "Shape".to_string(), fold }
-            if !folded {
-                ShapeDiagram { shape }
-                div { class: "shape-subsection__caption", "{caption(&shape)}" }
-            }
+            h5 { "Shape" }
+            ShapeDiagram { shape }
+            div { class: "shape-subsection__caption", "{caption(&shape)}" }
         }
     }
 }
@@ -243,7 +230,9 @@ fn ConeDiagram(arc: f64, reach_base: f64, reach_final: f64) -> Element {
 fn fan_label(apex: (f64, f64), reach: f64, arc: f64) -> (String, String) {
     let rad = (arc / 2.0).to_radians();
     let x = (apex.0 + (reach + 14.0) * rad.sin()).clamp(18.0, 282.0);
-    let y = (apex.1 + (reach + 14.0) * rad.cos()).clamp(10.0, 192.0);
+    // A near-flat edge (the 180° fan) runs along the label's line, so lift it above the edge.
+    let lift = if rad.cos() < 0.2 { 6.0 } else { 0.0 };
+    let y = (apex.1 + (reach + 14.0) * rad.cos() - lift).clamp(10.0, 192.0);
     (format!("{x:.1}"), format!("{y:.1}"))
 }
 
