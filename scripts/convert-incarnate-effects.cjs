@@ -653,6 +653,10 @@ function extractDestiny() {
     // diminishing timeline.
     let healScale = 0;
     let healTable = '';
+    // The AT table Ageless's debuff resistance scales through (Ranged_ArchVillain_Res,
+    // 0.85 at 50). Kept by name and resolved against the build's archetype in the
+    // calc, as the heal's is; the raw scale alone overstated it (unfiled-169).
+    let debuffResistanceTable = '';
     for (const eff of data.effects || []) {
       const req = gateText(eff.requires_expression);
       const pvpByMode = isExplicitPvpOnlyGroup(eff);
@@ -704,12 +708,17 @@ function extractDestiny() {
           //     debuffResistance is what showed Clarion as a bogus 300% Debuff
           //     Resistance — same distinct-stat-collapsed-into-broader-bucket
           //     class as the KB/KU and Incandescence bugs.
-          //   - everything else (defense positions, Repel, Taunt/Placate,
-          //     ToHit, Recharge, movement, …) → `debuffResistance` (Ageless
-          //     Radial grants 50% Debuff Resistance).
+          //   - Repel, and Taunt/Placate → their own keys (Clarion). They are
+          //     resistance to being repelled or taunted, not to a debuff, and
+          //     filing them under debuffResistance made Clarion read as Debuff
+          //     Resistance (unfiled-169).
+          //   - everything else (defense positions, ToHit, Recharge, movement,
+          //     …) → `debuffResistance` (Ageless Radial).
           if (attrib === 'Heal_Dmg') statKey = 'healReceived';
           else if (attrib.endsWith('_Dmg')) statKey = 'resistanceAll';
           else if (MEZ_ATTRIBS.has(attrib)) statKey = 'statusResistance';
+          else if (attrib === 'Repel') statKey = 'repelResistance';
+          else if (attrib === 'Taunt' || attrib === 'Placate') statKey = 'tauntPlacateResistance';
           else statKey = 'debuffResistance';
         } else if (aspect === 'Maximum' && attrib === 'HitPoints') {
           // Max HP buff (Rebirth Core). The bin stores it negated like a heal;
@@ -759,6 +768,13 @@ function extractDestiny() {
         if (!statKey) {
           // console.warn(`  WARN: Unmapped destiny effect: ${attrib} aspect=${aspect} in ${powerId}`);
           continue;
+        }
+        if (statKey === 'debuffResistance') {
+          const table = (t.table && typeof t.table === 'object') ? (t.table.column_name || '') : (t.table || '');
+          if (debuffResistanceTable && table && table !== debuffResistanceTable) {
+            throw new Error(`destiny/${powerId}: debuffResistance tiers scale through two tables (${debuffResistanceTable}, ${table}); one stored name cannot hold both`);
+          }
+          if (table) debuffResistanceTable = table;
         }
 
         // Track by stat+duration — we'll collapse and pick the peak later.
@@ -819,6 +835,7 @@ function extractDestiny() {
       boostsAllowed,
       healScale,   // instantaneous click heal (0 = none); resolved to HP at display
       healTable,
+      debuffResistanceTable,
     };
 
     const effectStr = Object.entries(peakEffects)
@@ -1885,7 +1902,8 @@ function buildData(alpha, destiny, hybrid, iface, judgement, lore, genesis) {
   // ---- DESTINY ----
   // Peak stat bonuses (decimals). These diminish over the 120s duration.
   //
-  // Values are numeric percents/mags, EXCEPT `healTable` (a string): Rebirth's
+  // Values are numeric percents/mags, EXCEPT `healTable` and `debuffResistanceTable`
+  // (strings, table names; see below). Rebirth's
   // click heal is stored as `healScale` (raw scale) + `healTable` and resolved
   // to actual HP against the build's archetype at display time.
   data.GENERATED_DESTINY_EFFECTS = {};
@@ -1894,6 +1912,10 @@ function buildData(alpha, destiny, hybrid, iface, judgement, lore, genesis) {
     if (d.levelShift) obj.levelShift = d.levelShift;
     Object.assign(obj, d.peakEffects);
     if (d.healScale) { obj.healScale = round(d.healScale); obj.healTable = d.healTable; }
+    // The table `debuffResistance` scales through, resolved against the build's archetype.
+    if (d.peakEffects.debuffResistance !== undefined && d.debuffResistanceTable) {
+      obj.debuffResistanceTable = d.debuffResistanceTable;
+    }
     data.GENERATED_DESTINY_EFFECTS[id] = obj;
   }
 

@@ -371,6 +371,7 @@ pub fn recalculate_in_cast_context(
     let incarnate_breakdown = incarnates::apply_incarnate_bonuses(
         &mut g,
         &state.incarnates,
+        archetype,
         state.combat.exemplar_level,
         state.combat.destiny_time,
         state.combat.hybrid_targets_hit,

@@ -76,9 +76,11 @@ pub struct AlphaEffects {
 /// fields are decimals (0.5 = +50%); `mez_protection`/`kb_protection` are raw
 /// magnitude points; `level_shift` is a small integer count.
 ///
-/// `endurance`, `debuff_resistance`, `status_resistance`, `heal_percent`,
-/// `heal_scale`/`heal_table`, `initial_duration`/`total_duration` are DISPLAY-ONLY
-/// — the beta's `applyIncarnateBonuses` never reads them into `GlobalBonuses`.
+/// `endurance`, `status_resistance`, `repel_resistance`, `taunt_placate_resistance`,
+/// `heal_percent`, `heal_scale`/`heal_table`, `initial_duration`/`total_duration` are
+/// DISPLAY-ONLY — never read into `GlobalBonuses`. `debuff_resistance` used to be on this
+/// list too (the beta never read it); it reaches the totals since unfiled-169, scaled
+/// through `debuff_resistance_table`.
 /// `endurance` in particular is Ageless's instant per-cast refill, NOT a sustained
 /// buff; mapping it into max-endurance would be a bug. They are parsed for
 /// completeness (and `heal_percent` is an Alpha-enhance write target, though it
@@ -88,8 +90,16 @@ pub struct AlphaEffects {
 pub struct DestinyEffects {
     pub defense_all: Option<f64>,
     pub resistance_all: Option<f64>,
+    /// Ageless Radial's resistance to the debuffs its data names, as the raw scale; the
+    /// game value is this × [`Self::debuff_resistance_table`] at the caster's level.
     pub debuff_resistance: Option<f64>,
+    /// The AT table `debuff_resistance` scales through (`Ranged_ArchVillain_Res`, 0.85 at 50).
+    pub debuff_resistance_table: Option<String>,
     pub status_resistance: Option<f64>,
+    /// Clarion's resistance to Repel. Its own key: it used to be filed as debuff resistance.
+    pub repel_resistance: Option<f64>,
+    /// Clarion's resistance to Taunt and Placate, one value for the pair.
+    pub taunt_placate_resistance: Option<f64>,
     pub heal_received: Option<f64>,
     pub heal_percent: Option<f64>,
     pub heal_scale: Option<f64>,
@@ -123,6 +133,8 @@ impl DestinyEffects {
             "defenseAll" => self.defense_all = Some(value),
             "resistanceAll" => self.resistance_all = Some(value),
             "debuffResistance" => self.debuff_resistance = Some(value),
+            "repelResistance" => self.repel_resistance = Some(value),
+            "tauntPlacateResistance" => self.taunt_placate_resistance = Some(value),
             "kbProtection" => self.kb_protection = Some(value),
             "recovery" => self.recovery = Some(value),
             "regeneration" => self.regeneration = Some(value),

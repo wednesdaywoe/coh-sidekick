@@ -65,6 +65,26 @@ const RESISTANCE_TYPES: [&str; 8] = [
 /// (knockback is its own field).
 const MEZ_STATUS_TYPES: [&str; 6] = ["hold", "stun", "immobilize", "sleep", "confuse", "fear"];
 
+/// The debuff-resistance totals Ageless Radial's `debuffResistance` lands on: the kinds its
+/// template names (defense positions and types, endurance, to-hit, run/fly speed, perception,
+/// regeneration, recovery, accuracy, recharge), in [`GlobalBonuses::add_debuff_resistance`]'s
+/// vocabulary. Every Destiny carrying the key names this same list (measured, all four forks).
+const DESTINY_DEBUFF_RESIST_TYPES: [&str; 9] = [
+    "defense",
+    "endurance",
+    "tohit",
+    "movement",
+    "perception",
+    "regeneration",
+    "recovery",
+    "accuracy",
+    "recharge",
+];
+
+/// The level incarnate effects resolve their AT tables at: the exemplar level when exemplared
+/// (45+, or the pass is suppressed), else 50, the level every incarnate is earned at.
+const INCARNATE_TABLE_LEVEL: i32 = 50;
+
 /// The slot ids the provenance rows carry: the catalog's own vocabulary
 /// ([`coh_data::IncarnateSlotCatalog::id`], which is also the loadout's `get`/`set` key), so a
 /// breakdown row addresses the same slot the incarnate UI does.
@@ -313,6 +333,8 @@ fn scale_destiny_effects(effects: &mut DestinyEffects, factor: f64) {
         &mut effects.resistance_all,
         &mut effects.debuff_resistance,
         &mut effects.status_resistance,
+        &mut effects.repel_resistance,
+        &mut effects.taunt_placate_resistance,
         &mut effects.heal_received,
         &mut effects.heal_percent,
         &mut effects.heal_scale,
@@ -461,12 +483,14 @@ fn apply_hybrid_stat_block(
 /// Accumulate an equipped, active Destiny power's stat bonuses into `g`, resolved at
 /// the power's sustained-floor decay time, then optionally Alpha-enhanced and
 /// Genesis-Fate-scaled. Ports the Destiny block of `applyIncarnateBonuses`.
+#[allow(clippy::too_many_arguments)]
 fn apply_destiny(
     g: &mut GlobalBonuses,
     incarnates: &IncarnateLoadout,
     fx: &IncarnateEffects,
     fate_multiplier: f64,
     destiny_time: Option<f64>,
+    tables: (&coh_data::AtTables, &str, i32),
     breakdown: &mut Vec<IncarnateBreakdownSource>,
 ) {
     let Some(destiny) = incarnates.destiny.as_ref().filter(|s| s.active) else {
@@ -537,6 +561,33 @@ fn apply_destiny(
     }
     if let Some(v) = effects.heal_received {
         g.heal_received += v * 100.0;
+    }
+    // Ageless Radial's debuff resistance (unfiled-169): the beta never read it, so the
+    // dashboard showed none. The stored value is the raw scale; the game multiplies it
+    // through its AT table (Ranged_ArchVillain_Res, 0.85 at 50).
+    if let Some(v) = effects.debuff_resistance {
+        let (at_tables, archetype, level) = tables;
+        let factor = match effects.debuff_resistance_table.as_deref() {
+            None => Some(1.0),
+            Some(table) if table.to_ascii_lowercase().ends_with("_ones") => Some(1.0),
+            Some(table) => at_tables.get_table_value(archetype, table, level),
+        };
+        match factor {
+            Some(factor) => {
+                let value = v * factor * 100.0;
+                for t in DESTINY_DEBUFF_RESIST_TYPES {
+                    route_closed(g.add_debuff_resistance(t, value), t);
+                }
+            }
+            None => g.errors.push(CalcError::new(
+                "Destiny debuff resistance",
+                format!(
+                    "{}: no {:?} table for archetype {archetype:?}, so its debuff resistance is left out",
+                    destiny.power_name,
+                    effects.debuff_resistance_table.as_deref().unwrap_or(""),
+                ),
+            )),
+        }
     }
     // Mez protection (Clarion) is a flat magnitude to all six status types, NOT × 100.
     if let Some(mag) = effects.mez_protection {
@@ -670,9 +721,11 @@ fn apply_level_shift(
 /// breakdown key): the equipped Destiny, Hybrid and Genesis Socket stat blocks, each slot's level
 /// shift, and the below-45 Genesis-Fate exemplar buff. Empty when nothing is equipped or every
 /// contribution suppressed.
+#[allow(clippy::too_many_arguments)]
 pub fn apply_incarnate_bonuses(
     g: &mut GlobalBonuses,
     incarnates: &IncarnateLoadout,
+    archetype: &str,
     exemplar_level: Option<Level>,
     destiny_time: Option<f64>,
     hybrid_targets_hit: Option<u32>,
@@ -698,12 +751,14 @@ pub fn apply_incarnate_bonuses(
         _ => 0.0,
     };
 
+    let table_level = exemplar_level.map_or(INCARNATE_TABLE_LEVEL, |level| i32::from(level.get()));
     apply_destiny(
         g,
         incarnates,
         fx,
         fate_multiplier,
         destiny_time,
+        (&db.at_tables, archetype, table_level),
         &mut breakdown,
     );
 

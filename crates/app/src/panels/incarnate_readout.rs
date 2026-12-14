@@ -129,6 +129,8 @@ fn destiny_label(key: &str) -> &str {
         "resistanceAll" => "Resistance (All)",
         "debuffResistance" => "Debuff Resistance",
         "statusResistance" => "Status Resistance",
+        "repelResistance" => "Repel Resistance",
+        "tauntPlacateResistance" => "Taunt/Placate Resistance",
         "healPercent" => "Heal",
         "healReceived" => "Healing Received",
         "recovery" => "Recovery",
@@ -229,11 +231,23 @@ fn alpha_readout(fx: &AlphaEffects) -> Option<IncarnateReadout> {
 }
 
 fn destiny_readout(fx: &DestinyEffects, at: AtLookup<'_>, level: u8) -> Option<IncarnateReadout> {
-    let fields: [(&str, Option<f64>); 19] = [
+    // Ageless's debuff resistance is a raw scale through an AT table (0.85 at 50): show the
+    // value the game gives, and the raw one only when no archetype is chosen to look it up.
+    let debuff_resistance =
+        fx.debuff_resistance
+            .map(|scale| match fx.debuff_resistance_table.as_deref() {
+                Some(table) if !table.to_ascii_lowercase().ends_with("_ones") => {
+                    at(table, level).map_or(scale, |factor| scale * factor)
+                }
+                _ => scale,
+            });
+    let fields: [(&str, Option<f64>); 21] = [
         ("defenseAll", fx.defense_all),
         ("resistanceAll", fx.resistance_all),
-        ("debuffResistance", fx.debuff_resistance),
+        ("debuffResistance", debuff_resistance),
         ("statusResistance", fx.status_resistance),
+        ("repelResistance", fx.repel_resistance),
+        ("tauntPlacateResistance", fx.taunt_placate_resistance),
         ("healReceived", fx.heal_received),
         ("healPercent", fx.heal_percent),
         ("kbProtection", fx.kb_protection),
@@ -551,6 +565,18 @@ mod tests {
             vec![("Defense (All)", "+40.0%"), ("Mez Protection", "Mag 10")]
         );
         assert_eq!(readout.footer.as_deref(), Some("Duration: 45s (peak 6s)"));
+    }
+
+    /// Ageless's debuff resistance reads through its table (unfiled-169): 0.5 × 0.85 = 42.5%.
+    #[test]
+    fn destiny_debuff_resistance_reads_through_its_table() {
+        let fx = DestinyEffects {
+            debuff_resistance: Some(0.5),
+            debuff_resistance_table: Some("Ranged_ArchVillain_Res".into()),
+            ..Default::default()
+        };
+        let readout = destiny_readout(&fx, &|_, _| Some(0.85), 50).unwrap();
+        assert_eq!(value_rows(&readout), vec![("Debuff Resistance", "+42.5%")]);
     }
 
     #[test]

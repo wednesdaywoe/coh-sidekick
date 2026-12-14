@@ -916,18 +916,21 @@
    "levelShift": 1,
    "endurance": 0.75,
    "recharge": 0.4,
-   "debuffResistance": 0.5
+   "debuffResistance": 0.5,
+   "debuffResistanceTable": "Ranged_ArchVillain_Res"
   },
   "ageless_radial_epiphany": {
    "levelShift": 1,
    "endurance": 1,
    "recharge": 0.4,
-   "debuffResistance": 0.5
+   "debuffResistance": 0.5,
+   "debuffResistanceTable": "Ranged_ArchVillain_Res"
   },
   "ageless_radial_invocation": {
    "endurance": 0.5,
    "recharge": 0.4,
-   "debuffResistance": 0.5
+   "debuffResistance": 0.5,
+   "debuffResistanceTable": "Ranged_ArchVillain_Res"
   },
   "ageless_total_core_invocation": {
    "levelShift": 1,
@@ -939,7 +942,8 @@
    "levelShift": 1,
    "endurance": 0.75,
    "recharge": 0.4,
-   "debuffResistance": 0.5
+   "debuffResistance": 0.5,
+   "debuffResistanceTable": "Ranged_ArchVillain_Res"
   },
   "barrier_core_epiphany": {
    "levelShift": 1,
@@ -987,52 +991,61 @@
    "levelShift": 1,
    "mezProtection": 21,
    "kbProtection": 10.5,
-   "debuffResistance": 0.7
+   "repelResistance": 0.7,
+   "tauntPlacateResistance": 0.35
   },
   "clarion_core_invocation": {
    "mezProtection": 21,
    "kbProtection": 10.5,
-   "debuffResistance": 0.7
+   "repelResistance": 0.7,
+   "tauntPlacateResistance": 0.35
   },
   "clarion_invocation": {
    "mezProtection": 30,
    "kbProtection": 15,
-   "debuffResistance": 1
+   "repelResistance": 1,
+   "tauntPlacateResistance": 0.5
   },
   "clarion_partial_core_invocation": {
    "levelShift": 1,
    "mezProtection": 21,
    "kbProtection": 10.5,
-   "debuffResistance": 0.7
+   "repelResistance": 0.7,
+   "tauntPlacateResistance": 0.35
   },
   "clarion_partial_radial_invocation": {
    "levelShift": 1,
    "mezProtection": 30,
    "kbProtection": 15,
-   "debuffResistance": 1
+   "repelResistance": 1,
+   "tauntPlacateResistance": 0.5
   },
   "clarion_radial_epiphany": {
    "levelShift": 1,
    "mezProtection": 30,
    "kbProtection": 15,
-   "debuffResistance": 1
+   "repelResistance": 1,
+   "tauntPlacateResistance": 0.5
   },
   "clarion_radial_invocation": {
    "mezProtection": 30,
    "kbProtection": 15,
-   "debuffResistance": 1
+   "repelResistance": 1,
+   "tauntPlacateResistance": 0.5
   },
   "clarion_total_core_invocation": {
    "levelShift": 1,
    "mezProtection": 21,
    "kbProtection": 10.5,
-   "debuffResistance": 0.7
+   "repelResistance": 0.7,
+   "tauntPlacateResistance": 0.35
   },
   "clarion_total_radial_invocation": {
    "levelShift": 1,
    "mezProtection": 30,
    "kbProtection": 15,
-   "debuffResistance": 1
+   "repelResistance": 1,
+   "tauntPlacateResistance": 0.5
   },
   "incandescence_core_epiphany": {
    "levelShift": 1,
@@ -1852,7 +1865,7 @@
      "duration": 120
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 0.7,
      "duration": 30
@@ -1863,6 +1876,20 @@
     },
     {
      "value": 0.2,
+     "duration": 120
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.35,
+     "duration": 30
+    },
+    {
+     "value": 0.05,
+     "duration": 60
+    },
+    {
+     "value": 0.1,
      "duration": 120
     }
    ]
@@ -1896,7 +1923,7 @@
      "duration": 90
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 0.7,
      "duration": 22.5
@@ -1907,6 +1934,20 @@
     },
     {
      "value": 0.2,
+     "duration": 90
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.35,
+     "duration": 22.5
+    },
+    {
+     "value": 0.05,
+     "duration": 45
+    },
+    {
+     "value": 0.1,
      "duration": 90
     }
    ]
@@ -1940,7 +1981,7 @@
      "duration": 60
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 1,
      "duration": 15
@@ -1951,6 +1992,20 @@
     },
     {
      "value": 0.1,
+     "duration": 60
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.5,
+     "duration": 15
+    },
+    {
+     "value": 0.05,
+     "duration": 30
+    },
+    {
+     "value": 0.05,
      "duration": 60
     }
    ]
@@ -1984,7 +2039,7 @@
      "duration": 120
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 0.7,
      "duration": 30
@@ -1995,6 +2050,20 @@
     },
     {
      "value": 0.2,
+     "duration": 120
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.35,
+     "duration": 30
+    },
+    {
+     "value": 0.05,
+     "duration": 60
+    },
+    {
+     "value": 0.1,
      "duration": 120
     }
    ]
@@ -2028,7 +2097,7 @@
      "duration": 90
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 1,
      "duration": 22.5
@@ -2039,6 +2108,20 @@
     },
     {
      "value": 0.1,
+     "duration": 90
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.5,
+     "duration": 22.5
+    },
+    {
+     "value": 0.05,
+     "duration": 45
+    },
+    {
+     "value": 0.05,
      "duration": 90
     }
    ]
@@ -2072,7 +2155,7 @@
      "duration": 90
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 1,
      "duration": 22.5
@@ -2083,6 +2166,20 @@
     },
     {
      "value": 0.1,
+     "duration": 90
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.5,
+     "duration": 22.5
+    },
+    {
+     "value": 0.05,
+     "duration": 45
+    },
+    {
+     "value": 0.05,
      "duration": 90
     }
    ]
@@ -2116,7 +2213,7 @@
      "duration": 60
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 1,
      "duration": 15
@@ -2127,6 +2224,20 @@
     },
     {
      "value": 0.1,
+     "duration": 60
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.5,
+     "duration": 15
+    },
+    {
+     "value": 0.05,
+     "duration": 30
+    },
+    {
+     "value": 0.05,
      "duration": 60
     }
    ]
@@ -2160,7 +2271,7 @@
      "duration": 90
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 0.7,
      "duration": 22.5
@@ -2171,6 +2282,20 @@
     },
     {
      "value": 0.2,
+     "duration": 90
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.35,
+     "duration": 22.5
+    },
+    {
+     "value": 0.05,
+     "duration": 45
+    },
+    {
+     "value": 0.1,
      "duration": 90
     }
    ]
@@ -2204,7 +2329,7 @@
      "duration": 60
     }
    ],
-   "debuffResistance": [
+   "repelResistance": [
     {
      "value": 1,
      "duration": 15
@@ -2215,6 +2340,20 @@
     },
     {
      "value": 0.1,
+     "duration": 60
+    }
+   ],
+   "tauntPlacateResistance": [
+    {
+     "value": 0.5,
+     "duration": 15
+    },
+    {
+     "value": 0.05,
+     "duration": 30
+    },
+    {
+     "value": 0.05,
      "duration": 60
     }
    ]
