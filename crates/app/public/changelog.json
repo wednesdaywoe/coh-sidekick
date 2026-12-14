@@ -1,4 +1,18 @@
 [
+    {
+    "date": "2026-12-14",
+    "items": [
+      { "id": "info-panel-revamp", "type": "feat", "message": "The Info panel has been reworked. A summary line under the power's name gives its total damage and main effects at a glance. Everything a power does is shown. The Enhancement Diversification breakdown has been simplified, and effects that show the same number for several types share one line. Every section can be shown or hidden with buttons at the bottom of the panel."},
+      { "id": "power-shape-popup", "type": "feat", "message": "A new section in the info panel draws a power's cone or circle to help visualize areas."},
+      { "id": "accuracy-section", "type": "feat", "message": "Accuracy now has its own section in the Info panel. When your hit chance is capped at 95%, it shows how far over the cap you are."},
+      { "id": "panels-button", "type": "feat", "message": "A Panels button in the top bar opens the list of panels, so a panel you hid is easy to bring back."},
+      { "id": "thunderspy-corrections", "type": "update", "message": "Thunderspy: many powers and enhancement sets corrected by Thunderspy's developer, so they match the server. This includes the proc chances of Lockdown, Overwhelming Force and Assassin's Mark, Call of the Sandman's heal, Energy Manipulator's stun, Winter's Bite's resistance to Slow and Recharge debuffs, the Primalist set's bonuses, and the levels at which origin enhancements can be slotted. Thank you!"},
+      { "id": "brainstorm-data-2026-12-13", "type": "update", "message": "Brainstorm (open beta) data updated to the December 13 patch. Confuse powers now warn the confused target in Hard Mode."},
+      { "id": "ageless-debuff-resistance", "type": "fix", "message": "Fixed an issue where Ageless Radial Epiphany's debuff resistance was missing from your totals."},
+      { "id": "greater-fire-sword-sets", "type": "fix", "message": "Fixed an issue where some powers were offered enhancement sets the game won't let you slot. Greater Fire Sword, for example, was offered Defense Debuff sets."},
+      { "id": "fury-slider", "type": "fix", "message": "The Fury slider in the Combat panel now only shows for builds whose inherent uses it: Brute's Fury and Sentinel's Opportunity."}
+    ]
+  },
   {
   "date": "2026-12-11",
   "items": [
