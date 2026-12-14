@@ -58,7 +58,7 @@
     "Ranged, Moderate DMG(Negative), Foe Hold, -ToHit",
     "Ranged (Cone), Minor DoT(Negative), Foe Immobilize, -ToHit, -Fly",
     "Ranged (Cone), Foe Fear, -ToHit",
-    "Ranged (Targeted AoE), Moderate DoT(Negative), Foe Absolute Hold",
+    "Ranged (Targeted AoE), Extreme DoT(Negative), Foe Absolute Hold",
     "Ranged, High DoT(Negative), Foe -ToHit",
     "Ranged (Cone), Moderate DoT(Negative), Foe -ToHit",
     "Ranged, High DMG(Negative), Foe -ToHit, Self Heal",

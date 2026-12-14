@@ -1,0 +1,23 @@
+{
+  "key": "Redirects.Confuse_Alert",
+  "display_name": "Confuse",
+  "help": "Confuse",
+  "short_help": "Confuse",
+  "icon": "tanker_melee_set.ico",
+  "powers": [
+    "Redirects.Confuse_Alert.Confuse_Alert"
+  ],
+  "available_level": [
+    0
+  ],
+  "power_display_names": [
+    "Confuse"
+  ],
+  "power_short_helps": [
+    "Confuse"
+  ],
+  "buy_requires": [],
+  "buy_requires_failed": "",
+  "specialize_at": 0,
+  "specialize_requires": []
+}

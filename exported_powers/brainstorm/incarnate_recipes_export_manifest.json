@@ -7,15 +7,15 @@
     "sources": [
       {
         "name": "bin.pigg",
-        "bytes": 11458646,
-        "modified": "2026-12-08T04:58:15Z",
-        "sha256": "d75816e8ca8b857900fcf98e1ff826cf38d2d033e2ec5604ff2ddf43207eecd6"
+        "bytes": 11457872,
+        "modified": "2026-12-13T05:08:19Z",
+        "sha256": "e1615d83bdc4982b4bc3f6eba6725fa394a857d513acc52b9093ffca7bac0a57"
       },
       {
         "name": "bin_fxinfo.pigg",
-        "bytes": 3766332,
-        "modified": "2026-12-08T03:58:33Z",
-        "sha256": "e818c88297d5ecc9c06c25a1741203c355ae65622fda21f6e40f6193efca552c"
+        "bytes": 3766178,
+        "modified": "2026-12-13T05:08:20Z",
+        "sha256": "9ff2f60c4c0cefc40ea6af8ae4f976bd5e2a5d3e576f56ec040f527f7f4fb392"
       },
       {
         "name": "bin_minimap.pigg",
@@ -31,9 +31,9 @@
       },
       {
         "name": "bin_powers.pigg",
-        "bytes": 5462188,
-        "modified": "2026-12-08T04:58:15Z",
-        "sha256": "4184020e6002d08e345934db8d0773f3dc6463eb39fcb02b1d8acf5af601b3c6"
+        "bytes": 5465005,
+        "modified": "2026-12-13T05:08:19Z",
+        "sha256": "1f822413d08d7abe36bf766a2e809b0d8b95dcd5ccde4a149a0e5f5ccdc00b32"
       },
       {
         "name": "bin_sequencers.pigg",
