@@ -154,9 +154,9 @@ pub fn Combat(database: Option<Db>) -> Element {
     // Fury is only a control for a build whose inherent actually reads the meter (Brute's Fury,
     // Sentinel's Opportunity); on every other archetype the slider moves nothing, so it is not
     // drawn. Data-derived, never an archetype-name branch.
-    let shows_fury = database.as_ref().map_or(true, |db| {
-        db.inherent_reads_runtime_key(&session.build.read(), "kRage")
-    });
+    let shows_fury = database
+        .as_ref()
+        .is_none_or(|db| db.inherent_reads_runtime_key(&session.build.read(), "kRage"));
     // Exhaustive destructure: a new `CombatContext` field breaks this build until it gets a
     // control (fail-loud — no silently-unreachable calc input).
     let CombatContext {

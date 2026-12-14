@@ -289,17 +289,8 @@ mod tests {
             "the plain version outranks its own RC"
         );
         assert!(release_is_newer("v1.2.5-rc2", "1.2.5-rc1"));
-        for junk in [
-            "<!DOCTYPE html>",
-            "",
-            "v1.2",
-            "v1.2.4.1",
-            "not-a-version",
-        ] {
-            assert!(
-                !release_is_newer(junk, "1.2.4"),
-                "{junk:?} must be silence"
-            );
+        for junk in ["<!DOCTYPE html>", "", "v1.2", "v1.2.4.1", "not-a-version"] {
+            assert!(!release_is_newer(junk, "1.2.4"), "{junk:?} must be silence");
             assert!(
                 !release_is_newer("v1.2.5", junk),
                 "own version {junk:?} must be silence"

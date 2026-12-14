@@ -143,7 +143,7 @@ fn the_default_pair_is_the_same_branch_pair() {
     // The default is one of the six enumerated pairs, so the cycler can locate it.
     let pairs = db.incarnate_crafting.pair_variants(PARAGON);
     assert!(
-        pairs.iter().any(|p| p.as_slice() == &default),
+        pairs.iter().any(|p| p.as_slice() == default),
         "default {default:?} not among {pairs:?}"
     );
 }

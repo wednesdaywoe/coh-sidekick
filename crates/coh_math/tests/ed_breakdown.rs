@@ -249,11 +249,9 @@ fn an_unaccepted_aspect_gets_no_row() {
 #[test]
 fn an_unslotted_power_has_no_breakdown() {
     let db = load();
-    assert!(
-        projected(&build(vec![None], None), &db)
-            .enhancement_breakdown
-            .is_empty()
-    );
+    assert!(projected(&build(vec![None], None), &db)
+        .enhancement_breakdown
+        .is_empty());
 }
 
 /// A preview of slots the build doesn't hold yet reads what a build holding them shows, with and
