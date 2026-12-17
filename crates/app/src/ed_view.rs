@@ -9,6 +9,7 @@ use crate::panels::stats::BuildTotals;
 use crate::shell::PowerRef;
 use coh_math::ed_breakdown::AspectBreakdown;
 use dioxus::prelude::*;
+use serde::{Deserialize, Serialize};
 
 /// The power whose ED mark is under the pointer, and where the pointer entered it.
 #[derive(Clone, PartialEq)]
@@ -174,7 +175,10 @@ pub fn EdTipHost() -> Element {
 /// `slotted → counted` — which the hover card keeps with no switch, and which the card's
 /// merged ED block offers as its third position (info-panel-revamp-9: the block that used
 /// to live on Details and the one on Info are one block now, so neither reading is lost).
-#[derive(Clone, Copy, PartialEq, Eq, Default)]
+///
+/// Serialised for [`crate::damage_metric_store`], which keeps the reader's answer across
+/// reloads. The variant names are the wire format: renaming one orphans stored answers.
+#[derive(Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum EdValue {
     Counted,
     Slotted,
@@ -206,9 +210,14 @@ impl EdValue {
 /// the full line with no switch.
 #[component]
 pub fn EdBreakdown(rows: Vec<AspectBreakdown>, #[props(default)] switch: bool) -> Element {
-    // The reader's answer lives with the block that draws the rows, not with the surface that
-    // mounts it: folding the block away and back should not lose which number they chose.
-    let mut mode = use_signal(|| EdValue::Counted);
+    // The reader's answer lives at the shell root, not in this component (unfiled-171): the
+    // block remounts whenever the card redraws — a power with no ED slotted selected and
+    // deselected, the pin toggled, the tab changed — and a component-local signal lost the
+    // choice to `Counted` on every one of them, and on every launch. A surface rendered
+    // outside the shell keeps a local answer rather than failing.
+    let pref = try_use_context::<crate::damage_metric_store::EdValuePref>().map(|pref| pref.0);
+    let local = use_signal(|| EdValue::Counted);
+    let mut mode = pref.unwrap_or(local);
     let value = if switch { mode() } else { EdValue::Both };
     rsx! {
         div { class: "ed-breakdown",

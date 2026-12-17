@@ -329,6 +329,10 @@ pub fn Shell() -> Element {
     use_context_provider(|| crate::damage_metric_store::ProcFoldPref(proc_fold));
     let breakdown = use_signal(|| false);
     use_context_provider(|| crate::damage_metric_store::BreakdownPref(breakdown));
+    // Which number the Info card's ED rows lead with. The ED block remounts on every card
+    // redraw, so the answer rides here (unfiled-171), restored below beside the breakdown.
+    let ed_value = use_signal(|| crate::ed_view::EdValue::Counted);
+    use_context_provider(|| crate::damage_metric_store::EdValuePref(ed_value));
     // Which surfaces are on the grid at all. The flag itself rides in `desktop_layout` (see
     // `GridItem::hidden`); only the modal's open state lives here, provided as context so the
     // Options entry and the all-hidden prompt in either layout root can both raise it.
@@ -1052,6 +1056,21 @@ pub fn Shell() -> Element {
             return;
         }
         crate::damage_metric_store::persist_breakdown(on);
+    });
+    let mut ed_value_restored = use_signal(|| false);
+    use_future(move || async move {
+        let mut value = ed_value;
+        if let Some(saved) = crate::damage_metric_store::load_ed_value().await {
+            value.set(saved);
+        }
+        ed_value_restored.set(true);
+    });
+    use_effect(move || {
+        let value = *ed_value.read();
+        if !*ed_value_restored.read() {
+            return;
+        }
+        crate::damage_metric_store::persist_ed_value(value);
     });
 
     // Restore the persisted picker defaults once on mount, then open the persist gate.

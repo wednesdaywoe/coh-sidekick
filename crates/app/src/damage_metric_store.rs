@@ -13,6 +13,7 @@ const KEY_DAMAGE_METRIC: &str = "sk-damage-metric";
 const KEY_PROC_DAMAGE: &str = "sk-include-proc-damage";
 const KEY_PROC_FOLD: &str = "sk-fold-proc-damage";
 const KEY_BREAKDOWN: &str = "sk-info-breakdown";
+const KEY_ED_VALUE: &str = "sk-ed-value";
 
 /// The chosen reading, provided at the shell root. A surface rendered outside the shell (a
 /// preview with no provider) falls back to [`DamageMetric::Damage`] rather than failing.
@@ -34,6 +35,12 @@ pub struct ProcFoldPref(pub Signal<bool>);
 /// columns rather than one clean line. Off by default.
 #[derive(Clone, Copy, PartialEq)]
 pub struct BreakdownPref(pub Signal<bool>);
+
+/// Which number the Info card's ED rows lead with (Counted / Slotted / Both). The block itself
+/// remounts whenever the card redraws, so the answer lives here at the shell root rather than in
+/// the component (unfiled-171).
+#[derive(Clone, Copy)]
+pub struct EdValuePref(pub Signal<crate::ed_view::EdValue>);
 
 #[derive(Serialize, Deserialize)]
 #[serde(tag = "schema_version", content = "data")]
@@ -99,6 +106,34 @@ pub fn persist_breakdown(on: bool) {
 /// The persisted Breakdown switch, or `None` (→ keep the default) for missing or corrupt state.
 pub async fn load_breakdown() -> Option<bool> {
     load_switch(KEY_BREAKDOWN).await
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(tag = "schema_version", content = "data")]
+enum StoredEdValue {
+    #[serde(rename = "1")]
+    V1 { value: crate::ed_view::EdValue },
+}
+
+/// Persist the ED display switch (fire-and-forget).
+pub fn persist_ed_value(value: crate::ed_view::EdValue) {
+    let stored = StoredEdValue::V1 { value };
+    let Ok(json) = serde_json::to_string(&stored) else {
+        return;
+    };
+    let js = format!("try {{ localStorage.setItem({KEY_ED_VALUE:?}, {json:?}); }} catch (_) {{}}");
+    crate::storage::commit(js);
+}
+
+/// The persisted ED display switch, or `None` (→ keep the default) for missing or corrupt state.
+pub async fn load_ed_value() -> Option<crate::ed_view::EdValue> {
+    let js = format!(
+        "try {{ return localStorage.getItem({KEY_ED_VALUE:?}); }} catch (_) {{ return null; }}"
+    );
+    let value = document::eval(&js).await.ok()?;
+    let text = value.as_str()?;
+    let StoredEdValue::V1 { value } = serde_json::from_str(text).ok()?;
+    Some(value)
 }
 
 fn persist_switch(key: &str, include: bool) {

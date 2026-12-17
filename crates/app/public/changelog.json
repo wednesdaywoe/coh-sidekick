@@ -1,5 +1,11 @@
 [
-    {
+  {
+  "date": "2026-12-17",
+  "items": [
+    {"id": "ed-display-memory", "type": "fix", "message": "Fixed an issue where the Enhancement Diversification breakdown forgot whether you chose Counted, Slotted or Both — it could revert on its own while you read a build, and again every time the program was opened."}
+  ]
+  },
+  {
     "date": "2026-12-14",
     "items": [
       { "id": "info-panel-revamp", "type": "feat", "message": "The Info panel has been reworked. A summary line under the power's name gives its total damage and main effects at a glance. Everything a power does is shown. The Enhancement Diversification breakdown has been simplified, and effects that show the same number for several types share one line. Every section can be shown or hidden with buttons at the bottom of the panel."},
