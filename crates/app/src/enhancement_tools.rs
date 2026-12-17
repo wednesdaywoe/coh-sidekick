@@ -231,7 +231,7 @@ impl Retune {
 }
 
 /// What the craft-level axis has to say about one piece.
-enum CraftLevel {
+pub(crate) enum CraftLevel {
     /// This piece carries no craft level to write — attuned, or an SO or a Hamidon.
     Skip,
     /// A set piece whose set is not in the loaded dataset, so its band is unknown.
@@ -246,7 +246,10 @@ enum CraftLevel {
 /// number came from; then, for a set piece, that SET's band — a level-50 piece of a set that
 /// tops out at 30 is not an item, and clamping is the game's answer here rather than a
 /// convenience (the picker clamps the same way at pick time).
-fn craft_level_for(
+///
+/// `pub(crate)` because the enhancement list reads a piece's acquisition routes at the level
+/// this decides — the list and the re-level tool must never disagree about what a piece is.
+pub(crate) fn craft_level_for(
     piece: &Enhancement,
     requested: u8,
     band: &CraftBand,

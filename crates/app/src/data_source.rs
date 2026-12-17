@@ -4,6 +4,7 @@
 //! Both decode through the same `coh_data` path; the bytes are gz-sniffed because a
 //! static host may transparently gunzip a `.gz` (Content-Encoding) before we see it.
 
+use coh_data::io_acquisition::IoAcquisition;
 use coh_data::{DatasetId, PowerDatabase};
 use std::sync::Arc;
 
@@ -48,6 +49,57 @@ async fn loading_card_on_screen() {
     let _ = dioxus::prelude::document::eval(JS).await;
 }
 
+/// The IO-acquisition map for one dataset — the routes the dataset's own recipe data states,
+/// which the converter ships beside the bundle, never inside it. Loaded lazily by the
+/// enhancement list rather than at startup: the bundle is one gzip every session parses, and a
+/// map no build reads until it opens a shopping list must not ride that parse.
+pub async fn load_io_acquisition(id: DatasetId) -> Result<Arc<IoAcquisition>, String> {
+    let bytes = io_acquisition_bytes(id).await?;
+    // The same gzip sniff the bundle gets: a static host may transparently gunzip before we
+    // see it, and the JSON underneath parses through the same serde shape either way.
+    let acquisition = if bytes.starts_with(&[0x1f, 0x8b]) {
+        coh_data::io_acquisition::io_acquisition(&bytes)?
+    } else {
+        serde_json::from_str(std::str::from_utf8(&bytes).map_err(|e| e.to_string())?)
+            .map_err(|e| e.to_string())?
+    };
+    Ok(Arc::new(acquisition))
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+async fn io_acquisition_bytes(id: DatasetId) -> Result<Vec<u8>, String> {
+    Ok(match id {
+        DatasetId::Homecoming => {
+            include_bytes!("../assets/contract/homecoming/io-acquisition.json.gz").to_vec()
+        }
+        DatasetId::Rebirth => {
+            include_bytes!("../assets/contract/rebirth/io-acquisition.json.gz").to_vec()
+        }
+        DatasetId::Thunderspy => {
+            include_bytes!("../assets/contract/thunderspy/io-acquisition.json.gz").to_vec()
+        }
+        DatasetId::Brainstorm => {
+            include_bytes!("../assets/contract/brainstorm/io-acquisition.json.gz").to_vec()
+        }
+    })
+}
+
+#[cfg(target_arch = "wasm32")]
+async fn io_acquisition_bytes(id: DatasetId) -> Result<Vec<u8>, String> {
+    use dioxus::prelude::*;
+    static HC: Asset = asset!("/assets/contract/homecoming/io-acquisition.json.gz");
+    static RB: Asset = asset!("/assets/contract/rebirth/io-acquisition.json.gz");
+    static TS: Asset = asset!("/assets/contract/thunderspy/io-acquisition.json.gz");
+    static BS: Asset = asset!("/assets/contract/brainstorm/io-acquisition.json.gz");
+    let url = match id {
+        DatasetId::Homecoming => HC.to_string(),
+        DatasetId::Rebirth => RB.to_string(),
+        DatasetId::Thunderspy => TS.to_string(),
+        DatasetId::Brainstorm => BS.to_string(),
+    };
+    fetch_asset(&url).await
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 async fn bundle_bytes(id: DatasetId) -> Result<Vec<u8>, String> {
     Ok(match id {
@@ -77,7 +129,13 @@ async fn bundle_bytes(id: DatasetId) -> Result<Vec<u8>, String> {
         DatasetId::Thunderspy => TS.to_string(),
         DatasetId::Brainstorm => BS.to_string(),
     };
-    let resp = gloo_net::http::Request::get(&url)
+    fetch_asset(&url).await
+}
+
+/// One asset fetch, however many assets there are — the response handling spelled once.
+#[cfg(target_arch = "wasm32")]
+async fn fetch_asset(url: &str) -> Result<Vec<u8>, String> {
+    let resp = gloo_net::http::Request::get(url)
         .send()
         .await
         .map_err(|e| e.to_string())?;

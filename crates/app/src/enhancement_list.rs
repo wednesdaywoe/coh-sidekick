@@ -75,13 +75,18 @@
 use crate::build_session::BuildSession;
 use crate::cloud::account::Account;
 use crate::cloud::auction::{self, PriceRow};
+use crate::data_source;
+use crate::enhancement_tools::{craft_level_for, CraftLevel};
 use crate::floating::FloatingPanel;
 use crate::naming;
+use crate::picker_defaults::CraftBand;
 use crate::shell::Db;
-use coh_data::boost_index::BoostIndex;
+use coh_data::boost_index::{BoostEntry, BoostIndex};
+use coh_data::io_acquisition::{IoAcquisition, IoRoute};
 use coh_data::{CharacterState, Enhancement, EnhancementKind, PowerDatabase};
 use dioxus::prelude::*;
 use std::collections::{BTreeMap, HashMap};
+use std::sync::Arc;
 
 // ============================================================
 // The list.
@@ -125,6 +130,11 @@ pub struct Item {
     /// piece or special, not a Homecoming build, or a piece the boost index cannot name
     /// ([`auction::identifier_for`]).
     pub auction_id: Option<String>,
+    /// The routes the dataset's own recipe data states for this piece
+    /// ([`acquisition_paths`]): the craft at its level, or an attuned piece's level-1
+    /// attunement and vendor rows. Empty when the dataset states none — which includes the
+    /// specials and origins, pieces no lookup names a recipe for.
+    pub acquisition: Vec<IoRoute>,
 }
 
 impl Item {
@@ -189,7 +199,14 @@ impl ShoppingList {
     /// Walks [`CharacterState::all_selected`] rather than naming the buckets, so a pick that
     /// lives somewhere the beta's five-bucket walk did not reach — a granted inherent — is on
     /// the list like any other.
-    pub fn build(build: &CharacterState, database: &PowerDatabase) -> Self {
+    ///
+    /// `acquisition` is the dataset's IO-acquisition map, `None` until the list's lazy load
+    /// lands; rows then carry no paths, and say nothing rather than guess.
+    pub fn build(
+        build: &CharacterState,
+        database: &PowerDatabase,
+        acquisition: Option<&IoAcquisition>,
+    ) -> Self {
         let mut groups: std::collections::BTreeMap<GroupKey, Item> =
             std::collections::BTreeMap::new();
         let mut total_pieces = 0;
@@ -201,7 +218,7 @@ impl ShoppingList {
         for power in build.all_selected() {
             for enhancement in power.slots.iter().flatten() {
                 total_pieces += 1;
-                let (key, item) = describe(enhancement, build.level, database, index);
+                let (key, item) = describe(enhancement, build.level, database, index, acquisition);
                 groups
                     .entry(key)
                     .and_modify(|existing| existing.count += 1)
@@ -266,7 +283,11 @@ impl PowerList {
     /// One section per power with anything slotted, in the order the powers are taken. Ties —
     /// two powers at one level, or the level-0 auto grants — keep the build's own bucket order,
     /// which is the order the planner draws them in.
-    pub fn build(build: &CharacterState, database: &PowerDatabase) -> Self {
+    pub fn build(
+        build: &CharacterState,
+        database: &PowerDatabase,
+        acquisition: Option<&IoAcquisition>,
+    ) -> Self {
         let index = database
             .boost_index
             .as_ref()
@@ -283,7 +304,8 @@ impl PowerList {
             .map(|power| {
                 let mut groups: BTreeMap<GroupKey, Item> = BTreeMap::new();
                 for enhancement in power.slots.iter().flatten() {
-                    let (key, item) = describe(enhancement, build.level, database, index);
+                    let (key, item) =
+                        describe(enhancement, build.level, database, index, acquisition);
                     groups
                         .entry(key)
                         .and_modify(|existing| existing.count += 1)
@@ -365,6 +387,7 @@ fn describe(
     character_level: u8,
     database: &PowerDatabase,
     index: Option<&BoostIndex>,
+    acquisition: Option<&IoAcquisition>,
 ) -> (GroupKey, Item) {
     let label = naming::enhancement_name(enhancement).to_string();
     let qualifiers = naming::enhancement_qualifiers(enhancement);
@@ -455,8 +478,112 @@ fn describe(
         auction_id: index.and_then(|index| {
             auction::identifier_for(enhancement, enhancement.level, character_level, index)
         }),
+        acquisition: acquisition
+            .map(|map| acquisition_paths(enhancement, character_level, database, map))
+            .unwrap_or_default(),
     };
     (key, item)
+}
+
+/// How the dataset's own recipe data delivers one slotted piece: the routes the dataset
+/// states for the piece's record.
+///
+/// A set piece joins through the boost index to the record the auction column names —
+/// [`BoostIndex::io_set_records`] narrowed by the piece's attunement, the same narrowing
+/// [`auction::identifier_for`] applies, refusing rather than guessing when none matches —
+/// and a common through its level-scaling template ([`BoostIndex::common_io_template`]).
+/// The record's routes are then read at the piece's own craft level: its stored level, or
+/// the build's when it defers, through the planner's clamps ([`craft_level_for`]), so a
+/// piece cannot be read from one level's recipe here and re-crafted at another there. A
+/// crafted piece whose level states no recipe lists none, honestly, rather than borrowing
+/// a neighbour's.
+///
+/// An attuned piece carries no craft level; the dataset states its routes — the alt-table
+/// attunement row and, where it states one, a vendor's — at level 1, and a handful of
+/// records repeat the same empty alt-table row once per craft level (246 such rows in every
+/// dataset, none stating materials), which the level-1 read reads past.
+///
+/// Specials and origins list none: the routes the dataset holds for them (the prestige
+/// family's empty influence rows; the ticket stores' rows, which no lookup names a piece
+/// for) are not pieces this join can reach, and a guess would be a lie.
+pub fn acquisition_paths(
+    enhancement: &Enhancement,
+    character_level: u8,
+    database: &PowerDatabase,
+    acquisition: &IoAcquisition,
+) -> Vec<IoRoute> {
+    let Some(index) = database.boost_index.as_ref() else {
+        return Vec::new();
+    };
+    let routes = match &enhancement.kind {
+        EnhancementKind::IoSet {
+            set_id, piece_num, ..
+        } => {
+            let record = index
+                .io_set_records(set_id, *piece_num)
+                .iter()
+                .find(|name| {
+                    matches!(
+                        index.get(name),
+                        Some(BoostEntry::IoSet { attuned, .. }) if *attuned == enhancement.attuned
+                    )
+                });
+            let Some(record) = record else {
+                return Vec::new();
+            };
+            let Some(routes) = acquisition.routes(record) else {
+                return Vec::new();
+            };
+            routes
+        }
+        EnhancementKind::GenericIo { stat, .. } => {
+            let Ok(record) = index.common_io_template(stat) else {
+                return Vec::new();
+            };
+            let Some(routes) = acquisition.routes(record) else {
+                return Vec::new();
+            };
+            routes
+        }
+        EnhancementKind::Special { .. } | EnhancementKind::Origin { .. } => return Vec::new(),
+    };
+
+    if enhancement.attuned {
+        return routes
+            .iter()
+            .filter(|route| route.level == 1)
+            .cloned()
+            .collect();
+    }
+    let Some(level) = effective_craft_level(enhancement, character_level, database) else {
+        return Vec::new();
+    };
+    routes
+        .iter()
+        .filter(|route| route.level == level)
+        .cloned()
+        .collect()
+}
+
+/// The craft level to read a piece's routes at: its own, or the build's when it defers —
+/// resolved through [`craft_level_for`], the picker's and the re-level tool's own rule, so
+/// the list and the tool never disagree about what a piece is. `None` when the piece
+/// carries no craft level to read or the dataset states no band.
+fn effective_craft_level(
+    enhancement: &Enhancement,
+    character_level: u8,
+    database: &PowerDatabase,
+) -> Option<u32> {
+    let band = CraftBand::from_boost_index(database.boost_index.as_ref())?;
+    // The deferral resolves to the build's level, the way the calc resolves it.
+    let requested = enhancement.level.map_or(character_level, |level| level.get());
+    match craft_level_for(enhancement, requested, &band, database.io_sets.as_ref()) {
+        CraftLevel::At(level) => Some(u32::from(level.get())),
+        // A set the dataset does not carry: no band to clamp into, so the piece's own level
+        // stands and the route table either states one at it or does not.
+        CraftLevel::Unresolved => Some(u32::from(requested)),
+        CraftLevel::Skip => None,
+    }
 }
 
 /// One piece, in one configuration, spelled from the fields the `.skif` writes for it — so the
@@ -745,13 +872,34 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
     // A memo, not a signal: the list is a pure function of the build and the dataset, and
     // derived state that is STORED is state that can be stale.
     let power_database = database.clone();
+    // The acquisition map, loaded when the list opens: the routes are read row by row, and
+    // the startup bundle parse must not carry a map no build reads until it opens a shopping
+    // list. Rows render without paths until it lands, the way prices render before they land.
+    let dataset_database = database.clone();
+    let dataset = use_memo(move || dataset_database.as_ref().and_then(|db| db.0.dataset_id()));
+    let acquisition = use_resource(move || {
+        let dataset = dataset();
+        async move {
+            match dataset {
+                Some(id) => data_source::load_io_acquisition(id).await.ok(),
+                None => None,
+            }
+        }
+    });
+    let acquisition_landed = move || -> Option<Arc<IoAcquisition>> {
+        acquisition.read().as_ref().and_then(|loaded| loaded.clone())
+    };
     let list = use_memo(move || match &database {
-        Some(database) => ShoppingList::build(&session.build.read(), &database.0),
+        Some(database) => {
+            let acquisition = acquisition_landed();
+            ShoppingList::build(&session.build.read(), &database.0, acquisition.as_deref())
+        }
         None => ShoppingList::default(),
     });
     let by_power = use_memo(move || match (&power_database, order()) {
         (Some(database), ListOrder::ByPower) => {
-            PowerList::build(&session.build.read(), &database.0)
+            let acquisition = acquisition_landed();
+            PowerList::build(&session.build.read(), &database.0, acquisition.as_deref())
         }
         _ => PowerList::default(),
     });
@@ -1104,7 +1252,7 @@ mod tests {
     }"#;
 
     fn keys(build: &CharacterState, database: &PowerDatabase) -> Vec<String> {
-        ShoppingList::build(build, database)
+        ShoppingList::build(build, database, None)
             .items()
             .map(|item| item.key.clone())
             .collect()
@@ -1139,8 +1287,212 @@ mod tests {
     fn a_set_heading_names_its_category() {
         let database = homecoming();
         let build = skif::decode(FILE, &database).expect("decodes").build;
-        let list = ShoppingList::build(&build, &database);
+        let list = ShoppingList::build(&build, &database, None);
         assert_eq!(list.sections[0].heading, "Absolute Amazement - Stuns");
+    }
+
+    /// The acquisition map as it ships, read from the committed contract — the same bytes the
+    /// app embeds and fetches.
+    fn acquisition() -> IoAcquisition {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../contract/homecoming/io-acquisition.json.gz");
+        let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("read {path:?}: {e}"));
+        coh_data::io_acquisition::io_acquisition(&bytes).expect("map loads")
+    }
+
+    /// One piece of every kind, and what the dataset itself states for it: the set piece's
+    /// level-50 invention craft with its materials and cost, the common's template craft at
+    /// its level, and none for the special and the origin — pieces no lookup names a recipe
+    /// for, which say so honestly rather than borrowing a neighbour's.
+    #[test]
+    fn a_row_states_the_routes_the_dataset_lists_for_its_piece() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+
+        let piece = list
+            .items()
+            .find(|item| item.group.starts_with("Absolute Amazement"))
+            .expect("the set piece");
+        assert_eq!(piece.acquisition.len(), 1, "{:?}", piece.acquisition);
+        let craft = &piece.acquisition[0];
+        assert_eq!(craft.level, 50);
+        assert_eq!(craft.workshops, ["Worktable_Invention"]);
+        assert!(craft
+            .ingredients
+            .contains(&("S_PsionicThreatReport".to_string(), 1)));
+        assert!(craft.cost.contains(&"600000".to_string()));
+
+        // The common joins through its template and reads the step at or below its level.
+        let common = list
+            .items()
+            .find(|item| item.group == "Generic IOs")
+            .expect("the common");
+        assert!(!common.acquisition.is_empty());
+        assert!(common
+            .acquisition
+            .iter()
+            .all(|route| route.level == 50 && !route.ingredients.is_empty()));
+        assert!(common
+            .acquisition
+            .iter()
+            .any(|route| route
+                .ingredients
+                .contains(&("S_Fortune".to_string(), 1))));
+
+        let special = list
+            .items()
+            .find(|item| item.key.starts_with("special:"))
+            .expect("the special");
+        assert!(special.acquisition.is_empty(), "no Hamidon recipe is stated");
+
+        let origin = list
+            .items()
+            .find(|item| item.group == "SO Enhancements")
+            .expect("the origin");
+        assert!(origin.acquisition.is_empty(), "no lookup names an origin piece");
+    }
+
+    /// An attuned piece carries no craft level to read: it gets the level-1 rows the dataset
+    /// states for it — the alt-table attunement row and the vendor row where one is stated —
+    /// and reads past the per-level empty repeats a handful of records carry (the Overwhelming
+    /// Force record states 43 routes; the level-1 read is the piece, not the artifact).
+    #[test]
+    fn an_attuned_piece_reads_its_level_one_routes() {
+        let database = homecoming();
+        let map = acquisition();
+        let file = r#"{
+          "version": 5,
+          "build": {
+            "dataset": "homecoming",
+            "archetype": "tanker",
+            "level": 50,
+            "primary": {
+              "id": "tanker/stone-armor",
+              "powers": [{
+                "internalName": "Granite_Armor",
+                "level": 26,
+                "slots": [
+                  { "type": "io-set", "setId": "overwhelming_force", "pieceNum": 1, "attuned": true },
+                  { "type": "io-set", "setId": "absolute_amazement", "pieceNum": 1, "attuned": true }
+                ]
+              }]
+            },
+            "secondary": { "id": "tanker/super-strength" }
+          }
+        }"#;
+        let build = skif::decode(file, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+
+        let force = list
+            .items()
+            .find(|item| item.key.contains("set:overwhelming_force:1"))
+            .expect("the Overwhelming Force piece");
+        assert_eq!(force.acquisition.len(), 2, "{:?}", force.acquisition);
+        assert!(force.acquisition.iter().all(|route| route.level == 1));
+        let alt = force
+            .acquisition
+            .iter()
+            .find(|route| route.workshops == ["Worktable_Alt"])
+            .expect("the attunement row");
+        assert!(alt.ingredients.is_empty() && alt.cost.is_empty());
+        let vendor = force
+            .acquisition
+            .iter()
+            .find(|route| route.workshops == ["Worktable_Merit"])
+            .expect("the vendor row the dataset states");
+        assert!(vendor
+            .ingredients
+            .contains(&("S_MeritReward".to_string(), 100)));
+
+        // A piece whose record states no vendor row gets the attunement row alone.
+        let amazement = list
+            .items()
+            .find(|item| item.key.contains("set:absolute_amazement:1"))
+            .expect("the attuned Amazement piece");
+        assert_eq!(amazement.acquisition.len(), 1, "{:?}", amazement.acquisition);
+        assert_eq!(amazement.acquisition[0].workshops, ["Worktable_Alt"]);
+        assert!(amazement.acquisition[0].ingredients.is_empty());
+    }
+
+    /// A piece with no stored level defers to the build's, and the planner's clamps bring it
+    /// into the set's band: an Achilles' Heel piece on a level-50 build reads the level-20
+    /// craft — the level the game actually has it at, the set topping out at 20 — through the
+    /// same [`craft_level_for`] the re-level tool decides by.
+    #[test]
+    fn a_deferred_level_reads_the_recipe_the_clamps_land_on() {
+        let database = homecoming();
+        let map = acquisition();
+        let file = r#"{
+          "version": 5,
+          "build": {
+            "dataset": "homecoming",
+            "archetype": "tanker",
+            "level": 50,
+            "primary": {
+              "id": "tanker/stone-armor",
+              "powers": [{
+                "internalName": "Granite_Armor",
+                "level": 26,
+                "slots": [
+                  { "type": "io-set", "setId": "achilles_heel", "pieceNum": 1 }
+                ]
+              }]
+            },
+            "secondary": { "id": "tanker/super-strength" }
+          }
+        }"#;
+        let build = skif::decode(file, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let item = list.items().next().expect("one row");
+        assert_eq!(item.acquisition.len(), 1, "{:?}", item.acquisition);
+        let craft = &item.acquisition[0];
+        assert_eq!(craft.level, 20);
+        assert_eq!(craft.workshops, ["Worktable_Invention"]);
+        assert!(craft
+            .ingredients
+            .contains(&("S_RuneboundArmor".to_string(), 1)));
+        assert!(craft.cost.contains(&"34500".to_string()));
+    }
+
+    /// A common IO defers to the build's level and lands on a roster step: a level-47 build's
+    /// Run Speed IO is the level-45 craft, because a common exists only at the roster's own
+    /// levels — the BOOST-6 step the picker follows, read here rather than restated.
+    #[test]
+    fn a_common_defers_to_a_roster_step() {
+        let database = homecoming();
+        let map = acquisition();
+        let file = r#"{
+          "version": 5,
+          "build": {
+            "dataset": "homecoming",
+            "archetype": "tanker",
+            "level": 47,
+            "primary": {
+              "id": "tanker/stone-armor",
+              "powers": [{
+                "internalName": "Granite_Armor",
+                "level": 26,
+                "slots": [
+                  { "type": "io-generic", "stat": "Run Speed" }
+                ]
+              }]
+            },
+            "secondary": { "id": "tanker/super-strength" }
+          }
+        }"#;
+        let build = skif::decode(file, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let item = list.items().next().expect("one row");
+        assert!(!item.acquisition.is_empty());
+        assert!(item
+            .acquisition
+            .iter()
+            .all(|route| route.level == 45 && route.workshops == ["Worktable_Invention"]));
+        assert!(item.acquisition[0]
+            .ingredients
+            .contains(&("S_NevermeltingIce".to_string(), 1)));
     }
 
     fn row(estimate: Option<i64>) -> Option<PriceRow> {
@@ -1163,7 +1515,7 @@ mod tests {
     fn a_homecoming_build_asks_for_its_set_pieces_specials_and_materials() {
         let database = homecoming();
         let build = skif::decode(FILE, &database).expect("decodes").build;
-        let list = ShoppingList::build(&build, &database);
+        let list = ShoppingList::build(&build, &database, None);
         assert!(list.priced);
 
         let priced: Vec<String> = list.items().filter_map(|i| i.auction_id.clone()).collect();
@@ -1208,7 +1560,7 @@ mod tests {
           }
         }"#;
         let build = skif::decode(file, &database).expect("decodes").build;
-        let list = ShoppingList::build(&build, &database);
+        let list = ShoppingList::build(&build, &database, None);
         let item = list.items().next().expect("one row").clone();
         assert_eq!(item.count, 2);
         let id = item.auction_id.clone().expect("the conduit is priced");
@@ -1230,7 +1582,7 @@ mod tests {
     fn the_cost_follows_the_ticks_and_names_what_it_left_out() {
         let database = homecoming();
         let build = skif::decode(FILE, &database).expect("decodes").build;
-        let list = ShoppingList::build(&build, &database);
+        let list = ShoppingList::build(&build, &database, None);
         let piece = list.items().find_map(|i| i.auction_id.clone()).unwrap();
         let key = list
             .items()
@@ -1319,8 +1671,8 @@ mod tests {
     fn the_power_view_reads_in_level_order_and_shares_the_ticks() {
         let database = homecoming();
         let build = skif::decode(TWO_POWERS, &database).expect("decodes").build;
-        let list = ShoppingList::build(&build, &database);
-        let powers = PowerList::build(&build, &database);
+        let list = ShoppingList::build(&build, &database, None);
+        let powers = PowerList::build(&build, &database, None);
 
         let headings: Vec<&str> = powers.sections.iter().map(|s| s.heading.as_str()).collect();
         assert_eq!(headings.len(), 2, "{headings:?}");
