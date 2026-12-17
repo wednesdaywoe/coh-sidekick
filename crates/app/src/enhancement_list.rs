@@ -85,7 +85,7 @@ use coh_data::boost_index::{BoostEntry, BoostIndex};
 use coh_data::io_acquisition::{IoAcquisition, IoRoute};
 use coh_data::{CharacterState, Enhancement, EnhancementKind, PowerDatabase};
 use dioxus::prelude::*;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
 // ============================================================
@@ -647,6 +647,90 @@ fn route_lines(acquisition: &[IoRoute]) -> Vec<String> {
     lines
 }
 
+/// The store tables: the workshops whose rows state currency rather than salvage. The
+/// vocabulary is the dataset's own and closed — an attuned piece's vendor row sits on one of
+/// these per fork (`Worktable_HAM` on Rebirth and Thunderspy) — and a table outside the list
+/// states nothing this aggregate knows how to read, so it contributes nothing, the way the
+/// attunement row states no materials.
+const STORE_WORKSHOPS: [&str; 7] = [
+    "Worktable_Merit",
+    "Worktable_Ticket",
+    "Worktable_AstralMerit",
+    "Worktable_PVPMerit",
+    "Worktable_VigilanteMerit",
+    "Worktable_Influence",
+    "Worktable_HAM",
+];
+
+/// One row of the Materials block: how much of one salvage, or one store currency, the
+/// remaining pieces ask for, named as players write it.
+#[derive(Clone, PartialEq, Debug)]
+struct MaterialRow {
+    name: String,
+    count: i64,
+    /// True for a store currency (merit, ticket); false for salvage.
+    currency: bool,
+}
+
+/// What the remaining pieces ask for, totalled: the salvage of every remaining crafted copy
+/// plus the vendor currency an attuned piece states, salvage rows first and store-currency
+/// rows after, each by count descending then name ascending — the order a shopping trip reads
+/// in. A crafted piece contributes its one salvage set times its remaining copies: the dataset
+/// states duplicate recipe rows at the same level with the same salvage at two costs, and a
+/// piece is crafted once, so each distinct set counts once. Ticks subtract through the list's
+/// own remaining arithmetic.
+fn material_totals(list: &ShoppingList, acquired: &Acquired) -> Vec<MaterialRow> {
+    let mut salvage: BTreeMap<String, i64> = BTreeMap::new();
+    let mut currency: BTreeMap<String, i64> = BTreeMap::new();
+    for section in &list.sections {
+        for item in &section.items {
+            let remaining = (item.count - acquired_count(acquired, item)) as i64;
+            if remaining == 0 {
+                continue;
+            }
+            let mut seen: BTreeSet<Vec<(String, i64)>> = BTreeSet::new();
+            for route in &item.acquisition {
+                let workshop = route
+                    .workshops
+                    .first()
+                    .map(String::as_str)
+                    .unwrap_or("");
+                let is_store = STORE_WORKSHOPS.contains(&workshop);
+                if workshop != "Worktable_Invention" && !is_store {
+                    continue;
+                }
+                let ing: Vec<(String, i64)> = route
+                    .ingredients
+                    .iter()
+                    .map(|(id, amount)| (id.clone(), *amount as i64))
+                    .collect();
+                if ing.is_empty() || !seen.insert(ing.clone()) {
+                    continue;
+                }
+                let into = if is_store { &mut currency } else { &mut salvage };
+                for (id, amount) in ing {
+                    *into.entry(naming::salvage_name(&id)).or_default() += amount * remaining;
+                }
+            }
+        }
+    }
+    let rows = |map: BTreeMap<String, i64>, currency: bool| {
+        let mut rows: Vec<MaterialRow> = map
+            .into_iter()
+            .map(|(name, count)| MaterialRow {
+                name,
+                count,
+                currency,
+            })
+            .collect();
+        rows.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.name.cmp(&b.name)));
+        rows
+    };
+    let mut out = rows(salvage, false);
+    out.extend(rows(currency, true));
+    out
+}
+
 /// One piece, in one configuration, spelled from the fields the `.skif` writes for it — so the
 /// key a tick was saved under is the key the reopened build produces.
 fn purchase_key(enhancement: &Enhancement) -> String {
@@ -753,6 +837,17 @@ impl ShoppingList {
                 for route in route_lines(&item.acquisition) {
                     lines.push(format!("      {route}"));
                 }
+            }
+            lines.push(String::new());
+        }
+
+        // The Materials block after the rows, in the block's own order: one paste carries the
+        // whole shopping trip, pieces and materials alike.
+        let materials = material_totals(self, acquired);
+        if !materials.is_empty() {
+            lines.push("Materials".to_string());
+            for row in &materials {
+                lines.push(format!("  {} {}", row.count, row.name));
             }
             lines.push(String::new());
         }
@@ -1621,6 +1716,124 @@ mod tests {
 
         let lines = route_lines(&[craft.clone(), craft.clone(), vendor]);
         assert_eq!(lines.len(), 2, "a recipe that reads alike is one line: {lines:?}");
+    }
+
+    /// The total of what the remaining pieces ask for: each crafted piece's one salvage set —
+    /// the Defense common states two level-50 recipe rows with the same salvage at two costs
+    /// and counts once — the set piece's own craft, nothing from the special or the origin,
+    /// and no currency unless a record states a vendor row. The order is the shopping trip's:
+    /// count descending, then name ascending, within each kind.
+    #[test]
+    fn the_materials_total_once_per_remaining_copy() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let totals = material_totals(&list, &Acquired::new());
+
+        let row = |name: &str| totals.iter().find(|row| row.name == name);
+        assert_eq!(row("Psionic Threat Report").map(|row| row.count), Some(1));
+        assert_eq!(row("Fortune").map(|row| row.count), Some(1));
+        assert!(
+            row("Merit Reward").is_none(),
+            "no record in this build states a vendor row"
+        );
+        for window in totals.windows(2) {
+            let (a, b) = (&window[0], &window[1]);
+            if a.currency != b.currency {
+                continue;
+            }
+            assert!(
+                b.count < a.count || (b.count == a.count && a.name <= b.name),
+                "unordered materials: {a:?} then {b:?}"
+            );
+        }
+    }
+
+    /// An attuned piece contributes only the vendor currency its record states — the
+    /// Overwhelming Force record's level-1 vendor row — and its attunement row, which states
+    /// no materials, contributes nothing beside it.
+    #[test]
+    fn an_attuned_piece_contributes_its_vendor_currency() {
+        let database = homecoming();
+        let map = acquisition();
+        let file = r#"{
+          "version": 5,
+          "build": {
+            "dataset": "homecoming",
+            "archetype": "tanker",
+            "level": 50,
+            "primary": {
+              "id": "tanker/stone-armor",
+              "powers": [{
+                "internalName": "Granite_Armor",
+                "level": 26,
+                "slots": [
+                  { "type": "io-set", "setId": "overwhelming_force", "pieceNum": 1, "attuned": true }
+                ]
+              }]
+            },
+            "secondary": { "id": "tanker/super-strength" }
+          }
+        }"#;
+        let build = skif::decode(file, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        assert_eq!(
+            material_totals(&list, &Acquired::new()),
+            vec![MaterialRow {
+                name: "Merit Reward".to_string(),
+                count: 100,
+                currency: true,
+            }]
+        );
+    }
+
+    /// Ticking a row takes its salvage out of the totals: the aggregate reads off the
+    /// remaining copies, the list's own arithmetic.
+    #[test]
+    fn a_tick_drops_its_salvage_from_the_totals() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let key = list
+            .items()
+            .find(|item| item.key.contains("set:absolute_amazement:1"))
+            .expect("the set piece")
+            .key
+            .clone();
+        let mut acquired = Acquired::new();
+        acquired.insert(key, 1);
+        let totals = material_totals(&list, &acquired);
+        assert!(
+            totals.iter().all(|row| row.name != "Psionic Threat Report"),
+            "the ticked piece's salvage is still in the totals: {totals:?}"
+        );
+        assert_eq!(
+            totals
+                .iter()
+                .find(|row| row.name == "Fortune")
+                .map(|row| row.count),
+            Some(1),
+            "the unticked piece's salvage is gone"
+        );
+    }
+
+    /// The copy carries the Materials block after the rows: one paste is the whole shopping
+    /// trip, pieces and materials alike.
+    #[test]
+    fn the_copy_carries_the_materials_block() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let acquired = Acquired::new();
+        let sections = list.sections.clone();
+        let shares = list.shares(&acquired);
+        let text = list.to_text(&acquired, None, &sections, &shares, false);
+        let at = text.find("Materials").expect("the Materials block in the copy");
+        assert!(text[at..].contains("1 Psionic Threat Report"));
+        assert!(text[at..].contains("1 Fortune"));
     }
 
     fn row(estimate: Option<i64>) -> Option<PriceRow> {
