@@ -1819,6 +1819,81 @@ mod tests {
         );
     }
 
+    /// Currency accumulates across the copies of a row: two attuned pieces of the same
+    /// configuration are one row two deep, and the vendor currency totals for both.
+    #[test]
+    fn the_currency_totals_accumulate_across_copies() {
+        let database = homecoming();
+        let map = acquisition();
+        let file = r#"{
+          "version": 5,
+          "build": {
+            "dataset": "homecoming",
+            "archetype": "tanker",
+            "level": 50,
+            "primary": {
+              "id": "tanker/stone-armor",
+              "powers": [{
+                "internalName": "Granite_Armor",
+                "level": 26,
+                "slots": [
+                  { "type": "io-set", "setId": "overwhelming_force", "pieceNum": 1, "attuned": true },
+                  { "type": "io-set", "setId": "overwhelming_force", "pieceNum": 1, "attuned": true }
+                ]
+              }]
+            },
+            "secondary": { "id": "tanker/super-strength" }
+          }
+        }"#;
+        let build = skif::decode(file, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        assert_eq!(
+            material_totals(&list, &Acquired::new()),
+            vec![MaterialRow {
+                name: "Merit Reward".to_string(),
+                count: 200,
+                currency: true,
+            }]
+        );
+    }
+
+    /// A build whose pieces state no recipe states no block: the copy carries rows and
+    /// nothing else, rather than an empty Materials heading.
+    #[test]
+    fn the_copy_drops_the_materials_block_when_nothing_is_stated() {
+        let database = homecoming();
+        let map = acquisition();
+        let file = r#"{
+          "version": 5,
+          "build": {
+            "dataset": "homecoming",
+            "archetype": "tanker",
+            "level": 50,
+            "primary": {
+              "id": "tanker/stone-armor",
+              "powers": [{
+                "internalName": "Granite_Armor",
+                "level": 26,
+                "slots": [
+                  { "type": "origin", "stat": "Defense", "tier": "SO", "relativeLevel": 1 }
+                ]
+              }]
+            },
+            "secondary": { "id": "tanker/super-strength" }
+          }
+        }"#;
+        let build = skif::decode(file, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let acquired = Acquired::new();
+        let sections = list.sections.clone();
+        let shares = list.shares(&acquired);
+        let text = list.to_text(&acquired, None, &sections, &shares, false);
+        assert!(
+            !text.contains("Materials"),
+            "a build stating no recipe still grew a block: {text}"
+        );
+    }
+
     /// The copy carries the Materials block after the rows: one paste is the whole shopping
     /// trip, pieces and materials alike.
     #[test]
