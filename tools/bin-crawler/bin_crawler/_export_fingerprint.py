@@ -171,9 +171,19 @@ def incarnate_recipes_fingerprint(pkg_root: Path | None = None) -> str:
     return _fingerprint(root, _package_py_files(root))
 
 
+def io_recipes_fingerprint(pkg_root: Path | None = None) -> str:
+    """sha256 of the io-acquisition exporter's source: every .py in the package.
+
+    Equal to the other fingerprints by construction — see the module docstring.
+    """
+    root = pkg_root or _PKG_ROOT
+    return _fingerprint(root, _package_py_files(root))
+
+
 if __name__ == "__main__":
     print(f"parser_fingerprint   {parser_fingerprint()}")
     print(f"classes_fingerprint  {classes_fingerprint()}")
     print(f"entities_fingerprint {entities_fingerprint()}")
     print(f"salvage_fingerprint  {salvage_fingerprint()}")
     print(f"incarnate_recipes_fingerprint {incarnate_recipes_fingerprint()}")
+    print(f"io_recipes_fingerprint {io_recipes_fingerprint()}")

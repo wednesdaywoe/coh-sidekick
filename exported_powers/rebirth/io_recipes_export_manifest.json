@@ -1,0 +1,19 @@
+{
+  "schema": "bin-crawler-export-manifest/3",
+  "io_recipes_fingerprint": "c857a87aab43dafdaf64d5a4826cbb25bc3919ab78e05e4b828a10bc6820f7af",
+  "source": {
+    "assets_dir": "/mnt/games-1tb/Games/coh-sweettea/drive_c/users/jiiwii/AppData/Local/Thunderspy Gaming/Sweet Tea/rebirth",
+    "shard": "rebirth",
+    "sources": [
+      {
+        "name": "z_rebirth_bin.pigg",
+        "bytes": 40646579,
+        "modified": "2026-11-29T12:12:33Z",
+        "sha256": "26631813ae71c6ea851cf8e4afa4088a0a59104c2ec3f06d9f476bc23b97e7a2"
+      }
+    ]
+  },
+  "content_digest": "dcbfe2365998b609b86e5141f898fd37003799da2c20adb8fce15f1b4b77f8ea",
+  "file_count": 1,
+  "io_recipes_records": 23098
+}

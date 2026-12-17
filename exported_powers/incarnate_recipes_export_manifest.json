@@ -1,21 +1,21 @@
 {
   "schema": "bin-crawler-export-manifest/3",
-  "incarnate_recipes_fingerprint": "c6d47adc3af7c156b424b5cb5c384d76ce2049c0359c1dd15e6cca79c6a27056",
+  "incarnate_recipes_fingerprint": "c857a87aab43dafdaf64d5a4826cbb25bc3919ab78e05e4b828a10bc6820f7af",
   "source": {
     "assets_dir": "/home/jiiwii/.wine/drive_c/Games/Homecoming/assets/live",
     "shard": "live",
     "sources": [
       {
         "name": "bin.pigg",
-        "bytes": 11407278,
-        "modified": "2026-12-01T07:22:43Z",
-        "sha256": "c79149bb6856366d3929490bea84c0ab70cca8346671380746ce892586d73d10"
+        "bytes": 11407773,
+        "modified": "2026-12-07T17:08:08Z",
+        "sha256": "48711cece78752270e1828facbd8a066a226b532fdafde6799bac14abc174da3"
       },
       {
         "name": "bin_fxinfo.pigg",
-        "bytes": 3745389,
-        "modified": "2026-12-01T07:22:43Z",
-        "sha256": "f3167861d7e81539e4875b90e706e6871d3eec59945d8f8b13dcfe93a90434d5"
+        "bytes": 3745401,
+        "modified": "2026-12-07T17:08:08Z",
+        "sha256": "22e99bed4186a6a2447f00e9833b0c42c3786e1c222e5a8ed19eb7ed3cb8ab66"
       },
       {
         "name": "bin_minimap.pigg",

@@ -76,6 +76,12 @@ class ExportTree:
         is what found it — it counted one more write than the tree held — so
         the boundary that counts is also the right place to refuse.
         """
+        self.write_bytes(path, text.encode('utf-8'))
+
+    def write_bytes(self, path: Path, data: bytes) -> None:
+        """Write `data` to `path` (under `root`) and record it, for surfaces
+        whose payload is not UTF-8 text — a gzip-compressed export, whose bytes
+        are the bytes the manifest's digest covers."""
         path = Path(path)
         rel = path.relative_to(self.root).as_posix()
         if rel in self._written:
@@ -83,7 +89,6 @@ class ExportTree:
                 f"export collision: {rel} written twice. Last-write-wins would "
                 f"silently drop the first — resolve the names that collapse "
                 f"onto this path before exporting (Rule 1).")
-        data = text.encode('utf-8')
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
         self._written.add(rel)

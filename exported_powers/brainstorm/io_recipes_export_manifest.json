@@ -1,0 +1,55 @@
+{
+  "schema": "bin-crawler-export-manifest/3",
+  "io_recipes_fingerprint": "c857a87aab43dafdaf64d5a4826cbb25bc3919ab78e05e4b828a10bc6820f7af",
+  "source": {
+    "assets_dir": "/home/jiiwii/.wine/drive_c/Games/Homecoming/assets/beta",
+    "shard": "beta",
+    "sources": [
+      {
+        "name": "bin.pigg",
+        "bytes": 11457872,
+        "modified": "2026-12-13T05:08:19Z",
+        "sha256": "e1615d83bdc4982b4bc3f6eba6725fa394a857d513acc52b9093ffca7bac0a57"
+      },
+      {
+        "name": "bin_fxinfo.pigg",
+        "bytes": 3766178,
+        "modified": "2026-12-13T05:08:20Z",
+        "sha256": "9ff2f60c4c0cefc40ea6af8ae4f976bd5e2a5d3e576f56ec040f527f7f4fb392"
+      },
+      {
+        "name": "bin_minimap.pigg",
+        "bytes": 2635627,
+        "modified": "2026-12-02T03:18:17Z",
+        "sha256": "b915c3e3349cfd59d1d30586ea420d42ef879c518d264c6e2efe79115df7d9e5"
+      },
+      {
+        "name": "bin_particles.pigg",
+        "bytes": 2230804,
+        "modified": "2026-12-08T03:58:33Z",
+        "sha256": "afcfdf64548cd59d3f09221394092b2adf747196dc422f8ccfa317ee9608b227"
+      },
+      {
+        "name": "bin_powers.pigg",
+        "bytes": 5465005,
+        "modified": "2026-12-13T05:08:19Z",
+        "sha256": "1f822413d08d7abe36bf766a2e809b0d8b95dcd5ccde4a149a0e5f5ccdc00b32"
+      },
+      {
+        "name": "bin_sequencers.pigg",
+        "bytes": 5220449,
+        "modified": "2026-12-08T03:58:34Z",
+        "sha256": "48c7bfa82067ebb4592ae6c45bf0efe8dadc707be733ee758d74407daeb6e59a"
+      },
+      {
+        "name": "bin_villaincostume.pigg",
+        "bytes": 1424534,
+        "modified": "2026-12-08T03:58:33Z",
+        "sha256": "2e79f65fb36ac73f22935a574726df711731765b68f5ffacf3766a2e6f6d4a25"
+      }
+    ]
+  },
+  "content_digest": "d6b8bf84d3b93f8699c1a5dc8c6ec0e7a5dd94586e927f6853cd923a6017a909",
+  "file_count": 1,
+  "io_recipes_records": 25628
+}

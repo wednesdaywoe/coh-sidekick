@@ -253,6 +253,56 @@ function buildIncarnateCrafting(dataset) {
   return { recipes: craftRecipes, salvage };
 }
 
+// The IO-acquisition section: how each enhancement a build slots is obtained, per the
+// dataset's own baserecipes.bin — an invention-table craft (ingredients and a cost) or a
+// store handing IOs over for a currency (merit, tickets, astral/PvP merit, influence).
+// Read from `exported_powers[/<ds>]/io-acquisition-recipes.json.gz` (export_io_recipes.py,
+// which normalises the fork layouts: the reward slot carrying the craft differs between
+// them, the workshops name the route). Deliberately NOT a `sections` entry: the bundle is
+// one gzip every session parses at startup, and a per-build shopping list should not tax
+// that. It ships beside the bundle as its own gzip, fetched when the list opens on web and
+// embedded on desktop. Which recipes a surface SHOWS is a Rust-side decision — every route
+// ships, grouped by IO name, sorted so the bytes are identical run to run.
+function buildIoAcquisition(dataset) {
+  const exportBase = path.join(REPO, 'exported_powers');
+  const exportRoot = dataset === 'homecoming' ? exportBase : path.join(exportBase, dataset);
+  const { recipes } = JSON.parse(
+    zlib.gunzipSync(fs.readFileSync(path.join(exportRoot, 'io-acquisition-recipes.json.gz'))).toString('utf8'));
+
+  const byIo = new Map();
+  for (const r of recipes) {
+    const routes = byIo.get(r.io) ?? [];
+    routes.push({
+      level: r.level,
+      level_min: r.level_min,
+      level_max: r.level_max,
+      workshops: [...r.workshops].sort(),
+      ingredients: r.ingredients,
+      cost: r.creation_cost,
+    });
+    byIo.set(r.io, routes);
+  }
+  const out = {};
+  for (const io of [...byIo.keys()].sort()) {
+    out[io] = byIo.get(io).sort(
+      (a, b) => a.workshops.join(',').localeCompare(b.workshops.join(',')) || a.level - b.level);
+  }
+
+  const gz = zlib.gzipSync(JSON.stringify(out), { level: 9 });
+  // The bundle's own determinism rules: node's zlib stamps the OS byte from its build,
+  // and `regen → git diff --exit-code` would trip on a purely cosmetic header delta.
+  const CANONICAL_GZIP_OS_BYTE = 0x13;
+  gz[9] = CANONICAL_GZIP_OS_BYTE;
+  const p = path.join(CONTRACT_ROOT, dataset, 'io-acquisition.json.gz');
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, gz);
+  const appAsset = path.join(REPO, 'crates/app/assets/contract', dataset);
+  fs.mkdirSync(appAsset, { recursive: true });
+  fs.writeFileSync(path.join(appAsset, 'io-acquisition.json.gz'), gz);
+  console.log(`${dataset}: io-acquisition ${(gz.length / 1024).toFixed(0)} KB gz, ${byIo.size} IOs`);
+  return out;
+}
+
 /**
  * The four inherent Fitness powers — Swift, Hurdle, Health, Stamina.
  *
@@ -530,6 +580,9 @@ function emitDataset(dataset) {
   // and prerequisite powers consumed per ability) plus the priced salvage
   // catalog. Binary-sourced from baserecipes.bin; see buildIncarnateCrafting.
   sections['incarnate-crafting'] = buildIncarnateCrafting(dataset);
+  // IO acquisition — how each slotted piece is obtained (craft or store). Writes its own
+  // gzip beside the bundle and in the app's assets, never inside the bundle; see the builder.
+  buildIoAcquisition(dataset);
   // Leveling schedule (WS17): the level-gated enhancement-slot and power-pick budget, derived
   // from schedules.bin (AssignableBoost / Power) — the sourced replacement for the
   // hand-authored SLOT_GRANTS/POWER_PICK_LEVELS in the `levels` section below. Same

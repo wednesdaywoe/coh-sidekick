@@ -38,6 +38,7 @@ pub mod incarnate_crafting;
 pub mod incarnate_effects;
 pub mod inherent_aliases;
 pub mod inherent_grants;
+pub mod io_acquisition;
 pub mod io_sets;
 pub mod level;
 pub mod leveling_schedule;

@@ -100,10 +100,11 @@ TREE_MANIFEST = '_export_manifest.json'
 SINGLE_FILE_SURFACES = {
     'salvage_export_manifest.json': 'salvage.json',
     'incarnate_recipes_export_manifest.json': 'incarnate-recipes.json',
+    'io_recipes_export_manifest.json': 'io-acquisition-recipes.json.gz',
 }
 MANIFEST_NAMES = {TREE_MANIFEST} | set(SINGLE_FILE_SURFACES)
 
-# Which fingerprint function grades which manifest key. All five fold the same
+# Which fingerprint function grades which manifest key. All six fold the same
 # file set and are therefore equal by construction (see `_export_fingerprint.py`);
 # they are kept apart because each answers a per-surface question, and checking
 # them by name keeps that true if they ever diverge.
@@ -113,6 +114,7 @@ FINGERPRINTS = {
     'entities_fingerprint': fp.entities_fingerprint,
     'salvage_fingerprint': fp.salvage_fingerprint,
     'incarnate_recipes_fingerprint': fp.incarnate_recipes_fingerprint,
+    'io_recipes_fingerprint': fp.io_recipes_fingerprint,
 }
 
 

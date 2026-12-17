@@ -1,0 +1,19 @@
+{
+  "schema": "bin-crawler-export-manifest/3",
+  "io_recipes_fingerprint": "c857a87aab43dafdaf64d5a4826cbb25bc3919ab78e05e4b828a10bc6820f7af",
+  "source": {
+    "assets_dir": "/mnt/games-1tb/Games/coh-sweettea/drive_c/users/jiiwii/AppData/Local/Thunderspy Gaming/Sweet Tea/tspy",
+    "shard": "tspy",
+    "sources": [
+      {
+        "name": "bin.pigg",
+        "bytes": 27414058,
+        "modified": "2026-11-29T12:12:22Z",
+        "sha256": "8c1493d57c791b212611cb9c86e3fe47eef6448b3daee9931e4c8ea3e0e04161"
+      }
+    ]
+  },
+  "content_digest": "e49d154483d8b4db9e7fe921d3aee2ac6e31f76116947ae5cba3aaa3c9b0b1d6",
+  "file_count": 1,
+  "io_recipes_records": 22356
+}
