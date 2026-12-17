@@ -347,6 +347,13 @@ fn FaceBlockList(
     };
     let breakdown = try_use_context::<crate::damage_metric_store::BreakdownPref>()
         .is_some_and(|pref| (pref.0)());
+    // The app's note under the game's prose, where the game's text still claims an effect its
+    // own effect table does not carry. Computed here, outside the rsx, and rendered only in the
+    // Description block — an annotation beside the text, never inside it.
+    let description_note = crate::description_notes::note_for(
+        view.internal_name.as_deref(),
+        &view.description.join(" "),
+    );
 
     rsx! {
         // Damage — a summon's pets are its damage, so they take its seat: one section, one
@@ -429,6 +436,12 @@ fn FaceBlockList(
                         div { class: "info-description",
                             for (index , paragraph) in view.description.iter().enumerate() {
                                 p { key: "{index}", "{paragraph}" }
+                            }
+                            match description_note {
+                                Some(note) => rsx! {
+                                    p { class: "info-description-note", "{note}" }
+                                },
+                                None => rsx! {},
                             }
                         }
                     },

@@ -23,6 +23,7 @@ mod costume_browser;
 mod crash;
 mod damage_metric_store;
 mod data_source;
+mod description_notes;
 mod desktop_signin;
 mod ed_view;
 mod enhancement_list;

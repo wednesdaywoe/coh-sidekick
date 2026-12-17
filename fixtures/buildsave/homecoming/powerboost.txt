@@ -1,0 +1,8 @@
+Powerboost: Level 50 Magic Class_Blaster
+
+Character Profile:
+------------------
+Level 1: Blaster_Ranged Energy_Blast Power_Bolt
+	EMPTY
+Level 23: Blaster_Support Energy_Manipulation Power_Boost
+	EMPTY

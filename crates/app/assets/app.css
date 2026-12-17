@@ -6194,6 +6194,13 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 .info-description { color: var(--text); font-size: 12.5px; line-height: 1.5; }
 .info-description p { margin: 0 0 6px; }
 .info-description p:last-child { margin-bottom: 0; }
+/* The app's note under the game's prose: an annotation's voice, never the game's — italic and
+   faint with a rule at its left, so a reader never mistakes it for authored text. */
+.info-description-note {
+  margin: 6px 0 0;
+  color: var(--text-faint); font-style: italic;
+  border-left: 2px solid var(--seam); padding-left: 8px;
+}
 
 /* ---- states ---- */
 .empty-state { color: var(--text-faint); font-size: 12.5px; padding: 8px 4px; }
