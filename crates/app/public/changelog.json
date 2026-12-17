@@ -2,7 +2,8 @@
   {
   "date": "2026-12-17",
   "items": [
-    {"id": "ed-display-memory", "type": "fix", "message": "Fixed an issue where the Enhancement Diversification breakdown forgot whether you chose Counted, Slotted or Both — it could revert on its own while you read a build, and again every time the program was opened."}
+    {"id": "ed-display-memory", "type": "fix", "message": "Fixed an issue where the Enhancement Diversification breakdown forgot whether you chose Counted, Slotted or Both — it could revert on its own while you read a build, and again every time the program was opened."},
+    {"id": "enhancement-acquisition-paths", "type": "feat", "message": "The Enhancement list now states how each piece is acquired: the invention-table craft with its materials and influence cost, and the store rows for attuned pieces, beside the auction-house column."}
   ]
   },
   {
