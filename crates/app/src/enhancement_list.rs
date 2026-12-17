@@ -663,13 +663,17 @@ const STORE_WORKSHOPS: [&str; 7] = [
 ];
 
 /// One row of the Materials block: how much of one salvage, or one store currency, the
-/// remaining pieces ask for, named as players write it.
+/// remaining pieces ask for, named as players write it — and whether the owner has ordered it
+/// in the game and clicked it off.
 #[derive(Clone, PartialEq, Debug)]
 struct MaterialRow {
     name: String,
+    /// What was ordered once crossed off; what is still to order before that.
     count: i64,
     /// True for a store currency (merit, ticket); false for salvage.
     currency: bool,
+    /// The owner placed the order in the game and clicked the row off.
+    done: bool,
 }
 
 /// What the remaining pieces ask for, totalled: the salvage of every remaining crafted copy
@@ -678,8 +682,14 @@ struct MaterialRow {
 /// in. A crafted piece contributes its one salvage set times its remaining copies: the dataset
 /// states duplicate recipe rows at the same level with the same salvage at two costs, and a
 /// piece is crafted once, so each distinct set counts once. Ticks subtract through the list's
-/// own remaining arithmetic.
-fn material_totals(list: &ShoppingList, acquired: &Acquired) -> Vec<MaterialRow> {
+/// own remaining arithmetic. A crossed-off material — ordered in the game, clicked off — shows
+/// what was ordered and sorts after the open rows of its kind; an over-ordered entry survives
+/// the need shrinking, the way the piece ticks do.
+fn material_totals(
+    list: &ShoppingList,
+    acquired: &Acquired,
+    bought: &Acquired,
+) -> Vec<MaterialRow> {
     let mut salvage: BTreeMap<String, i64> = BTreeMap::new();
     let mut currency: BTreeMap<String, i64> = BTreeMap::new();
     for section in &list.sections {
@@ -717,13 +727,25 @@ fn material_totals(list: &ShoppingList, acquired: &Acquired) -> Vec<MaterialRow>
     let rows = |map: BTreeMap<String, i64>, currency: bool| {
         let mut rows: Vec<MaterialRow> = map
             .into_iter()
-            .map(|(name, count)| MaterialRow {
-                name,
-                count,
-                currency,
+            .map(|(name, needed)| {
+                let ordered = bought.get(&name).map_or(0, |n| *n as i64);
+                let done = ordered >= needed;
+                MaterialRow {
+                    name,
+                    // A crossed-off row shows what was ordered; an open one shows what is
+                    // left to order, so a part-ordered material counts down as orders land.
+                    count: if done { needed } else { needed - ordered },
+                    currency,
+                    done,
+                }
             })
             .collect();
-        rows.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.name.cmp(&b.name)));
+        rows.sort_by(|a, b| {
+            a.done
+                .cmp(&b.done)
+                .then_with(|| b.count.cmp(&a.count))
+                .then_with(|| a.name.cmp(&b.name))
+        });
         rows
     };
     let mut out = rows(salvage, false);
@@ -807,6 +829,7 @@ impl ShoppingList {
     fn to_text(
         &self,
         acquired: &Acquired,
+        bought: &Acquired,
         prices: Option<&Prices>,
         sections: &[Section],
         shares: &[Vec<usize>],
@@ -842,12 +865,17 @@ impl ShoppingList {
         }
 
         // The Materials block after the rows, in the block's own order: one paste carries the
-        // whole shopping trip, pieces and materials alike.
-        let materials = material_totals(self, acquired);
+        // whole shopping trip, pieces and materials alike. A crossed-off material carries its
+        // x, so the paste says what is still to get as well as what the build asked for.
+        let materials = material_totals(self, acquired, bought);
         if !materials.is_empty() {
             lines.push("Materials".to_string());
             for row in &materials {
-                lines.push(format!("  {} {}", row.count, row.name));
+                if row.done {
+                    lines.push(format!("  x {} {}", row.count, row.name));
+                } else {
+                    lines.push(format!("  {} {}", row.count, row.name));
+                }
             }
             lines.push(String::new());
         }
@@ -1023,6 +1051,9 @@ pub fn EnhancementListHost(database: Option<Db>) -> Element {
 fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Element {
     let session = use_context::<BuildSession>();
     let acquired = use_memo(move || session.build.read().enhancement_acquired.clone());
+    // The material crosses, off the build like the piece ticks: an order is placed in the game
+    // in its own sitting, whether or not the pieces that consume it are crafted yet.
+    let bought = use_memo(move || session.build.read().enhancement_materials_acquired.clone());
     let mut copied = use_signal(|| Option::<Result<(), String>>::None);
 
     // Every hook runs before either early return below. A `use_memo` reached only on some
@@ -1083,7 +1114,8 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
     let full = use_memo(move || list.read().outstanding(&Acquired::new()));
     // The materials the remaining pieces ask for, totalled — the same arithmetic the copy's
     // Materials block runs, read off the same rows, so screen and paste cannot disagree.
-    let materials = use_memo(move || material_totals(&list.read(), &acquired.read()));
+    let materials =
+        use_memo(move || material_totals(&list.read(), &acquired.read(), &bought.read()));
 
     // Prices. A memo between the list and the request so the request re-runs only when the
     // set of things to price changes, not on every tick or unrelated edit.
@@ -1171,9 +1203,12 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
                     button {
                         class: "seg",
                         r#type: "button",
-                        disabled: acquired.read().is_empty(),
+                        disabled: acquired.read().is_empty() && bought.read().is_empty(),
                         onclick: move |_| {
-                            session.commit(|build| build.enhancement_acquired.clear());
+                            session.commit(|build| {
+                                build.enhancement_acquired.clear();
+                                build.enhancement_materials_acquired.clear();
+                            });
                             copied.set(None);
                         },
                         "Reset ticks"
@@ -1185,6 +1220,7 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
                             let (sections, shares, with_group) = view();
                             let text = list.read().to_text(
                                 &acquired.read(),
+                                &bought.read(),
                                 landed().as_ref(),
                                 &sections,
                                 &shares,
@@ -1202,14 +1238,26 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
                     span { class: "enh-list__materials-heading", "Materials" }
                     div { class: "enh-list__material-list",
                         for row in materials.read().iter() {
-                            span {
+                            MaterialChip {
                                 key: "{row.name}",
-                                class: "enh-list__material",
-                                span { class: "enh-list__material-count", "{row.count}" }
-                                "{row.name}"
-                                if row.currency {
-                                    span { class: "enh-list__material-kind", "store" }
-                                }
+                                row: row.clone(),
+                                on_cross: move |(name, done, count): (String, bool, i64)| {
+                                    // An open row's count is what is still to order; crossing it
+                                    // off orders all of it, so the stored count is the row's
+                                    // need plus whatever was already ordered against it.
+                                    let needed =
+                                        count + bought.read().get(&name).map_or(0, |n| *n as i64);
+                                    session.commit(move |build| {
+                                        if done {
+                                            build.enhancement_materials_acquired.remove(&name);
+                                        } else {
+                                            build
+                                                .enhancement_materials_acquired
+                                                .insert(name, needed as u32);
+                                        }
+                                    });
+                                    copied.set(None);
+                                },
                             }
                         }
                     }
@@ -1234,8 +1282,9 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
             }
 
             p { class: "enh-list__hint",
-                "Click a row to mark one off; click a finished row to put it back. Ticks are "
-                "saved with the build, and both orders share them."
+                "Click a row to mark one off, or a material to cross off what you have ordered; "
+                "click either again to put it back. Crosses are saved with the build, and both "
+                "orders share them."
             }
 
             if let Some(Err(error)) = &*prices.read() {
@@ -1408,6 +1457,45 @@ fn ItemRow(
                         span { key: "{index}", "{route}" }
                     }
                 }
+            }
+        }
+    }
+}
+
+/// One material chip: what is still to order — or what was ordered, crossed off — and the
+/// click that crosses it off or puts it back. A `<button>` for the reason the piece rows are:
+/// a cross-off is an action, and an action has to be reachable from the keyboard.
+#[component]
+fn MaterialChip(row: MaterialRow, on_cross: EventHandler<(String, bool, i64)>) -> Element {
+    let MaterialRow {
+        name,
+        count,
+        currency,
+        done,
+    } = row;
+    // The handler's own copy: the children below read these, and a handler that moved them
+    // would take the words out of the button.
+    let clicked = (name.clone(), done, count);
+    rsx! {
+        button {
+            class: if done { "enh-list__material is-done" } else { "enh-list__material" },
+            r#type: "button",
+            title: if done {
+                "Ordered — click to put it back on the list"
+            } else {
+                "Click to cross it off once you have ordered it"
+            },
+            "aria-pressed": done,
+            // The handler is called more than once, so it clones its own copy each time —
+            // the same rule the piece rows' tick follows.
+            onclick: move |_| on_cross.call((clicked.0.clone(), clicked.1, clicked.2)),
+            if done {
+                span { class: "enh-list__material-check", "✓" }
+            }
+            span { class: "enh-list__material-count", "{count}" }
+            span { class: "enh-list__material-name", "{name}" }
+            if currency {
+                span { class: "enh-list__material-kind", "store" }
             }
         }
     }
@@ -1751,7 +1839,7 @@ mod tests {
         let map = acquisition();
         let build = skif::decode(FILE, &database).expect("decodes").build;
         let list = ShoppingList::build(&build, &database, Some(&map));
-        let totals = material_totals(&list, &Acquired::new());
+        let totals = material_totals(&list, &Acquired::new(), &Acquired::new());
 
         let row = |name: &str| totals.iter().find(|row| row.name == name);
         assert_eq!(row("Psionic Threat Report").map(|row| row.count), Some(1));
@@ -1801,11 +1889,12 @@ mod tests {
         let build = skif::decode(file, &database).expect("decodes").build;
         let list = ShoppingList::build(&build, &database, Some(&map));
         assert_eq!(
-            material_totals(&list, &Acquired::new()),
+            material_totals(&list, &Acquired::new(), &Acquired::new()),
             vec![MaterialRow {
                 name: "Merit Reward".to_string(),
                 count: 100,
                 currency: true,
+                done: false,
             }]
         );
     }
@@ -1826,7 +1915,7 @@ mod tests {
             .clone();
         let mut acquired = Acquired::new();
         acquired.insert(key, 1);
-        let totals = material_totals(&list, &acquired);
+        let totals = material_totals(&list, &acquired, &Acquired::new());
         assert!(
             totals.iter().all(|row| row.name != "Psionic Threat Report"),
             "the ticked piece's salvage is still in the totals: {totals:?}"
@@ -1870,11 +1959,12 @@ mod tests {
         let build = skif::decode(file, &database).expect("decodes").build;
         let list = ShoppingList::build(&build, &database, Some(&map));
         assert_eq!(
-            material_totals(&list, &Acquired::new()),
+            material_totals(&list, &Acquired::new(), &Acquired::new()),
             vec![MaterialRow {
                 name: "Merit Reward".to_string(),
                 count: 200,
                 currency: true,
+                done: false,
             }]
         );
     }
@@ -1909,7 +1999,7 @@ mod tests {
         let acquired = Acquired::new();
         let sections = list.sections.clone();
         let shares = list.shares(&acquired);
-        let text = list.to_text(&acquired, None, &sections, &shares, false);
+        let text = list.to_text(&acquired, &Acquired::new(), None, &sections, &shares, false);
         assert!(
             !text.contains("Materials"),
             "a build stating no recipe still grew a block: {text}"
@@ -1927,7 +2017,7 @@ mod tests {
         let acquired = Acquired::new();
         let sections = list.sections.clone();
         let shares = list.shares(&acquired);
-        let text = list.to_text(&acquired, None, &sections, &shares, false);
+        let text = list.to_text(&acquired, &Acquired::new(), None, &sections, &shares, false);
         let at = text.find("Materials").expect("the Materials block in the copy");
         assert!(text[at..].contains("1 Psionic Threat Report"));
         assert!(text[at..].contains("1 Fortune"));
@@ -2139,5 +2229,115 @@ mod tests {
         let mut over: Acquired = [(generic.key.clone(), 9)].into_iter().collect();
         put_back(&mut over, &generic.key, 3, 3);
         assert!(over.is_empty());
+    }
+
+    /// Crossing a material off is the owner's own act — the order is placed in the game, the
+    /// row clicked — and it marks the row done, shows what was ordered, and sorts it after the
+    /// open rows. The cross is keyed by the name the block shows.
+    #[test]
+    fn crossing_off_a_material_marks_it_done_and_puts_it_last() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let mut bought = Acquired::new();
+        bought.insert("Fortune".to_string(), 1);
+        let totals = material_totals(&list, &Acquired::new(), &bought);
+        let crossed = totals
+            .iter()
+            .find(|row| row.name == "Fortune")
+            .expect("the row");
+        assert!(crossed.done);
+        assert_eq!(crossed.count, 1, "a crossed-off row shows what was ordered");
+        assert_eq!(
+            totals.last().map(|row| row.name.as_str()),
+            Some("Fortune"),
+            "the crossed-off row sorts last: {totals:?}"
+        );
+        assert!(
+            totals[..totals.len() - 1].iter().all(|row| !row.done),
+            "another row crossed itself: {totals:?}"
+        );
+    }
+
+    /// An order placed ahead of the need survives the need shrinking, the way an over-ticked
+    /// piece does: the row stays crossed off and shows what the build still asks for.
+    #[test]
+    fn an_over_ordered_material_survives_the_need_shrinking() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let mut bought = Acquired::new();
+        bought.insert("Fortune".to_string(), 9);
+        let totals = material_totals(&list, &Acquired::new(), &bought);
+        let crossed = totals
+            .iter()
+            .find(|row| row.name == "Fortune")
+            .expect("the row");
+        assert!(crossed.done);
+        assert_eq!(crossed.count, 1, "the row shows the need, not the over-order");
+    }
+
+    /// The cross is the owner's record of an order placed in the game, so a piece's tick does
+    /// not undo it: tick the piece whose craft asked for the material and the row leaves the
+    /// totals, nothing left to order; untick and it returns still crossed off.
+    #[test]
+    fn a_cross_survives_its_piece_s_tick_and_comes_back_with_it() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let mut bought = Acquired::new();
+        bought.insert("Fortune".to_string(), 1);
+        let key = list
+            .items()
+            .find(|item| item.key.starts_with("generic:Defense"))
+            .expect("the Defense common")
+            .key
+            .clone();
+        let mut acquired = Acquired::new();
+        acquired.insert(key, 1);
+        let gone = material_totals(&list, &acquired, &bought);
+        assert!(
+            gone.iter().all(|row| row.name != "Fortune"),
+            "the ticked piece's common still asks for Fortune: {gone:?}"
+        );
+        let back = material_totals(&list, &Acquired::new(), &bought);
+        let crossed = back
+            .iter()
+            .find(|row| row.name == "Fortune")
+            .expect("the row returns");
+        assert!(
+            crossed.done,
+            "the unticked row came back open, though the order was placed"
+        );
+    }
+
+    /// The copy carries the crosses: an ordered material reads `x <count> <name>`, so the paste
+    /// says what is still to get as well as what the build asked for.
+    #[test]
+    fn the_copy_marks_crossed_off_materials() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let acquired = Acquired::new();
+        let mut bought = Acquired::new();
+        bought.insert("Fortune".to_string(), 1);
+        let sections = list.sections.clone();
+        let shares = list.shares(&acquired);
+        let text = list.to_text(&acquired, &bought, None, &sections, &shares, false);
+        let at = text.find("Materials").expect("the Materials block");
+        let block = &text[at..];
+        assert!(block.contains("x 1 Fortune"), "the cross is missing: {block}");
+        assert!(
+            block.contains("1 Psionic Threat Report"),
+            "an open row went missing: {block}"
+        );
+        assert!(
+            !block.contains("x 1 Psionic"),
+            "an open row grew a cross: {block}"
+        );
     }
 }

@@ -170,6 +170,13 @@ pub struct CharacterState {
     /// than one sitting, so the ticks ride the build rather than the modal.
     #[serde(default)]
     pub enhancement_acquired: BTreeMap<String, u32>,
+    /// Enhancement-materials progress: the material name the Materials block shows → count
+    /// ordered so far. Crossing a material off is its own act — the inputs are ordered in the
+    /// game whether or not the pieces that consume them are crafted — so it rides its own map
+    /// beside [`Self::enhancement_acquired`], same standing and same clamp-at-read rule: an
+    /// over-ordered entry survives the need shrinking.
+    #[serde(default)]
+    pub enhancement_materials_acquired: BTreeMap<String, u32>,
     /// Which two Rares a Very Rare is crafted from, keyed by the Very Rare's internal
     /// name (unique across slots, stable) → the two chosen Rare internal names, sorted.
     /// A Very Rare ships six two-of-four-Rare recipe variants; this records the owner's
@@ -228,6 +235,7 @@ impl CharacterState {
             crafting_salvage_checked: BTreeSet::new(),
             shopping_acquired: BTreeMap::new(),
             enhancement_acquired: BTreeMap::new(),
+            enhancement_materials_acquired: BTreeMap::new(),
             incarnate_pair_choices: BTreeMap::new(),
             library_id: None,
         }

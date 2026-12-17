@@ -199,6 +199,11 @@ pub struct SkifBuild {
 pub struct SkifProgress {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub enhancements: BTreeMap<String, u32>,
+    /// Enhancement materials ordered so far (the name the Materials block shows → count).
+    /// Same standing as the enhancement ticks above: the owner's record, rides a saved
+    /// file, a share drops it.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub enhancement_materials: BTreeMap<String, u32>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub incarnate_salvage: BTreeMap<String, u32>,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
@@ -215,6 +220,7 @@ pub struct SkifProgress {
 impl SkifProgress {
     pub fn is_empty(&self) -> bool {
         self.enhancements.is_empty()
+            && self.enhancement_materials.is_empty()
             && self.incarnate_salvage.is_empty()
             && self.crafted.is_empty()
             && self.salvage_checked.is_empty()
@@ -524,6 +530,7 @@ pub fn slim(build: &CharacterState) -> Result<SkifBuild, SkifError> {
         attack_chains: build.attack_chains.clone(),
         progress: SkifProgress {
             enhancements: build.enhancement_acquired.clone(),
+            enhancement_materials: build.enhancement_materials_acquired.clone(),
             incarnate_salvage: build.shopping_acquired.clone(),
             crafted: build.crafting_obtained.clone(),
             salvage_checked: build.crafting_salvage_checked.clone(),
@@ -787,6 +794,7 @@ pub fn hydrate(file: SkifFile, database: &PowerDatabase) -> Result<Decoded, Skif
     build.disabled_proc_categories = slim.disabled_proc_categories;
     build.attack_chains = slim.attack_chains;
     build.enhancement_acquired = slim.progress.enhancements;
+    build.enhancement_materials_acquired = slim.progress.enhancement_materials;
     build.shopping_acquired = slim.progress.incarnate_salvage;
     build.crafting_obtained = slim.progress.crafted;
     build.crafting_salvage_checked = slim.progress.salvage_checked;

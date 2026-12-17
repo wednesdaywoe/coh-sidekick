@@ -7959,9 +7959,22 @@ a.main-menu__item { text-decoration: none; }
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 3px 16px;
 }
+/* Each chip is a button: crossing a material off is the owner's act, like ticking a row,
+   and an action has to be reachable from the keyboard. */
 .enh-list__material {
   display: inline-flex; align-items: baseline; gap: 5px;
-  font-size: 12px; color: var(--text-dim);
+  appearance: none; background: none; border: 0; padding: 0;
+  font: inherit; font-size: 12px; color: var(--text-dim);
+  text-align: left; cursor: pointer;
+}
+.enh-list__material:hover { color: var(--text); }
+.enh-list__material:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 3px;
+}
+.enh-list__material-check { color: var(--ok-signal); }
+.enh-list__material.is-done .enh-list__material-count,
+.enh-list__material.is-done .enh-list__material-name {
+  text-decoration: line-through; color: var(--text-faint);
 }
 .enh-list__material-count {
   font-family: var(--font-data); font-size: 13px; color: var(--text);

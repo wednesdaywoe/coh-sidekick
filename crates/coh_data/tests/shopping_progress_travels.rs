@@ -17,6 +17,9 @@ fn shopping() -> CharacterState {
         .enhancement_acquired
         .insert("generic:Defense|50|0|0".into(), 3);
     build
+        .enhancement_materials_acquired
+        .insert("Titanium Shard".into(), 15);
+    build
         .shopping_acquired
         .insert("S_DetailedReports".into(), 2);
     build.crafting_obtained.insert("alpha:node".into());
@@ -40,6 +43,10 @@ fn a_saved_file_brings_the_progress_back() {
     let text = skif::encode(&saved, &database).expect("encodes");
     let back = skif::decode(&text, &database).expect("decodes").build;
     assert_eq!(back.enhancement_acquired, saved.enhancement_acquired);
+    assert_eq!(
+        back.enhancement_materials_acquired,
+        saved.enhancement_materials_acquired
+    );
     assert_eq!(back.shopping_acquired, saved.shopping_acquired);
     assert_eq!(back.crafting_obtained, saved.crafting_obtained);
     assert_eq!(
@@ -56,6 +63,7 @@ fn a_share_carries_none_of_it() {
     assert!(!text.contains("progress"), "{text}");
     let back = skif::decode(&text, &database).expect("decodes").build;
     assert!(back.enhancement_acquired.is_empty());
+    assert!(back.enhancement_materials_acquired.is_empty());
     assert!(back.shopping_acquired.is_empty());
     assert!(back.incarnate_pair_choices.is_empty());
 }
