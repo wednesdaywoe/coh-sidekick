@@ -7941,6 +7941,34 @@ a.main-menu__item { text-decoration: none; }
   font-size: 11px; color: var(--text-faint);
 }
 
+/* The Materials block: what the remaining pieces ask for, totalled — the numbers a person
+   reads with the auction house open on the other screen. Its own bordered block above the
+   rows, drawn only when there is something to total; the figures carry the data font the
+   tallies carry, the names read as plain text beside them. */
+.enh-list__materials {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid var(--seam); border-radius: var(--r);
+}
+.enh-list__materials-heading {
+  font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+.enh-list__material-list {
+  display: flex; flex-wrap: wrap; gap: 3px 16px;
+}
+.enh-list__material {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  font-size: 12px; color: var(--text-dim);
+}
+.enh-list__material-count {
+  font-family: var(--font-data); font-size: 13px; color: var(--text);
+}
+.enh-list__material-kind {
+  font-size: 10px; letter-spacing: 0.03em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+
 /* A finished row stays in place rather than leaving the list: the list is the build's bill of
    materials, and a row that vanishes when you tick it takes with it the only evidence that you
    already own the thing. */

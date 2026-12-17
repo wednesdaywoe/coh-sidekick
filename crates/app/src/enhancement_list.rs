@@ -1081,6 +1081,9 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
     // What the build wants with nothing ticked off — the denominator of all three tallies, and
     // a whole walk of the list, so it is memoized rather than recomputed per tally per render.
     let full = use_memo(move || list.read().outstanding(&Acquired::new()));
+    // The materials the remaining pieces ask for, totalled — the same arithmetic the copy's
+    // Materials block runs, read off the same rows, so screen and paste cannot disagree.
+    let materials = use_memo(move || material_totals(&list.read(), &acquired.read()));
 
     // Prices. A memo between the list and the request so the request re-runs only when the
     // set of things to price changes, not on every tick or unrelated edit.
@@ -1190,6 +1193,25 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
                             copied.set(Some(crate::clipboard::copy(&text).await));
                         },
                         "Copy the list"
+                    }
+                }
+            }
+
+            if !materials.read().is_empty() {
+                div { class: "enh-list__materials",
+                    span { class: "enh-list__materials-heading", "Materials" }
+                    div { class: "enh-list__material-list",
+                        for row in materials.read().iter() {
+                            span {
+                                key: "{row.name}",
+                                class: "enh-list__material",
+                                span { class: "enh-list__material-count", "{row.count}" }
+                                "{row.name}"
+                                if row.currency {
+                                    span { class: "enh-list__material-kind", "store" }
+                                }
+                            }
+                        }
                     }
                 }
             }
