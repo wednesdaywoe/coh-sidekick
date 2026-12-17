@@ -7932,6 +7932,15 @@ a.main-menu__item { text-decoration: none; }
 }
 .enh-list__price.is-unsold { font-family: inherit; font-size: 11px; color: var(--text-faint); }
 
+/* What the dataset itself states for getting the piece, under the row and aligned with the
+   label (the button's 6px pad + the 34px count + the 8px gap). Faint reference beside the
+   auction figure; a row whose routes state nothing a person can act on is not drawn at all. */
+.enh-list__routes {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 0 6px 3px 48px;
+  font-size: 11px; color: var(--text-faint);
+}
+
 /* A finished row stays in place rather than leaving the list: the list is the build's bill of
    materials, and a row that vanishes when you tick it takes with it the only evidence that you
    already own the thing. */

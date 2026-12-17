@@ -586,6 +586,67 @@ fn effective_craft_level(
     }
 }
 
+/// One acquisition route as the line a person reads: the workshop, what it asks for by
+/// name, and what it costs. `None` when the route states nothing a person can act on —
+/// the attunement rows state no materials and no currency, and the row's own catalyst
+/// count already tells that story.
+fn route_line(route: &IoRoute) -> Option<String> {
+    if route.ingredients.is_empty() && route.cost.is_empty() {
+        return None;
+    }
+    let mut parts: Vec<String> = Vec::new();
+    if !route.workshops.is_empty() {
+        parts.push(
+            route
+                .workshops
+                .iter()
+                .map(|workshop| naming::workshop_label(workshop).to_string())
+                .collect::<Vec<_>>()
+                .join(" / "),
+        );
+    }
+    if !route.ingredients.is_empty() {
+        parts.push(
+            route
+                .ingredients
+                .iter()
+                .map(|(id, amount)| format!("{} {amount}", naming::salvage_name(id)))
+                .collect::<Vec<_>>()
+                .join(", "),
+        );
+    }
+    if !route.cost.is_empty() {
+        // The creation cost is influence, as the recipe states it; a figure that does not
+        // parse prints whole rather than being dropped.
+        parts.push(format!(
+            "{} influence",
+            route
+                .cost
+                .iter()
+                .map(|cost| cost
+                    .parse::<i64>()
+                    .map_or_else(|_| cost.clone(), auction::format_influence))
+                .collect::<Vec<_>>()
+                .join(" + ")
+        ));
+    }
+    Some(parts.join(" — "))
+}
+
+/// The routes as distinct lines of text, in the order the dataset states them: two recipes
+/// that read alike are one line, not two.
+fn route_lines(acquisition: &[IoRoute]) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    for route in acquisition {
+        if let Some(line) = route_line(route) {
+            if !lines.contains(&line) {
+                lines.push(line);
+            }
+        }
+    }
+    lines
+}
+
 /// One piece, in one configuration, spelled from the fields the `.skif` writes for it — so the
 /// key a tick was saved under is the key the reopened build produces.
 fn purchase_key(enhancement: &Enhancement) -> String {
@@ -687,6 +748,11 @@ impl ShoppingList {
                     line.push_str(&format!(" — ~{cost}"));
                 }
                 lines.push(line);
+                // The routes on screen, under the row they belong to: the copy carries what
+                // is shown, for the reason the clipboard note at the top of this file gives.
+                for route in route_lines(&item.acquisition) {
+                    lines.push(format!("      {route}"));
+                }
             }
             lines.push(String::new());
         }
@@ -1150,6 +1216,15 @@ fn ItemRow(
     let remaining = item.count - acquired;
     let done = remaining == 0;
     let key = item.key.clone();
+    // What the dataset itself states for getting the piece, under the row and beside the
+    // auction figure: the craft with materials and cost, a vendor with currency. Computed
+    // here rather than in the rsx, and outside the button so the tick's accessible name
+    // stays the row, not the recipe. A finished row draws nothing.
+    let routes = if done {
+        Vec::new()
+    } else {
+        route_lines(&item.acquisition)
+    };
 
     rsx! {
         li { class: if done { "enh-list__row is-done" } else { "enh-list__row" },
@@ -1208,6 +1283,13 @@ fn ItemRow(
                 }
                 if item.set_unresolved {
                     span { class: "enh-list__unresolved", "set not in this dataset" }
+                }
+            }
+            if !routes.is_empty() {
+                div { class: "enh-list__routes",
+                    for (index, route) in routes.iter().enumerate() {
+                        span { key: "{index}", "{route}" }
+                    }
                 }
             }
         }
@@ -1493,6 +1575,52 @@ mod tests {
         assert!(item.acquisition[0]
             .ingredients
             .contains(&("S_NevermeltingIce".to_string(), 1)));
+    }
+
+    /// The route line as the surface reads it: the workshop, the materials by name, the cost
+    /// in influence — a vendor's currency is its ingredient, and an attunement row that
+    /// states neither draws nothing, the row's own catalyst count telling that story. Two
+    /// recipes that read alike are one line.
+    #[test]
+    fn a_route_reads_as_workshop_materials_and_cost() {
+        let craft = IoRoute {
+            level: 20,
+            level_min: 0,
+            level_max: 0,
+            workshops: vec!["Worktable_Invention".to_string()],
+            ingredients: vec![
+                ("S_RuneboundArmor".to_string(), 1),
+                ("S_Polycarbon".to_string(), 1),
+            ],
+            cost: vec!["34500".to_string()],
+        };
+        assert_eq!(
+            route_line(&craft).as_deref(),
+            Some("Invention Table — Runebound Armor 1, Polycarbon 1 — 35K influence")
+        );
+
+        let vendor = IoRoute {
+            level: 1,
+            level_min: 10,
+            level_max: 50,
+            workshops: vec!["Worktable_Merit".to_string()],
+            ingredients: vec![("S_MeritReward".to_string(), 100)],
+            cost: vec![],
+        };
+        assert_eq!(route_line(&vendor).as_deref(), Some("Merit store — Merit Reward 100"));
+
+        let attunement = IoRoute {
+            level: 1,
+            level_min: 0,
+            level_max: 0,
+            workshops: vec!["Worktable_Alt".to_string()],
+            ingredients: vec![],
+            cost: vec![],
+        };
+        assert_eq!(route_line(&attunement), None);
+
+        let lines = route_lines(&[craft.clone(), craft.clone(), vendor]);
+        assert_eq!(lines.len(), 2, "a recipe that reads alike is one line: {lines:?}");
     }
 
     fn row(estimate: Option<i64>) -> Option<PriceRow> {
