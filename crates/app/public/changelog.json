@@ -3,7 +3,8 @@
   "date": "2026-12-17",
   "items": [
     {"id": "ed-display-memory", "type": "fix", "message": "Fixed an issue where the Enhancement Diversification breakdown forgot whether you chose Counted, Slotted or Both — it could revert on its own while you read a build, and again every time the program was opened."},
-    {"id": "enhancement-acquisition-paths", "type": "feat", "message": "The Enhancement list now states how each piece is acquired: the invention-table craft with its materials and influence cost, and the store rows for attuned pieces, beside the auction-house column."}
+    {"id": "enhancement-acquisition-paths", "type": "feat", "message": "The Enhancement list now states how each piece is acquired: the invention-table craft with its materials and influence cost, and the store rows for attuned pieces, beside the auction-house column."},
+    {"id": "materials-shopping-block", "type": "feat", "message": "The Enhancement list totals the salvage and store currency the remaining pieces ask for, in a Materials block you can cross off as you order it in the game — the crosses ride the build, and the copied list carries the totals."}
   ]
   },
   {
