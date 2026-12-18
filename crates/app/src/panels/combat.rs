@@ -109,7 +109,6 @@ fn StacksRow(stack: coh_data::target_stacks::TargetStack, count: u32) -> Element
     rsx! {
         div {
             class: "combat-row",
-            title: "How many {stack.name} stacks the target already carries. Each of your hits adds one.",
             span { class: "combat-label", "{stack.name} stacks on target" }
             div { class: "slider combat-slider",
                 input {
@@ -504,7 +503,6 @@ pub fn Combat(database: Option<Db>) -> Element {
             // foe is controlled. Every fork's such gate accepts held, so one switch answers all.
             div {
                 class: "combat-row",
-                title: "Counts damage that needs a held, stunned, slept, immobilized or afraid foe, such as Containment.",
                 span { class: "combat-label", "Target is held" }
                 label { class: "switch",
                     input {

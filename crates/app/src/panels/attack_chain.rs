@@ -46,7 +46,6 @@ pub fn AttackChainButton() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Attack Chain Builder; pack a rotation and read its DPS and endurance",
             "aria-pressed": open(),
             onclick: move |_| open.toggle(),
             {crate::view::marks::chains()}
@@ -462,7 +461,6 @@ fn AttackChainBody(database: Db) -> Element {
                                     button {
                                         class: "seg",
                                         r#type: "button",
-                                        title: "Update this saved chain with the current rotation",
                                         onclick: {
                                             let powers = powers.clone();
                                             move |_| {
@@ -572,7 +570,6 @@ fn AttackChainBody(database: Db) -> Element {
                 div { class: "chain-whatif__head",
                     span { class: "chain-section-label", "Team-buff simulation" }
                     span { class: "chain-whatif__spacer" }
-                    span { class: "chain-whatif__hint", "tap a chip to add its slider" }
                     if simulated_count > 0 {
                         button {
                             class: "seg",
@@ -597,7 +594,6 @@ fn AttackChainBody(database: Db) -> Element {
                     button {
                         class: "seg",
                         r#type: "button",
-                        title: "Every other stat a teammate can buff",
                         onclick: move |_| what_if_open.set(true),
                         "All team buffs…"
                     }
@@ -620,8 +616,7 @@ fn AttackChainBody(database: Db) -> Element {
                 }
                 if all_floored {
                     div { class: "chain-notice chain-notice--floor",
-                        "Every power is at the recharge floor ({floor_pct(bounds)}% net): a "
-                        "power slows to at most {1.0 / bounds.floor:.0}× its base recharge."
+                        "Every power is at the recharge floor ({floor_pct(bounds)}% net)."
                     }
                 }
             }
@@ -629,12 +624,11 @@ fn AttackChainBody(database: Db) -> Element {
             // ---- Power palette ------------------------------------------------------
             div { class: "chain-palette",
                 div { class: "chain-palette__head",
-                    span { class: "chain-section-label", "Available powers — tap to add" }
+                    span { class: "chain-section-label", "Available powers" }
                     span { class: "chain-palette__rank",
                         "Rank by"
                         select {
                             class: "select-compact",
-                            title: metric_title(metric()),
                             onchange: move |evt| {
                                 metric.set(match evt.value().as_str() {
                                     "dpa" => PowerMetric::DamagePerAnimation,
@@ -642,9 +636,9 @@ fn AttackChainBody(database: Db) -> Element {
                                     _ => PowerMetric::Damage,
                                 });
                             },
-                            option { value: "damage", title: metric_title(PowerMetric::Damage), selected: metric() == PowerMetric::Damage, "Damage" }
-                            option { value: "dpa", title: metric_title(PowerMetric::DamagePerAnimation), selected: metric() == PowerMetric::DamagePerAnimation, "DPA" }
-                            option { value: "dps", title: metric_title(PowerMetric::DamagePerSecond), selected: metric() == PowerMetric::DamagePerSecond, "DPS" }
+                            option { value: "damage", selected: metric() == PowerMetric::Damage, "Damage" }
+                            option { value: "dpa", selected: metric() == PowerMetric::DamagePerAnimation, "DPA" }
+                            option { value: "dps", selected: metric() == PowerMetric::DamagePerSecond, "DPS" }
                         }
                     }
                 }
@@ -709,9 +703,9 @@ fn AttackChainBody(database: Db) -> Element {
                 }
 
                 // ---- Stats grid -----------------------------------------------------
-                ChainStats { result: result.clone(), endurance_params, }
+                ChainStats { result: result.clone() }
             } else {
-                div { class: "chain-empty", "Tap powers above to build a rotation." }
+                div { class: "chain-empty", "No casts." }
             }
         }
     }
@@ -887,17 +881,7 @@ fn kind_class(kind: ChainPowerKind) -> &'static str {
     }
 }
 
-/// The Rank-by option's hover text, worded as the Info card's matching reading so the two
-/// surfaces describe one number the same way.
-fn metric_title(metric: PowerMetric) -> &'static str {
-    use crate::view::power_view::DamageMetric;
-    match metric {
-        PowerMetric::Damage => DamageMetric::Damage.title(),
-        PowerMetric::DamagePerAnimation => DamageMetric::PerAnimation.title(),
-        PowerMetric::DamagePerSecond => DamageMetric::PerSecond.title(),
-    }
-}
-
+/// Hover text for a palette chip: the metric value it ranks by and any unresolved damage.
 fn chip_title(
     power: &ChainPower,
     metric: PowerMetric,
@@ -1088,7 +1072,7 @@ fn ChainTimeline(
                                                         button {
                                                             class: "chain-bar__remove",
                                                             r#type: "button",
-                                                            title: "Remove this cast",
+                                                            "aria-label": "Remove this cast",
                                                             onclick: {
                                                                 let sequence_index = activation.sequence_index;
                                                                 move |_| on_remove.call(sequence_index)
@@ -1189,14 +1173,8 @@ fn endurance_points(track: &[coh_math::chain::EndurancePoint], px: f64) -> Strin
 }
 
 #[component]
-fn ChainStats(
-    result: ChainResult,
-    endurance_params: Option<coh_math::chain::EnduranceParams>,
-) -> Element {
+fn ChainStats(result: ChainResult) -> Element {
     let endurance = result.endurance.clone();
-    // The bar the sim drained, for the recovery card's help text. Present whenever the sim ran,
-    // since the result only carries endurance when the params did.
-    let max_endurance = endurance_params.map_or(0.0, |params| params.max_endurance);
     let click_gain_per_second = endurance
         .as_ref()
         .map(|e| {
@@ -1210,18 +1188,14 @@ fn ChainStats(
 
     rsx! {
         div { class: "chain-stats",
-            ChainStatCard { label: "Cycle", value: format!("{:.1}", result.cycle_seconds), unit: "s", tone: StatTone::Neutral,
-                help: "Full loop time: every power recharged, ready to repeat." }
-            ChainStatCard { label: "Total dmg", value: format!("{:.0}", result.total_damage), unit: "", tone: StatTone::Neutral,
-                help: "Damage landed per cycle, averaged over rolls (crits at p × damage) and DoT ticks inside the loop." }
-            ChainStatCard { label: "DPS", value: format!("{:.1}", result.damage_per_second), unit: "", tone: StatTone::Neutral,
-                help: "Total damage ÷ cycle." }
+            ChainStatCard { label: "Cycle", value: format!("{:.1}", result.cycle_seconds), unit: "s", tone: StatTone::Neutral, }
+            ChainStatCard { label: "Total dmg", value: format!("{:.0}", result.total_damage), unit: "", tone: StatTone::Neutral, }
+            ChainStatCard { label: "DPS", value: format!("{:.1}", result.damage_per_second), unit: "", tone: StatTone::Neutral, }
             ChainStatCard {
                 label: "Efficiency",
                 value: format!("{:.0}", result.efficiency),
                 unit: "%",
                 tone: tone_for(result.efficiency),
-                help: "Share of the cycle spent animating. Below 100 means idle gaps.",
             }
             if let Some(compactness) = result.compactness {
                 ChainStatCard {
@@ -1229,29 +1203,24 @@ fn ChainStats(
                     value: format!("{compactness:.0}"),
                     unit: "%",
                     tone: tone_for(compactness),
-                    help: "Damage-weighted recharge utilization: when a power is ready, is it fired immediately?",
                 }
             }
             if let Some(endurance) = endurance.as_ref() {
-                ChainStatCard { label: "Recovery", value: format!("{:.2}", endurance.recovery_per_second), unit: "/s", tone: StatTone::Good,
-                    help: "Passive endurance recovery ({max_endurance:.0} max end)." }
+                ChainStatCard { label: "Recovery", value: format!("{:.2}", endurance.recovery_per_second), unit: "/s", tone: StatTone::Good, }
                 if let Some(gain) = click_gain_per_second {
-                    ChainStatCard { label: "Click +End", value: format!("{gain:.2}"), unit: "/s", tone: StatTone::Good,
-                        help: "Endurance paid back by recovery clicks in the chain, averaged per second." }
+                    ChainStatCard { label: "Click +End", value: format!("{gain:.2}"), unit: "/s", tone: StatTone::Good, }
                 }
                 ChainStatCard {
                     label: "Spend",
                     value: format!("{:.2}", endurance.attack_per_second + endurance.toggle_per_second),
                     unit: "/s",
                     tone: StatTone::Neutral,
-                    help: "Attack costs ({endurance.attack_per_second:.2}/s) plus toggle drain ({endurance.toggle_per_second:.2}/s).",
                 }
                 ChainStatCard {
                     label: "Net end",
                     value: format!("{:+.2}", endurance.net_per_second),
                     unit: "/s",
                     tone: if endurance.net_per_second >= -0.001 { StatTone::Good } else { StatTone::Warn },
-                    help: "Recovery − toggles − attack spend. Negative drains the bar.",
                 }
                 ChainStatCard {
                     label: "Sustain",
@@ -1263,7 +1232,6 @@ fn ChainStats(
                     },
                     unit: "",
                     tone: if endurance.sustainable { StatTone::Good } else { StatTone::Warn },
-                    help: "Read from the clamped simulation from a full bar — overfilled recovery clicks don't count twice.",
                 }
             }
         }
@@ -1294,7 +1262,6 @@ fn ChainStatCard(
     value: String,
     unit: String,
     tone: StatTone,
-    help: String,
 ) -> Element {
     let tone_class = match tone {
         StatTone::Good => "is-good",
@@ -1303,7 +1270,7 @@ fn ChainStatCard(
         StatTone::Neutral => "",
     };
     rsx! {
-        div { class: "chain-stat {tone_class}", title: "{help}",
+        div { class: "chain-stat {tone_class}",
             span { class: "chain-stat__label", "{label}" }
             span { class: "chain-stat__value mono",
                 "{value}"

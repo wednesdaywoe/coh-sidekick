@@ -1232,223 +1232,185 @@ sites = ["panels/adjusters.rs:440"]
 original = "Distance to target"
 text = "Distance to target"
 
-[attack_chain.attack_chain_builder_pack_a_rotation]
-kind = "tooltip"
-sites = ["panels/attack_chain.rs:49"]
-original = "Attack Chain Builder; pack a rotation and read its DPS and endurance"
-text = "Attack Chain Builder; pack a rotation and read its DPS and endurance"
-
 [attack_chain.attack_chain_builder]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:67"]
+sites = ["panels/attack_chain.rs:66"]
 original = "Attack Chain Builder"
 text = "Attack Chain Builder"
 
 [attack_chain.no_archetype_caps_are_loaded_for]
 kind = "hint"
-sites = ["panels/attack_chain.rs:227"]
+sites = ["panels/attack_chain.rs:226"]
 original = "No archetype caps are loaded for this build — the recharge clamp is unknown, so the chain cannot be scheduled. Pick an archetype first."
 text = "No archetype caps are loaded for this build — the recharge clamp is unknown, so the chain cannot be scheduled. Pick an archetype first."
 
 [attack_chain.no_click_powers_with_a_cast]
 kind = "hint"
-sites = ["panels/attack_chain.rs:239"]
+sites = ["panels/attack_chain.rs:238"]
 original = "No click powers with a cast time can be cast in this form — pick some of its attacks, or switch back."
 text = "No click powers with a cast time can be cast in this form — pick some of its attacks, or switch back."
 
 [attack_chain.no_click_powers_with_a_cast_2]
 kind = "hint"
-sites = ["panels/attack_chain.rs:241"]
+sites = ["panels/attack_chain.rs:240"]
 original = "No click powers with a cast time are picked yet — pick some attacks first."
 text = "No click powers with a cast time are picked yet — pick some attacks first."
 
 [attack_chain.chain_name]
 kind = "placeholder"
-sites = ["panels/attack_chain.rs:431"]
+sites = ["panels/attack_chain.rs:430"]
 original = "Chain name"
 text = "Chain name"
 
-[attack_chain.update_this_saved_chain_with_the]
-kind = "tooltip"
-sites = ["panels/attack_chain.rs:465"]
-original = "Update this saved chain with the current rotation"
-text = "Update this saved chain with the current rotation"
-
 [attack_chain.some_damage_is_unresolved_against_the]
 kind = "hint"
-sites = ["panels/attack_chain.rs:530"]
+sites = ["panels/attack_chain.rs:528"]
 placeholders = ["{unresolved_total}"]
 original = "Some damage is unresolved against the current combat context ({unresolved_total} rows). Those components are missing from these numbers. In Build Settings, pick a target rank, or turn on Target is held to count Containment."
 text = "Some damage is unresolved against the current combat context ({unresolved_total} rows). Those components are missing from these numbers. In Build Settings, pick a target rank, or turn on Target is held to count Containment."
 
-[attack_chain.every_other_stat_a_teammate_can]
-kind = "tooltip"
-sites = ["panels/attack_chain.rs:600"]
-original = "Every other stat a teammate can buff"
-text = "Every other stat a teammate can buff"
-
 [attack_chain.every_power_is_at_the_recharge]
 kind = "hint"
-sites = ["panels/attack_chain.rs:623"]
-placeholders = ["{1.0 / bounds.floor:.0}", "{floor_pct(bounds)}"]
-original = "Every power is at the recharge floor ({floor_pct(bounds)}% net): a power slows to at most {1.0 / bounds.floor:.0}× its base recharge."
-text = "Every power is at the recharge floor ({floor_pct(bounds)}% net): a power slows to at most {1.0 / bounds.floor:.0}× its base recharge."
+sites = ["panels/attack_chain.rs:619"]
+placeholders = ["{floor_pct(bounds)}"]
+original = "Every power is at the recharge floor ({floor_pct(bounds)}% net)."
+text = "Every power is at the recharge floor ({floor_pct(bounds)}% net)."
 
 [attack_chain.no_control_is_defined_for_stat]
 kind = "hint"
-sites = ["panels/attack_chain.rs:782"]
+sites = ["panels/attack_chain.rs:776"]
 placeholders = ["{stat}"]
 original = "No control is defined for {stat}, which this chain's numbers depend on."
 text = "No control is defined for {stat}, which this chain's numbers depend on."
 
 [attack_chain.control_label_team_buff_simulation]
 kind = "aria-label"
-sites = ["panels/attack_chain.rs:814"]
+sites = ["panels/attack_chain.rs:808"]
 placeholders = ["{control.label}"]
 original = "{control.label} team-buff simulation"
 text = "{control.label} team-buff simulation"
 
 [attack_chain.control_label_team_buff_simulation_exact]
 kind = "aria-label"
-sites = ["panels/attack_chain.rs:828"]
+sites = ["panels/attack_chain.rs:822"]
 placeholders = ["{control.label}"]
 original = "{control.label} team-buff simulation, exact value"
 text = "{control.label} team-buff simulation, exact value"
 
 [attack_chain.base_name]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1001"]
+sites = ["panels/attack_chain.rs:985"]
 placeholders = ["{base.name}"]
 original = "{base.name}"
 text = "{base.name}"
 
 [attack_chain.recharging_recharge_1_s]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1037"]
+sites = ["panels/attack_chain.rs:1021"]
 placeholders = ["{recharge:.1}"]
 original = "recharging {recharge:.1}s"
 text = "recharging {recharge:.1}s"
 
 [attack_chain.ready_waiting_next_start_ready_at]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1044"]
+sites = ["panels/attack_chain.rs:1028"]
 placeholders = ["{next_start - ready_at:.1}"]
 original = "ready, waiting {next_start - ready_at:.1}s"
 text = "ready, waiting {next_start - ready_at:.1}s"
 
 [attack_chain.dot_per_tick_1_dmg_probability]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1063"]
+sites = ["panels/attack_chain.rs:1047"]
 placeholders = ["{dot.per_tick:.1}", "{probability * 100.0:.0}"]
 original = "{dot.per_tick:.1} dmg · {probability * 100.0:.0}% to land"
 text = "{dot.per_tick:.1} dmg · {probability * 100.0:.0}% to land"
 
 [attack_chain.this_position_resolved_an_alternate_form]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1086"]
+sites = ["panels/attack_chain.rs:1070"]
 original = "this position resolved an alternate form"
 text = "this position resolved an alternate form"
 
 [attack_chain.remove_this_cast]
-kind = "tooltip"
-sites = ["panels/attack_chain.rs:1091"]
+kind = "aria-label"
+sites = ["panels/attack_chain.rs:1075"]
 original = "Remove this cast"
 text = "Remove this cast"
 
 [attack_chain.loop_boundary_cycle_1_s]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1108"]
+sites = ["panels/attack_chain.rs:1092"]
 placeholders = ["{cycle:.1}"]
 original = "loop boundary — {cycle:.1}s"
 text = "loop boundary — {cycle:.1}s"
 
 [attack_chain.dead_gap_end_gap_start_1]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1117"]
+sites = ["panels/attack_chain.rs:1101"]
 placeholders = ["{gap.end - gap.start:.1}"]
 original = "dead {gap.end - gap.start:.1}s"
 text = "dead {gap.end - gap.start:.1}s"
 
-[attack_chain.help]
-kind = "tooltip"
-sites = ["panels/attack_chain.rs:1306"]
-placeholders = ["{help}"]
-original = "{help}"
-text = "{help}"
-
-[combat.how_many_stack_name_stacks_the]
-kind = "tooltip"
-sites = ["panels/combat.rs:112"]
-placeholders = ["{stack.name}"]
-original = "How many {stack.name} stacks the target already carries. Each of your hits adds one."
-text = "How many {stack.name} stacks the target already carries. Each of your hits adds one."
-
 [combat.stack_name_stacks_on_target]
 kind = "aria-label"
-sites = ["panels/combat.rs:121"]
+sites = ["panels/combat.rs:120"]
 placeholders = ["{stack.name}"]
 original = "{stack.name} stacks on target"
 text = "{stack.name} stacks on target"
 
 [combat.lower_target_level]
 kind = "aria-label"
-sites = ["panels/combat.rs:315"]
+sites = ["panels/combat.rs:314"]
 original = "Lower target level"
 text = "Lower target level"
 
 [combat.raise_target_level]
 kind = "aria-label"
-sites = ["panels/combat.rs:326"]
+sites = ["panels/combat.rs:325"]
 original = "Raise target level"
 text = "Raise target level"
 
 [combat.read_the_build_at_a_lower]
 kind = "aria-label"
-sites = ["panels/combat.rs:390"]
+sites = ["panels/combat.rs:389"]
 original = "Read the build at a lower incarnate level shift"
 text = "Read the build at a lower incarnate level shift"
 
 [combat.read_the_build_at_a_higher]
 kind = "aria-label"
-sites = ["panels/combat.rs:400"]
+sites = ["panels/combat.rs:399"]
 original = "Read the build at a higher incarnate level shift"
 text = "Read the build at a higher incarnate level shift"
 
 [combat.none_of_earned_earned]
 kind = "hint"
-sites = ["panels/combat.rs:413"]
+sites = ["panels/combat.rs:412"]
 placeholders = ["{earned}"]
 original = "none of +{earned} earned"
 text = "none of +{earned} earned"
 
 [combat.spending_of_earned_earned]
 kind = "hint"
-sites = ["panels/combat.rs:415"]
+sites = ["panels/combat.rs:414"]
 placeholders = ["{earned}", "{spending}"]
 original = "{spending} — of +{earned} earned"
 text = "{spending} — of +{earned} earned"
 
-[combat.counts_damage_that_needs_a_held]
-kind = "tooltip"
-sites = ["panels/combat.rs:507"]
-original = "Counts damage that needs a held, stunned, slept, immobilized or afraid foe, such as Containment."
-text = "Counts damage that needs a held, stunned, slept, immobilized or afraid foe, such as Containment."
-
 [combat.smaller_team]
 kind = "aria-label"
-sites = ["panels/combat.rs:586"]
+sites = ["panels/combat.rs:584"]
 original = "Smaller team"
 text = "Smaller team"
 
 [combat.larger_team]
 kind = "aria-label"
-sites = ["panels/combat.rs:597"]
+sites = ["panels/combat.rs:595"]
 original = "Larger team"
 text = "Larger team"
 
 [combat.group_parent_name]
 kind = "aria-label"
-sites = ["panels/combat.rs:760"]
+sites = ["panels/combat.rs:758"]
 placeholders = ["{group.parent_name}"]
 original = "{group.parent_name}"
 text = "{group.parent_name}"
@@ -2099,41 +2061,22 @@ placeholders = ["{section.title()}"]
 original = "Toggle every {section.title()} stat"
 text = "Toggle every {section.title()} stat"
 
-[what_if.verb_a_control_label_team_buff]
-kind = "tooltip"
-sites = ["panels/what_if.rs:223"]
-placeholders = ["{control.label}", "{verb}"]
-original = "{verb} a {control.label} team buff"
-text = "{verb} a {control.label} team buff"
-
-[what_if.what_if_team_buffs_simulates_buffs]
-kind = "tooltip"
-sites = ["panels/what_if.rs:247"]
-original = "What-if team buffs, simulates buffs provided by teammates"
-text = "What-if team buffs, simulates buffs provided by teammates"
-
 [what_if.what_if_team_buffs]
 kind = "tooltip"
-sites = ["panels/what_if.rs:270"]
+sites = ["panels/what_if.rs:263"]
 original = "What-if team buffs"
 text = "What-if team buffs"
 
-[what_if.tap_to_add_a_slider_for]
-kind = "hint"
-sites = ["panels/what_if.rs:330"]
-original = "Tap to add a slider for that buff; tap again to remove it."
-text = "Tap to add a slider for that buff; tap again to remove it."
-
 [what_if.control_label_what_if_buff]
 kind = "aria-label"
-sites = ["panels/what_if.rs:413"]
+sites = ["panels/what_if.rs:393"]
 placeholders = ["{control.label}"]
 original = "{control.label} what-if buff"
 text = "{control.label} what-if buff"
 
 [what_if.control_label_what_if_buff_exact]
 kind = "aria-label"
-sites = ["panels/what_if.rs:425"]
+sites = ["panels/what_if.rs:405"]
 placeholders = ["{control.label}"]
 original = "{control.label} what-if buff, exact value"
 text = "{control.label} what-if buff, exact value"
@@ -2342,41 +2285,29 @@ placeholders = ["{default_name}"]
 original = "{default_name}"
 text = "{default_name}"
 
-[powerset_compare.longer_bar_is_better]
-kind = "hint"
-sites = ["powerset_compare.rs:286"]
-original = "longer bar is better"
-text = "longer bar is better"
-
-[powerset_compare.longer_bar_is_worse_this_is]
-kind = "hint"
-sites = ["powerset_compare.rs:288"]
-original = "longer bar is worse — this is a cost"
-text = "longer bar is worse — this is a cost"
-
 [powerset_compare.compare_powersets]
 kind = "tooltip"
-sites = ["powerset_compare.rs:572"]
+sites = ["powerset_compare.rs:551"]
 original = "Compare powersets"
 text = "Compare powersets"
 
 [powerset_compare.title_archetype]
 kind = "aria-label"
-sites = ["powerset_compare.rs:842"]
+sites = ["powerset_compare.rs:820"]
 placeholders = ["{title}"]
 original = "{title} archetype"
 text = "{title} archetype"
 
 [powerset_compare.title_powerset]
 kind = "aria-label"
-sites = ["powerset_compare.rs:852"]
+sites = ["powerset_compare.rs:830"]
 placeholders = ["{title}"]
 original = "{title} powerset"
 text = "{title} powerset"
 
 [powerset_compare.entry_name_unlocks_at_level_entry]
 kind = "tooltip"
-sites = ["powerset_compare.rs:979"]
+sites = ["powerset_compare.rs:954"]
 placeholders = ["{entry.name}", "{entry.unlock_level}"]
 original = "{entry.name} — unlocks at level {entry.unlock_level}"
 text = "{entry.name} — unlocks at level {entry.unlock_level}"
@@ -2490,27 +2421,3 @@ kind = "aria-label"
 sites = ["update_banner.rs:256"]
 original = "Dismiss"
 text = "Dismiss"
-
-[power_view.damage_what_one_activation_deals]
-kind = "tooltip"
-sites = ["view/power_view.rs:318"]
-original = "Damage — what one activation deals"
-text = "Damage — what one activation deals"
-
-[power_view.damage_per_animation_damage_activation_time]
-kind = "tooltip"
-sites = ["view/power_view.rs:320"]
-original = "Damage per animation — damage ÷ activation time (ArcanaTime)"
-text = "Damage per animation — damage ÷ activation time (ArcanaTime)"
-
-[power_view.damage_per_second_damage_full_cycle]
-kind = "tooltip"
-sites = ["view/power_view.rs:323"]
-original = "Damage per second — damage ÷ full cycle (activation + recharge)"
-text = "Damage per second — damage ÷ full cycle (activation + recharge)"
-
-[power_view.damage_per_endurance_damage_endurance_cost]
-kind = "tooltip"
-sites = ["view/power_view.rs:325"]
-original = "Damage per endurance — damage ÷ endurance cost"
-text = "Damage per endurance — damage ÷ endurance cost"

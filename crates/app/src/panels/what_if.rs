@@ -208,11 +208,6 @@ pub fn WhatIfChip(
     magnitude: f64,
     on_toggle: EventHandler<()>,
 ) -> Element {
-    let verb = if active {
-        "Stop simulating"
-    } else {
-        "Simulate"
-    };
     rsx! {
         button {
             class: "whatif-chip",
@@ -220,7 +215,6 @@ pub fn WhatIfChip(
             style: "--row-hue: {control.family_token};",
             r#type: "button",
             "aria-pressed": active,
-            title: "{verb} a {control.label} team buff",
             onclick: move |_| on_toggle.call(()),
             span { class: "whatif-chip__label", "{control.label}" }
             if active && magnitude != 0.0 {
@@ -244,7 +238,6 @@ pub fn WhatIfButton() -> Element {
             class: "quickbar-action",
             class: if active { "is-simulated" },
             r#type: "button",
-            title: "What-if team buffs, simulates buffs provided by teammates",
             // Pressed means a simulation is running, not that the panel is open: that is the
             // state worth seeing from the row, since it changes every number on screen.
             "aria-pressed": active,
@@ -292,25 +285,15 @@ fn WhatIfBody() -> Element {
 
     rsx! {
         div { class: "whatif",
-            div { class: "whatif__intro",
-                p {
-                    "These buffs are "
-                    strong { "simulated" }
-                    ". They are injected where a teammate's real buff would land — into the \
-                     build's globals before anything is projected — so every archetype ceiling \
-                     binds against them and every surface agrees. They are kept on this \
-                     device between visits, but never saved into a build file or shared."
-                }
-                if active_count > 0 || !active.is_empty() {
-                    button {
-                        class: "seg",
-                        r#type: "button",
-                        onclick: move |_| {
-                            session.commit(|build| build.combat.what_if_buffs.clear());
-                            activation.deactivate_all();
-                        },
-                        "Clear all ({active_count})"
-                    }
+            if active_count > 0 || !active.is_empty() {
+                button {
+                    class: "seg",
+                    r#type: "button",
+                    onclick: move |_| {
+                        session.commit(|build| build.combat.what_if_buffs.clear());
+                        activation.deactivate_all();
+                    },
+                    "Clear all ({active_count})"
                 }
             }
             if !active.is_empty() {
@@ -325,9 +308,6 @@ fn WhatIfBody() -> Element {
             }
             for section in StatSection::ALL {
                 WhatIfSection { section, controls: controls(), activation }
-            }
-            p { class: "whatif__hint",
-                "Tap to add a slider for that buff; tap again to remove it."
             }
         }
     }
