@@ -312,7 +312,6 @@ impl DamageMetric {
             DamageMetric::PerEndurance => "DPE",
         }
     }
-
 }
 
 /// The hero line under one [`DamageMetric`].

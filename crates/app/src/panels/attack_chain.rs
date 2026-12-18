@@ -1257,12 +1257,7 @@ fn tone_for(percent: f64) -> StatTone {
 }
 
 #[component]
-fn ChainStatCard(
-    label: String,
-    value: String,
-    unit: String,
-    tone: StatTone,
-) -> Element {
+fn ChainStatCard(label: String, value: String, unit: String, tone: StatTone) -> Element {
     let tone_class = match tone {
         StatTone::Good => "is-good",
         StatTone::Warn => "is-warn",
