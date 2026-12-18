@@ -312,6 +312,7 @@ fn DashboardCard(
                     button {
                         class: "dash-card__name",
                         r#type: "button",
+                        title: "Rename this panel",
                         onclick: {
                             let name = name.clone();
                             move |_| {
@@ -480,6 +481,15 @@ fn StatsConfigSection(section: StatSection, organizing: Signal<Organizing>) -> E
                         "aria-pressed": dashboards.read().shows(stat.id),
                         disabled: target.is_none(),
                         style: "--stat-hue: {stat.family.token()};",
+                        // A pill that is on says WHERE it is on, because "on" stopped being the
+                        // whole answer the moment there was more than one place to be on.
+                        title: match dashboards.read().home_of(stat.id) {
+                            Some(home) => match dashboards.read().name_of(home) {
+                                Some(name) => format!("On {name} — click to remove"),
+                                None => "Click to remove".to_string(),
+                            },
+                            None => "Not shown — click to add".to_string(),
+                        },
                         onclick: move |_| {
                             if let Some(panel) = target {
                                 dashboards.write().toggle(stat, panel);

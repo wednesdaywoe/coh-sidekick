@@ -62,6 +62,7 @@ fn AccoladePickerPanel(database: Db, on_close: EventHandler<()>) -> Element {
         FloatingPanel { id: "accolades", title: "Accolades".to_string(), default_size: (380.0, 600.0), on_close,
             div { class: "accolade-picker",
                 p { class: "accolade-picker__lede",
+                    "Accolades are permanent passive powers that grant stat bonuses. "
                     span { class: "accolade-picker__count", "{enabled_count} enabled" }
                 }
                 div { class: "accolade-picker__list",

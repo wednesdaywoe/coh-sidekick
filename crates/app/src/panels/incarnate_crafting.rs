@@ -727,6 +727,9 @@ fn ShoppingList(database: Db) -> Element {
 
     rsx! {
         div { class: "incarnate-craft__body",
+            p { class: "incarnate-craft__hint",
+                "Click an item to mark one acquired · right-click to undo"
+            }
             div { class: "incarnate-craft-summary__currency",
                 span { "{threads} Threads" }
                 span { "{empyrean} Empyrean Merits" }

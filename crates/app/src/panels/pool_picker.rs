@@ -454,6 +454,10 @@ fn PoolPickerModal(database: Db, mode: PoolPickerMode, on_close: EventHandler<()
         Modal { title: mode.title().to_string(), size: ModalSize::Full, on_close,
             div { class: "pool-picker",
                 div { class: "pool-picker__list",
+                    p { class: "pool-picker__hint",
+                        "Open a pool to read its powers. Point at or tap one to read it, and "
+                        "Take to add it. Taking a power adds its pool too."
+                    }
                     if entries.is_empty() {
                         p { class: "hint",
                             match mode {

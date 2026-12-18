@@ -268,6 +268,27 @@ impl Metric {
         }
     }
 
+    /// Whether a longer bar is a better power. Stated because the bars cannot say it: four of
+    /// these are costs, and a reader who takes length for merit reads them exactly backwards.
+    fn longer_is_better(self) -> bool {
+        match self {
+            Metric::Damage
+            | Metric::DamagePerSecondCast
+            | Metric::DamagePerCycle
+            | Metric::DamagePerEndurance
+            | Metric::Range => true,
+            Metric::Recharge | Metric::Endurance | Metric::CastTime => false,
+        }
+    }
+
+    fn hint(self) -> &'static str {
+        if self.longer_is_better() {
+            "longer bar is better"
+        } else {
+            "longer bar is worse — this is a cost"
+        }
+    }
+
     /// This metric for one power, or `None` when the power has no such stat. `None` is a blank
     /// row and never a zero: a toggle has no cast-time bar, which is not a cast time of zero.
     fn read(self, projection: &PowerProjection) -> Option<f64> {
@@ -745,6 +766,7 @@ fn PowersetCompareBody(database: Option<Db>) -> Element {
                         }
                     }
                 }
+                span { class: "ps-compare__hint", "{metric().hint()}" }
                 // The level and the target are the live build's, and both are edited where they
                 // live. Named here because every number below moves with them and neither
                 // control is visible from inside this card.
@@ -871,6 +893,9 @@ fn Chart(
                 p { class: "ps-compare__unresolved",
                     "{unresolved} damage rows could not be resolved against the current target, so those bars are short."
                 }
+            }
+            if pending.is_some() {
+                p { class: "ps-compare__hint", "Tap another power to pair it with the one you picked." }
             }
             // A role heading is drawn when the role changes, so the rows read as sections
             // without the pair list having to be a nested structure.

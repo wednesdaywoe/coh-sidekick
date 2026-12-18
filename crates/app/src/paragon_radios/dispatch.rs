@@ -207,7 +207,7 @@ pub(super) fn DispatchPanel(
 
             div { class: "pr-dispatch__odds", role: "status",
                 if chosen.is_empty() {
-                    p { class: "pr-dispatch__odds-line", "No heroes picked." }
+                    p { class: "pr-dispatch__odds-line", "Pick heroes below to see the odds." }
                 } else if let Some(plan) = plan.as_ref().ok().filter(|p| !p.in_time) {
                     p { class: "pr-dispatch__chance pr-cond--Penalty", "Too late" }
                     p { class: "pr-dispatch__odds-line",

@@ -503,7 +503,7 @@ text = "Remove this configuration"
 
 [compare_slotting.title]
 kind = "tooltip"
-sites = ["compare_slotting.rs:845", "panels/henchmen.rs:459", "panels/incarnate_picker.rs:268", "panels/pool_picker.rs:1064", "panels/powers.rs:1135", "panels/powers.rs:2622", "panels/set_bonus_finder.rs:875", "panels/slotted_procs.rs:213", "panels/slotted_procs.rs:317"]
+sites = ["compare_slotting.rs:845", "panels/henchmen.rs:459", "panels/incarnate_picker.rs:268", "panels/pool_picker.rs:1068", "panels/powers.rs:1135", "panels/powers.rs:2622", "panels/set_bonus_finder.rs:875", "panels/slotted_procs.rs:213", "panels/slotted_procs.rs:317"]
 placeholders = ["{title}"]
 original = "{title}"
 text = "{title}"
@@ -1341,7 +1341,7 @@ text = "Choose panels…"
 
 [accolade_picker.accolades_summary]
 kind = "aria-label"
-sites = ["panels/accolade_picker.rs:200"]
+sites = ["panels/accolade_picker.rs:201"]
 placeholders = ["{summary}"]
 original = "Accolades: {summary}"
 text = "Accolades: {summary}"
@@ -1412,139 +1412,159 @@ text = "Every power is at the recharge floor ({floor_pct(bounds)}% net)."
 
 [attack_chain.no_control_is_defined_for_stat]
 kind = "hint"
-sites = ["panels/attack_chain.rs:776"]
+sites = ["panels/attack_chain.rs:777"]
 placeholders = ["{stat}"]
 original = "No control is defined for {stat}, which this chain's numbers depend on."
 text = "No control is defined for {stat}, which this chain's numbers depend on."
 
 [attack_chain.control_label_team_buff_simulation]
 kind = "aria-label"
-sites = ["panels/attack_chain.rs:808"]
+sites = ["panels/attack_chain.rs:809"]
 placeholders = ["{control.label}"]
 original = "{control.label} team-buff simulation"
 text = "{control.label} team-buff simulation"
 
 [attack_chain.control_label_team_buff_simulation_exact]
 kind = "aria-label"
-sites = ["panels/attack_chain.rs:822"]
+sites = ["panels/attack_chain.rs:823"]
 placeholders = ["{control.label}"]
 original = "{control.label} team-buff simulation, exact value"
 text = "{control.label} team-buff simulation, exact value"
 
 [attack_chain.base_name]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:985"]
+sites = ["panels/attack_chain.rs:997"]
 placeholders = ["{base.name}"]
 original = "{base.name}"
 text = "{base.name}"
 
 [attack_chain.recharging_recharge_1_s]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1021"]
+sites = ["panels/attack_chain.rs:1033"]
 placeholders = ["{recharge:.1}"]
 original = "recharging {recharge:.1}s"
 text = "recharging {recharge:.1}s"
 
 [attack_chain.ready_waiting_next_start_ready_at]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1028"]
+sites = ["panels/attack_chain.rs:1040"]
 placeholders = ["{next_start - ready_at:.1}"]
 original = "ready, waiting {next_start - ready_at:.1}s"
 text = "ready, waiting {next_start - ready_at:.1}s"
 
 [attack_chain.dot_per_tick_1_dmg_probability]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1047"]
+sites = ["panels/attack_chain.rs:1059"]
 placeholders = ["{dot.per_tick:.1}", "{probability * 100.0:.0}"]
 original = "{dot.per_tick:.1} dmg · {probability * 100.0:.0}% to land"
 text = "{dot.per_tick:.1} dmg · {probability * 100.0:.0}% to land"
 
 [attack_chain.this_position_resolved_an_alternate_form]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1070"]
+sites = ["panels/attack_chain.rs:1082"]
 original = "this position resolved an alternate form"
 text = "this position resolved an alternate form"
 
 [attack_chain.remove_this_cast]
 kind = "aria-label"
-sites = ["panels/attack_chain.rs:1075"]
+sites = ["panels/attack_chain.rs:1087"]
 original = "Remove this cast"
 text = "Remove this cast"
 
 [attack_chain.loop_boundary_cycle_1_s]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1092"]
+sites = ["panels/attack_chain.rs:1104"]
 placeholders = ["{cycle:.1}"]
 original = "loop boundary — {cycle:.1}s"
 text = "loop boundary — {cycle:.1}s"
 
 [attack_chain.dead_gap_end_gap_start_1]
 kind = "tooltip"
-sites = ["panels/attack_chain.rs:1101"]
+sites = ["panels/attack_chain.rs:1113"]
 placeholders = ["{gap.end - gap.start:.1}"]
 original = "dead {gap.end - gap.start:.1}s"
 text = "dead {gap.end - gap.start:.1}s"
 
+[attack_chain.help]
+kind = "tooltip"
+sites = ["panels/attack_chain.rs:1302"]
+placeholders = ["{help}"]
+original = "{help}"
+text = "{help}"
+
+[combat.how_many_stack_name_stacks_the]
+kind = "tooltip"
+sites = ["panels/combat.rs:112"]
+placeholders = ["{stack.name}"]
+original = "How many {stack.name} stacks the target already carries. Each of your hits adds one."
+text = "How many {stack.name} stacks the target already carries. Each of your hits adds one."
+
 [combat.stack_name_stacks_on_target]
 kind = "aria-label"
-sites = ["panels/combat.rs:120"]
+sites = ["panels/combat.rs:121"]
 placeholders = ["{stack.name}"]
 original = "{stack.name} stacks on target"
 text = "{stack.name} stacks on target"
 
 [combat.lower_target_level]
 kind = "aria-label"
-sites = ["panels/combat.rs:314"]
+sites = ["panels/combat.rs:315"]
 original = "Lower target level"
 text = "Lower target level"
 
 [combat.raise_target_level]
 kind = "aria-label"
-sites = ["panels/combat.rs:325"]
+sites = ["panels/combat.rs:326"]
 original = "Raise target level"
 text = "Raise target level"
 
 [combat.read_the_build_at_a_lower]
 kind = "aria-label"
-sites = ["panels/combat.rs:389"]
+sites = ["panels/combat.rs:390"]
 original = "Read the build at a lower incarnate level shift"
 text = "Read the build at a lower incarnate level shift"
 
 [combat.read_the_build_at_a_higher]
 kind = "aria-label"
-sites = ["panels/combat.rs:399"]
+sites = ["panels/combat.rs:400"]
 original = "Read the build at a higher incarnate level shift"
 text = "Read the build at a higher incarnate level shift"
 
 [combat.none_of_earned_earned]
 kind = "hint"
-sites = ["panels/combat.rs:412"]
+sites = ["panels/combat.rs:413"]
 placeholders = ["{earned}"]
 original = "none of +{earned} earned"
 text = "none of +{earned} earned"
 
 [combat.spending_of_earned_earned]
 kind = "hint"
-sites = ["panels/combat.rs:414"]
+sites = ["panels/combat.rs:415"]
 placeholders = ["{earned}", "{spending}"]
 original = "{spending} — of +{earned} earned"
 text = "{spending} — of +{earned} earned"
 
+[combat.counts_damage_that_needs_a_held]
+kind = "tooltip"
+sites = ["panels/combat.rs:507"]
+original = "Counts damage that needs a held, stunned, slept, immobilized or afraid foe, such as Containment."
+text = "Counts damage that needs a held, stunned, slept, immobilized or afraid foe, such as Containment."
+
 [combat.smaller_team]
 kind = "aria-label"
-sites = ["panels/combat.rs:584"]
+sites = ["panels/combat.rs:586"]
 original = "Smaller team"
 text = "Smaller team"
 
 [combat.larger_team]
 kind = "aria-label"
-sites = ["panels/combat.rs:595"]
+sites = ["panels/combat.rs:597"]
 original = "Larger team"
 text = "Larger team"
 
 [combat.group_parent_name]
 kind = "aria-label"
-sites = ["panels/combat.rs:758"]
+sites = ["panels/combat.rs:760"]
 placeholders = ["{group.parent_name}"]
 original = "{group.parent_name}"
 text = "{group.parent_name}"
@@ -1575,7 +1595,7 @@ text = "Detailed Totals"
 
 [detailed_totals.group_label_share_100_0_0]
 kind = "tooltip"
-sites = ["panels/detailed_totals.rs:704"]
+sites = ["panels/detailed_totals.rs:710"]
 placeholders = ["{group.label()}", "{share * 100.0:.0}"]
 original = "{group.label()}: {share * 100.0:.0}%"
 text = "{group.label()}: {share * 100.0:.0}%"
@@ -1689,6 +1709,12 @@ kind = "hint"
 sites = ["panels/incarnate_crafting.rs:441"]
 original = "A Very Rare consumes both of its branch's Rares."
 text = "A Very Rare consumes both of its branch's Rares."
+
+[incarnate_crafting.click_an_item_to_mark_one]
+kind = "hint"
+sites = ["panels/incarnate_crafting.rs:731"]
+original = "Click an item to mark one acquired · right-click to undo"
+text = "Click an item to mark one acquired · right-click to undo"
 
 [incarnate_picker.incarnate_powers]
 kind = "tooltip"
@@ -1824,15 +1850,21 @@ sites = ["panels/pool_picker.rs:78"]
 original = "Choose an Epic / Patron Pool"
 text = "Choose an Epic / Patron Pool"
 
+[pool_picker.open_a_pool_to_read_its]
+kind = "hint"
+sites = ["panels/pool_picker.rs:458"]
+original = "Open a pool to read its powers. Point at or tap one to read it, and Take to add it. Taking a power adds its pool too."
+text = "Open a pool to read its powers. Point at or tap one to read it, and Take to add it. Taking a power adds its pool too."
+
 [pool_picker.replaces_the_epic_pool_this_build]
 kind = "hint"
-sites = ["panels/pool_picker.rs:783"]
+sites = ["panels/pool_picker.rs:787"]
 original = "Replaces the epic pool this build holds, discarding its picks."
 text = "Replaces the epic pool this build holds, discarding its picks."
 
 [pool_picker.take_power_name]
 kind = "aria-label"
-sites = ["panels/pool_picker.rs:1093"]
+sites = ["panels/pool_picker.rs:1097"]
 placeholders = ["{power_name}"]
 original = "Take {power_name}"
 text = "Take {power_name}"
@@ -2245,11 +2277,11 @@ placeholders = ["{panel_name}"]
 original = "Display for {panel_name}"
 text = "Display for {panel_name}"
 
-[stats.add_stats]
+[stats.empty_add_stats]
 kind = "hint"
 sites = ["panels/stats.rs:194"]
-original = "Add stats"
-text = "Add stats"
+original = "Empty — add stats"
+text = "Empty — add stats"
 
 [stats_config.dashboard]
 kind = "tooltip"
@@ -2257,63 +2289,88 @@ sites = ["panels/stats_config.rs:89"]
 original = "Dashboard"
 text = "Dashboard"
 
+[stats_config.rename_this_panel]
+kind = "tooltip"
+sites = ["panels/stats_config.rs:315"]
+original = "Rename this panel"
+text = "Rename this panel"
+
 [stats_config.delete_name]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:329"]
+sites = ["panels/stats_config.rs:330"]
 placeholders = ["{name}"]
 original = "Delete {name}"
 text = "Delete {name}"
 
 [stats_config.delete_this_panel_its_stats_go]
 kind = "tooltip"
-sites = ["panels/stats_config.rs:330"]
+sites = ["panels/stats_config.rs:331"]
 original = "Delete this panel, its stats go back to the list below"
 text = "Delete this panel, its stats go back to the list below"
 
 [stats_config.move_stat_label_up]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:402"]
+sites = ["panels/stats_config.rs:403"]
 placeholders = ["{stat.label}"]
 original = "Move {stat.label} up"
 text = "Move {stat.label} up"
 
 [stats_config.move_stat_label_down]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:410"]
+sites = ["panels/stats_config.rs:411"]
 placeholders = ["{stat.label}"]
 original = "Move {stat.label} down"
 text = "Move {stat.label} down"
 
 [stats_config.remove_stat_label]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:417"]
+sites = ["panels/stats_config.rs:418"]
 placeholders = ["{stat.label}"]
 original = "Remove {stat.label}"
 text = "Remove {stat.label}"
 
 [stats_config.toggle_every_section_title_stat]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:462"]
+sites = ["panels/stats_config.rs:463"]
 placeholders = ["{section.title()}"]
 original = "Toggle every {section.title()} stat"
 text = "Toggle every {section.title()} stat"
 
+[what_if.verb_a_control_label_team_buff]
+kind = "tooltip"
+sites = ["panels/what_if.rs:223"]
+placeholders = ["{control.label}", "{verb}"]
+original = "{verb} a {control.label} team buff"
+text = "{verb} a {control.label} team buff"
+
+[what_if.what_if_team_buffs_simulates_buffs]
+kind = "tooltip"
+sites = ["panels/what_if.rs:247"]
+original = "What-if team buffs, simulates buffs provided by teammates"
+text = "What-if team buffs, simulates buffs provided by teammates"
+
 [what_if.what_if_team_buffs]
 kind = "tooltip"
-sites = ["panels/what_if.rs:263"]
+sites = ["panels/what_if.rs:270"]
 original = "What-if team buffs"
 text = "What-if team buffs"
 
+[what_if.tap_to_add_a_slider_for]
+kind = "hint"
+sites = ["panels/what_if.rs:330"]
+original = "Tap to add a slider for that buff; tap again to remove it."
+text = "Tap to add a slider for that buff; tap again to remove it."
+
 [what_if.control_label_what_if_buff]
 kind = "aria-label"
-sites = ["panels/what_if.rs:393"]
+sites = ["panels/what_if.rs:413"]
 placeholders = ["{control.label}"]
 original = "{control.label} what-if buff"
 text = "{control.label} what-if buff"
 
 [what_if.control_label_what_if_buff_exact]
 kind = "aria-label"
-sites = ["panels/what_if.rs:405"]
+sites = ["panels/what_if.rs:425"]
 placeholders = ["{control.label}"]
 original = "{control.label} what-if buff, exact value"
 text = "{control.label} what-if buff, exact value"
@@ -2353,66 +2410,72 @@ text = "Stat points"
 
 [paragon_radios.take_a_point_out_of_stat]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1165"]
+sites = ["paragon_radios.rs:1168"]
 placeholders = ["{stat_label(stat)}"]
 original = "Take a point out of {stat_label(stat)}"
 text = "Take a point out of {stat_label(stat)}"
 
 [paragon_radios.put_a_point_into_stat_label]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1176"]
+sites = ["paragon_radios.rs:1179"]
 placeholders = ["{stat_label(stat)}"]
 original = "Put a point into {stat_label(stat)}"
 text = "Put a point into {stat_label(stat)}"
 
 [paragon_radios.personality]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1189"]
+sites = ["paragon_radios.rs:1192"]
 original = "Personality"
 text = "Personality"
 
+[paragon_radios.or_the_portrait_picture_s_own]
+kind = "hint"
+sites = ["paragon_radios.rs:1238"]
+original = "Or the portrait picture's own address: on the vault page, right-click the portrait (long-press on a phone) and copy the image address."
+text = "Or the portrait picture's own address: on the vault page, right-click the portrait (long-press on a phone) and copy the image address."
+
 [paragon_radios.https_hcvault_cityofheroes_dev_character]
 kind = "placeholder"
-sites = ["paragon_radios.rs:1239"]
+sites = ["paragon_radios.rs:1244"]
 original = "https://hcvault.cityofheroes.dev/character/…"
 text = "https://hcvault.cityofheroes.dev/character/…"
 
 [paragon_radios.base_heroes_set_out_from_here]
 kind = "tooltip"
-sites = ["paragon_radios.rs:1441"]
+sites = ["paragon_radios.rs:1446"]
 original = "Base: heroes set out from here"
 text = "Base: heroes set out from here"
 
 [paragon_radios.base_heroes_set_out_from_here_2]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1442"]
+sites = ["paragon_radios.rs:1447"]
 original = "Base: heroes set out from here"
 text = "Base: heroes set out from here"
 
 [paragon_radios.call_label]
 kind = "tooltip"
-sites = ["paragon_radios.rs:1480"]
+sites = ["paragon_radios.rs:1485"]
 placeholders = ["{call.label}"]
 original = "{call.label}"
 text = "{call.label}"
 
 [paragon_radios.call_label_2]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1481"]
+sites = ["paragon_radios.rs:1486"]
 placeholders = ["{call.label}"]
 original = "{call.label}"
 text = "{call.label}"
 
 [paragon_radios.token_character_name]
 kind = "tooltip"
-sites = ["paragon_radios.rs:1511"]
+sites = ["paragon_radios.rs:1516"]
 placeholders = ["{token.character.name}"]
 original = "{token.character.name}"
 text = "{token.character.name}"
 
 [paragon_radios.radio_chatter]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1564"]
+sites = ["paragon_radios.rs:1569"]
 original = "Radio chatter"
 text = "Radio chatter"
 
@@ -2443,37 +2506,43 @@ placeholders = ["{name}"]
 original = "About {name}"
 text = "About {name}"
 
+[phone_build.tap_an_empty_level_to_choose]
+kind = "hint"
+sites = ["phone_build.rs:374"]
+original = "Tap an empty level to choose its power, or a power to change it. Slots opens a power's slots."
+text = "Tap an empty level to choose its power, or a power to change it. Slots opens a power's slots."
+
 [phone_build.change_your_level_level_power_name]
 kind = "aria-label"
-sites = ["phone_build.rs:558"]
+sites = ["phone_build.rs:561"]
 placeholders = ["{level}", "{name}"]
 original = "Change your level {level} power, {name}"
 text = "Change your level {level} power, {name}"
 
 [phone_build.slots_for_name_filled_of_count]
 kind = "aria-label"
-sites = ["phone_build.rs:586"]
+sites = ["phone_build.rs:589"]
 placeholders = ["{count}", "{filled}", "{name}"]
 original = "Slots for {name}: {filled} of {count} filled"
 text = "Slots for {name}: {filled} of {count} filled"
 
 [page.search_hint]
 kind = "placeholder"
-sites = ["pigg_wrangler/page.rs:518"]
+sites = ["pigg_wrangler/page.rs:524"]
 placeholders = ["{search_hint}"]
 original = "{search_hint}"
 text = "{search_hint}"
 
 [page.zipping_thousands_done_of_thousands_total]
 kind = "hint"
-sites = ["pigg_wrangler/page.rs:795"]
+sites = ["pigg_wrangler/page.rs:801"]
 placeholders = ["{thousands(done)}", "{thousands(total)}"]
 original = "Zipping {thousands(done)} of {thousands(total)} files…"
 text = "Zipping {thousands(done)} of {thousands(total)} files…"
 
 [page.saved_saved_wherever_your_browser_puts]
 kind = "hint"
-sites = ["pigg_wrangler/page.rs:800"]
+sites = ["pigg_wrangler/page.rs:806"]
 placeholders = ["{saved}"]
 original = "Saved {saved}, wherever your browser puts downloads."
 text = "Saved {saved}, wherever your browser puts downloads."
@@ -2504,29 +2573,41 @@ placeholders = ["{default_name}"]
 original = "{default_name}"
 text = "{default_name}"
 
+[powerset_compare.longer_bar_is_better]
+kind = "hint"
+sites = ["powerset_compare.rs:286"]
+original = "longer bar is better"
+text = "longer bar is better"
+
+[powerset_compare.longer_bar_is_worse_this_is]
+kind = "hint"
+sites = ["powerset_compare.rs:288"]
+original = "longer bar is worse — this is a cost"
+text = "longer bar is worse — this is a cost"
+
 [powerset_compare.compare_powersets]
 kind = "tooltip"
-sites = ["powerset_compare.rs:551"]
+sites = ["powerset_compare.rs:572"]
 original = "Compare powersets"
 text = "Compare powersets"
 
 [powerset_compare.title_archetype]
 kind = "aria-label"
-sites = ["powerset_compare.rs:820"]
+sites = ["powerset_compare.rs:842"]
 placeholders = ["{title}"]
 original = "{title} archetype"
 text = "{title} archetype"
 
 [powerset_compare.title_powerset]
 kind = "aria-label"
-sites = ["powerset_compare.rs:830"]
+sites = ["powerset_compare.rs:852"]
 placeholders = ["{title}"]
 original = "{title} powerset"
 text = "{title} powerset"
 
 [powerset_compare.entry_name_unlocks_at_level_entry]
 kind = "tooltip"
-sites = ["powerset_compare.rs:954"]
+sites = ["powerset_compare.rs:979"]
 placeholders = ["{entry.name}", "{entry.unlock_level}"]
 original = "{entry.name} — unlocks at level {entry.unlock_level}"
 text = "{entry.name} — unlocks at level {entry.unlock_level}"

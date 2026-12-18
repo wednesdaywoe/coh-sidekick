@@ -112,8 +112,14 @@ pub fn Page() -> Element {
 fn Workspace(stage: Signal<Stage>, shown: Signal<usize>, view: Signal<View>) -> Element {
     match &*stage.read() {
         Stage::Start => rsx! {
+            p { class: "pigg-page__lead",
+                "Pigg Wrangler reads the game's archives (.pigg files) straight from your \
+                 computer. Nothing is uploaded."
+            }
             div { class: "pigg-page__drop",
-                p { class: "pigg-page__drop-title", "City of Heroes folder" }
+                p { class: "pigg-page__drop-title",
+                    "Drag the folder City of Heroes is installed in onto this page"
+                }
                 p { class: "pigg-page__drop-or", "or" }
                 ChooseFolder { stage, again: false }
             }

@@ -629,6 +629,7 @@ fn AttackChainBody(database: Db) -> Element {
                         "Rank by"
                         select {
                             class: "select-compact",
+                            title: metric_title(metric()),
                             onchange: move |evt| {
                                 metric.set(match evt.value().as_str() {
                                     "dpa" => PowerMetric::DamagePerAnimation,
@@ -636,9 +637,9 @@ fn AttackChainBody(database: Db) -> Element {
                                     _ => PowerMetric::Damage,
                                 });
                             },
-                            option { value: "damage", selected: metric() == PowerMetric::Damage, "Damage" }
-                            option { value: "dpa", selected: metric() == PowerMetric::DamagePerAnimation, "DPA" }
-                            option { value: "dps", selected: metric() == PowerMetric::DamagePerSecond, "DPS" }
+                            option { value: "damage", title: metric_title(PowerMetric::Damage), selected: metric() == PowerMetric::Damage, "Damage" }
+                            option { value: "dpa", title: metric_title(PowerMetric::DamagePerAnimation), selected: metric() == PowerMetric::DamagePerAnimation, "DPA" }
+                            option { value: "dps", title: metric_title(PowerMetric::DamagePerSecond), selected: metric() == PowerMetric::DamagePerSecond, "DPS" }
                         }
                     }
                 }
@@ -703,7 +704,7 @@ fn AttackChainBody(database: Db) -> Element {
                 }
 
                 // ---- Stats grid -----------------------------------------------------
-                ChainStats { result: result.clone() }
+                ChainStats { result: result.clone(), endurance_params, }
             } else {
                 div { class: "chain-empty", "No casts." }
             }
@@ -881,7 +882,17 @@ fn kind_class(kind: ChainPowerKind) -> &'static str {
     }
 }
 
-/// Hover text for a palette chip: the metric value it ranks by and any unresolved damage.
+/// The Rank-by option's hover text, worded as the Info card's matching reading so the two
+/// surfaces describe one number the same way.
+fn metric_title(metric: PowerMetric) -> &'static str {
+    use crate::view::power_view::DamageMetric;
+    match metric {
+        PowerMetric::Damage => DamageMetric::Damage.title(),
+        PowerMetric::DamagePerAnimation => DamageMetric::PerAnimation.title(),
+        PowerMetric::DamagePerSecond => DamageMetric::PerSecond.title(),
+    }
+}
+
 fn chip_title(
     power: &ChainPower,
     metric: PowerMetric,
@@ -1173,8 +1184,14 @@ fn endurance_points(track: &[coh_math::chain::EndurancePoint], px: f64) -> Strin
 }
 
 #[component]
-fn ChainStats(result: ChainResult) -> Element {
+fn ChainStats(
+    result: ChainResult,
+    endurance_params: Option<coh_math::chain::EnduranceParams>,
+) -> Element {
     let endurance = result.endurance.clone();
+    // The bar the sim drained, for the recovery card's help text. Present whenever the sim ran,
+    // since the result only carries endurance when the params did.
+    let max_endurance = endurance_params.map_or(0.0, |params| params.max_endurance);
     let click_gain_per_second = endurance
         .as_ref()
         .map(|e| {
@@ -1188,14 +1205,18 @@ fn ChainStats(result: ChainResult) -> Element {
 
     rsx! {
         div { class: "chain-stats",
-            ChainStatCard { label: "Cycle", value: format!("{:.1}", result.cycle_seconds), unit: "s", tone: StatTone::Neutral, }
-            ChainStatCard { label: "Total dmg", value: format!("{:.0}", result.total_damage), unit: "", tone: StatTone::Neutral, }
-            ChainStatCard { label: "DPS", value: format!("{:.1}", result.damage_per_second), unit: "", tone: StatTone::Neutral, }
+            ChainStatCard { label: "Cycle", value: format!("{:.1}", result.cycle_seconds), unit: "s", tone: StatTone::Neutral,
+                help: "Full loop time: every power recharged, ready to repeat." }
+            ChainStatCard { label: "Total dmg", value: format!("{:.0}", result.total_damage), unit: "", tone: StatTone::Neutral,
+                help: "Damage landed per cycle, averaged over rolls (crits at p × damage) and DoT ticks inside the loop." }
+            ChainStatCard { label: "DPS", value: format!("{:.1}", result.damage_per_second), unit: "", tone: StatTone::Neutral,
+                help: "Total damage ÷ cycle." }
             ChainStatCard {
                 label: "Efficiency",
                 value: format!("{:.0}", result.efficiency),
                 unit: "%",
                 tone: tone_for(result.efficiency),
+                help: "Share of the cycle spent animating. Below 100 means idle gaps.",
             }
             if let Some(compactness) = result.compactness {
                 ChainStatCard {
@@ -1203,24 +1224,29 @@ fn ChainStats(result: ChainResult) -> Element {
                     value: format!("{compactness:.0}"),
                     unit: "%",
                     tone: tone_for(compactness),
+                    help: "Damage-weighted recharge utilization: when a power is ready, is it fired immediately?",
                 }
             }
             if let Some(endurance) = endurance.as_ref() {
-                ChainStatCard { label: "Recovery", value: format!("{:.2}", endurance.recovery_per_second), unit: "/s", tone: StatTone::Good, }
+                ChainStatCard { label: "Recovery", value: format!("{:.2}", endurance.recovery_per_second), unit: "/s", tone: StatTone::Good,
+                    help: "Passive endurance recovery ({max_endurance:.0} max end)." }
                 if let Some(gain) = click_gain_per_second {
-                    ChainStatCard { label: "Click +End", value: format!("{gain:.2}"), unit: "/s", tone: StatTone::Good, }
+                    ChainStatCard { label: "Click +End", value: format!("{gain:.2}"), unit: "/s", tone: StatTone::Good,
+                        help: "Endurance paid back by recovery clicks in the chain, averaged per second." }
                 }
                 ChainStatCard {
                     label: "Spend",
                     value: format!("{:.2}", endurance.attack_per_second + endurance.toggle_per_second),
                     unit: "/s",
                     tone: StatTone::Neutral,
+                    help: "Attack costs ({endurance.attack_per_second:.2}/s) plus toggle drain ({endurance.toggle_per_second:.2}/s).",
                 }
                 ChainStatCard {
                     label: "Net end",
                     value: format!("{:+.2}", endurance.net_per_second),
                     unit: "/s",
                     tone: if endurance.net_per_second >= -0.001 { StatTone::Good } else { StatTone::Warn },
+                    help: "Recovery − toggles − attack spend. Negative drains the bar.",
                 }
                 ChainStatCard {
                     label: "Sustain",
@@ -1232,6 +1258,7 @@ fn ChainStats(result: ChainResult) -> Element {
                     },
                     unit: "",
                     tone: if endurance.sustainable { StatTone::Good } else { StatTone::Warn },
+                    help: "Read from the clamped simulation from a full bar — overfilled recovery clicks don't count twice.",
                 }
             }
         }
@@ -1257,7 +1284,13 @@ fn tone_for(percent: f64) -> StatTone {
 }
 
 #[component]
-fn ChainStatCard(label: String, value: String, unit: String, tone: StatTone) -> Element {
+fn ChainStatCard(
+    label: String,
+    value: String,
+    unit: String,
+    tone: StatTone,
+    help: String,
+) -> Element {
     let tone_class = match tone {
         StatTone::Good => "is-good",
         StatTone::Warn => "is-warn",
@@ -1265,7 +1298,7 @@ fn ChainStatCard(label: String, value: String, unit: String, tone: StatTone) -> 
         StatTone::Neutral => "",
     };
     rsx! {
-        div { class: "chain-stat {tone_class}",
+        div { class: "chain-stat {tone_class}", title: "{help}",
             span { class: "chain-stat__label", "{label}" }
             span { class: "chain-stat__value mono",
                 "{value}"

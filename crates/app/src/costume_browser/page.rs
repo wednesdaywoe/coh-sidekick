@@ -65,8 +65,12 @@ pub fn Page() -> Element {
 fn Workspace(stage: Signal<Stage>) -> Element {
     match &*stage.read() {
         Stage::Start => rsx! {
+            p { class: "pigg-page__lead",
+                "The Costume Browser reads the costume parts straight from your Homecoming \
+                 install. Nothing is uploaded."
+            }
             div { class: "pigg-page__drop",
-                p { class: "pigg-page__drop-title", "Homecoming folder" }
+                p { class: "pigg-page__drop-title", "Drag your Homecoming folder onto this page" }
                 ChooseFolder { stage, again: false }
             }
             FolderHelp {}

@@ -468,7 +468,7 @@ fn PetDrillIn(database: Db, entity: String, count: f64, on_close: EventHandler<(
                     checked: buffed,
                     onchange: move |evt: Event<FormData>| buff_on.set(evt.checked()),
                 }
-                span { "Show the build's pet buffs" }
+                span { "Show the build's pet buffs — opt-in, the roster headline does not change" }
             }
             for (index, err) in errors.iter().enumerate() {
                 div { key: "{index}", class: "load-state error", "{err.context}: {err.detail}" }

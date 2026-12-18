@@ -427,6 +427,12 @@ fn DetailedTotalsBody(database: Option<Db>) -> Element {
 
     rsx! {
         div { class: "detailed-totals",
+            div { class: "detailed-totals-summary",
+                "Every stat the planner tracks, with the sources behind it. "
+                "Bars fill toward the stat's cap where it has one, and otherwise compare it with "
+                "the largest like-for-like stat in its section. "
+                "Sources that are shown but struck through were not applied."
+            }
             div { class: "detailed-totals-grid",
                 for section in StatSection::ALL {
                     DetailedTotalsSection {

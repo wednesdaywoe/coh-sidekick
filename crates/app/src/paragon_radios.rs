@@ -648,7 +648,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
             }
 
             if count == 0 {
-                p { class: "pr-screen__status", "No characters yet." }
+                p { class: "pr-screen__status", "No characters yet. Add up to {ROSTER_SIZE} of your level 50 characters below." }
             }
 
             if count > 0 {
@@ -1141,13 +1141,16 @@ fn StatusPanel(
                     }
                 }
                 section { class: "pr-points", "aria-label": "Stat points",
-                    if progress.level > 1 {
+                    if progress.level <= 1 {
+                        p { class: "pr-card__line", "Each new level gives a stat point to place. Missions earn experience." }
+                    } else {
                         p { class: "pr-points__head",
                             if progress.unspent() > 0 {
                                 strong { "{progress.unspent()} to place" }
                             } else {
                                 "All placed"
                             }
+                            span { class: "pr-card__line", " · you can move them any time" }
                         }
                         ul { class: "pr-points__list",
                             for stat in Stat::ALL {
@@ -1223,7 +1226,7 @@ fn StatusPanel(
                             }
                         }
                     } else {
-                        p { class: "pr-card__line", "No tags yet." }
+                        p { class: "pr-card__line", "Pick a tag or two to hear how they talk." }
                     }
                 }
                 if editing {
@@ -1231,7 +1234,9 @@ fn StatusPanel(
                         label { class: "pr-add__label", r#for: "pr-link",
                             "Paste the link to this character's page on the Homecoming Vault"
                         }
-                        p { class: "pr-add__hint", "Or a direct portrait image address." }
+                        p { class: "pr-add__hint",
+                            "Or the portrait picture's own address: on the vault page, right-click the portrait (long-press on a phone) and copy the image address."
+                        }
                         input {
                             id: "pr-link",
                             r#type: "url",
@@ -1568,7 +1573,7 @@ fn ChatLogPanel(
                     button { class: "seg", r#type: "button", onclick: move |_| on_close.call(()), "Close" }
                 }
                 if log.said.is_empty() {
-                    p { class: "pr-card__line", "Nothing yet." }
+                    p { class: "pr-card__line", "Nothing yet. Give your characters a personality on their cards, and they'll talk after missions and between them." }
                 }
                 ul { class: "pr-log__list",
                     for said in log.said.iter().rev() {

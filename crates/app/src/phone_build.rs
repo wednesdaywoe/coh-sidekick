@@ -370,6 +370,9 @@ pub fn BuildList(database: Db) -> Element {
 
     rsx! {
         div { class: "phone-job",
+            p { class: "phone-job__note",
+                "Tap an empty level to choose its power, or a power to change it. Slots opens a power's slots."
+            }
             if unplaced > 0 {
                 p { class: "phone-job__fault",
                     "{unplaced} chosen powers fit no level this server grants. Remove them from the Stats tab's Powers panel."
@@ -652,6 +655,7 @@ fn PowerCard(
                         }
                     }
                     div { class: "phone-card__room",
+                        span { class: "phone-card__hint", "Drag ‹› right to add slots, left to remove" }
                         if let Some(left) = left {
                             span { class: "phone-card__left",
                                 b { class: "mono", "{left}" }

@@ -244,7 +244,7 @@ pub fn IncarnateSockets(database: Db) -> Element {
                         let toggle_id = slot_id.clone();
                         let title = match equipped.as_ref() {
                             Some(e) => format!(
-                                "{} — {} ({})",
+                                "{} — {} ({})\nRight-click to toggle whether it feeds the totals",
                                 slot.display_name, e.display_name, e.tree_name
                             ),
                             None => format!("Choose a {} power", slot.display_name),
