@@ -985,6 +985,20 @@ pub const TOPICS: &[Topic] = &[
         ],
     },
     Topic {
+        id: "stats-graphs",
+        title: "Seeing a panel as graphs",
+        category: Category::Stats,
+        surface: Surface::Dashboards,
+        body: "Each dashboard panel has its own Numbers, Graphs and Both switch at the top. Graphs \
+               draws a horizontal bar for every stat: a stat with a cap fills toward that cap, and \
+               an uncapped stat is compared with the largest like stat in the same panel. A lone \
+               uncapped stat keeps its number because it has nothing honest to measure against. \
+               Both shows the bars under the numbers, and the choice is saved with your panels.",
+        keywords: &[
+            "graph", "graphs", "bar", "bars", "chart", "numbers", "both", "display", "panel",
+        ],
+    },
+    Topic {
         id: "stats-detailed",
         title: "Why a number is what it is",
         category: Category::Stats,

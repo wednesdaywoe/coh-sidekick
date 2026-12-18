@@ -29,8 +29,10 @@
 //! only as visible as that panel's placement — and Rule 1 wants it visible unconditionally.
 
 use crate::grid::model::DashboardId;
-use crate::panels::dashboards::DashboardConfig;
-use crate::panels::detailed_totals::{breakdowns_for_stat, is_expandable, KeyBreakdownBlock};
+use crate::panels::dashboards::{DashboardConfig, StatDisplay};
+use crate::panels::detailed_totals::{
+    breakdowns_for_stat, is_expandable, stat_bar, KeyBreakdownBlock,
+};
 use crate::panels::stat_registry;
 use crate::panels::stats_config::StatsConfigOpen;
 use crate::shell::Db;
@@ -65,27 +67,65 @@ pub fn StatGroup(panel: DashboardId) -> Element {
     let hover = try_use_context::<StatHover>();
     let alert = try_use_context::<crate::shell::RuleOfFiveAlert>();
 
+    let display = dashboards.read().display_of(panel);
+    let panel_name = dashboards
+        .read()
+        .name_of(panel)
+        .unwrap_or("panel")
+        .to_string();
+
     // Both reads resolve to owned values before `rsx!`, so no borrow of the shared totals memo
     // or the config is held across the render (keep logic above `rsx!`).
     let rows: Vec<_> = {
         let totals = totals.read();
         let dashboards = dashboards.read();
-        dashboards
+        let stats: Vec<(&'static stat_registry::StatDef, f64)> = dashboards
             .stats_in(panel)
             .iter()
             .filter_map(|id| stat_registry::by_id(id))
-            .map(|stat| {
+            .map(|stat| (stat, (stat.read)(&totals)))
+            .collect();
+        stats
+            .iter()
+            .map(|(stat, value)| {
+                let bar = stat_bar(stat, *value, stat.cap.ceiling(&totals), &stats);
                 (
-                    stat,
+                    *stat,
                     resolve_cued(stat, &totals, alert),
                     tracked.contains(stat.id),
+                    bar,
                 )
             })
             .collect()
     };
+    let show_numbers = display.shows_numbers();
+    let show_graph = display.shows_graph();
 
     rsx! {
-        div { class: "stats",
+        div {
+            class: "stats",
+            class: if display == StatDisplay::Graphs { "stats--graphs" },
+            class: if display == StatDisplay::Both { "stats--both" },
+            if !rows.is_empty() {
+                div {
+                    class: "stat-display",
+                    role: "group",
+                    "aria-label": "Display for {panel_name}",
+                    for mode in StatDisplay::ALL {
+                        button {
+                            key: "{mode.title()}",
+                            class: if mode == display { "stat-display-option is-active" } else { "stat-display-option" },
+                            r#type: "button",
+                            "aria-pressed": mode == display,
+                            onclick: move |_| {
+                                let mut dashboards = dashboards;
+                                dashboards.write().set_display(panel, mode);
+                            },
+                            "{mode.title()}"
+                        }
+                    }
+                }
+            }
             if rows.is_empty() {
                 // An empty panel is no longer an anomaly — it is what a panel the user just
                 // made looks like before they fill it — so this is a prompt rather than an
@@ -102,65 +142,103 @@ pub fn StatGroup(panel: DashboardId) -> Element {
                     "Empty — add stats"
                 }
             }
-            for (stat, resolved, is_tracked) in rows {
-                // The whole row is the switch, as in the beta: a stat is tracked to chase it with
-                // set bonuses, and the picker marks the sets that would move it.
-                div {
-                    class: "stat-row",
-                    class: if is_tracked { "is-tracked" },
-                    role: "button",
-                    tabindex: "0",
-                    aria_pressed: "{is_tracked}",
-                    onclick: move |_| tracked.toggle(stat.id),
-                    // A mouse only: a tap fires no leave until the next tap elsewhere, which would
-                    // leave the card standing over the phone's dashboard.
-                    onpointerenter: move |evt: PointerEvent| {
-                        if let Some(hover) = hover.filter(|_| evt.pointer_type() == "mouse") {
-                            hover.enter(stat.id, &evt);
-                        }
-                    },
-                    onpointerleave: move |_| {
-                        if let Some(hover) = hover {
-                            hover.leave();
-                        }
-                    },
-                    onkeydown: move |evt: KeyboardEvent| {
-                        if matches!(evt.key(), Key::Enter) || evt.key() == Key::Character(" ".into()) {
-                            evt.prevent_default();
-                            tracked.toggle(stat.id);
-                        }
-                    },
-                    // The label is the half a narrow surface truncates (see `.stat-label`), and
-                    // CSS cannot tell us whether it did — so the full name is carried
-                    // unconditionally: in the hover card, or here where there is none.
-                    span {
-                        class: "stat-label",
-                        title: if hover.is_none() { Some(track_hint(stat.label, is_tracked)) } else { None },
-                        "{stat.label}"
-                    }
-                    // The hairline between the name and the number. A real element rather than a
-                    // pseudo on the label, because `.stat-label` earns its ellipsis from being a
-                    // plain text box — making it a flex container to hang a leader off would
-                    // cost the truncation that keeps a long stat name out of the value column.
-                    span { class: "leader" }
-                    span {
-                        class: "stat-value mono",
-                        class: if resolved.at_cap { "is-at-cap" },
-                        class: if resolved.rule_of_five_capped { "is-rule-of-five-capped" },
-                        class: if resolved.simulated { "is-simulated" },
-                        style: "--stat-hue: {stat.family.token()};",
-                        // Both cues are decoration; the title (or the hover card) is what
-                        // carries them to anyone who does not read a hue as meaning anything.
-                        title: if hover.is_none() { Some(cue_description(&resolved)) } else { None },
-                        "{resolved.text}"
-                        // A text mark, not only a hue: the whole point is that a SCREENSHOT of
-                        // this dashboard cannot pass as the build's own numbers, and a screenshot
-                        // carries no tooltip and no colour vocabulary.
-                        if resolved.simulated {
+            for (stat, resolved, is_tracked, bar) in rows {
+                {
+                    // Graphs hide the number only where there is a bar to read instead; a lone
+                    // uncapped stat has no honest scale, so its number stays visible.
+                    let numbers_visible = show_numbers || !show_graph || bar.is_none();
+                    let number_is_sr_only = show_graph && !show_numbers && bar.is_some();
+                    let bar_title = bar.map(|bar| {
+                        let scale = if bar.against_cap {
+                            format!("{:.0}% of the cap", bar.fill * 100.0)
+                        } else {
+                            "Relative to the largest like stat in this panel".to_string()
+                        };
+                        format!("{} — {scale}", resolved.text)
+                    });
+                    rsx! {
+                        // The whole row is the switch, as in the beta: a stat is tracked to chase
+                        // it with set bonuses, and the picker marks the sets that would move it.
+                        div {
+                            class: "stat-row",
+                            class: if is_tracked { "is-tracked" },
+                            role: "button",
+                            tabindex: "0",
+                            aria_pressed: "{is_tracked}",
+                            onclick: move |_| tracked.toggle(stat.id),
+                            // A mouse only: a tap fires no leave until the next tap elsewhere,
+                            // which would leave the card standing over the phone's dashboard.
+                            onpointerenter: move |evt: PointerEvent| {
+                                if let Some(hover) = hover.filter(|_| evt.pointer_type() == "mouse") {
+                                    hover.enter(stat.id, &evt);
+                                }
+                            },
+                            onpointerleave: move |_| {
+                                if let Some(hover) = hover {
+                                    hover.leave();
+                                }
+                            },
+                            onkeydown: move |evt: KeyboardEvent| {
+                                if matches!(evt.key(), Key::Enter) || evt.key() == Key::Character(" ".into()) {
+                                    evt.prevent_default();
+                                    tracked.toggle(stat.id);
+                                }
+                            },
+                            // The label is the half a narrow surface truncates (see `.stat-label`),
+                            // and CSS cannot tell us whether it did — so the full name is carried
+                            // unconditionally: in the hover card, or here where there is none.
                             span {
-                                class: "stat-simulated",
-                                title: if hover.is_none() { Some("Includes a simulated team buff") } else { None },
-                                "sim"
+                                class: "stat-label",
+                                title: if hover.is_none() { Some(track_hint(stat.label, is_tracked)) } else { None },
+                                "{stat.label}"
+                            }
+                            // The hairline between the name and the number. A real element rather
+                            // than a pseudo on the label, because `.stat-label` earns its ellipsis
+                            // from being a plain text box — making it a flex container to hang a
+                            // leader off would cost the truncation that keeps a long stat name out
+                            // of the value column.
+                            span { class: "leader" }
+                            if numbers_visible {
+                                span {
+                                    class: "stat-value mono",
+                                    class: if resolved.at_cap { "is-at-cap" },
+                                    class: if resolved.rule_of_five_capped { "is-rule-of-five-capped" },
+                                    class: if resolved.simulated { "is-simulated" },
+                                    style: "--stat-hue: {stat.family.token()};",
+                                    // Both cues are decoration; the title (or the hover card) is
+                                    // what carries them to anyone who does not read a hue as meaning
+                                    // anything.
+                                    title: if hover.is_none() { Some(cue_description(&resolved)) } else { None },
+                                    "{resolved.text}"
+                                    // A text mark, not only a hue: the whole point is that a
+                                    // SCREENSHOT of this dashboard cannot pass as the build's own
+                                    // numbers, and a screenshot carries no tooltip and no colour
+                                    // vocabulary.
+                                    if resolved.simulated {
+                                        span {
+                                            class: "stat-simulated",
+                                            title: if hover.is_none() { Some("Includes a simulated team buff") } else { None },
+                                            "sim"
+                                        }
+                                    }
+                                }
+                            } else if number_is_sr_only {
+                                span { class: "sr-only", "{resolved.text}" }
+                            }
+                            if show_graph {
+                                if let Some(bar) = bar {
+                                    span {
+                                        class: "stat-meter",
+                                        class: if bar.against_cap { "is-capped" },
+                                        class: if bar.negative { "is-negative" },
+                                        style: "--stat-hue: {stat.family.token()};",
+                                        title: if hover.is_none() { bar_title } else { None },
+                                        span {
+                                            class: "stat-meter-fill",
+                                            style: "width: {bar.fill * 100.0:.1}%"
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

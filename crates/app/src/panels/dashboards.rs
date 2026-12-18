@@ -41,7 +41,39 @@ pub const NAME_MAX: usize = 32;
 /// The name a roster with no saved state gives its one panel.
 const DEFAULT_NAME: &str = "Dashboard";
 
-/// One user-built panel: what it is called, and the stats it holds in the order it holds them.
+/// How one dashboard panel draws its stats: numbers only (the default), per-row bars, or both.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum StatDisplay {
+    #[default]
+    Numbers,
+    Graphs,
+    Both,
+}
+
+impl StatDisplay {
+    pub const ALL: [StatDisplay; 3] =
+        [StatDisplay::Numbers, StatDisplay::Graphs, StatDisplay::Both];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            StatDisplay::Numbers => "Numbers",
+            StatDisplay::Graphs => "Graphs",
+            StatDisplay::Both => "Both",
+        }
+    }
+
+    pub fn shows_numbers(self) -> bool {
+        matches!(self, StatDisplay::Numbers | StatDisplay::Both)
+    }
+
+    pub fn shows_graph(self) -> bool {
+        matches!(self, StatDisplay::Graphs | StatDisplay::Both)
+    }
+}
+
+/// One user-built panel: what it is called, how it draws, and the stats it holds in the order
+/// it holds them.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DashboardPanel {
     pub id: DashboardId,
@@ -50,6 +82,7 @@ pub struct DashboardPanel {
     /// live vocabulary — the same guarantee `StatVisibility` got from holding `&'static str`.
     /// A `Vec` rather than a set, because the order is the user's and a set would not keep it.
     pub stats: Vec<&'static str>,
+    pub display: StatDisplay,
 }
 
 /// Every panel the user has, plus the counter that mints the next one.
@@ -112,6 +145,18 @@ impl Dashboards {
     /// an unknown id means — the grid draws nothing for it, the organizer skips it.
     pub fn name_of(&self, id: DashboardId) -> Option<&str> {
         self.panel(id).map(|panel| panel.name.as_str())
+    }
+
+    /// How a panel draws its stats; an unknown id falls back to numbers, the fresh default.
+    pub fn display_of(&self, id: DashboardId) -> StatDisplay {
+        self.panel(id)
+            .map_or(StatDisplay::Numbers, |panel| panel.display)
+    }
+
+    pub fn set_display(&mut self, id: DashboardId, display: StatDisplay) {
+        if let Some(panel) = self.panels.iter_mut().find(|panel| panel.id == id) {
+            panel.display = display;
+        }
     }
 
     /// The stats in one panel, in the user's order. Empty for a panel with none AND for an id
@@ -244,6 +289,7 @@ impl Dashboards {
             id,
             name: format!("{DEFAULT_NAME} {}", id.0),
             stats: Vec::new(),
+            display: StatDisplay::Numbers,
         });
         id
     }
@@ -310,6 +356,7 @@ impl Dashboards {
                 id,
                 name: section.title().to_string(),
                 stats,
+                display: StatDisplay::Numbers,
             });
         }
     }
@@ -405,6 +452,8 @@ pub struct StoredDashboard {
     pub id: u32,
     pub name: String,
     pub stats: Vec<String>,
+    #[serde(default)]
+    pub display: StatDisplay,
 }
 
 /// The roster as it is written to storage.
@@ -467,6 +516,7 @@ impl From<StoredDashboards> for Dashboards {
                     name
                 },
                 stats,
+                display: panel.display,
             });
         }
 
@@ -489,6 +539,7 @@ impl From<Dashboards> for StoredDashboards {
                     id: panel.id.0,
                     name: panel.name,
                     stats: panel.stats.into_iter().map(str::to_string).collect(),
+                    display: panel.display,
                 })
                 .collect(),
         }
@@ -606,11 +657,13 @@ mod tests {
                     stats: ["defense_melee", "res_fc", "res_sl", "res_psionic"]
                         .map(String::from)
                         .to_vec(),
+                    display: StatDisplay::Numbers,
                 },
                 StoredDashboard {
                     id: 2,
                     name: "Other".to_string(),
                     stats: ["res_lethal", "res_en"].map(String::from).to_vec(),
+                    display: StatDisplay::Numbers,
                 },
             ],
             next_id: 3,
@@ -632,6 +685,24 @@ mod tests {
             ["res_energy", "res_negative"],
             "res_lethal's first home was panel 1, via res_sl"
         );
+    }
+
+    #[test]
+    fn a_panels_display_choice_round_trips_and_old_saves_open_as_numbers() {
+        let mut dashboards = Dashboards::defaults();
+        let id = dashboards.ids().next().unwrap();
+        dashboards.set_display(id, StatDisplay::Graphs);
+        assert_eq!(dashboards.display_of(id), StatDisplay::Graphs);
+        let stored = serde_json::to_string(&dashboards).expect("roster serializes");
+        let restored: Dashboards = serde_json::from_str(&stored).expect("roster restores");
+        assert_eq!(restored.display_of(id), StatDisplay::Graphs);
+        assert_eq!(restored.display_of(DashboardId(999)), StatDisplay::Numbers);
+
+        // A document written before panels knew a display mode opens as numbers, not as a
+        // parse failure that would wipe the roster.
+        let old = r#"{"panels":[{"id":1,"name":"Defense","stats":["defense_melee"]}],"next_id":2}"#;
+        let from_old: Dashboards = serde_json::from_str(old).expect("old roster restores");
+        assert_eq!(from_old.display_of(DashboardId(1)), StatDisplay::Numbers);
     }
 
     #[test]

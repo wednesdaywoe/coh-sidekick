@@ -4981,6 +4981,57 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
 /* Spans the group rather than sitting in column 1: it is the whole body's empty state, and
    half a box of dashed border reads as a missing stat instead of an absent group. */
 .stats-empty { grid-column: 1 / -1; }
+
+/* One panel's display switch: numbers, per-row graphs, or both. It spans the grid's first row
+   so the three choices sit together above the stats, and keeps the panel's own id out of the
+   control — the panel is the container the user built. */
+.stat-display {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px;
+  margin-bottom: 2px;
+}
+.stat-display-option {
+  display: inline-flex; align-items: center;
+  padding: 2px 7px;
+  border: 1px solid var(--seam-raised); border-radius: var(--r);
+  background: var(--surface-raised);
+  color: var(--text-faint);
+  font-family: var(--font-chrome); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.02em; white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease), background var(--ease);
+}
+.stat-display-option:hover { color: var(--text); border-color: var(--action-hover); }
+.stat-display-option.is-active {
+  color: var(--action-active-core);
+  border-color: var(--action-active);
+  background: var(--surface-panel);
+}
+.stat-display-option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* Per-row bars, reusing the Detailed Totals grammar: a capped stat fills toward its ceiling,
+   an uncapped one is relative to the largest like stat in the panel, and the capped track
+   carries the end mark. The bar earns a line of its own below the label/value so a narrow
+   column never squeezes the label to zero to make room for it. */
+.stat-meter {
+  flex: 1 0 100%;
+  display: block; height: 5px; margin-top: 3px;
+  border-radius: 3px; overflow: hidden;
+  background: color-mix(in srgb, var(--stat-hue, var(--text-dim)) 14%, var(--surface-raised));
+}
+.stat-meter-fill {
+  display: block; height: 100%;
+  background: var(--stat-hue, var(--text-dim));
+  border-radius: inherit;
+}
+.stat-meter.is-capped { box-shadow: inset -2px 0 0 var(--text-dim); }
+.stat-meter.is-negative .stat-meter-fill {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--stat-hue, var(--text-dim)) 0 3px,
+    color-mix(in srgb, var(--stat-hue, var(--text-dim)) 35%, transparent) 3px 6px
+  );
+}
 /* The line height IS this row's rhythm — there is no padding to cut, and eight stat surfaces
    are made of nothing else, so it is what decides how tall a group of a given size draws.
    1.5 keeps a label/value pair reading as its own line without the 1.8 that had each row
@@ -7780,6 +7831,7 @@ a.main-menu__item { text-decoration: none; }
   .picker-strip__open,
   .set-adder-button,
   .powers-layout-option,
+  .stat-display-option,
   .stats-empty,
   .options-check,
   .picker-toggle,
