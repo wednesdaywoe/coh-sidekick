@@ -207,7 +207,7 @@ pub(super) fn DispatchPanel(
 
             div { class: "pr-dispatch__odds", role: "status",
                 if chosen.is_empty() {
-                    p { class: "pr-dispatch__odds-line", "Pick heroes below to see the odds." }
+                    p { class: "pr-dispatch__odds-line", "No heroes picked." }
                 } else if let Some(plan) = plan.as_ref().ok().filter(|p| !p.in_time) {
                     p { class: "pr-dispatch__chance pr-cond--Penalty", "Too late" }
                     p { class: "pr-dispatch__odds-line",
@@ -300,7 +300,7 @@ pub(super) fn DispatchPanel(
                     }
                 }
                 if ranked.is_empty() && busy.is_empty() && chosen.is_empty() {
-                    li { class: "pr-card__line", "Add characters to your roster to send them out." }
+                    li { class: "pr-card__line", "No characters yet." }
                 }
             }
         }

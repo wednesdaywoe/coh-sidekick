@@ -49,15 +49,11 @@ pub fn Page() -> Element {
             header { class: "pigg-page__head",
                 a { class: "pigg-page__back", href: "/", "← Back to the planner" }
                 h1 { class: "pigg-page__name", "Costume Browser" }
-                p { class: "pigg-page__about",
-                    "Search and view every costume part from your game install."
-                }
             }
             main { class: "pigg-page__body",
                 // Shown on touch screens only (app.css): no phone or tablet can install the game.
                 p { class: "pigg-page__touch",
-                    "The Costume Browser reads the game's files from your computer, so it needs a \
-                     Windows, Mac or Linux computer with Homecoming installed."
+                    "Needs a Windows, Mac or Linux computer with Homecoming installed."
                 }
                 div { class: "pigg-page__workspace", Workspace { stage } }
             }
@@ -69,12 +65,8 @@ pub fn Page() -> Element {
 fn Workspace(stage: Signal<Stage>) -> Element {
     match &*stage.read() {
         Stage::Start => rsx! {
-            p { class: "pigg-page__lead",
-                "The Costume Browser reads the costume parts straight from your Homecoming \
-                 install. Nothing is uploaded."
-            }
             div { class: "pigg-page__drop",
-                p { class: "pigg-page__drop-title", "Drag your Homecoming folder onto this page" }
+                p { class: "pigg-page__drop-title", "Homecoming folder" }
                 ChooseFolder { stage, again: false }
             }
             FolderHelp {}

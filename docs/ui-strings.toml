@@ -1989,7 +1989,7 @@ text = "Slotted procs"
 
 [stat_radar.summary]
 kind = "aria-label"
-sites = ["panels/stat_radar.rs:144", "paragon_radios.rs:1018"]
+sites = ["panels/stat_radar.rs:144", "paragon_radios.rs:1016"]
 placeholders = ["{summary}"]
 original = "{summary}"
 text = "{summary}"
@@ -2081,113 +2081,101 @@ placeholders = ["{control.label}"]
 original = "{control.label} what-if buff, exact value"
 text = "{control.label} what-if buff, exact value"
 
-[paragon_radios.radio_chatter]
-kind = "tooltip"
-sites = ["paragon_radios.rs:589"]
-original = "Radio chatter"
-text = "Radio chatter"
-
 [paragon_radios.radio_chatter_said_lines]
 kind = "aria-label"
-sites = ["paragon_radios.rs:590"]
+sites = ["paragon_radios.rs:588"]
 placeholders = ["{said}"]
 original = "Radio chatter: {said} lines"
 text = "Radio chatter: {said} lines"
 
 [paragon_radios.name_availability_label_open_details]
 kind = "aria-label"
-sites = ["paragon_radios.rs:902"]
+sites = ["paragon_radios.rs:900"]
 placeholders = ["{availability.label()}", "{name}"]
 original = "{name}, {availability.label()}. Open details"
 text = "{name}, {availability.label()}. Open details"
 
 [paragon_radios.stat_points_to_place]
 kind = "tooltip"
-sites = ["paragon_radios.rs:910"]
+sites = ["paragon_radios.rs:908"]
 original = "Stat points to place"
 text = "Stat points to place"
 
 [paragon_radios.name]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1120"]
+sites = ["paragon_radios.rs:1118"]
 placeholders = ["{name}"]
 original = "{name}"
 text = "{name}"
 
 [paragon_radios.stat_points]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1145"]
+sites = ["paragon_radios.rs:1143"]
 original = "Stat points"
 text = "Stat points"
 
 [paragon_radios.take_a_point_out_of_stat]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1170"]
+sites = ["paragon_radios.rs:1165"]
 placeholders = ["{stat_label(stat)}"]
 original = "Take a point out of {stat_label(stat)}"
 text = "Take a point out of {stat_label(stat)}"
 
 [paragon_radios.put_a_point_into_stat_label]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1181"]
+sites = ["paragon_radios.rs:1176"]
 placeholders = ["{stat_label(stat)}"]
 original = "Put a point into {stat_label(stat)}"
 text = "Put a point into {stat_label(stat)}"
 
 [paragon_radios.personality]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1194"]
+sites = ["paragon_radios.rs:1189"]
 original = "Personality"
 text = "Personality"
 
-[paragon_radios.or_the_portrait_picture_s_own]
-kind = "hint"
-sites = ["paragon_radios.rs:1240"]
-original = "Or the portrait picture's own address: on the vault page, right-click the portrait (long-press on a phone) and copy the image address."
-text = "Or the portrait picture's own address: on the vault page, right-click the portrait (long-press on a phone) and copy the image address."
-
 [paragon_radios.https_hcvault_cityofheroes_dev_character]
 kind = "placeholder"
-sites = ["paragon_radios.rs:1246"]
+sites = ["paragon_radios.rs:1239"]
 original = "https://hcvault.cityofheroes.dev/character/…"
 text = "https://hcvault.cityofheroes.dev/character/…"
 
 [paragon_radios.base_heroes_set_out_from_here]
 kind = "tooltip"
-sites = ["paragon_radios.rs:1448"]
+sites = ["paragon_radios.rs:1441"]
 original = "Base: heroes set out from here"
 text = "Base: heroes set out from here"
 
 [paragon_radios.base_heroes_set_out_from_here_2]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1449"]
+sites = ["paragon_radios.rs:1442"]
 original = "Base: heroes set out from here"
 text = "Base: heroes set out from here"
 
 [paragon_radios.call_label]
 kind = "tooltip"
-sites = ["paragon_radios.rs:1487"]
+sites = ["paragon_radios.rs:1480"]
 placeholders = ["{call.label}"]
 original = "{call.label}"
 text = "{call.label}"
 
 [paragon_radios.call_label_2]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1488"]
+sites = ["paragon_radios.rs:1481"]
 placeholders = ["{call.label}"]
 original = "{call.label}"
 text = "{call.label}"
 
 [paragon_radios.token_character_name]
 kind = "tooltip"
-sites = ["paragon_radios.rs:1518"]
+sites = ["paragon_radios.rs:1511"]
 placeholders = ["{token.character.name}"]
 original = "{token.character.name}"
 text = "{token.character.name}"
 
-[paragon_radios.radio_chatter_2]
+[paragon_radios.radio_chatter]
 kind = "aria-label"
-sites = ["paragon_radios.rs:1571"]
+sites = ["paragon_radios.rs:1564"]
 original = "Radio chatter"
 text = "Radio chatter"
 
@@ -2234,27 +2222,21 @@ text = "Slots for {name}: {filled} of {count} filled"
 
 [page.search_hint]
 kind = "placeholder"
-sites = ["pigg_wrangler/page.rs:528"]
+sites = ["pigg_wrangler/page.rs:518"]
 placeholders = ["{search_hint}"]
 original = "{search_hint}"
 text = "{search_hint}"
 
-[page.tick_every_file_listed]
-kind = "tooltip"
-sites = ["pigg_wrangler/page.rs:581"]
-original = "Tick every file listed"
-text = "Tick every file listed"
-
 [page.zipping_thousands_done_of_thousands_total]
 kind = "hint"
-sites = ["pigg_wrangler/page.rs:806"]
+sites = ["pigg_wrangler/page.rs:795"]
 placeholders = ["{thousands(done)}", "{thousands(total)}"]
 original = "Zipping {thousands(done)} of {thousands(total)} files…"
 text = "Zipping {thousands(done)} of {thousands(total)} files…"
 
 [page.saved_saved_wherever_your_browser_puts]
 kind = "hint"
-sites = ["pigg_wrangler/page.rs:811"]
+sites = ["pigg_wrangler/page.rs:800"]
 placeholders = ["{saved}"]
 original = "Saved {saved}, wherever your browser puts downloads."
 text = "Saved {saved}, wherever your browser puts downloads."

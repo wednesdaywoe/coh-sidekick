@@ -96,15 +96,11 @@ pub fn Page() -> Element {
             header { class: "pigg-page__head",
                 a { class: "pigg-page__back", href: "/", "← Back to the planner" }
                 h1 { class: "pigg-page__name", "Pigg Wrangler" }
-                p { class: "pigg-page__about",
-                    "Browse data and save artwork and other assets from your CoH install."
-                }
             }
             main { class: "pigg-page__body",
                 // Shown on touch screens only (app.css): no phone or tablet can install the game.
                 p { class: "pigg-page__touch",
-                    "Pigg Wrangler reads the game's files from your computer, so it needs a \
-                     Windows, Mac or Linux computer with City of Heroes installed."
+                    "Needs a Windows, Mac or Linux computer with City of Heroes installed."
                 }
                 div { class: "pigg-page__workspace", Workspace { stage, shown, view } }
             }
@@ -116,14 +112,8 @@ pub fn Page() -> Element {
 fn Workspace(stage: Signal<Stage>, shown: Signal<usize>, view: Signal<View>) -> Element {
     match &*stage.read() {
         Stage::Start => rsx! {
-            p { class: "pigg-page__lead",
-                "Pigg Wrangler reads the game's archives (.pigg files) straight from your \
-                 computer. Nothing is uploaded."
-            }
             div { class: "pigg-page__drop",
-                p { class: "pigg-page__drop-title",
-                    "Drag the folder City of Heroes is installed in onto this page"
-                }
+                p { class: "pigg-page__drop-title", "City of Heroes folder" }
                 p { class: "pigg-page__drop-or", "or" }
                 ChooseFolder { stage, again: false }
             }
@@ -578,7 +568,6 @@ fn Browser(stage: Signal<Stage>, shown: Signal<usize>, view: Signal<View>) -> El
                                         input {
                                             r#type: "checkbox",
                                             aria_label: "Tick every file listed",
-                                            title: "Tick every file listed",
                                             checked: all_ticked,
                                             disabled: listed.is_empty(),
                                             onchange: move |_| {

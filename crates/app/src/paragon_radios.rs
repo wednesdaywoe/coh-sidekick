@@ -66,7 +66,6 @@ pub fn GameEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Paragon Radios" }
-            span { class: "main-menu__hint", "A dispatch game played with your level 50 characters" }
         }
     }
 }
@@ -586,7 +585,6 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
                 button {
                     class: "pr-map__chat",
                     r#type: "button",
-                    title: "Radio chatter",
                     "aria-label": "Radio chatter: {said} lines",
                     onclick: move |_| log_open.set(true),
                     svg { width: "18", height: "18", view_box: "0 0 24 24", "aria-hidden": "true",
@@ -650,7 +648,7 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
             }
 
             if count == 0 {
-                p { class: "pr-screen__status", "No characters yet. Add up to {ROSTER_SIZE} of your level 50 characters below." }
+                p { class: "pr-screen__status", "No characters yet." }
             }
 
             if count > 0 {
@@ -795,9 +793,9 @@ fn GameScreen(database: Option<Db>, dataset: Signal<DatasetId>) -> Element {
             } else {
                 section { class: "pr-add",
                     h2 { class: "pr-add__title", "Add a character" }
-                    p { class: "pr-add__hint", "Level 50 builds only. Each character's stats come from the powers they took." }
+                    p { class: "pr-add__hint", "Level 50 builds only." }
                     label { class: "pr-add__label", r#for: "pr-paste",
-                        "Paste a link from the vault's Send to Sidekick button, a Sidekick share link, or a build"
+                        "Paste a Vault Send to Sidekick link, Sidekick share link, or build."
                     }
                     textarea {
                         id: "pr-paste",
@@ -1143,16 +1141,13 @@ fn StatusPanel(
                     }
                 }
                 section { class: "pr-points", "aria-label": "Stat points",
-                    if progress.level <= 1 {
-                        p { class: "pr-card__line", "Each new level gives a stat point to place. Missions earn experience." }
-                    } else {
+                    if progress.level > 1 {
                         p { class: "pr-points__head",
                             if progress.unspent() > 0 {
                                 strong { "{progress.unspent()} to place" }
                             } else {
                                 "All placed"
                             }
-                            span { class: "pr-card__line", " · you can move them any time" }
                         }
                         ul { class: "pr-points__list",
                             for stat in Stat::ALL {
@@ -1228,7 +1223,7 @@ fn StatusPanel(
                             }
                         }
                     } else {
-                        p { class: "pr-card__line", "Pick a tag or two to hear how they talk." }
+                        p { class: "pr-card__line", "No tags yet." }
                     }
                 }
                 if editing {
@@ -1236,9 +1231,7 @@ fn StatusPanel(
                         label { class: "pr-add__label", r#for: "pr-link",
                             "Paste the link to this character's page on the Homecoming Vault"
                         }
-                        p { class: "pr-add__hint",
-                            "Or the portrait picture's own address: on the vault page, right-click the portrait (long-press on a phone) and copy the image address."
-                        }
+                        p { class: "pr-add__hint", "Or a direct portrait image address." }
                         input {
                             id: "pr-link",
                             r#type: "url",
@@ -1575,7 +1568,7 @@ fn ChatLogPanel(
                     button { class: "seg", r#type: "button", onclick: move |_| on_close.call(()), "Close" }
                 }
                 if log.said.is_empty() {
-                    p { class: "pr-card__line", "Nothing yet. Give your characters a personality on their cards, and they'll talk after missions and between them." }
+                    p { class: "pr-card__line", "Nothing yet." }
                 }
                 ul { class: "pr-log__list",
                     for said in log.said.iter().rev() {
