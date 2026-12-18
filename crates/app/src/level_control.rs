@@ -160,7 +160,10 @@ pub fn LevelControl(database: Option<Db>) -> Element {
                 if let Some(working) = working {
                     span {
                         class: "level-control__working mono",
-                        "aria-label": "Working level {working}",
+                        title: "Working level {working}: your next power pick fills the level \
+                                {working} slot, and powers you couldn't take by then are dimmed. \
+                                A power that unlocks later takes the first free slot at or above \
+                                its unlock level.",
                         "({working})"
                     }
                 }

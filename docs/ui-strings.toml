@@ -227,19 +227,19 @@ text = "Search builds"
 
 [browser.archetype]
 kind = "aria-label"
-sites = ["cloud/browser.rs:417", "cloud/browser.rs:900"]
+sites = ["cloud/browser.rs:417", "cloud/browser.rs:904"]
 original = "Archetype"
 text = "Archetype"
 
 [browser.primary_powerset]
 kind = "aria-label"
-sites = ["cloud/browser.rs:429", "cloud/browser.rs:919"]
+sites = ["cloud/browser.rs:429", "cloud/browser.rs:923"]
 original = "Primary powerset"
 text = "Primary powerset"
 
 [browser.secondary_powerset]
 kind = "aria-label"
-sites = ["cloud/browser.rs:440", "cloud/browser.rs:938"]
+sites = ["cloud/browser.rs:440", "cloud/browser.rs:942"]
 original = "Secondary powerset"
 text = "Secondary powerset"
 
@@ -263,113 +263,125 @@ text = "No favourites yet."
 
 [browser.no_builds_saved_to_your_account]
 kind = "hint"
-sites = ["cloud/browser.rs:861"]
+sites = ["cloud/browser.rs:862"]
 original = "No builds saved to your account yet."
 text = "No builds saved to your account yet."
 
+[browser.share_or_save_a_build_while]
+kind = "hint"
+sites = ["cloud/browser.rs:864"]
+original = "Share or save a build while signed in and it lands here, private unless you publish it."
+text = "Share or save a build while signed in and it lands here, private unless you publish it."
+
 [browser.search_your_builds]
 kind = "aria-label"
-sites = ["cloud/browser.rs:881"]
+sites = ["cloud/browser.rs:885"]
 original = "Search your builds"
 text = "Search your builds"
 
 [browser.visibility]
 kind = "aria-label"
-sites = ["cloud/browser.rs:960"]
+sites = ["cloud/browser.rs:964"]
 original = "Visibility"
 text = "Visibility"
 
 [browser.sort_your_builds]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1010"]
+sites = ["cloud/browser.rs:1014"]
 original = "Sort your builds"
 text = "Sort your builds"
 
 [browser.delete_picked_noun_for_everyone]
 kind = "hint"
-sites = ["cloud/browser.rs:1035"]
+sites = ["cloud/browser.rs:1039"]
 placeholders = ["{noun}", "{picked}"]
 original = "Delete {picked} {noun} for everyone?"
 text = "Delete {picked} {noun} for everyone?"
 
 [browser.no_builds_match_these_filters]
 kind = "hint"
-sites = ["cloud/browser.rs:1079"]
+sites = ["cloud/browser.rs:1083"]
 original = "No builds match these filters."
 text = "No builds match these filters."
 
 [browser.clear_the_filters_to_see_all]
 kind = "hint"
-sites = ["cloud/browser.rs:1081"]
+sites = ["cloud/browser.rs:1085"]
 placeholders = ["{total}"]
 original = "Clear the filters to see all {total} again."
 text = "Clear the filters to see all {total} again."
 
 [browser.build_id]
 kind = "placeholder"
-sites = ["cloud/browser.rs:1360"]
+sites = ["cloud/browser.rs:1364"]
 original = "Build id"
 text = "Build id"
 
 [browser.build_id_2]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1364"]
+sites = ["cloud/browser.rs:1368"]
 original = "Build id"
 text = "Build id"
 
 [browser.owner_token]
 kind = "placeholder"
-sites = ["cloud/browser.rs:1368"]
+sites = ["cloud/browser.rs:1372"]
 original = "Owner token"
 text = "Owner token"
 
 [browser.owner_token_2]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1372"]
+sites = ["cloud/browser.rs:1376"]
 original = "Owner token"
 text = "Owner token"
 
 [browser.author]
 kind = "tooltip"
-sites = ["cloud/browser.rs:1435"]
+sites = ["cloud/browser.rs:1439"]
 original = "Author"
 text = "Author"
 
 [browser.no_author_holds_handle]
 kind = "hint"
-sites = ["cloud/browser.rs:1502"]
+sites = ["cloud/browser.rs:1506"]
 placeholders = ["{handle}"]
 original = "No author holds @{handle}."
 text = "No author holds @{handle}."
 
 [browser.no_public_builds]
 kind = "hint"
-sites = ["cloud/browser.rs:1545"]
+sites = ["cloud/browser.rs:1549"]
 original = "No public builds."
 text = "No public builds."
 
 [browser.find_an_author]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1651"]
+sites = ["cloud/browser.rs:1655"]
 original = "Find an author"
 text = "Find an author"
 
 [browser.type_at_least_profile_author_search]
 kind = "hint"
-sites = ["cloud/browser.rs:1657"]
+sites = ["cloud/browser.rs:1661"]
 placeholders = ["{profile::AUTHOR_SEARCH_MIN}"]
 original = "Type at least {profile::AUTHOR_SEARCH_MIN} characters."
 text = "Type at least {profile::AUTHOR_SEARCH_MIN} characters."
 
+[browser.a_handle_this_account_holds]
+kind = "tooltip"
+sites = ["cloud/browser.rs:1843"]
+original = "A handle this account holds"
+text = "A handle this account holds"
+
 [browser.favourite]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1992"]
+sites = ["cloud/browser.rs:1997"]
 original = "Favourite"
 text = "Favourite"
 
 [browser.shared_build]
 kind = "tooltip"
-sites = ["cloud/browser.rs:2068"]
+sites = ["cloud/browser.rs:2073"]
 original = "Shared Build"
 text = "Shared Build"
 
@@ -435,7 +447,7 @@ text = "Name"
 
 [save_build.description]
 kind = "aria-label"
-sites = ["cloud/save_build.rs:802", "feedback.rs:713"]
+sites = ["cloud/save_build.rs:802", "feedback.rs:728"]
 original = "Description"
 text = "Description"
 
@@ -486,14 +498,14 @@ text = "{title}"
 
 [compare_slotting.slot_slot_index_1]
 kind = "aria-label"
-sites = ["compare_slotting.rs:871", "panels/powers.rs:3995"]
+sites = ["compare_slotting.rs:871"]
 placeholders = ["{slot_index + 1}"]
 original = "Slot {slot_index + 1}"
 text = "Slot {slot_index + 1}"
 
 [compare_slotting.slot_index_1]
 kind = "hint"
-sites = ["compare_slotting.rs:874", "panels/powers.rs:4019"]
+sites = ["compare_slotting.rs:874", "panels/powers.rs:4024"]
 placeholders = ["{slot_index + 1}"]
 original = "{slot_index + 1}"
 text = "{slot_index + 1}"
@@ -617,71 +629,96 @@ sites = ["export_image.rs:1239"]
 original = "Export as image"
 text = "Export as image"
 
+[feedback.what_you_were_doing_what_happened]
+kind = "placeholder"
+sites = ["feedback.rs:115"]
+original = """
+What you were doing, what happened, and what you expected instead.
+
+The build snapshot below includes the build itself. Any other information can go here."""
+text = """
+What you were doing, what happened, and what you expected instead.
+
+The build snapshot below includes the build itself. Any other information can go here."""
+
+[feedback.what_problem_would_it_solve_and]
+kind = "placeholder"
+sites = ["feedback.rs:119"]
+original = "What problem would it solve, and how would you use it?"
+text = "What problem would it solve, and how would you use it?"
+
 [feedback.send_feedback]
 kind = "tooltip"
-sites = ["feedback.rs:489"]
+sites = ["feedback.rs:503"]
 original = "Send feedback"
 text = "Send feedback"
 
 [feedback.reports_cannot_be_answered_here_for]
 kind = "hint"
-sites = ["feedback.rs:621"]
+sites = ["feedback.rs:635"]
 original = "Reports cannot be answered here. For a reply, reach WW on Discord."
 text = "Reports cannot be answered here. For a reply, reach WW on Discord."
 
 [feedback.feedback_and_bugs_submitted_through_this]
 kind = "hint"
-sites = ["feedback.rs:639"]
+sites = ["feedback.rs:653"]
 original = "Feedback and bugs submitted through this tool are read but cannot be replied to. Do you want or need a reply?"
 text = "Feedback and bugs submitted through this tool are read but cannot be replied to. Do you want or need a reply?"
 
 [feedback.for_a_reply_reach]
 kind = "hint"
-sites = ["feedback.rs:663"]
+sites = ["feedback.rs:677"]
 original = "For a reply, reach "
 text = "For a reply, reach "
 
 [feedback.ww_on_discord]
 kind = "hint"
-sites = ["feedback.rs:669"]
+sites = ["feedback.rs:683"]
 original = "WW on Discord"
 text = "WW on Discord"
 
 [feedback.or_join_the]
 kind = "hint"
-sites = ["feedback.rs:671"]
+sites = ["feedback.rs:685"]
 original = " or join the "
 text = " or join the "
 
 [feedback.sidekick_discord]
 kind = "hint"
-sites = ["feedback.rs:677"]
+sites = ["feedback.rs:691"]
 original = "Sidekick Discord"
 text = "Sidekick Discord"
 
 [feedback.text]
 kind = "hint"
-sites = ["feedback.rs:679"]
+sites = ["feedback.rs:693"]
 original = "."
 text = "."
 
+[feedback.topic_placeholder]
+kind = "placeholder"
+sites = ["feedback.rs:727"]
+placeholders = ["{topic().placeholder()}"]
+original = "{topic().placeholder()}"
+text = "{topic().placeholder()}"
+
 [feedback.description_min_typed_more_characters_needed]
 kind = "hint"
-sites = ["feedback.rs:718"]
+sites = ["feedback.rs:733"]
 placeholders = ["{DESCRIPTION_MIN - typed}"]
 original = "{DESCRIPTION_MIN - typed} more characters needed."
 text = "{DESCRIPTION_MIN - typed} more characters needed."
 
 [feedback.typed_description_max]
 kind = "hint"
-sites = ["feedback.rs:720"]
+sites = ["feedback.rs:735"]
 placeholders = ["{DESCRIPTION_MAX}", "{typed}"]
 original = "{typed}/{DESCRIPTION_MAX}"
 text = "{typed}/{DESCRIPTION_MAX}"
 
 [feedback.yourname]
 kind = "placeholder"
-sites = ["feedback.rs:728"]
+sites = ["feedback.rs:743"]
 original = "@YourName"
 text = "@YourName"
 
@@ -698,15 +735,40 @@ sites = ["floating.rs:298", "mobile_nav.rs:256", "modal.rs:169", "popover.rs:133
 original = "Close"
 text = "Close"
 
+[forum_export.pastes_anywhere_no_styling]
+kind = "hint"
+sites = ["forum_export.rs:86"]
+original = "Pastes anywhere; no styling"
+text = "Pastes anywhere; no styling"
+
+[forum_export.the_homecoming_forums_and_other_phpbb]
+kind = "hint"
+sites = ["forum_export.rs:87"]
+original = "The Homecoming forums, and other phpBB boards"
+text = "The Homecoming forums, and other phpBB boards"
+
+[forum_export.reddit_discord_modern_forums]
+kind = "hint"
+sites = ["forum_export.rs:88"]
+original = "Reddit, Discord, modern forums"
+text = "Reddit, Discord, modern forums"
+
 [forum_export.share_to_a_forum]
 kind = "tooltip"
-sites = ["forum_export.rs:555"]
+sites = ["forum_export.rs:563"]
 original = "Share to a forum"
 text = "Share to a forum"
 
+[forum_export.option_hint]
+kind = "tooltip"
+sites = ["forum_export.rs:624", "print_sheet.rs:490"]
+placeholders = ["{option.hint()}"]
+original = "{option.hint()}"
+text = "{option.hint()}"
+
 [forum_export.the_post_as_it_will_be]
 kind = "aria-label"
-sites = ["forum_export.rs:663"]
+sites = ["forum_export.rs:673"]
 original = "The post, as it will be pasted"
 text = "The post, as it will be pasted"
 
@@ -1120,7 +1182,7 @@ text = "Key stat {at + 1}"
 
 [level_control.no_leveling_schedule_in_this_dataset]
 kind = "tooltip"
-sites = ["level_control.rs:129", "level_control.rs:239"]
+sites = ["level_control.rs:129", "level_control.rs:242"]
 original = "No leveling schedule in this dataset"
 text = "No leveling schedule in this dataset"
 
@@ -1130,22 +1192,22 @@ sites = ["level_control.rs:151"]
 original = "Lower build level"
 text = "Lower build level"
 
-[level_control.working_level_working]
-kind = "aria-label"
+[level_control.working_level_working_your_next_power]
+kind = "tooltip"
 sites = ["level_control.rs:163"]
-placeholders = ["{working}"]
-original = "Working level {working}"
-text = "Working level {working}"
+placeholders = ["{working}", "{working}"]
+original = "Working level {working}: your next power pick fills the level {working} slot, and powers you couldn't take by then are dimmed. A power that unlocks later takes the first free slot at or above its unlock level."
+text = "Working level {working}: your next power pick fills the level {working} slot, and powers you couldn't take by then are dimmed. A power that unlocks later takes the first free slot at or above its unlock level."
 
 [level_control.raise_build_level]
 kind = "aria-label"
-sites = ["level_control.rs:170"]
+sites = ["level_control.rs:173"]
 original = "Raise build level"
 text = "Raise build level"
 
 [level_control.build_level]
 kind = "aria-label"
-sites = ["level_control.rs:182"]
+sites = ["level_control.rs:185"]
 original = "Build level"
 text = "Build level"
 
@@ -1178,6 +1240,12 @@ kind = "aria-label"
 sites = ["mobile_nav.rs:100"]
 original = "Mobile"
 text = "Mobile"
+
+[modal.drag_to_resize]
+kind = "tooltip"
+sites = ["modal.rs:179"]
+original = "Drag to resize"
+text = "Drag to resize"
 
 [panel_popout.pop_title_out_into_its_own]
 kind = "aria-label"
@@ -1595,7 +1663,7 @@ text = "Description"
 
 [info.effects]
 kind = "tooltip"
-sites = ["panels/info.rs:522", "panels/info.rs:1288"]
+sites = ["panels/info.rs:522", "panels/info.rs:1292"]
 original = "Effects"
 text = "Effects"
 
@@ -1605,36 +1673,78 @@ sites = ["panels/info.rs:735"]
 original = "Damage reading"
 text = "Damage reading"
 
+[info.include_the_slotted_damage_procs_average]
+kind = "tooltip"
+sites = ["panels/info.rs:754"]
+original = "Include the slotted damage procs' average damage, here and in the attack chain"
+text = "Include the slotted damage procs' average damage, here and in the attack chain"
+
+[info.add_the_proc_average_into_the]
+kind = "tooltip"
+sites = ["panels/info.rs:767"]
+original = "Add the proc average into the damage number, rather than only listing it below. The % gain leaves it out either way, since proc damage is flat"
+text = "Add the proc average into the damage number, rather than only listing it below. The % gain leaves it out either way, since proc damage is flat"
+
+[info.show_each_number_as_base_slotted]
+kind = "tooltip"
+sites = ["panels/info.rs:792"]
+original = "Show each number as Base, Slotted and Total: what the game ships, what this power's slotting makes it, and what the whole build makes it"
+text = "Show each number as Base, Slotted and Total: what the game ships, what this power's slotting makes it, and what the whole build makes it"
+
 [info.stack_name_stacks_on_the_target]
 kind = "aria-label"
-sites = ["panels/info.rs:846"]
+sites = ["panels/info.rs:850"]
 placeholders = ["{stack.name}"]
 original = "{stack.name} stacks on the target"
 text = "{stack.name} stacks on the target"
 
 [info.target_rank]
 kind = "aria-label"
-sites = ["panels/info.rs:894"]
+sites = ["panels/info.rs:898"]
 original = "Target rank"
 text = "Target rank"
 
 [info.damage_relative_to_the_hardest_hit]
 kind = "aria-label"
-sites = ["panels/info.rs:1168"]
+sites = ["panels/info.rs:1172"]
 original = "Damage relative to the hardest hit these powersets can produce"
 text = "Damage relative to the hardest hit these powersets can produce"
 
+[info.slotting_cannot_move_this]
+kind = "tooltip"
+sites = ["panels/info.rs:1358"]
+original = "Slotting cannot move this"
+text = "Slotting cannot move this"
+
 [info.unlock_info_panel]
 kind = "aria-label"
-sites = ["panels/info.rs:1571"]
+sites = ["panels/info.rs:1575"]
 original = "Unlock info panel"
 text = "Unlock info panel"
 
+[info.locked_this_panel_won_t_change]
+kind = "tooltip"
+sites = ["panels/info.rs:1576"]
+original = "Locked — this panel won’t change as you hover. Click (or press L) to unlock and go back to following the pointer."
+text = "Locked — this panel won’t change as you hover. Click (or press L) to unlock and go back to following the pointer."
+
 [info.info_panel_follows_the_pointer]
 kind = "aria-label"
-sites = ["panels/info.rs:1582"]
+sites = ["panels/info.rs:1587"]
 original = "Info panel follows the pointer"
 text = "Info panel follows the pointer"
+
+[info.following_the_pointer_the_panel_shows]
+kind = "tooltip"
+sites = ["panels/info.rs:1588"]
+original = "Following the pointer — the panel shows whatever power you hover. Right-click a power, or press L, to lock it here."
+text = "Following the pointer — the panel shows whatever power you hover. Right-click a power, or press L, to lock it here."
+
+[info.point_at_a_power_to_read]
+kind = "hint"
+sites = ["panels/info.rs:1613"]
+original = "Point at a power to read it here."
+text = "Point at a power to read it here."
 
 [moving_slot.move_the_slot_here]
 kind = "aria-label"
@@ -1752,172 +1862,184 @@ sites = ["panels/powers.rs:2816"]
 original = "Granted"
 text = "Granted"
 
+[powers.drag_right_to_add_slots_left]
+kind = "tooltip"
+sites = ["panels/powers.rs:2993"]
+original = "Drag right to add slots, left to remove"
+text = "Drag right to add slots, left to remove"
+
 [powers.add_or_remove_slots_on_this]
 kind = "aria-label"
-sites = ["panels/powers.rs:2993"]
+sites = ["panels/powers.rs:2994"]
 original = "Add or remove slots on this power"
 text = "Add or remove slots on this power"
 
 [powers.granted_marker_title]
 kind = "tooltip"
-sites = ["panels/powers.rs:3378"]
+sites = ["panels/powers.rs:3379"]
 placeholders = ["{granted_marker_title}"]
 original = "{granted_marker_title}"
 text = "{granted_marker_title}"
 
 [powers.reason_2]
 kind = "tooltip"
-sites = ["panels/powers.rs:3393"]
+sites = ["panels/powers.rs:3394"]
 placeholders = ["{reason}"]
 original = "{reason}"
 text = "{reason}"
 
 [powers.reason_3]
 kind = "aria-label"
-sites = ["panels/powers.rs:3394"]
+sites = ["panels/powers.rs:3395"]
 placeholders = ["{reason}"]
 original = "{reason}"
 text = "{reason}"
 
 [powers.hit_alert_title_hit]
 kind = "tooltip"
-sites = ["panels/powers.rs:3401"]
+sites = ["panels/powers.rs:3402"]
 placeholders = ["{hit_alert_title(hit)}"]
 original = "{hit_alert_title(hit)}"
 text = "{hit_alert_title(hit)}"
 
 [powers.more_for_this_power]
 kind = "aria-label"
-sites = ["panels/powers.rs:3468"]
+sites = ["panels/powers.rs:3469"]
 original = "More for this power"
 text = "More for this power"
 
 [powers.perma_title_perma]
 kind = "tooltip"
-sites = ["panels/powers.rs:3536"]
+sites = ["panels/powers.rs:3537"]
 placeholders = ["{perma_title(&perma)}"]
 original = "{perma_title(&perma)}"
 text = "{perma_title(&perma)}"
 
 [powers.clear_all_enhancements_on_this_power]
 kind = "aria-label"
-sites = ["panels/powers.rs:3625"]
+sites = ["panels/powers.rs:3626"]
 original = "Clear all enhancements on this power"
 text = "Clear all enhancements on this power"
 
 [powers.slot_granted_at_level_level]
 kind = "tooltip"
-sites = ["panels/powers.rs:4027"]
+sites = ["panels/powers.rs:4032"]
 placeholders = ["{level}"]
 original = "Slot granted at level {level}"
 text = "Slot granted at level {level}"
 
 [powers.slot_granted_at_level_level_before]
 kind = "tooltip"
-sites = ["panels/powers.rs:4030"]
+sites = ["panels/powers.rs:4035"]
 placeholders = ["{level}"]
 original = "Slot granted at level {level}, before this power was picked — a respec can place it here"
 text = "Slot granted at level {level}, before this power was picked — a respec can place it here"
 
 [powers.this_slot_has_no_level_the]
 kind = "tooltip"
-sites = ["panels/powers.rs:4035"]
+sites = ["panels/powers.rs:4040"]
 original = "This slot has no level the game could grant it — the build places more slots than the schedule issues by its level. Free one from another power."
 text = "This slot has no level the game could grant it — the build places more slots than the schedule issues by its level. Free one from another power."
 
 [powers.enhancements]
 kind = "tooltip"
-sites = ["panels/powers.rs:4245"]
+sites = ["panels/powers.rs:4250"]
 original = "Enhancements"
 text = "Enhancements"
 
 [powers.stat_io]
 kind = "tooltip"
-sites = ["panels/powers.rs:4592"]
+sites = ["panels/powers.rs:4597"]
 placeholders = ["{stat}"]
 original = "{stat} IO"
 text = "{stat} IO"
 
 [powers.any_category]
 kind = "placeholder"
-sites = ["panels/powers.rs:4827"]
+sites = ["panels/powers.rs:4832"]
 original = "Any category"
 text = "Any category"
 
 [powers.any_rarity]
 kind = "placeholder"
-sites = ["panels/powers.rs:4842"]
+sites = ["panels/powers.rs:4847"]
 original = "Any rarity"
 text = "Any rarity"
 
 [powers.any_size]
 kind = "placeholder"
-sites = ["panels/powers.rs:4858"]
+sites = ["panels/powers.rs:4863"]
 original = "Any size"
 text = "Any size"
 
 [powers.any_bonus]
 kind = "placeholder"
-sites = ["panels/powers.rs:4873"]
+sites = ["panels/powers.rs:4878"]
 original = "Any bonus"
 text = "Any bonus"
 
 [powers.showing_total_of_all_offered_sets]
 kind = "hint"
-sites = ["panels/powers.rs:4959"]
+sites = ["panels/powers.rs:4964"]
 placeholders = ["{all_offered}", "{total}"]
 original = "Showing {total} of {all_offered} sets — "
 text = "Showing {total} of {all_offered} sets — "
 
 [powers.show_all]
 kind = "hint"
-sites = ["panels/powers.rs:4966"]
+sites = ["panels/powers.rs:4971"]
 original = "Show all"
 text = "Show all"
 
 [powers.no_io_set_matches_these_filters]
 kind = "hint"
-sites = ["panels/powers.rs:4978"]
+sites = ["panels/powers.rs:4983"]
 original = "No IO set matches these filters. Clear one to widen the list."
 text = "No IO set matches these filters. Clear one to widen the list."
 
 [powers.item_title]
 kind = "tooltip"
-sites = ["panels/powers.rs:5419"]
+sites = ["panels/powers.rs:5424"]
 placeholders = ["{item_title}"]
 original = "{item_title}"
 text = "{item_title}"
 
 [powers.stat_tier]
 kind = "tooltip"
-sites = ["panels/powers.rs:5538"]
+sites = ["panels/powers.rs:5543"]
 placeholders = ["{stat}", "{tier}"]
 original = "{stat} {tier}"
 text = "{stat} {tier}"
 
 [powers.power_active_counted_in_totals]
 kind = "tooltip"
-sites = ["panels/powers.rs:6015"]
+sites = ["panels/powers.rs:6020"]
 original = "Power active, counted in totals"
 text = "Power active, counted in totals"
 
 [powers.power_inactive_not_counted]
 kind = "tooltip"
-sites = ["panels/powers.rs:6016"]
+sites = ["panels/powers.rs:6021"]
 original = "Power inactive, not counted"
 text = "Power inactive, not counted"
 
 [powers.summoned_aura_counted]
 kind = "tooltip"
-sites = ["panels/powers.rs:6017"]
+sites = ["panels/powers.rs:6022"]
 original = "Summoned aura counted"
 text = "Summoned aura counted"
 
 [powers.summoned_aura_not_counted]
 kind = "tooltip"
-sites = ["panels/powers.rs:6018"]
+sites = ["panels/powers.rs:6023"]
 original = "Summoned aura not counted"
 text = "Summoned aura not counted"
+
+[powers_by_level.drag_to_move_this_power_onto]
+kind = "tooltip"
+sites = ["panels/powers_by_level.rs:802"]
+original = "Drag to move this power: onto another power to swap levels, or onto the line between two powers to insert it there — everything in between slides one pick along."
+text = "Drag to move this power: onto another power to swap levels, or onto the line between two powers to insert it there — everything in between slides one pick along."
 
 [proc_settings.proc_settings]
 kind = "tooltip"
@@ -2243,7 +2365,7 @@ text = "Saved {saved}, wherever your browser puts downloads."
 
 [pinned_powers.stop_tracking_row_name]
 kind = "aria-label"
-sites = ["pinned_powers.rs:130"]
+sites = ["pinned_powers.rs:135"]
 placeholders = ["{row.name}"]
 original = "Stop tracking {row.name}"
 text = "Stop tracking {row.name}"
@@ -2294,21 +2416,33 @@ placeholders = ["{entry.name}", "{entry.unlock_level}"]
 original = "{entry.name} — unlocks at level {entry.unlock_level}"
 text = "{entry.name} — unlocks at level {entry.unlock_level}"
 
+[print_sheet.one_line_per_slot_with_each]
+kind = "hint"
+sites = ["print_sheet.rs:63"]
+original = "One line per slot, with each piece's set and level"
+text = "One line per slot, with each piece's set and level"
+
+[print_sheet.one_line_per_power_each_slot]
+kind = "hint"
+sites = ["print_sheet.rs:64"]
+original = "One line per power, each slot as its type and level"
+text = "One line per power, each slot as its type and level"
+
 [print_sheet.print_the_build]
 kind = "tooltip"
-sites = ["print_sheet.rs:430"]
+sites = ["print_sheet.rs:437"]
 original = "Print the build"
 text = "Print the build"
 
 [print_sheet.1_empty_slot]
 kind = "hint"
-sites = ["print_sheet.rs:616"]
+sites = ["print_sheet.rs:625"]
 original = "1 empty slot"
 text = "1 empty slot"
 
 [print_sheet.power_empty_slots_empty_slots]
 kind = "hint"
-sites = ["print_sheet.rs:618"]
+sites = ["print_sheet.rs:627"]
 placeholders = ["{power.empty_slots}"]
 original = "{power.empty_slots} empty slots"
 text = "{power.empty_slots} empty slots"
@@ -2340,13 +2474,13 @@ text = "Tools"
 
 [mod.display]
 kind = "tooltip"
-sites = ["quickbar/mod.rs:281"]
+sites = ["quickbar/mod.rs:282"]
 original = "Display"
 text = "Display"
 
 [mod.reset_to_default]
 kind = "tooltip"
-sites = ["quickbar/mod.rs:395"]
+sites = ["quickbar/mod.rs:397"]
 original = "Reset to default"
 text = "Reset to default"
 
@@ -2386,20 +2520,50 @@ sites = ["shell.rs:2063"]
 original = "Build Settings"
 text = "Build Settings"
 
-[shell.undo]
-kind = "aria-label"
-sites = ["shell.rs:2101"]
-original = "Undo"
-text = "Undo"
+[shell.in_combat_controls_suppressible_effects]
+kind = "tooltip"
+sites = ["shell.rs:2085"]
+original = "In combat, controls suppressible effects"
+text = "In combat, controls suppressible effects"
 
-[shell.redo]
-kind = "aria-label"
-sites = ["shell.rs:2108"]
-original = "Redo"
-text = "Redo"
+[shell.undo_ctrl_z]
+kind = "tooltip"
+sites = ["shell.rs:2102"]
+original = "Undo (Ctrl+Z)"
+text = "Undo (Ctrl+Z)"
+
+[shell.redo_ctrl_y]
+kind = "tooltip"
+sites = ["shell.rs:2109"]
+original = "Redo (Ctrl+Y)"
+text = "Redo (Ctrl+Y)"
 
 [update_banner.dismiss]
 kind = "aria-label"
 sites = ["update_banner.rs:256"]
 original = "Dismiss"
 text = "Dismiss"
+
+[power_view.damage_what_one_activation_deals]
+kind = "tooltip"
+sites = ["view/power_view.rs:318"]
+original = "Damage — what one activation deals"
+text = "Damage — what one activation deals"
+
+[power_view.damage_per_animation_damage_activation_time]
+kind = "tooltip"
+sites = ["view/power_view.rs:320"]
+original = "Damage per animation — damage ÷ activation time (ArcanaTime)"
+text = "Damage per animation — damage ÷ activation time (ArcanaTime)"
+
+[power_view.damage_per_second_damage_full_cycle]
+kind = "tooltip"
+sites = ["view/power_view.rs:323"]
+original = "Damage per second — damage ÷ full cycle (activation + recharge)"
+text = "Damage per second — damage ÷ full cycle (activation + recharge)"
+
+[power_view.damage_per_endurance_damage_endurance_cost]
+kind = "tooltip"
+sites = ["view/power_view.rs:325"]
+original = "Damage per endurance — damage ÷ endurance cost"
+text = "Damage per endurance — damage ÷ endurance cost"

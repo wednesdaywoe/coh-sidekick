@@ -739,6 +739,11 @@ pub fn PowersByLevel(database: Db) -> Element {
                                             } else {
                                                 "power-pick--empty"
                                             },
+                                            title: if working_cell == Some(index) {
+                                                "The next power you take goes here, if it can be taken at level {cell.level}"
+                                            } else {
+                                                "Click to put the next power you take at level {cell.level}"
+                                            },
                                             onclick: {
                                                 let level = cell.level;
                                                 move |_| {
@@ -794,6 +799,7 @@ fn PickGrip(
     rsx! {
         span {
             class: "pick-grip",
+            title: "Drag to move this power: onto another power to swap levels, or onto the line between two powers to insert it there — everything in between slides one pick along.",
             "data-pick-grip": "{index}",
             onpointerdown: {
                 let database = database.clone();

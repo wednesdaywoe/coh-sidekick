@@ -219,6 +219,7 @@ pub fn ToolsMenu(
             div { class: "quickbar-menu", role: "menu",
                 div { class: "quickbar-menu-head",
                     span { "Tools" }
+                    span { class: "quickbar-menu-hint", "pin to the quickbar" }
                 }
                 for (index, item) in tools.iter().copied().enumerate() {
                     RosterRow {
@@ -283,6 +284,7 @@ pub fn DisplayMenu(
             div { class: "quickbar-menu", role: "menu",
                 div { class: "quickbar-menu-head",
                     span { "Panels" }
+                    span { class: "quickbar-menu-hint", "pin to the quickbar" }
                 }
                 for (index, item) in panels.iter().copied().enumerate() {
                     RosterRow {

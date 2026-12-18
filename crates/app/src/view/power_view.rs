@@ -312,6 +312,19 @@ impl DamageMetric {
             DamageMetric::PerEndurance => "DPE",
         }
     }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            DamageMetric::Damage => "Damage — what one activation deals",
+            DamageMetric::PerAnimation => {
+                "Damage per animation — damage ÷ activation time (ArcanaTime)"
+            }
+            DamageMetric::PerSecond => {
+                "Damage per second — damage ÷ full cycle (activation + recharge)"
+            }
+            DamageMetric::PerEndurance => "Damage per endurance — damage ÷ endurance cost",
+        }
+    }
 }
 
 /// The hero line under one [`DamageMetric`].

@@ -2381,7 +2381,7 @@ fn sheet_verdict(
 ) -> (RowAction, Option<String>) {
     if let Some(level) = picked_at {
         return if level == sheet_level {
-            (RowAction::Drop, None)
+            (RowAction::Drop, Some("Tap to remove".to_string()))
         } else {
             // Its badge already shows the level it was taken at, and the row is dimmed.
             (RowAction::Refused, None)
@@ -2990,6 +2990,7 @@ pub(crate) fn SlotHandle(
     rsx! {
         button {
             class: "slot-stepper slot-handle",
+            title: "Drag right to add slots, left to remove",
             "aria-label": "Add or remove slots on this power",
             onpointerdown: {
                 let capsule_key = capsule_key.clone();
@@ -3992,7 +3993,11 @@ fn EnhancementSlot(
                     onpointerup: release(this_slot.clone()),
                     onpointercancel: cancel(this_slot.clone()),
                     onlostpointercapture: cancel(this_slot.clone()),
-                    "aria-label": "Slot {slot_index + 1}",
+                    title: if removable_slot {
+                        format!("Slot {} — click to add, right-click to remove", slot_index + 1)
+                    } else {
+                        format!("Slot {} — click to add an enhancement", slot_index + 1)
+                    },
                     onclick: open_picker(powerset_id.clone(), power_internal_name.clone()),
                     // Right-click removes a user-placed empty slot (beta `onRemoveSlot`); the base
                     // and inherent slots aren't removable, so it only suppresses the native menu

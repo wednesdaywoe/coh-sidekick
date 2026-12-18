@@ -641,6 +641,7 @@ fn BrowserModal(database: Option<Db>, initial: BrowserView) -> Element {
                                 rsx! {
                                     div { class: "empty-state",
                                         "No favourites yet."
+                                        span { class: "hint", "Star a build to keep it here." }
                                     }
                                 }
                             } else {
@@ -859,6 +860,9 @@ fn VaultPanel(
                         rsx! {
                             div { class: "empty-state",
                                 "No builds saved to your account yet."
+                                span { class: "hint",
+                                    "Share or save a build while signed in and it lands here, private unless you publish it."
+                                }
                             }
                         }
                     } else {
@@ -1836,6 +1840,7 @@ fn AuthorLabel(identity: profile::AuthorIdentity) -> Element {
             }
             span {
                 class: "sb-author-handle",
+                title: "A handle this account holds",
                 "@{handle}"
             }
         },

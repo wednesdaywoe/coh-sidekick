@@ -740,6 +740,7 @@ fn DamageReading(proc_per_cast: Option<f64>) -> Element {
                         role: "radio",
                         class: if metric() == choice { "damage-metric__choice is-active" } else { "damage-metric__choice" },
                         "aria-checked": metric() == choice,
+                        title: choice.title(),
                         onclick: move |_| metric.set(choice),
                         "{choice.label()}"
                     }
@@ -750,6 +751,7 @@ fn DamageReading(proc_per_cast: Option<f64>) -> Element {
                     r#type: "button",
                     class: "damage-procs",
                     "aria-pressed": include_procs(),
+                    title: "Include the slotted damage procs' average damage, here and in the attack chain",
                     onclick: move |_| {
                         let on = include_procs();
                         include_procs.set(!on);
@@ -762,6 +764,7 @@ fn DamageReading(proc_per_cast: Option<f64>) -> Element {
                         r#type: "button",
                         class: "damage-procs",
                         "aria-pressed": fold_procs,
+                        title: "Add the proc average into the damage number, rather than only listing it below. The % gain leaves it out either way, since proc damage is flat",
                         onclick: move |_| procs_in_total.set(!fold_procs),
                         "In total"
                     }
@@ -786,6 +789,7 @@ fn BreakdownSwitch() -> Element {
                 r#type: "button",
                 class: "info-switch",
                 "aria-pressed": on(),
+                title: "Show each number as Base, Slotted and Total: what the game ships, what this power's slotting makes it, and what the whole build makes it",
                 onclick: move |_| {
                     let was = on();
                     on.set(!was);
@@ -1351,7 +1355,7 @@ fn EffectTableRow(row: EffectRow) -> Element {
                 // have" is answered on every row; the game's own words for the empty run
                 // are "Ignores Buffs and Enhancements".
                 _ => rsx! {
-                    span { class: "info-row__fixed",
+                    span { class: "info-row__fixed", title: "Slotting cannot move this",
                         span { class: "leader" }
                         span { class: "info-row__total", "{row.base}" }
                     }
@@ -1569,6 +1573,7 @@ pub fn Info(
                 button {
                     class: "info-lock info-lock--on",
                     "aria-label": "Unlock info panel",
+                    title: "Locked — this panel won’t change as you hover. Click (or press L) to unlock and go back to following the pointer.",
                     onclick: move |_| {
                         let mut lock = lock;
                         lock.set(None);
@@ -1580,6 +1585,7 @@ pub fn Info(
                 span {
                     class: "info-lock",
                     "aria-label": "Info panel follows the pointer",
+                    title: "Following the pointer — the panel shows whatever power you hover. Right-click a power, or press L, to lock it here.",
                     LockMark { closed: false }
                 }
             }
@@ -1600,8 +1606,13 @@ pub fn Info(
                         p { class: "faint", "“{power}” isn’t in the {database.manifest.dataset} dataset." }
                     }
                 },
+                // Nothing pointed at. The panel names what fills it rather than sitting blank,
+                // since hovering a card is not a discoverable act on its own.
                 None => rsx! {
-                    div { class: "empty-state", "No power selected" }
+                    div { class: "empty-state",
+                        "Point at a power to read it here."
+                        div { class: "hint", "Its stats, effects and slotting all resolve against this build." }
+                    }
                 },
             }
         }

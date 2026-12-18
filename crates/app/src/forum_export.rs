@@ -81,6 +81,14 @@ impl ForumFormat {
         }
     }
 
+    pub fn hint(self) -> &'static str {
+        match self {
+            ForumFormat::Plain => "Pastes anywhere; no styling",
+            ForumFormat::BbCode => "The Homecoming forums, and other phpBB boards",
+            ForumFormat::Markdown => "Reddit, Discord, modern forums",
+        }
+    }
+
     /// A stable id, for the DOM and for a caller that persists the choice.
     pub fn id(self) -> &'static str {
         match self {
@@ -613,6 +621,7 @@ fn ForumExportBody(database: Option<Db>) -> Element {
                                 key: "{option.id()}",
                                 class: if format() == option { "seg active" } else { "seg" },
                                 r#type: "button",
+                                title: "{option.hint()}",
                                 "aria-pressed": format() == option,
                                 onclick: move |_| {
                                     format.set(option);
@@ -622,6 +631,7 @@ fn ForumExportBody(database: Option<Db>) -> Element {
                             }
                         }
                     }
+                    p { class: "forum-export__hint", "{format().hint()}" }
                 }
 
                 fieldset { class: "forum-export__sections",

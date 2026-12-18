@@ -58,6 +58,13 @@ impl PrintLayout {
         }
     }
 
+    fn hint(self) -> &'static str {
+        match self {
+            PrintLayout::Detailed => "One line per slot, with each piece's set and level",
+            PrintLayout::Compact => "One line per power, each slot as its type and level",
+        }
+    }
+
     fn id(self) -> &'static str {
         match self {
             PrintLayout::Detailed => "detailed",
@@ -480,12 +487,14 @@ fn PrintSheetBody(database: Option<Db>) -> Element {
                                 key: "{option.id()}",
                                 class: if layout() == option { "seg active" } else { "seg" },
                                 r#type: "button",
+                                title: "{option.hint()}",
                                 "aria-pressed": layout() == option,
                                 onclick: move |_| layout.set(option),
                                 "{option.label()}"
                             }
                         }
                     }
+                    p { class: "forum-export__hint", "{layout().hint()}" }
                 }
                 fieldset { class: "forum-export__sections",
                     legend { class: "forum-export__legend", "Include" }

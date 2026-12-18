@@ -2082,6 +2082,7 @@ fn BuildInlineToggles() -> Element {
             button {
                 class: "seg build-toggle",
                 "aria-pressed": combat.in_combat,
+                title: "In combat, controls suppressible effects",
                 onclick: move |_| session.commit(move |s| s.combat.in_combat = !s.combat.in_combat),
                 "Combat"
             }
@@ -2098,14 +2099,14 @@ pub(crate) fn UndoRedo(session: BuildSession) -> Element {
         nav { class: "undo-redo",
             button {
                 class: "seg",
-                "aria-label": "Undo",
+                title: "Undo (Ctrl+Z)",
                 disabled: !session.can_undo(),
                 onclick: move |_| session.undo(),
                 "↶"
             }
             button {
                 class: "seg",
-                "aria-label": "Redo",
+                title: "Redo (Ctrl+Y)",
                 disabled: !session.can_redo(),
                 onclick: move |_| session.redo(),
                 "↷"

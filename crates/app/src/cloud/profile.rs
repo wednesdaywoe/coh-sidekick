@@ -805,7 +805,7 @@ fn ProfileBody() -> Element {
                 author_path(current.handle.as_deref().unwrap_or_default())
             )
         }
-        _ => String::new(),
+        _ => "Pick a handle to give yourself a public author page.".to_string(),
     };
 
     let save_now = {
