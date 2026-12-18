@@ -152,7 +152,6 @@ fn HiddenInherentsFooter(database: Db, powers: Vec<coh_data::SelectedPower>) -> 
                             key: "show-{name}",
                             class: "inherents__show",
                             r#type: "button",
-                            title: "Show {label} again",
                             onclick: move |_| {
                                 hidden.write().remove(&name);
                             },

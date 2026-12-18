@@ -422,7 +422,6 @@ fn SlotCrafting(database: Db, slot_id: String) -> Element {
                                         key: "{variant[0]}+{variant[1]}",
                                         class: "incarnate-craft__combines-option",
                                         class: if is_active { "is-active" } else { "" },
-                                        title: "Craft {goal_display} from these two Rares",
                                         onclick: move |_| {
                                             let pair = commit_pair.clone();
                                             let key = commit_key.clone();
@@ -439,13 +438,7 @@ fn SlotCrafting(database: Db, slot_id: String) -> Element {
                 }
             }
             p { class: "incarnate-craft__hint",
-                if show_combines {
-                    "Choose which two Rares this Very Rare combines — the tree and costs follow. "
-                    "Marking a node you already own excludes it from costs calculations."
-                } else {
-                    "A Very Rare consumes both of its branch's Rares, each with its own lower tiers. "
-                    "Marking a node you already own excludes it from costs calculations."
-                }
+                "A Very Rare consumes both of its branch's Rares."
             }
             CostSummary {
                 database: database.clone(),
@@ -717,12 +710,7 @@ fn ShoppingList(database: Db) -> Element {
 
     if needed.is_empty() {
         return rsx! {
-            div { class: "incarnate-craft__empty",
-                p { class: "hint",
-                    "Nothing to buy. Equip incarnate powers (or mark nodes crafted) and the "
-                    "required salvage list will appear."
-                }
-            }
+            div { class: "incarnate-craft__empty", p { class: "hint", "Nothing to buy." } }
         };
     }
 
@@ -739,9 +727,6 @@ fn ShoppingList(database: Db) -> Element {
 
     rsx! {
         div { class: "incarnate-craft__body",
-            p { class: "incarnate-craft__hint",
-                "Click an item to mark one acquired · right-click to undo"
-            }
             div { class: "incarnate-craft-summary__currency",
                 span { "{threads} Threads" }
                 span { "{empyrean} Empyrean Merits" }

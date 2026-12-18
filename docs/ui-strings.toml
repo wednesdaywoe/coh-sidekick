@@ -479,7 +479,7 @@ text = "Remove this configuration"
 
 [compare_slotting.title]
 kind = "tooltip"
-sites = ["compare_slotting.rs:843", "panels/henchmen.rs:467", "panels/incarnate_picker.rs:268", "panels/pool_picker.rs:1070", "panels/powers.rs:1132", "panels/powers.rs:2619", "panels/set_bonus_finder.rs:873", "panels/slotted_procs.rs:213", "panels/slotted_procs.rs:317"]
+sites = ["compare_slotting.rs:843", "panels/henchmen.rs:459", "panels/incarnate_picker.rs:268", "panels/pool_picker.rs:1064", "panels/powers.rs:1132", "panels/powers.rs:2619", "panels/set_bonus_finder.rs:873", "panels/slotted_procs.rs:213", "panels/slotted_procs.rs:317"]
 placeholders = ["{title}"]
 original = "{title}"
 text = "{title}"
@@ -1205,11 +1205,12 @@ sites = ["panel_visibility.rs:237"]
 original = "Choose panels…"
 text = "Choose panels…"
 
-[accolade_picker.toggle_the_build_s_earned_accolades]
-kind = "tooltip"
-sites = ["panels/accolade_picker.rs:201"]
-original = "Toggle the build's earned accolades"
-text = "Toggle the build's earned accolades"
+[accolade_picker.accolades_summary]
+kind = "aria-label"
+sites = ["panels/accolade_picker.rs:200"]
+placeholders = ["{summary}"]
+original = "Accolades: {summary}"
+text = "Accolades: {summary}"
 
 [adjusters.adds_a_second_adjuster_extra_instances]
 kind = "hint"
@@ -1492,65 +1493,45 @@ text = "{group.label()}: {share * 100.0:.0}%"
 
 [henchmen.no_henchmen_fielded_this_power_summons]
 kind = "hint"
-sites = ["panels/henchmen.rs:94"]
+sites = ["panels/henchmen.rs:89"]
 original = "No henchmen fielded — this power summons no Mastermind henchmen at the build's current level."
 text = "No henchmen fielded — this power summons no Mastermind henchmen at the build's current level."
 
-[henchmen.scale_note]
-kind = "tooltip"
-sites = ["panels/henchmen.rs:110"]
-placeholders = ["{scale_note}"]
-original = "{scale_note}"
-text = "{scale_note}"
-
 [henchmen.henchman_damage_relative_to_the_same]
 kind = "aria-label"
-sites = ["panels/henchmen.rs:111"]
+sites = ["panels/henchmen.rs:105"]
 original = "Henchman damage relative to the same roster fully upgraded"
 text = "Henchman damage relative to the same roster fully upgraded"
 
-[henchmen.open_label_s_own_stats]
-kind = "tooltip"
-sites = ["panels/henchmen.rs:136"]
-placeholders = ["{label}"]
-original = "Open {label}'s own stats"
-text = "Open {label}'s own stats"
-
 [henchmen.best_attack_best_proxy_2_s]
 kind = "hint"
-sites = ["panels/henchmen.rs:159"]
+sites = ["panels/henchmen.rs:152"]
 placeholders = ["{best_attack}", "{best_proxy:.2}"]
 original = "{best_attack} · {best_proxy:.2}/s each"
 text = "{best_attack} · {best_proxy:.2}/s each"
 
 [henchmen.this_henchman_is_not_fielded_at]
 kind = "hint"
-sites = ["panels/henchmen.rs:319"]
+sites = ["panels/henchmen.rs:312"]
 original = "This henchman is not fielded at the build's current level."
 text = "This henchman is not fielded at the build's current level."
 
-[henchmen.back_to_the_roster]
-kind = "tooltip"
-sites = ["panels/henchmen.rs:451"]
-original = "Back to the roster"
-text = "Back to the roster"
-
 [henchmen.upgrade_tier]
 kind = "aria-label"
-sites = ["panels/henchmen.rs:459"]
+sites = ["panels/henchmen.rs:451"]
 original = "Upgrade tier"
 text = "Upgrade tier"
 
 [henchmen.cast_attack_cast_2_s]
 kind = "tooltip"
-sites = ["panels/henchmen.rs:540"]
+sites = ["panels/henchmen.rs:532"]
 placeholders = ["{attack.cast:.2}"]
 original = "cast {attack.cast:.2}s"
 text = "cast {attack.cast:.2}s"
 
 [henchmen.no_active_pet_buff_in_this]
 kind = "hint"
-sites = ["panels/henchmen.rs:558"]
+sites = ["panels/henchmen.rs:550"]
 original = "No active pet buff in this build reaches this henchman."
 text = "No active pet buff in this build reaches this henchman."
 
@@ -1614,36 +1595,11 @@ sites = ["panels/incarnate_crafting.rs:335"]
 original = "Choose a power"
 text = "Choose a power"
 
-[incarnate_crafting.craft_goal_display_from_these_two]
-kind = "tooltip"
-sites = ["panels/incarnate_crafting.rs:425"]
-placeholders = ["{goal_display}"]
-original = "Craft {goal_display} from these two Rares"
-text = "Craft {goal_display} from these two Rares"
-
-[incarnate_crafting.choose_which_two_rares_this_very]
-kind = "hint"
-sites = ["panels/incarnate_crafting.rs:443"]
-original = "Choose which two Rares this Very Rare combines — the tree and costs follow. Marking a node you already own excludes it from costs calculations."
-text = "Choose which two Rares this Very Rare combines — the tree and costs follow. Marking a node you already own excludes it from costs calculations."
-
 [incarnate_crafting.a_very_rare_consumes_both_of]
 kind = "hint"
-sites = ["panels/incarnate_crafting.rs:446"]
-original = "A Very Rare consumes both of its branch's Rares, each with its own lower tiers. Marking a node you already own excludes it from costs calculations."
-text = "A Very Rare consumes both of its branch's Rares, each with its own lower tiers. Marking a node you already own excludes it from costs calculations."
-
-[incarnate_crafting.nothing_to_buy_equip_incarnate_powers]
-kind = "hint"
-sites = ["panels/incarnate_crafting.rs:722"]
-original = "Nothing to buy. Equip incarnate powers (or mark nodes crafted) and the required salvage list will appear."
-text = "Nothing to buy. Equip incarnate powers (or mark nodes crafted) and the required salvage list will appear."
-
-[incarnate_crafting.click_an_item_to_mark_one]
-kind = "hint"
-sites = ["panels/incarnate_crafting.rs:743"]
-original = "Click an item to mark one acquired · right-click to undo"
-text = "Click an item to mark one acquired · right-click to undo"
+sites = ["panels/incarnate_crafting.rs:441"]
+original = "A Very Rare consumes both of its branch's Rares."
+text = "A Very Rare consumes both of its branch's Rares."
 
 [incarnate_picker.incarnate_powers]
 kind = "tooltip"
@@ -1653,7 +1609,7 @@ text = "Incarnate Powers"
 
 [incarnate_picker.power_short_help]
 kind = "tooltip"
-sites = ["panels/incarnate_picker.rs:642"]
+sites = ["panels/incarnate_picker.rs:640"]
 placeholders = ["{power.short_help}"]
 original = "{power.short_help}"
 text = "{power.short_help}"
@@ -1725,13 +1681,6 @@ sites = ["panels/info.rs:1582"]
 original = "Info panel follows the pointer"
 text = "Info panel follows the pointer"
 
-[inherents_section.show_label_again]
-kind = "tooltip"
-sites = ["panels/inherents_section.rs:155"]
-placeholders = ["{label}"]
-original = "Show {label} again"
-text = "Show {label} again"
-
 [moving_slot.move_the_slot_here]
 kind = "aria-label"
 sites = ["panels/moving_slot.rs:269"]
@@ -1744,21 +1693,15 @@ sites = ["panels/pool_picker.rs:78"]
 original = "Choose an Epic / Patron Pool"
 text = "Choose an Epic / Patron Pool"
 
-[pool_picker.open_a_pool_to_read_its]
-kind = "hint"
-sites = ["panels/pool_picker.rs:458"]
-original = "Open a pool to read its powers. Point at or tap one to read it, and Take to add it. Taking a power adds its pool too."
-text = "Open a pool to read its powers. Point at or tap one to read it, and Take to add it. Taking a power adds its pool too."
-
 [pool_picker.replaces_the_epic_pool_this_build]
 kind = "hint"
-sites = ["panels/pool_picker.rs:787"]
+sites = ["panels/pool_picker.rs:783"]
 original = "Replaces the epic pool this build holds, discarding its picks."
 text = "Replaces the epic pool this build holds, discarding its picks."
 
 [pool_picker.take_power_name]
 kind = "aria-label"
-sites = ["panels/pool_picker.rs:1099"]
+sites = ["panels/pool_picker.rs:1093"]
 placeholders = ["{power_name}"]
 original = "Take {power_name}"
 text = "Take {power_name}"
@@ -2351,29 +2294,16 @@ placeholders = ["{name}"]
 original = "About {name}"
 text = "About {name}"
 
-[phone_build.about_name_2]
-kind = "tooltip"
-sites = ["phone_build.rs:62"]
-placeholders = ["{name}"]
-original = "About {name}"
-text = "About {name}"
-
-[phone_build.tap_an_empty_level_to_choose]
-kind = "hint"
-sites = ["phone_build.rs:378"]
-original = "Tap an empty level to choose its power, or a power to change it. Slots opens a power's slots."
-text = "Tap an empty level to choose its power, or a power to change it. Slots opens a power's slots."
-
 [phone_build.change_your_level_level_power_name]
 kind = "aria-label"
-sites = ["phone_build.rs:565"]
+sites = ["phone_build.rs:558"]
 placeholders = ["{level}", "{name}"]
 original = "Change your level {level} power, {name}"
 text = "Change your level {level} power, {name}"
 
 [phone_build.slots_for_name_filled_of_count]
 kind = "aria-label"
-sites = ["phone_build.rs:593"]
+sites = ["phone_build.rs:586"]
 placeholders = ["{count}", "{filled}", "{name}"]
 original = "Slots for {name}: {filled} of {count} filled"
 text = "Slots for {name}: {filled} of {count} filled"

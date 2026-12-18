@@ -244,7 +244,7 @@ pub fn IncarnateSockets(database: Db) -> Element {
                         let toggle_id = slot_id.clone();
                         let title = match equipped.as_ref() {
                             Some(e) => format!(
-                                "{} — {} ({})\nRight-click to toggle whether it feeds the totals",
+                                "{} — {} ({})",
                                 slot.display_name, e.display_name, e.tree_name
                             ),
                             None => format!("Choose a {} power", slot.display_name),
@@ -546,9 +546,7 @@ fn find_in_tree<'a>(
 fn NodeDetail(power: Option<IncarnateCatalogPower>, slot_id: String, database: Db) -> Element {
     let Some(power) = power else {
         return rsx! {
-            div { class: "incarnate-detail is-empty",
-                span { "Hover or tap a power to read what it does." }
-            }
+            div { class: "incarnate-detail is-empty", span { "No power selected" } }
         };
     };
     let tier = power.tier();

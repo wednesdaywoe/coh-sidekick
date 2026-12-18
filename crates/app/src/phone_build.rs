@@ -59,7 +59,6 @@ pub fn InfoButton(target: crate::shell::PowerRef, name: String) -> Element {
             class: "power-info-button",
             r#type: "button",
             "aria-label": "About {name}",
-            title: "About {name}",
             onclick: move |evt| {
                 evt.stop_propagation();
                 info.set(Some(target.clone()));
@@ -296,7 +295,6 @@ pub fn BuildList(database: Db) -> Element {
     if build.archetype.id.is_none() {
         return rsx! {
             div { class: "phone-job",
-                p { class: "phone-job__note", "Start by choosing your archetype and powersets." }
                 button {
                     class: "phone-job__cta",
                     r#type: "button",
@@ -308,9 +306,7 @@ pub fn BuildList(database: Db) -> Element {
     }
     let Some((cells, unplaced)) = cells_of(&database, &build) else {
         return rsx! {
-            div { class: "load-state error",
-                "This dataset carries no leveling schedule, so the levels powers are picked at are unknown."
-            }
+            div { class: "load-state error", "No leveling schedule in this dataset." }
         };
     };
     let budget = database
@@ -374,9 +370,6 @@ pub fn BuildList(database: Db) -> Element {
 
     rsx! {
         div { class: "phone-job",
-            p { class: "phone-job__note",
-                "Tap an empty level to choose its power, or a power to change it. Slots opens a power's slots."
-            }
             if unplaced > 0 {
                 p { class: "phone-job__fault",
                     "{unplaced} chosen powers fit no level this server grants. Remove them from the Stats tab's Powers panel."
@@ -659,7 +652,6 @@ fn PowerCard(
                         }
                     }
                     div { class: "phone-card__room",
-                        span { class: "phone-card__hint", "Drag ‹› right to add slots, left to remove" }
                         if let Some(left) = left {
                             span { class: "phone-card__left",
                                 b { class: "mono", "{left}" }

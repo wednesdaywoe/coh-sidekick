@@ -59,11 +59,6 @@ pub fn HenchmanView(database: Db, power: Power) -> Element {
     let width = |value: f64| (value / reference * 100.0).clamp(0.0, 100.0);
     let total_width = width(headline);
     let base_width = width(base_dps);
-    let scale_note = if full_dps > 0.0 && headline >= full_dps {
-        "full bar — every upgrade tier this roster can hold is held"
-    } else {
-        "scaled to the same roster with every upgrade tier held; the pale fill is the roster with no upgrades"
-    };
 
     let rows: Vec<(String, f64, String, f64)> = roster
         .iter()
@@ -107,7 +102,6 @@ pub fn HenchmanView(database: Db, power: Power) -> Element {
                     div {
                         class: "damage-bar",
                         role: "img",
-                        title: "{scale_note}",
                         "aria-label": "Henchman damage relative to the same roster fully upgraded",
                         div { class: "damage-bar__fill damage-bar__fill--total", style: "width: {total_width}%;" }
                         div { class: "damage-bar__fill damage-bar__fill--base", style: "width: {base_width}%;" }
@@ -133,7 +127,6 @@ pub fn HenchmanView(database: Db, power: Power) -> Element {
                                     role: "button",
                                     tabindex: "0",
                                     aria_pressed: "{is_open}",
-                                    title: "Open {label}'s own stats",
                                     onclick: {
                                         let entity = entity.clone();
                                         move |_| selected.set(Some(entity.clone()))
@@ -448,7 +441,6 @@ fn PetDrillIn(database: Db, entity: String, count: f64, on_close: EventHandler<(
                 button {
                     class: "seg",
                     r#type: "button",
-                    title: "Back to the roster",
                     onclick: move |_| on_close.call(()),
                     "← Roster"
                 }
@@ -476,7 +468,7 @@ fn PetDrillIn(database: Db, entity: String, count: f64, on_close: EventHandler<(
                     checked: buffed,
                     onchange: move |evt: Event<FormData>| buff_on.set(evt.checked()),
                 }
-                span { "Show the build's pet buffs — opt-in, the roster headline does not change" }
+                span { "Show the build's pet buffs" }
             }
             for (index, err) in errors.iter().enumerate() {
                 div { key: "{index}", class: "load-state error", "{err.context}: {err.detail}" }
