@@ -24,7 +24,6 @@ pub struct ThemeManifest {
 pub struct ThemeEntry {
     pub id: String,
     pub label: String,
-    pub tagline: String,
     pub swatch: Swatch,
 }
 

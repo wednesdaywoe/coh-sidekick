@@ -259,7 +259,6 @@ fn AccountEntries() -> Element {
 
     rsx! {
         span { class: "main-menu__group-label", "Sign in" }
-        span { class: "main-menu__hint", "Share builds, claim an author handle, create short links" }
         for provider in crate::cloud::oauth::PROVIDERS {
             button {
                 key: "{provider.id()}",
@@ -433,7 +432,6 @@ fn HelpEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Help" }
-            span { class: "main-menu__hint", "What each part of the planner is for" }
         }
     }
 }
@@ -454,7 +452,6 @@ fn WhatsNewEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "What's new" }
-            span { class: "main-menu__hint", "The latest changes, as the welcome shows them" }
         }
     }
 }
@@ -478,7 +475,6 @@ fn FeedbackEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Send feedback…" }
-            span { class: "main-menu__hint", "Report a bug, or ask for something" }
         }
     }
 }
@@ -499,7 +495,6 @@ fn ChangelogEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Changelog" }
-            span { class: "main-menu__hint", "What 1.0.0 shipped" }
         }
     }
 }
@@ -520,7 +515,6 @@ fn AboutEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "About" }
-            span { class: "main-menu__hint", "What this rebuild is, and where its data comes from" }
         }
     }
 }
@@ -540,7 +534,6 @@ fn DiscordEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Join the Discord" }
-            span { class: "main-menu__hint", "Questions, builds, and what is coming next" }
         }
     }
 }
@@ -563,7 +556,6 @@ fn DesktopDownloadEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Get the desktop app" }
-            span { class: "main-menu__hint", "Windows, macOS and Linux downloads" }
         }
     }
 }
@@ -581,9 +573,6 @@ fn PiggWranglerEntry() -> Element {
             class: "main-menu__item main-menu__item--pigg-wrangler",
             href: crate::pigg_wrangler::PATH,
             span { class: "main-menu__label", "Pigg Wrangler" }
-            span { class: "main-menu__hint",
-                "Browse data and save artwork and other assets from your CoH install"
-            }
         }
     }
 }
@@ -599,9 +588,6 @@ fn CostumeBrowserEntry() -> Element {
             class: "main-menu__item main-menu__item--costume-browser",
             href: crate::costume_browser::PATH,
             span { class: "main-menu__label", "Costume Browser" }
-            span { class: "main-menu__hint",
-                "Search and view every costume part from your game install"
-            }
         }
     }
 }
@@ -622,7 +608,6 @@ fn DonateEntry() -> Element {
                 menu.set(false);
             },
             span { class: "main-menu__label", "Support Sidekick" }
-            span { class: "main-menu__hint", "Buy the planner's author a coffee" }
         }
     }
 }
@@ -658,7 +643,6 @@ fn ThemeSwitcher() -> Element {
                 button {
                     class: if current.read().as_deref() == Some(t.id.as_str()) { "seg active" } else { "seg" },
                     "aria-pressed": current.read().as_deref() == Some(t.id.as_str()),
-                    title: "{t.tagline}",
                     onclick: {
                         let id = t.id.clone();
                         move |_| {
@@ -754,8 +738,6 @@ fn ShowProcPotentialToggle() -> Element {
     rsx! {
         label {
             class: "options-check",
-            title: "Badge powers where every slot could hold a proc at the 90% chance ceiling, \
-                    at the power's base recharge",
             input {
                 r#type: "checkbox",
                 checked: shown(),
@@ -774,7 +756,6 @@ fn PowerTooltipToggle() -> Element {
     rsx! {
         label {
             class: "options-check",
-            title: "Hold Shift over a power to pin its card and compare it with the next one",
             input {
                 r#type: "checkbox",
                 checked: enabled(),
@@ -793,7 +774,6 @@ fn PinReadoutsToggle() -> Element {
     rsx! {
         label {
             class: "options-check",
-            title: "Off, every panel scrolls with the page",
             input {
                 r#type: "checkbox",
                 checked: pinned(),

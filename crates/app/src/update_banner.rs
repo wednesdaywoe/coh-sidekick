@@ -254,7 +254,6 @@ pub fn UpdateBanner() -> Element {
                 class: "update-banner__dismiss",
                 r#type: "button",
                 "aria-label": "Dismiss",
-                title: "Hide until the next update",
                 onclick: move |_| dismissed.set(Some(build.clone())),
                 "×"
             }

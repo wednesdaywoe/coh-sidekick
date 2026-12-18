@@ -186,8 +186,8 @@ fn IncarnateEntry(first_slot: Option<String>, sheet: Signal<Option<Sheet>>) -> E
                         incarnate.set(first_slot.clone());
                     },
                     span { class: "main-menu__label", "Incarnate powers…" }
-                    span { class: "main-menu__hint",
-                        if disabled { "This server has no incarnate powers" } else { "Alpha, Judgement, Interface and the rest" }
+                    if disabled {
+                        span { class: "main-menu__hint", "This server has no incarnate powers" }
                     }
                 }
             }

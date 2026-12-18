@@ -472,10 +472,6 @@ pub fn DonateHost() -> Element {
                         }
                     }
                 } else {
-                    p { class: "donate__note",
-                        "Buy Me a Coffee opens in your browser rather than inside Sidekick, so "
-                        "their page and its scripts never run in this window."
-                    }
                     a {
                         class: "donate__open",
                         href: BMC_PAGE_URL,

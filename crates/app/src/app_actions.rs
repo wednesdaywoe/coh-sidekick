@@ -350,7 +350,6 @@ fn control(
             button {
                 class: "app-actions__button app-actions__help",
                 r#type: "button",
-                title: "How to use Sidekick",
                 "aria-label": "Open help",
                 onclick: move |_| help.set(true),
                 { help_icon() }
@@ -360,7 +359,6 @@ fn control(
             button {
                 class: "app-actions__button app-actions__whats-new",
                 r#type: "button",
-                title: "What's New",
                 "aria-label": "What's new in Sidekick",
                 onclick: move |_| whats_new.set(true),
                 { whats_new_icon() }
@@ -370,7 +368,6 @@ fn control(
             button {
                 class: "app-actions__button app-actions__feedback",
                 r#type: "button",
-                title: "Send feedback or report a bug",
                 "aria-label": "Send feedback or report a bug",
                 onclick: move |_| feedback.set(true),
                 { feedback_icon() }
@@ -380,7 +377,6 @@ fn control(
             button {
                 class: "app-actions__button app-actions__discord",
                 r#type: "button",
-                title: "Join the Sidekick Discord",
                 "aria-label": "Join the Sidekick Discord",
                 onclick: move |_| open_external(DISCORD_INVITE_URL),
                 { discord_icon() }
@@ -390,7 +386,6 @@ fn control(
             button {
                 class: "app-actions__button app-actions__download",
                 r#type: "button",
-                title: "Get the desktop app",
                 "aria-label": "Get the desktop app",
                 onclick: move |_| open_external(DESKTOP_RELEASES_URL),
                 { download_icon() }
@@ -404,7 +399,6 @@ fn control(
             button {
                 class: "app-actions__button app-actions__support",
                 r#type: "button",
-                title: "I run on espresso, thank you for enabling me!",
                 "aria-label": "Buy Me a Coffee",
                 onclick: move |_| support.set(true),
                 { coffee_icon() }

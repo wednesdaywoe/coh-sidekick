@@ -95,7 +95,7 @@ pub fn Quickbar(
                         // a choice the user made, and the way back out of it is the Tools and
                         // Display menus up in row 1 (HM4/HM5), which are where things get
                         // pinned from now on.
-                        span { class: "quickbar-empty", "Nothing pinned — add from Tools or Display." }
+                        span { class: "quickbar-empty", "Nothing pinned" }
                     }
                     for item in pinned.iter().copied() {
                         PinnedItem {
@@ -110,7 +110,6 @@ pub fn Quickbar(
                 button {
                     class: "quickbar-pill",
                     r#type: "button",
-                    title: "Show or hide panels",
                     "aria-label": "Show or hide panels",
                     onclick: move |_| panels_open.set(true),
                     "Panels"
@@ -147,7 +146,6 @@ fn PinnedItem(
                 class: "quickbar-unpin",
                 r#type: "button",
                 "aria-label": "Unpin {title}",
-                title: "Unpin {title}",
                 onclick: move |_| set_pinned(pins, item, false),
                 {marks::close()}
             }
@@ -221,7 +219,6 @@ pub fn ToolsMenu(
             div { class: "quickbar-menu", role: "menu",
                 div { class: "quickbar-menu-head",
                     span { "Tools" }
-                    span { class: "quickbar-menu-hint", "pin to the quickbar" }
                 }
                 for (index, item) in tools.iter().copied().enumerate() {
                     RosterRow {
@@ -286,7 +283,6 @@ pub fn DisplayMenu(
             div { class: "quickbar-menu", role: "menu",
                 div { class: "quickbar-menu-head",
                     span { "Panels" }
-                    span { class: "quickbar-menu-hint", "pin to the quickbar" }
                 }
                 for (index, item) in panels.iter().copied().enumerate() {
                     RosterRow {
@@ -343,7 +339,6 @@ fn DashboardEntry() -> Element {
             button {
                 class: "quickbar-action",
                 r#type: "button",
-                title: "Choose which stats each dashboard panel shows",
                 onclick: move |_| {
                     menu_open.set(false);
                     open.set(Some(panels::stats_config::OrganizerTarget::All));
@@ -366,7 +361,6 @@ fn ResetLayoutEntry(mut reset_confirm_open: Signal<bool>) -> Element {
             button {
                 class: "quickbar-action",
                 r#type: "button",
-                title: "Put panels, dashboards and the quickbar back the way a new install has them",
                 onclick: move |_| {
                     menu_open.set(false);
                     reset_confirm_open.set(true);
@@ -422,7 +416,6 @@ fn ReorderEntry(mut reorder_open: Signal<bool>) -> Element {
             button {
                 class: "quickbar-action",
                 r#type: "button",
-                title: "Reorder the stack below 900px",
                 onclick: move |_| {
                     menu_open.set(false);
                     reorder_open.set(true);
@@ -547,7 +540,6 @@ fn RosterRow(
                 r#type: "button",
                 "aria-pressed": pinned,
                 "aria-label": if pinned { "Unpin {title}" } else { "Pin {title}" },
-                title: if pinned { "Unpin {title}" } else { "Pin {title} to the quickbar" },
                 onclick: move |_| set_pinned(pins, item, !pinned),
                 {marks::pin(pinned)}
             }
@@ -600,13 +592,6 @@ fn PanelPill(panel: PanelKind, layout: Signal<Vec<GridItem>>) -> Element {
             // it twice.
             disabled: popped,
             "aria-pressed": !hidden,
-            title: if popped {
-                "{title} is out in its own window"
-            } else if hidden {
-                "Put {title} back on the grid"
-            } else {
-                "Take {title} off the grid"
-            },
             onclick: move |_| set_panel_hidden(layout, columns, panel, !hidden),
             "{title}"
         }
@@ -623,7 +608,6 @@ fn AccoladesAction() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Permanent Accolades bonuses",
             "aria-pressed": open(),
             onclick: move |_| open.toggle(),
             {ToolId::Accolades.mark()}
@@ -642,7 +626,6 @@ fn SetBonusFinderAction() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Look up which IO sets grant a particular stat",
             "aria-pressed": open(),
             onclick: move |_| open.toggle(),
             {ToolId::SetBonusFinder.mark()}
@@ -661,7 +644,6 @@ fn DetailedTotalsAction() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Every stat with the sources behind it",
             // A toggle, as every tool button is: the tool floats rather than covering the row,
             // so this button is still reachable while it is open, and a second press is the
             // natural way to put it away.
@@ -690,7 +672,6 @@ fn ProcSourcesAction() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Which proc categories contribute to totals",
             "aria-pressed": open(),
             onclick: move |_| open.toggle(),
             {ToolId::ProcSources.mark()}
@@ -713,7 +694,6 @@ fn EnhancementListAction() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Every enhancement in this build, with catalysts and boosters",
             "aria-pressed": open(),
             onclick: move |_| open.toggle(),
             {ToolId::EnhancementList.mark()}
@@ -745,7 +725,6 @@ fn EnhancementToolsAction(database: Option<crate::shell::Db>) -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Set craft level, attunement and boosters across the whole build",
             "aria-pressed": open(),
             onclick: move |_| open.toggle(),
             {ToolId::EnhancementTools.mark()}
@@ -767,7 +746,6 @@ fn PowersetCompareAction() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Compare two sets' powers side by side, paired by what they do",
             "aria-pressed": open(),
             onclick: move |_| open.toggle(),
             {ToolId::PowersetCompare.mark()}
@@ -787,7 +765,6 @@ fn CompareSlottingAction() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Compare alternative enhancement configurations for one power, side by side",
             "aria-pressed": store.read().open,
             onclick: move |_| {
                 let showing = store.peek().open;
@@ -813,7 +790,6 @@ fn ControlsAction() -> Element {
         button {
             class: "quickbar-action",
             r#type: "button",
-            title: "Keyboard, mouse and touch control reference",
             "aria-pressed": open(),
             onclick: move |_| open.toggle(),
             {ToolId::Controls.mark()}

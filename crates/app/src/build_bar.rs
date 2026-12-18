@@ -23,7 +23,7 @@ pub fn BuildBar(database: Option<Db>) -> Element {
             Some(db) if build.archetype.id.is_some() => {
                 (crate::shell::identity_label(&build, db), false)
             }
-            _ if build.name.is_empty() => ("Choose an archetype to start".to_string(), true),
+            _ if build.name.is_empty() => ("Choose an archetype".to_string(), true),
             _ => (format!("{} · choose an archetype", build.name), true),
         }
     };

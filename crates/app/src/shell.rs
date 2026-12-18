@@ -1889,8 +1889,7 @@ fn RuleOfFiveBanner() -> Element {
         div { class: "alert-strip", role: "status", "aria-live": "polite",
             span { class: "alert-strip__label", "Rule of 5" }
             span { class: "alert-strip__body",
-                "{refused} slotted {subject} past the fifth identical copy and will not give a bonus. "
-                "The Set Bonuses panel indicates which one, and crossed-out in the detailed totals."
+                "{refused} slotted {subject} past the fifth identical copy and will not give a bonus."
             }
             button {
                 class: "alert-strip__dismiss",
@@ -1995,11 +1994,9 @@ fn DatasetBadge(dataset: Signal<DatasetId>) -> Element {
 /// rows exist to avoid.
 fn dataset_note(id: DatasetId) -> &'static str {
     if id.is_open_beta() {
-        "Loaded dataset — Homecoming's open beta, so these numbers are what live is about to \
-         become rather than what live is. Switch in Build Identity."
+        "Homecoming's open beta — what live is about to become."
     } else {
-        "Loaded dataset — the game every number on screen is computed from. Switch in Build \
-         Identity."
+        "The game every number on screen is computed from."
     }
 }
 
@@ -2085,7 +2082,6 @@ fn BuildInlineToggles() -> Element {
             button {
                 class: "seg build-toggle",
                 "aria-pressed": combat.in_combat,
-                title: "In combat, controls suppressible effects",
                 onclick: move |_| session.commit(move |s| s.combat.in_combat = !s.combat.in_combat),
                 "Combat"
             }
@@ -2102,14 +2098,14 @@ pub(crate) fn UndoRedo(session: BuildSession) -> Element {
         nav { class: "undo-redo",
             button {
                 class: "seg",
-                title: "Undo (Ctrl+Z)",
+                "aria-label": "Undo",
                 disabled: !session.can_undo(),
                 onclick: move |_| session.undo(),
                 "↶"
             }
             button {
                 class: "seg",
-                title: "Redo (Ctrl+Y)",
+                "aria-label": "Redo",
                 disabled: !session.can_redo(),
                 onclick: move |_| session.redo(),
                 "↷"

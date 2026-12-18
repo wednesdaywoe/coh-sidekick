@@ -176,7 +176,6 @@ pub fn Modal(
                     div {
                         class: "modal-grip",
                         "aria-hidden": "true",
-                        title: "Drag to resize",
                         onpointerdown: move |evt: Event<PointerData>| {
                             evt.prevent_default();
                             evt.stop_propagation();
