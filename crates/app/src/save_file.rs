@@ -175,17 +175,6 @@ fn SaveFileBody(database: Option<Db>) -> Element {
                     }
                 }
             }
-            match format() {
-                Format::Sidekick => rsx! {
-                    p { class: "build-report__note",
-                        "The whole build, in this planner's own format. Open it again here, or \
-                         send it to someone who uses Sidekick."
-                    }
-                },
-                Format::Mids => rsx! {
-                    p { class: "build-report__note", "A build file Mids Reborn can open." }
-                },
-            }
             if let Some(preview) = &preview {
                 if let Some(server) = &preview.server {
                     div { class: "save-file__warning", "{server}" }

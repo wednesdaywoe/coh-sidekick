@@ -136,9 +136,6 @@ fn PopmenuExportBody(database: Option<Db>) -> Element {
     let left_out = warnings.read().len();
     rsx! {
         div { class: "build-report",
-            p { class: "build-report__note",
-                "A .mnu file that grants every enhancement in this build on the test server."
-            }
             ol { class: "popmenu-export__steps",
                 li {
                     "Save it into this folder, inside your game folder:"
@@ -169,9 +166,7 @@ fn PopmenuExportBody(database: Option<Db>) -> Element {
                 }
             }
             p { class: "build-report__note",
-                "Enhancement boosters do not carry over, so boosted enhancements arrive at their \
-                 base level. You can get free boosters from the Merit Vendor. Origin enhancements \
-                 don't carry over either, but you can obtain them through the popmenu interface."
+                "Enhancement boosters and Origin enhancements do not carry over."
             }
             label { class: "field-label", "Menu name" }
             input {
@@ -215,8 +210,7 @@ fn PopmenuExportBody(database: Option<Db>) -> Element {
                 },
                 Some(Saved::Done(_, file_name)) => rsx! {
                     div { class: "build-report__line",
-                        "Downloaded {file_name}. Move it from your downloads into the folder above. \
-                         In Chrome or Edge it saves straight into the folder instead."
+                        "Downloaded {file_name}. Move it from your downloads into the folder above."
                     }
                 },
                 Some(Saved::Failed(reason)) => rsx! {

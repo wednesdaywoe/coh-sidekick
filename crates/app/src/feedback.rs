@@ -106,20 +106,6 @@ impl Topic {
             Topic::Other => "Other",
         }
     }
-
-    /// What a useful report of this kind contains. In the placeholder rather than in a paragraph
-    /// above the box, so it is where the user is already looking when they start typing.
-    pub fn placeholder(self) -> &'static str {
-        match self {
-            Topic::Bug => {
-                "What you were doing, what happened, and what you expected \
-                           instead.\n\nThe build snapshot below includes the build itself. Any \
-                           other information can go here."
-            }
-            Topic::Suggestion => "What problem would it solve, and how would you use it?",
-            Topic::Other => "Anything you like.",
-        }
-    }
 }
 
 /// The build, in the terms the report's email header renders: names, counts, and nothing that
@@ -724,7 +710,7 @@ fn FeedbackBody(database: Option<Db>) -> Element {
                 class: "sb-save__input sb-save__input--area feedback__description",
                 value: "{description}",
                 maxlength: "{DESCRIPTION_MAX}",
-                placeholder: "{topic().placeholder()}",
+                "aria-label": "Description",
                 oninput: move |e| description.set(e.value()),
             }
             p { class: "sb-save__hint",
@@ -751,18 +737,6 @@ fn FeedbackBody(database: Option<Db>) -> Element {
                         onchange: move |e| include_snapshot.set(e.checked()),
                     }
                     span { "Attach this build" }
-                }
-                // "Only the summary below travels" was true of the BUILD and false of the
-                // report, which is F37 one box up: the account and the browser details go either
-                // way, and the fold below now says so. Scoped to the build, the sentence is true
-                // again — and a claim that contradicts the disclosure under it is worse than the
-                // silence the disclosure replaced.
-                p { class: "sb-save__hint",
-                    if include_snapshot() {
-                        "The whole build is included report; powers, slots, enhancements."
-                    } else {
-                        "Of the build, only the summary below travels."
-                    }
                 }
                 p { class: "feedback__summary",
                     "{context().archetype} · {context().primary} / {context().secondary} · "

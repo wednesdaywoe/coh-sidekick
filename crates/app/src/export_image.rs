@@ -1336,7 +1336,7 @@ fn ExportImageBody(database: Option<Db>) -> Element {
 
                 div { class: "image-export__group",
                     label { class: "image-export__legend", r#for: "image-export-author",
-                        "Author or character"
+                        "Author or character (optional)"
                     }
                     input {
                         id: "image-export-author",
@@ -1344,7 +1344,6 @@ fn ExportImageBody(database: Option<Db>) -> Element {
                         r#type: "text",
                         value: options.read().author_name.clone(),
                         oninput: move |evt| options.write().author_name = evt.value().to_string(),
-                        placeholder: "Optional credit",
                     }
                 }
 

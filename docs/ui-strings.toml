@@ -163,59 +163,53 @@ sites = ["build_io.rs:657"]
 original = "Paste a build"
 text = "Paste a build"
 
-[build_io.a_share_link_the_part_of]
+[build_io.a_share_link_or_build_text]
 kind = "hint"
 sites = ["build_io.rs:662"]
-original = "A share link, the part of one after the #, or a whole build's text; a .skif, a Mids .mbd or .mxd, or what /buildsave wrote."
-text = "A share link, the part of one after the #, or a whole build's text; a .skif, a Mids .mbd or .mxd, or what /buildsave wrote."
-
-[build_io.paste_here]
-kind = "placeholder"
-sites = ["build_io.rs:669"]
-original = "Paste here"
-text = "Paste here"
+original = "A share link or build text: .skif, Mids .mbd / .mxd, or /buildsave."
+text = "A share link or build text: .skif, Mids .mbd / .mxd, or /buildsave."
 
 [build_io.the_build_to_read]
 kind = "aria-label"
-sites = ["build_io.rs:670"]
+sites = ["build_io.rs:668"]
 original = "The build to read"
 text = "The build to read"
 
 [build_io.flow_why]
 kind = "tooltip"
-sites = ["build_io.rs:1021"]
+sites = ["build_io.rs:1019"]
 placeholders = ["{flow.why}"]
 original = "{flow.why}"
 text = "{flow.why}"
 
 [build_io.which_server]
 kind = "tooltip"
-sites = ["build_io.rs:1089"]
+sites = ["build_io.rs:1087"]
 original = "Which server?"
 text = "Which server?"
 
 [build_io.reading_it_here_keeps_every_pick]
 kind = "hint"
-sites = ["build_io.rs:1098"]
+sites = ["build_io.rs:1096"]
 placeholders = ["{loaded.display_name()}"]
 original = "Reading it here keeps every pick and every slot, and re-exports them unchanged — but anything {loaded.display_name()} does not carry contributes nothing to the totals."
 text = "Reading it here keeps every pick and every slot, and re-exports them unchanged — but anything {loaded.display_name()} does not carry contributes nothing to the totals."
 
 [build_io.everything_in_the_file_resolved_against]
 kind = "hint"
-sites = ["build_io.rs:1398"]
+sites = ["build_io.rs:1396"]
 original = "Everything in the file resolved against this dataset."
 text = "Everything in the file resolved against this dataset."
 
 [build_io.nothing_here_was_dropped_anything_not]
 kind = "hint"
-sites = ["build_io.rs:1402"]
+sites = ["build_io.rs:1400"]
 original = "Nothing here was dropped. Anything not in the dataset is kept in the build exactly as the file wrote it and re-exports unchanged, though not included in calculations."
 text = "Nothing here was dropped. Anything not in the dataset is kept in the build exactly as the file wrote it and re-exports unchanged, though not included in calculations."
 
 [build_io.this_build_has_no_server_so]
 kind = "hint"
-sites = ["build_io.rs:1417"]
+sites = ["build_io.rs:1415"]
 placeholders = ["{dataset().display_name()}"]
 original = "This build has no server, so it was read against {dataset().display_name()}"
 text = "This build has no server, so it was read against {dataset().display_name()}"
@@ -714,7 +708,7 @@ text = "Enhancement list views"
 
 [enhancement_list.option_hint]
 kind = "tooltip"
-sites = ["enhancement_list.rs:1294", "enhancement_list.rs:1320", "forum_export.rs:624", "print_sheet.rs:490"]
+sites = ["enhancement_list.rs:1294", "enhancement_list.rs:1320"]
 placeholders = ["{option.hint()}"]
 original = "{option.hint()}"
 text = "{option.hint()}"
@@ -776,116 +770,79 @@ sites = ["export_image.rs:1239"]
 original = "Export as image"
 text = "Export as image"
 
-[export_image.optional_credit]
-kind = "placeholder"
-sites = ["export_image.rs:1347"]
-original = "Optional credit"
-text = "Optional credit"
-
-[feedback.what_you_were_doing_what_happened]
-kind = "placeholder"
-sites = ["feedback.rs:115"]
-original = """
-What you were doing, what happened, and what you expected instead.
-
-The build snapshot below includes the build itself. Any other information can go here."""
-text = """
-What you were doing, what happened, and what you expected instead.
-
-The build snapshot below includes the build itself. Any other information can go here."""
-
-[feedback.what_problem_would_it_solve_and]
-kind = "placeholder"
-sites = ["feedback.rs:119"]
-original = "What problem would it solve, and how would you use it?"
-text = "What problem would it solve, and how would you use it?"
-
 [feedback.send_feedback]
 kind = "tooltip"
-sites = ["feedback.rs:503"]
+sites = ["feedback.rs:489"]
 original = "Send feedback"
 text = "Send feedback"
 
 [feedback.reports_cannot_be_answered_here_for]
 kind = "hint"
-sites = ["feedback.rs:635"]
+sites = ["feedback.rs:621"]
 original = "Reports cannot be answered here. For a reply, reach WW on Discord."
 text = "Reports cannot be answered here. For a reply, reach WW on Discord."
 
 [feedback.feedback_and_bugs_submitted_through_this]
 kind = "hint"
-sites = ["feedback.rs:653"]
+sites = ["feedback.rs:639"]
 original = "Feedback and bugs submitted through this tool are read but cannot be replied to. Do you want or need a reply?"
 text = "Feedback and bugs submitted through this tool are read but cannot be replied to. Do you want or need a reply?"
 
 [feedback.for_a_reply_reach]
 kind = "hint"
-sites = ["feedback.rs:677"]
+sites = ["feedback.rs:663"]
 original = "For a reply, reach "
 text = "For a reply, reach "
 
 [feedback.ww_on_discord]
 kind = "hint"
-sites = ["feedback.rs:683"]
+sites = ["feedback.rs:669"]
 original = "WW on Discord"
 text = "WW on Discord"
 
 [feedback.or_join_the]
 kind = "hint"
-sites = ["feedback.rs:685"]
+sites = ["feedback.rs:671"]
 original = " or join the "
 text = " or join the "
 
 [feedback.sidekick_discord]
 kind = "hint"
-sites = ["feedback.rs:691"]
+sites = ["feedback.rs:677"]
 original = "Sidekick Discord"
 text = "Sidekick Discord"
 
 [feedback.text]
 kind = "hint"
-sites = ["feedback.rs:693"]
+sites = ["feedback.rs:679"]
 original = "."
 text = "."
 
-[feedback.topic_placeholder]
-kind = "placeholder"
-sites = ["feedback.rs:727"]
-placeholders = ["{topic().placeholder()}"]
-original = "{topic().placeholder()}"
-text = "{topic().placeholder()}"
+[feedback.description]
+kind = "aria-label"
+sites = ["feedback.rs:713"]
+original = "Description"
+text = "Description"
 
 [feedback.description_min_typed_more_characters_needed]
 kind = "hint"
-sites = ["feedback.rs:732"]
+sites = ["feedback.rs:718"]
 placeholders = ["{DESCRIPTION_MIN - typed}"]
 original = "{DESCRIPTION_MIN - typed} more characters needed."
 text = "{DESCRIPTION_MIN - typed} more characters needed."
 
 [feedback.typed_description_max]
 kind = "hint"
-sites = ["feedback.rs:734"]
+sites = ["feedback.rs:720"]
 placeholders = ["{DESCRIPTION_MAX}", "{typed}"]
 original = "{typed}/{DESCRIPTION_MAX}"
 text = "{typed}/{DESCRIPTION_MAX}"
 
 [feedback.yourname]
 kind = "placeholder"
-sites = ["feedback.rs:742"]
+sites = ["feedback.rs:728"]
 original = "@YourName"
 text = "@YourName"
-
-[feedback.the_whole_build_is_included_report]
-kind = "hint"
-sites = ["feedback.rs:762"]
-original = "The whole build is included report; powers, slots, enhancements."
-text = "The whole build is included report; powers, slots, enhancements."
-
-[feedback.of_the_build_only_the_summary]
-kind = "hint"
-sites = ["feedback.rs:764"]
-original = "Of the build, only the summary below travels."
-text = "Of the build, only the summary below travels."
 
 [floating.title]
 kind = "aria-label"
@@ -900,33 +857,15 @@ sites = ["floating.rs:298", "mobile_nav.rs:256", "modal.rs:169", "popover.rs:133
 original = "Close"
 text = "Close"
 
-[forum_export.pastes_anywhere_no_styling]
-kind = "hint"
-sites = ["forum_export.rs:86"]
-original = "Pastes anywhere; no styling"
-text = "Pastes anywhere; no styling"
-
-[forum_export.the_homecoming_forums_and_other_phpbb]
-kind = "hint"
-sites = ["forum_export.rs:87"]
-original = "The Homecoming forums, and other phpBB boards"
-text = "The Homecoming forums, and other phpBB boards"
-
-[forum_export.reddit_discord_modern_forums]
-kind = "hint"
-sites = ["forum_export.rs:88"]
-original = "Reddit, Discord, modern forums"
-text = "Reddit, Discord, modern forums"
-
 [forum_export.share_to_a_forum]
 kind = "tooltip"
-sites = ["forum_export.rs:563"]
+sites = ["forum_export.rs:555"]
 original = "Share to a forum"
 text = "Share to a forum"
 
 [forum_export.the_post_as_it_will_be]
 kind = "aria-label"
-sites = ["forum_export.rs:673"]
+sites = ["forum_export.rs:663"]
 original = "The post, as it will be pasted"
 text = "The post, as it will be pasted"
 
@@ -2930,15 +2869,15 @@ sites = ["popmenu_export.rs:35"]
 original = "Test server popmenu"
 text = "Test server popmenu"
 
-[popmenu_export.a_mnu_file_that_grants_every]
+[popmenu_export.enhancement_boosters_and_origin_enhancements_do]
 kind = "hint"
-sites = ["popmenu_export.rs:140"]
-original = "A .mnu file that grants every enhancement in this build on the test server."
-text = "A .mnu file that grants every enhancement in this build on the test server."
+sites = ["popmenu_export.rs:169"]
+original = "Enhancement boosters and Origin enhancements do not carry over."
+text = "Enhancement boosters and Origin enhancements do not carry over."
 
 [popmenu_export.default_name]
 kind = "placeholder"
-sites = ["popmenu_export.rs:181"]
+sites = ["popmenu_export.rs:176"]
 placeholders = ["{default_name}"]
 original = "{default_name}"
 text = "{default_name}"
@@ -2982,33 +2921,21 @@ placeholders = ["{entry.name}", "{entry.unlock_level}"]
 original = "{entry.name} — unlocks at level {entry.unlock_level}"
 text = "{entry.name} — unlocks at level {entry.unlock_level}"
 
-[print_sheet.one_line_per_slot_with_each]
-kind = "hint"
-sites = ["print_sheet.rs:63"]
-original = "One line per slot, with each piece's set and level"
-text = "One line per slot, with each piece's set and level"
-
-[print_sheet.one_line_per_power_each_slot]
-kind = "hint"
-sites = ["print_sheet.rs:64"]
-original = "One line per power, each slot as its type and level"
-text = "One line per power, each slot as its type and level"
-
 [print_sheet.print_the_build]
 kind = "tooltip"
-sites = ["print_sheet.rs:437"]
+sites = ["print_sheet.rs:430"]
 original = "Print the build"
 text = "Print the build"
 
 [print_sheet.1_empty_slot]
 kind = "hint"
-sites = ["print_sheet.rs:625"]
+sites = ["print_sheet.rs:616"]
 original = "1 empty slot"
 text = "1 empty slot"
 
 [print_sheet.power_empty_slots_empty_slots]
 kind = "hint"
-sites = ["print_sheet.rs:627"]
+sites = ["print_sheet.rs:618"]
 placeholders = ["{power.empty_slots}"]
 original = "{power.empty_slots} empty slots"
 text = "{power.empty_slots} empty slots"

@@ -659,14 +659,12 @@ pub fn PasteBuildHost(database: Option<Db>, dataset: Signal<DatasetId>) -> Eleme
             on_close: move |_| close(),
             div { class: "build-report",
                 p { class: "build-report__note",
-                    "A share link, the part of one after the #, or a whole build's text; a "
-                    ".skif, a Mids .mbd or .mxd, or what /buildsave wrote."
+                    "A share link or build text: .skif, Mids .mbd / .mxd, or /buildsave."
                 }
                 textarea {
                     class: "build-paste__box mono",
                     spellcheck: false,
                     autofocus: true,
-                    placeholder: "Paste here",
                     "aria-label": "The build to read",
                     value: "{pasted}",
                     oninput: move |evt| {
