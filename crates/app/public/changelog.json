@@ -4,7 +4,7 @@
   "items": [
     {"id": "stat-panel-graphs", "type": "feat", "message": "Each dashboard panel now has its display options for numbers and/or graphs."},
     {"id": "stat-radar-shape", "type": "feat", "message": "A Defense or Resistance panel can now draw its stats as a radar graph."},
-    {"id": "power-boost-note", "type": "feat", "message": "Some powers may now have notes pointing out discrepencies between a power's description and it's actual effects."},
+    {"id": "power-boost-note", "type": "feat", "message": "Some powers may now have notes pointing out discrepancies between a power's description and its actual effects."},
     {"id": "ed-display-memory", "type": "fix", "message": "Fixed an issue where the Enhancement Diversification breakdown forgot whether you chose Counted, Slotted or Both — it could revert on its own while you read a build, and every time the program was opened."},
     {"id": "enhancement-acquisition-paths", "type": "feat", "message": "The Enhancement list includes invention-table crafting info with material totals and influence cost, and the store rows for attuned pieces. You can click on each item to cross it off."}
   ]
