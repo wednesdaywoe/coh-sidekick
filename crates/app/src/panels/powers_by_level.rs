@@ -568,9 +568,7 @@ pub fn PowersByLevel(database: Db) -> Element {
     // hardcode Rule 0 forbids. Say so instead (Rule 1).
     let Some(schedule) = database.leveling_schedule.as_ref() else {
         return rsx! {
-            div { class: "load-state error",
-                "This dataset carries no leveling schedule, so the levels powers are picked at are unknown."
-            }
+            div { class: "load-state error", "No leveling schedule in this dataset." }
         };
     };
 
@@ -741,11 +739,6 @@ pub fn PowersByLevel(database: Db) -> Element {
                                             } else {
                                                 "power-pick--empty"
                                             },
-                                            title: if working_cell == Some(index) {
-                                                "The next power you take goes here, if it can be taken at level {cell.level}"
-                                            } else {
-                                                "Click to put the next power you take at level {cell.level}"
-                                            },
                                             onclick: {
                                                 let level = cell.level;
                                                 move |_| {
@@ -801,7 +794,6 @@ fn PickGrip(
     rsx! {
         span {
             class: "pick-grip",
-            title: "Drag to move this power: onto another power to swap levels, or onto the line between two powers to insert it there — everything in between slides one pick along.",
             "data-pick-grip": "{index}",
             onpointerdown: {
                 let database = database.clone();

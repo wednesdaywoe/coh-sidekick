@@ -126,7 +126,7 @@ pub fn LevelControl(database: Option<Db>) -> Element {
     let (Some(database), Some(ceiling)) = (database, ceiling) else {
         return rsx! {
             div { class: "level-control is-unavailable",
-                title: "This dataset has no leveling schedule, so the level range is unknown",
+                title: "No leveling schedule in this dataset",
                 span { class: "level-control__label", "Lvl" }
                 span { class: "level-control__value mono", "—" }
             }
@@ -160,10 +160,7 @@ pub fn LevelControl(database: Option<Db>) -> Element {
                 if let Some(working) = working {
                     span {
                         class: "level-control__working mono",
-                        title: "Working level {working}: your next power pick fills the level \
-                                {working} slot, and powers you couldn't take by then are dimmed. \
-                                A power that unlocks later takes the first free slot at or above \
-                                its unlock level.",
+                        "aria-label": "Working level {working}",
                         "({working})"
                     }
                 }
@@ -239,7 +236,7 @@ pub fn LevelUpControl(database: Option<Db>) -> Element {
     let Some(schedule) = database.leveling_schedule.as_ref() else {
         return rsx! {
             div { class: "level-up is-unavailable",
-                title: "This dataset has no leveling schedule, so there are no level grants",
+                title: "No leveling schedule in this dataset",
                 span { class: "level-up__label", "Level Up" }
             }
         };
@@ -285,27 +282,11 @@ pub fn LevelUpControl(database: Option<Db>) -> Element {
         }
     };
 
-    // Both readout tooltips, above the markup so the counts and their words agree in one place.
-    let picks_title = format!(
-        "Level {level} grants {} unspent power {}. Pick from the Available rows to spend {}.",
-        progress.picks_owed,
-        powers_word(progress.picks_owed),
-        them_or_it(progress.picks_owed)
-    );
-    let slots_title = format!(
-        "Level {level} grants {} unplaced enhancement {}. Add {} with a power card's +.",
-        progress.slots_owed,
-        slots_word(progress.slots_owed),
-        them_or_it(progress.slots_owed)
-    );
-
     if !mode() {
         return rsx! {
             button {
                 class: "level-up level-up--off",
                 r#type: "button",
-                title: "Level Up mode: plan this character one level at a time: picks and \
-                        enhancements are granted level by level",
                 onclick: toggle,
                 span { class: "level-up__glyph", "⇗" }
                 span { class: "level-up__label", "Level Up" }
@@ -318,7 +299,6 @@ pub fn LevelUpControl(database: Option<Db>) -> Element {
             button {
                 class: "level-up__toggle",
                 r#type: "button",
-                title: "Turn off Level Up mode: picks and enhancements can be picked freely",
                 onclick: toggle,
                 span { class: "level-up__glyph", "⇗" }
                 span { class: "level-up__label", "Level Up" }
@@ -330,7 +310,6 @@ pub fn LevelUpControl(database: Option<Db>) -> Element {
                         button {
                             class: "level-up__advance",
                             r#type: "button",
-                            title: "Level {level} is fully spent; advance to level {next}",
                             onclick: {
                                 let database = database.clone();
                                 move |_| set_level(session, &database, next)
@@ -348,14 +327,12 @@ pub fn LevelUpControl(database: Option<Db>) -> Element {
                 if progress.picks_owed > 0 {
                     span {
                         class: "level-up__owed mono",
-                        title: "{picks_title}",
                         "pick {progress.picks_owed} {powers_word(progress.picks_owed)}"
                     }
                 }
                 if progress.slots_owed > 0 {
                     span {
                         class: "level-up__owed mono",
-                        title: "{slots_title}",
                         "place {progress.slots_owed} {slots_word(progress.slots_owed)}"
                     }
                 }
@@ -395,15 +372,6 @@ fn slots_word(count: u32) -> &'static str {
         "slot"
     } else {
         "slots"
-    }
-}
-
-/// What the tooltip's closing clause calls the thing it just counted.
-fn them_or_it(count: u32) -> &'static str {
-    if count == 1 {
-        "it"
-    } else {
-        "them"
     }
 }
 

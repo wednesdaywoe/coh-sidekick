@@ -69,7 +69,6 @@ pub fn IdentityPanel(database: Db, dataset: Signal<DatasetId>) -> Element {
                 class: "build-name",
                 r#type: "text",
                 "aria-label": "Build name",
-                placeholder: "Name this build",
                 value: "{build.read().name}",
                 oninput: move |evt| session.commit(|state| state.name = evt.value()),
             }
@@ -185,8 +184,6 @@ pub fn IdentityPanel(database: Db, dataset: Signal<DatasetId>) -> Element {
                         p { class: "power-card__body", "{at.inherent.description}" }
                     }
                 }
-            } else {
-                p { class: "hint", "Choose an archetype to begin." }
             }
 
             if has_archetype || !build.read().name.is_empty() || build.read().origin.is_some() {

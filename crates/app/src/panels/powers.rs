@@ -336,7 +336,6 @@ fn PinToggle(target: crate::shell::PowerRef) -> Element {
         button {
             class: if pinned { "power-pin is-pinned" } else { "power-pin" },
             r#type: "button",
-            title: label,
             "aria-label": label,
             "aria-pressed": pinned,
             onclick: move |_| info_lock.toggle_on(target.clone()),
@@ -493,7 +492,6 @@ pub fn PowerMenuHost(database: Db) -> Element {
                 button {
                     class: "main-menu__item",
                     role: "menuitem",
-                    title: "Hide this power's card. It stays in the build and keeps contributing.",
                     onclick: move |_| {
                         hidden_inherents.write().insert(for_hide.clone());
                         menu.set(None);
@@ -1160,9 +1158,7 @@ pub fn PowersPanel(database: Db) -> Element {
     if !has_sets {
         return rsx! {
             div { class: "powers",
-                p { class: "hint",
-                    "Choose an archetype and powersets in the Build Identity menu to start picking powers."
-                }
+                p { class: "hint", "No powersets chosen." }
             }
         };
     }
@@ -1232,7 +1228,7 @@ pub fn PowersPanel(database: Db) -> Element {
                     }
                 },
                 PowersLayout::ByPowerset => rsx! {
-                    p { class: "hint", "Pick powers from the Available panel to build your loadout." }
+                    p { class: "hint", "No powers picked." }
                 },
                 // The by-level ladder has one cell per pick the character earns, and a granted
                 // power spends no pick — so the pick-gated grants stay a section below the
@@ -1266,7 +1262,6 @@ fn PowersLayoutToggle() -> Element {
                 class: option_class(PowersLayout::ByPowerset),
                 role: "radio",
                 "aria-checked": layout() == PowersLayout::ByPowerset,
-                title: "Group powers by the set they came from",
                 onclick: move |_| layout.set(PowersLayout::ByPowerset),
                 "By Powerset"
             }
@@ -1274,7 +1269,6 @@ fn PowersLayoutToggle() -> Element {
                 class: option_class(PowersLayout::ByLevel),
                 role: "radio",
                 "aria-checked": layout() == PowersLayout::ByLevel,
-                title: "Lay powers out over the levels they are picked at",
                 onclick: move |_| layout.set(PowersLayout::ByLevel),
                 "By Level"
             }
@@ -1540,9 +1534,7 @@ pub fn AvailablePanel(database: Db) -> Element {
     if !has_archetype {
         return rsx! {
             div { class: "powers",
-                p { class: "hint",
-                    "Choose an archetype in the Build Identity menu to start picking powers."
-                }
+                p { class: "hint", "No archetype chosen." }
             }
         };
     }
@@ -1677,9 +1669,7 @@ pub fn PoolsPanel(database: Db) -> Element {
     if !has_archetype {
         return rsx! {
             div { class: "powers",
-                p { class: "hint",
-                    "Choose an archetype in the Build Identity menu to start picking powers."
-                }
+                p { class: "hint", "No archetype chosen." }
             }
         };
     }
@@ -1749,9 +1739,7 @@ pub fn IncarnatesPanel(database: Db) -> Element {
     if !has_archetype {
         return rsx! {
             div { class: "powers",
-                p { class: "hint",
-                    "Choose an archetype in the Build Identity menu to start picking powers."
-                }
+                p { class: "hint", "No archetype chosen." }
             }
         };
     }
@@ -1814,7 +1802,7 @@ fn SetAdders(database: Db) -> Element {
                 title: if pools_full {
                     "Every power pool slot is taken — remove one to add another"
                 } else {
-                    "Browse the power pools and their powers"
+                    ""
                 },
                 onclick: move |_| {
                     picker.set(Some(crate::panels::pool_picker::PoolPickerMode::Pool))
@@ -1827,7 +1815,7 @@ fn SetAdders(database: Db) -> Element {
                 class: "set-adder-button",
                 disabled: !has_archetype,
                 title: if has_archetype {
-                    "Browse the epic and patron pools open to this archetype"
+                    ""
                 } else {
                     "Choose an archetype first — the epic pools open to a build depend on it"
                 },
@@ -1848,7 +1836,7 @@ fn SetAdders(database: Db) -> Element {
             if epic_name.is_some() {
                 button {
                     class: "set-adder-clear",
-                    title: "Drop the epic pool and the powers picked from it",
+                    "aria-label": "Remove epic pool and its picked powers",
                     onclick: {
                         let database = database.clone();
                         move |_| {
@@ -2195,7 +2183,7 @@ fn AvailablePowersGroup(
                             },
                             "▼"
                         }
-                        span { class: "powerset-group__name", title: "{set_name}", "{set_name}" }
+                        span { class: "powerset-group__name", "{set_name}" }
                         span {
                             class: "powerset-group__count",
                             title: "{picked_count} of {row_count} picked",
@@ -2207,7 +2195,6 @@ fn AvailablePowersGroup(
                     button {
                         class: "powerset-group__remove",
                         "aria-label": "Remove {set_name} and its picked powers",
-                        title: "Remove {set_name} and its picked powers",
                         onclick: {
                             let set_id = set_id.clone();
                             let database = database.clone();
@@ -2235,7 +2222,7 @@ fn AvailablePowersGroup(
                 // have them all", which is what this said before the list stopped shrinking.
                 p { class: "hint",
                     if set_id.is_empty() {
-                        "Choose a set above."
+                        "No set chosen."
                     } else if let Some(reason) = set_blocked.clone() {
                         "{reason}"
                     } else {
@@ -2337,10 +2324,7 @@ fn row_verdict(inputs: RowInputs<'_>) -> (RowAction, String) {
     if let Some(level) = picked_at {
         return (
             RowAction::Drop,
-            format!(
-                "{power_name} — picked at level {level}. Click to give it back; \
-                 its slots and enhancements go with it."
-            ),
+            format!("{power_name} — picked at level {level}"),
         );
     }
     if let Some(reason) = set_blocked {
@@ -2401,7 +2385,7 @@ fn sheet_verdict(
 ) -> (RowAction, Option<String>) {
     if let Some(level) = picked_at {
         return if level == sheet_level {
-            (RowAction::Drop, Some("Tap to remove".to_string()))
+            (RowAction::Drop, None)
         } else {
             // Its badge already shows the level it was taken at, and the row is dimmed.
             (RowAction::Refused, None)
@@ -3010,7 +2994,6 @@ pub(crate) fn SlotHandle(
     rsx! {
         button {
             class: "slot-stepper slot-handle",
-            title: "Drag right to add slots, left to remove",
             "aria-label": "Add or remove slots on this power",
             onpointerdown: {
                 let capsule_key = capsule_key.clone();
@@ -3486,7 +3469,6 @@ pub fn PickedPowerCard(
                 button {
                     class: "power-tools",
                     r#type: "button",
-                    title: "More for this power",
                     "aria-label": "More for this power",
                     "aria-haspopup": "menu",
                     "aria-expanded": menu_open,
@@ -3644,7 +3626,6 @@ pub fn PickedPowerCard(
                     button {
                         class: "slot-clear-all",
                         r#type: "button",
-                        title: "Empty every slot on this power. Undoable",
                         "aria-label": "Clear all enhancements on this power",
                         onclick: {
                             let power_id = power_id.clone();
@@ -4016,11 +3997,7 @@ fn EnhancementSlot(
                     onpointerup: release(this_slot.clone()),
                     onpointercancel: cancel(this_slot.clone()),
                     onlostpointercapture: cancel(this_slot.clone()),
-                    title: if removable_slot {
-                        format!("Slot {} — click to add, right-click to remove", slot_index + 1)
-                    } else {
-                        format!("Slot {} — click to add an enhancement", slot_index + 1)
-                    },
+                    "aria-label": "Slot {slot_index + 1}",
                     onclick: open_picker(powerset_id.clone(), power_internal_name.clone()),
                     // Right-click removes a user-placed empty slot (beta `onRemoveSlot`); the base
                     // and inherent slots aren't removable, so it only suppresses the native menu
@@ -6079,14 +6056,10 @@ enum PowerPill {
 impl PowerPill {
     fn title(&self, on: bool) -> &'static str {
         match (self, on) {
-            (PowerPill::Active, true) => "Power active, stats included in calculations",
-            (PowerPill::Active, false) => "Power inactive, click to include in stat calculations",
-            (PowerPill::BuffPet(_), true) => {
-                "Standing in this power's summoned aura, its buffs are in your totals"
-            }
-            (PowerPill::BuffPet(_), false) => {
-                "Summoned aura not counted, click to include its buffs"
-            }
+            (PowerPill::Active, true) => "Power active, counted in totals",
+            (PowerPill::Active, false) => "Power inactive, not counted",
+            (PowerPill::BuffPet(_), true) => "Summoned aura counted",
+            (PowerPill::BuffPet(_), false) => "Summoned aura not counted",
         }
     }
 
@@ -6308,7 +6281,7 @@ const HIT_CAP: f64 = 0.95;
 
 fn hit_alert_title(hit: coh_math::projection::HitChance) -> String {
     format!(
-        "{}% chance to hit a {} target, under the 95% cap. More Accuracy or ToHit raises it.",
+        "{}% chance to hit a {} target (95% cap)",
         format_precision(hit.chance * 100.0, 1),
         crate::view::power_view::level_gap_label(hit.level_diff),
     )

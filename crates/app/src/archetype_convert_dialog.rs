@@ -83,9 +83,6 @@ fn ConvertBody(database: Db) -> Element {
 
     rsx! {
         div { class: "convert",
-            p { class: "convert__note",
-                "Copies this {from} build to another archetype. Power sets both archetypes have come across with their picks and slotting; the rest is listed below before anything changes."
-            }
             if offered.is_empty() {
                 p { class: "convert__note",
                     "No other archetype has this build's power sets."
@@ -106,7 +103,7 @@ fn ConvertBody(database: Db) -> Element {
             if let Some(conversion) = conversion.as_ref() {
                 Report { conversion: conversion.clone(), to: to.clone(), new_inherent }
                 p { class: "convert__note",
-                    "The copy replaces the build on screen. Undo brings the {from} build back; to keep both, save it first (File → Save file)."
+                    "The copy replaces the build on screen. Undo brings the {from} build back."
                 }
             }
             div { class: "confirm__actions",

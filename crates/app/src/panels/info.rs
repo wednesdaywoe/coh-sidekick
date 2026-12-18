@@ -243,9 +243,7 @@ pub fn PowerViewCard(
             if pin_controls {
                 div { class: "info-pills",
                     if all_off {
-                        div { class: "info-pills__empty",
-                            "No sections are on the card. Click one below to add it."
-                        }
+                        div { class: "info-pills__empty", "No sections on the card." }
                     }
                     span { class: "info-pills__label", "Sections" }
                     for (id, title) in sections.iter() {
@@ -254,11 +252,6 @@ pub fn PowerViewCard(
                             r#type: "button",
                             class: if is_pinned(id) { "info-pill is-on" } else { "info-pill" },
                             "aria-pressed": is_pinned(id),
-                            title: if is_pinned(id) {
-                                "On the card. Click to take it off."
-                            } else {
-                                "Off the card. Click to add it."
-                            },
                             onclick: {
                                 let id = id.clone();
                                 move |_| {
@@ -647,7 +640,6 @@ fn DamageBlock(
             if let Some(reading) = proc_reading {
                 div {
                     class: "damage-proc",
-                    title: "Average damage the slotted procs add per activation: each proc's hit times its chance. Flat, so damage buffs and the damage cap do not touch it, and the % above leaves it out.",
                     if fold_procs { "incl. +{reading:.1} proc" } else { "+{reading:.1} proc" }
                 }
             }
@@ -748,7 +740,6 @@ fn DamageReading(proc_per_cast: Option<f64>) -> Element {
                         role: "radio",
                         class: if metric() == choice { "damage-metric__choice is-active" } else { "damage-metric__choice" },
                         "aria-checked": metric() == choice,
-                        title: choice.title(),
                         onclick: move |_| metric.set(choice),
                         "{choice.label()}"
                     }
@@ -759,7 +750,6 @@ fn DamageReading(proc_per_cast: Option<f64>) -> Element {
                     r#type: "button",
                     class: "damage-procs",
                     "aria-pressed": include_procs(),
-                    title: "Include the slotted damage procs' average damage, here and in the attack chain",
                     onclick: move |_| {
                         let on = include_procs();
                         include_procs.set(!on);
@@ -772,7 +762,6 @@ fn DamageReading(proc_per_cast: Option<f64>) -> Element {
                         r#type: "button",
                         class: "damage-procs",
                         "aria-pressed": fold_procs,
-                        title: "Add the proc average into the damage number, rather than only listing it below. The % gain leaves it out either way, since proc damage is flat",
                         onclick: move |_| procs_in_total.set(!fold_procs),
                         "In total"
                     }
@@ -797,7 +786,6 @@ fn BreakdownSwitch() -> Element {
                 r#type: "button",
                 class: "info-switch",
                 "aria-pressed": on(),
-                title: "Show each number as Base, Slotted and Total: what the game ships, what this power's slotting makes it, and what the whole build makes it",
                 onclick: move |_| {
                     let was = on();
                     on.set(!was);
@@ -816,7 +804,6 @@ fn HeldPrompt(held: bool) -> Element {
     rsx! {
         label {
             class: "info-rank",
-            title: "Counts damage that needs a held, stunned, slept, immobilized or afraid foe, such as Containment. Also in the Combat panel.",
             input {
                 r#type: "checkbox",
                 checked: held,
@@ -848,7 +835,6 @@ pub fn StacksPrompt(stack: coh_data::target_stacks::TargetStack) -> Element {
     rsx! {
         label {
             class: "info-rank info-stacks",
-            title: "How many {stack.name} stacks the target already carries. Each of your hits adds one. Also in the Combat panel.",
             span { "{stack.name} stacks on the target" }
             div { class: "slider info-stacks__slider",
                 input {
@@ -1175,19 +1161,10 @@ fn DamageBar(damage: DamageView, #[props(default)] procs: f64) -> Element {
     let enhanced = width(damage.tiers.enhanced);
     let total = width(damage.tiers.r#final);
     let proc_width = width(procs).min(100.0 - total);
-    // What a full bar MEANS depends on what the track is, so the title says which. Reaching the
-    // ceiling is an achievement about the build; reaching the end of a track that is only this
-    // power itself (no ceiling could be stated) is not a claim about anything at all.
-    let scale_note = if damage.tiers.r#final >= damage.reference {
-        "full bar — nothing in these powersets hits harder, even slotted out"
-    } else {
-        "scaled to the hardest hit these powersets can produce"
-    };
     rsx! {
         div {
             class: "damage-bar",
             role: "img",
-            title: "{scale_note}",
             "aria-label": "Damage relative to the hardest hit these powersets can produce",
             div { class: "damage-bar__fill damage-bar__fill--total", style: "width: {total}%;" }
             div {
@@ -1374,7 +1351,7 @@ fn EffectTableRow(row: EffectRow) -> Element {
                 // have" is answered on every row; the game's own words for the empty run
                 // are "Ignores Buffs and Enhancements".
                 _ => rsx! {
-                    span { class: "info-row__fixed", title: "Slotting cannot move this",
+                    span { class: "info-row__fixed",
                         span { class: "leader" }
                         span { class: "info-row__total", "{row.base}" }
                     }
@@ -1592,7 +1569,6 @@ pub fn Info(
                 button {
                     class: "info-lock info-lock--on",
                     "aria-label": "Unlock info panel",
-                    title: "Locked — this panel won’t change as you hover. Click (or press L) to unlock and go back to following the pointer.",
                     onclick: move |_| {
                         let mut lock = lock;
                         lock.set(None);
@@ -1604,7 +1580,6 @@ pub fn Info(
                 span {
                     class: "info-lock",
                     "aria-label": "Info panel follows the pointer",
-                    title: "Following the pointer — the panel shows whatever power you hover. Right-click a power, or press L, to lock it here.",
                     LockMark { closed: false }
                 }
             }
@@ -1625,13 +1600,8 @@ pub fn Info(
                         p { class: "faint", "“{power}” isn’t in the {database.manifest.dataset} dataset." }
                     }
                 },
-                // Nothing pointed at. The panel names what fills it rather than sitting blank,
-                // since hovering a card is not a discoverable act on its own.
                 None => rsx! {
-                    div { class: "empty-state",
-                        "Point at a power to read it here."
-                        div { class: "hint", "Its stats, effects and slotting all resolve against this build." }
-                    }
+                    div { class: "empty-state", "No power selected" }
                 },
             }
         }

@@ -33,11 +33,6 @@ pub fn PermaTrackButton(internal_name: String) -> Element {
         button {
             class: if is_tracked { "perma-track is-tracked" } else { "perma-track" },
             r#type: "button",
-            title: if is_tracked {
-                "Stop tracking this power's perma progress"
-            } else {
-                "Track this power's perma progress on the pinned strip"
-            },
             onclick: toggle,
             if is_tracked { "Tracking" } else { "Track" }
         }
@@ -118,7 +113,7 @@ pub fn PinnedPowersStrip(database: Option<Db>) -> Element {
         div { class: "pinned-powers",
             span { class: "pinned-powers__label", "Perma" }
             for row in rows {
-                div { class: "pinned-powers__chip", title: "{row.name}",
+                div { class: "pinned-powers__chip",
                     img { class: "pinned-powers__icon", src: "{row.icon}", alt: "{row.name}" }
                     span { class: "pinned-powers__name", "{row.name}" }
                     span {
