@@ -1,7 +1,7 @@
-//! Notes the app adds under a power's description where the game's own text claims an effect
-//! its effect table does not carry. A note is the app's voice: it renders beside the game's
-//! prose, never inside it, because the dataset is the game's faithfully and a correction
-//! written into it would be ours pretending to be the game's.
+//! Notes the app adds under a power's description when the game's description
+//! does not match up with the effects a power has. This is written as a note after
+//! the description and never inside it. The description is faithful to the game
+//! and is not open to corrections.
 //!
 //! A note fires only while the claim it annotates is still in the text — the trigger is the
 //! claim itself — so a future text that drops the claim drops the note with it.
@@ -11,7 +11,7 @@ const NOTES: [(&str, &str, &str); 1] = [(
     "Power_Boost",
     "Knockback",
     "Note: the game's description lists Knockback among the boosted effects, but this power's \
-     effects carry no Knockback enhancement — the claim is the game's text's own.",
+     effects have no Knockback enhancement.",
 )];
 
 /// The note for an annotated power whose description still carries the claim, `None` for every
@@ -64,7 +64,7 @@ mod tests {
         );
         assert!(
             note_for(Some("Power_Boost"), &description("dominator/energy-assault")).is_none(),
-            "the dominator's text lists no Knockback yet grew a note"
+            "the dominator's text lists no Knockback but grew a note"
         );
     }
 }
