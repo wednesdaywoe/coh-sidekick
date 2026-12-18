@@ -376,9 +376,6 @@ fn BrowserModal(database: Option<Db>, initial: BrowserView) -> Element {
             size: ModalSize::Full,
             on_close: move |_| open.set(None),
             div { class: "sb-browser",
-                p { class: "sb-browser__intro",
-                    "Builds shared by the community. Open one to load it into the planner."
-                }
                 // The three views: the public search (RB4d), favourites (RB4g), and the vault
                 // (RB4k). One `.seg` strip, so "which list am I looking at" reads the same as
                 // every other segmented choice in the app.
@@ -406,7 +403,6 @@ fn BrowserModal(database: Option<Db>, initial: BrowserView) -> Element {
                         onsubmit: submit,
                         input {
                             class: "sb-search__input",
-                            placeholder: "Search builds…",
                             value: query_input(),
                             oninput: move |evt| query_input.set(evt.value()),
                             "aria-label": "Search builds"
@@ -478,7 +474,6 @@ fn BrowserModal(database: Option<Db>, initial: BrowserView) -> Element {
                                     key: "{tag}",
                                     class: "sb-chip is-on",
                                     r#type: "button",
-                                    title: "Stop filtering on this tag",
                                     onclick: {
                                         let tag = tag.clone();
                                         move |_| {
@@ -646,9 +641,6 @@ fn BrowserModal(database: Option<Db>, initial: BrowserView) -> Element {
                                 rsx! {
                                     div { class: "empty-state",
                                         "No favourites yet."
-                                        span { class: "hint",
-                                            "Star a build to keep it here."
-                                        }
                                     }
                                 }
                             } else {
@@ -867,9 +859,6 @@ fn VaultPanel(
                         rsx! {
                             div { class: "empty-state",
                                 "No builds saved to your account yet."
-                                span { class: "hint",
-                                    "Share or save a build while signed in and it lands here, private unless you publish it."
-                                }
                             }
                         }
                     } else {
@@ -884,7 +873,6 @@ fn VaultPanel(
                                 onsubmit: submit,
                                 input {
                                     class: "sb-search__input",
-                                    placeholder: "Search your builds…",
                                     value: query_input(),
                                     oninput: move |evt| {
                                         let mut query_input = query_input;
@@ -1512,9 +1500,6 @@ fn AuthorModal(handle: String, database: Option<Db>) -> Element {
                     Some(None) => rsx! {
                         div { class: "empty-state",
                             "No author holds @{handle}."
-                            span { class: "hint",
-                                "The handle may have been changed, or the link may be mistyped."
-                            }
                         }
                     },
                     Some(Some(author)) => {
@@ -1558,7 +1543,6 @@ fn AuthorModal(handle: String, database: Option<Db>) -> Element {
                                 rsx! {
                                     div { class: "empty-state",
                                         "No public builds."
-                                        span { class: "hint", "This author has not shared anything publicly yet." }
                                     }
                                 }
                             } else {
@@ -1662,7 +1646,6 @@ fn AuthorFilter(on_pick: EventHandler<profile::AuthorSearchResult>) -> Element {
                 },
                 input {
                     class: "sb-search__input",
-                    placeholder: "Find an author…",
                     value: typed(),
                     oninput: move |e| typed.set(e.value()),
                     "aria-label": "Find an author"
@@ -1853,7 +1836,6 @@ fn AuthorLabel(identity: profile::AuthorIdentity) -> Element {
             }
             span {
                 class: "sb-author-handle",
-                title: "A handle this account holds",
                 "@{handle}"
             }
         },
@@ -1884,7 +1866,6 @@ fn DetailAuthor(identity: profile::AuthorIdentity) -> Element {
                     button {
                         class: "sb-detail__author",
                         r#type: "button",
-                        title: "Open this author's page",
                         onclick: move |_| open.set(Some(BrowserTarget::Author(handle.clone()))),
                         AuthorLabel { identity }
                     }
@@ -2007,7 +1988,6 @@ fn BuildCard(shared: SharedBuildSummary, database: Option<Db>) -> Element {
                 button {
                     class: if on { "sb-star is-on" } else { "sb-star" },
                     r#type: "button",
-                    title: if on { "Remove from favourites" } else { "Add to favourites" },
                     "aria-pressed": if on { "true" } else { "false" },
                     "aria-label": "Favourite",
                     onclick: {

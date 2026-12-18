@@ -792,15 +792,15 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
             input {
                 class: "sb-save__input",
                 value: "{name}",
+                "aria-label": "Name",
                 oninput: move |e| name.set(e.value()),
-                placeholder: "What should this build be called?",
             }
             label { class: "field-label", "Description" }
             textarea {
                 class: "sb-save__input sb-save__input--area",
                 value: "{description}",
+                "aria-label": "Description",
                 oninput: move |e| description.set(e.value()),
-                placeholder: "What is it for? How is it played?",
             }
             label { class: "field-label", "Portrait" }
             super::portrait::PortraitBox {
@@ -838,12 +838,12 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
             input {
                 class: "sb-save__input",
                 value: "{tags}",
+                "aria-label": "Additional tags",
+                placeholder: "More tags, comma-separated",
                 oninput: move |e| tags.set(e.value()),
-                placeholder: "Anything else you want, separated with commas.",
             }
             p { class: "sb-save__hint",
                 "{used} of {tag_vocab::MAX_TAGS} tags."
-                if at_cap { " Untick one to add another." }
             }
 
             label { class: "field-label", "Who can see it" }
@@ -876,8 +876,7 @@ fn SaveBuildBody(database: Option<Db>) -> Element {
 
             if let Some(saved_as) = &updating {
                 p { class: "sb-save__hint",
-                    "This build is saved in My Builds as “{saved_as}”. Update it, or save a "
-                    "separate copy."
+                    "This build is saved in My Builds as “{saved_as}”."
                 }
             }
             if gone {

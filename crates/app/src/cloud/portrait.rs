@@ -293,7 +293,7 @@ pub fn PortraitBox(
                                 }
                             }
                         },
-                        placeholder: "Paste your vault character link",
+                        "aria-label": "Vault character link",
                     }
                     button {
                         class: "seg",
@@ -325,7 +325,7 @@ pub fn PortraitBox(
                     }
                 }
                 p { class: "sb-save__hint",
-                    "Your character's page on the Homecoming Vault, or the portrait picture's own address."
+                    "A Homecoming Vault character page, or a direct portrait URL."
                 }
                 if let Some(reason) = refusal().or(error) {
                     p { class: "sb-save__error", "{reason}" }
@@ -333,10 +333,7 @@ pub fn PortraitBox(
                 if undrawn {
                     div { class: "sb-portrait__wait", role: "status",
                         p {
-                            "The vault hasn't drawn this portrait yet. It draws one only after the character's page is opened, and that can take 10 seconds or more."
-                        }
-                        p {
-                            "Open the character's page on the vault, wait about 10 seconds, then press Try again. The portrait stays with the build either way."
+                            "The vault hasn't drawn this portrait yet. Open the character's page, wait about 10 seconds, then press Try again. The portrait stays with the build either way."
                         }
                         div { class: "sb-portrait__find",
                             button {

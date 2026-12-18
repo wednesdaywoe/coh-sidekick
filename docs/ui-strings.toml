@@ -227,210 +227,156 @@ original = "Shared Builds"
 text = "Shared Builds"
 
 [browser.search_builds]
-kind = "placeholder"
-sites = ["cloud/browser.rs:409"]
-original = "Search builds…"
-text = "Search builds…"
-
-[browser.search_builds_2]
 kind = "aria-label"
-sites = ["cloud/browser.rs:412"]
+sites = ["cloud/browser.rs:408"]
 original = "Search builds"
 text = "Search builds"
 
 [browser.archetype]
 kind = "aria-label"
-sites = ["cloud/browser.rs:421", "cloud/browser.rs:912"]
+sites = ["cloud/browser.rs:417", "cloud/browser.rs:900"]
 original = "Archetype"
 text = "Archetype"
 
 [browser.primary_powerset]
 kind = "aria-label"
-sites = ["cloud/browser.rs:433", "cloud/browser.rs:931"]
+sites = ["cloud/browser.rs:429", "cloud/browser.rs:919"]
 original = "Primary powerset"
 text = "Primary powerset"
 
 [browser.secondary_powerset]
 kind = "aria-label"
-sites = ["cloud/browser.rs:444", "cloud/browser.rs:950"]
+sites = ["cloud/browser.rs:440", "cloud/browser.rs:938"]
 original = "Secondary powerset"
 text = "Secondary powerset"
 
 [browser.sort]
 kind = "aria-label"
-sites = ["cloud/browser.rs:454"]
+sites = ["cloud/browser.rs:450"]
 original = "Sort"
 text = "Sort"
 
-[browser.stop_filtering_on_this_tag]
-kind = "tooltip"
-sites = ["cloud/browser.rs:481"]
-original = "Stop filtering on this tag"
-text = "Stop filtering on this tag"
-
 [browser.no_builds_found]
 kind = "hint"
-sites = ["cloud/browser.rs:598"]
+sites = ["cloud/browser.rs:593"]
 original = "No builds found."
 text = "No builds found."
 
 [browser.no_favourites_yet]
 kind = "hint"
-sites = ["cloud/browser.rs:648"]
+sites = ["cloud/browser.rs:643"]
 original = "No favourites yet."
 text = "No favourites yet."
 
-[browser.star_a_build_to_keep_it]
-kind = "hint"
-sites = ["cloud/browser.rs:650"]
-original = "Star a build to keep it here."
-text = "Star a build to keep it here."
-
 [browser.no_builds_saved_to_your_account]
 kind = "hint"
-sites = ["cloud/browser.rs:869"]
+sites = ["cloud/browser.rs:861"]
 original = "No builds saved to your account yet."
 text = "No builds saved to your account yet."
 
-[browser.share_or_save_a_build_while]
-kind = "hint"
-sites = ["cloud/browser.rs:871"]
-original = "Share or save a build while signed in and it lands here, private unless you publish it."
-text = "Share or save a build while signed in and it lands here, private unless you publish it."
-
 [browser.search_your_builds]
-kind = "placeholder"
-sites = ["cloud/browser.rs:887"]
-original = "Search your builds…"
-text = "Search your builds…"
-
-[browser.search_your_builds_2]
 kind = "aria-label"
-sites = ["cloud/browser.rs:893"]
+sites = ["cloud/browser.rs:881"]
 original = "Search your builds"
 text = "Search your builds"
 
 [browser.visibility]
 kind = "aria-label"
-sites = ["cloud/browser.rs:972"]
+sites = ["cloud/browser.rs:960"]
 original = "Visibility"
 text = "Visibility"
 
 [browser.sort_your_builds]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1022"]
+sites = ["cloud/browser.rs:1010"]
 original = "Sort your builds"
 text = "Sort your builds"
 
 [browser.delete_picked_noun_for_everyone]
 kind = "hint"
-sites = ["cloud/browser.rs:1047"]
+sites = ["cloud/browser.rs:1035"]
 placeholders = ["{noun}", "{picked}"]
 original = "Delete {picked} {noun} for everyone?"
 text = "Delete {picked} {noun} for everyone?"
 
 [browser.no_builds_match_these_filters]
 kind = "hint"
-sites = ["cloud/browser.rs:1091"]
+sites = ["cloud/browser.rs:1079"]
 original = "No builds match these filters."
 text = "No builds match these filters."
 
 [browser.clear_the_filters_to_see_all]
 kind = "hint"
-sites = ["cloud/browser.rs:1093"]
+sites = ["cloud/browser.rs:1081"]
 placeholders = ["{total}"]
 original = "Clear the filters to see all {total} again."
 text = "Clear the filters to see all {total} again."
 
 [browser.build_id]
 kind = "placeholder"
-sites = ["cloud/browser.rs:1372"]
+sites = ["cloud/browser.rs:1360"]
 original = "Build id"
 text = "Build id"
 
 [browser.build_id_2]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1376"]
+sites = ["cloud/browser.rs:1364"]
 original = "Build id"
 text = "Build id"
 
 [browser.owner_token]
 kind = "placeholder"
-sites = ["cloud/browser.rs:1380"]
+sites = ["cloud/browser.rs:1368"]
 original = "Owner token"
 text = "Owner token"
 
 [browser.owner_token_2]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1384"]
+sites = ["cloud/browser.rs:1372"]
 original = "Owner token"
 text = "Owner token"
 
 [browser.author]
 kind = "tooltip"
-sites = ["cloud/browser.rs:1447"]
+sites = ["cloud/browser.rs:1435"]
 original = "Author"
 text = "Author"
 
 [browser.no_author_holds_handle]
 kind = "hint"
-sites = ["cloud/browser.rs:1514"]
+sites = ["cloud/browser.rs:1502"]
 placeholders = ["{handle}"]
 original = "No author holds @{handle}."
 text = "No author holds @{handle}."
 
-[browser.the_handle_may_have_been_changed]
-kind = "hint"
-sites = ["cloud/browser.rs:1516"]
-original = "The handle may have been changed, or the link may be mistyped."
-text = "The handle may have been changed, or the link may be mistyped."
-
 [browser.no_public_builds]
 kind = "hint"
-sites = ["cloud/browser.rs:1560"]
+sites = ["cloud/browser.rs:1545"]
 original = "No public builds."
 text = "No public builds."
 
 [browser.find_an_author]
-kind = "placeholder"
-sites = ["cloud/browser.rs:1665"]
-original = "Find an author…"
-text = "Find an author…"
-
-[browser.find_an_author_2]
 kind = "aria-label"
-sites = ["cloud/browser.rs:1668"]
+sites = ["cloud/browser.rs:1651"]
 original = "Find an author"
 text = "Find an author"
 
 [browser.type_at_least_profile_author_search]
 kind = "hint"
-sites = ["cloud/browser.rs:1674"]
+sites = ["cloud/browser.rs:1657"]
 placeholders = ["{profile::AUTHOR_SEARCH_MIN}"]
 original = "Type at least {profile::AUTHOR_SEARCH_MIN} characters."
 text = "Type at least {profile::AUTHOR_SEARCH_MIN} characters."
 
-[browser.a_handle_this_account_holds]
-kind = "tooltip"
-sites = ["cloud/browser.rs:1856"]
-original = "A handle this account holds"
-text = "A handle this account holds"
-
-[browser.open_this_author_s_page]
-kind = "tooltip"
-sites = ["cloud/browser.rs:1887"]
-original = "Open this author's page"
-text = "Open this author's page"
-
 [browser.favourite]
 kind = "aria-label"
-sites = ["cloud/browser.rs:2012"]
+sites = ["cloud/browser.rs:1992"]
 original = "Favourite"
 text = "Favourite"
 
 [browser.shared_build]
 kind = "tooltip"
-sites = ["cloud/browser.rs:2088"]
+sites = ["cloud/browser.rs:2068"]
 original = "Shared Build"
 text = "Shared Build"
 
@@ -440,29 +386,17 @@ sites = ["cloud/delete_account.rs:32"]
 original = "Delete your account"
 text = "Delete your account"
 
-[oauth.share_builds_claim_a_public_author]
-kind = "hint"
-sites = ["cloud/oauth.rs:130"]
-original = "Share builds, claim a public author handle, and create short links"
-text = "Share builds, claim a public author handle, and create short links"
-
-[oauth.email_based_privacy_focused]
-kind = "hint"
-sites = ["cloud/oauth.rs:131"]
-original = "Email-based, privacy-focused"
-text = "Email-based, privacy-focused"
-
-[portrait.paste_your_vault_character_link]
-kind = "placeholder"
+[portrait.vault_character_link]
+kind = "aria-label"
 sites = ["cloud/portrait.rs:296"]
-original = "Paste your vault character link"
-text = "Paste your vault character link"
+original = "Vault character link"
+text = "Vault character link"
 
-[portrait.your_character_s_page_on_the]
+[portrait.a_homecoming_vault_character_page_or]
 kind = "hint"
 sites = ["cloud/portrait.rs:328"]
-original = "Your character's page on the Homecoming Vault, or the portrait picture's own address."
-text = "Your character's page on the Homecoming Vault, or the portrait picture's own address."
+original = "A Homecoming Vault character page, or a direct portrait URL."
+text = "A Homecoming Vault character page, or a direct portrait URL."
 
 [profile.your_public_profile]
 kind = "tooltip"
@@ -470,29 +404,29 @@ sites = ["cloud/profile.rs:684"]
 original = "Your public profile"
 text = "Your public profile"
 
-[profile.your_avatar_and_discord_name_come]
-kind = "hint"
-sites = ["cloud/profile.rs:851"]
-original = "Your avatar and Discord name come from Discord and are refreshed each time you save."
-text = "Your avatar and Discord name come from Discord and are refreshed each time you save."
-
 [profile.your_handle]
 kind = "placeholder"
-sites = ["cloud/profile.rs:862"]
+sites = ["cloud/profile.rs:857"]
 original = "your-handle"
 text = "your-handle"
 
-[profile.what_should_your_builds_be_signed]
-kind = "placeholder"
-sites = ["cloud/profile.rs:879"]
-original = "What should your builds be signed with?"
-text = "What should your builds be signed with?"
+[profile.handle]
+kind = "aria-label"
+sites = ["cloud/profile.rs:858"]
+original = "Handle"
+text = "Handle"
 
-[profile.who_are_you_and_what_do]
-kind = "placeholder"
-sites = ["cloud/profile.rs:893"]
-original = "Who are you, and what do you build?"
-text = "Who are you, and what do you build?"
+[profile.display_name]
+kind = "aria-label"
+sites = ["cloud/profile.rs:877"]
+original = "Display name"
+text = "Display name"
+
+[profile.bio]
+kind = "aria-label"
+sites = ["cloud/profile.rs:891"]
+original = "Bio"
+text = "Bio"
 
 [save_build.save_to_the_cloud]
 kind = "tooltip"
@@ -500,27 +434,33 @@ sites = ["cloud/save_build.rs:507"]
 original = "Save to the cloud"
 text = "Save to the cloud"
 
-[save_build.what_should_this_build_be_called]
-kind = "placeholder"
-sites = ["cloud/save_build.rs:796"]
-original = "What should this build be called?"
-text = "What should this build be called?"
+[save_build.name]
+kind = "aria-label"
+sites = ["cloud/save_build.rs:795"]
+original = "Name"
+text = "Name"
 
-[save_build.what_is_it_for_how_is]
-kind = "placeholder"
-sites = ["cloud/save_build.rs:803"]
-original = "What is it for? How is it played?"
-text = "What is it for? How is it played?"
+[save_build.description]
+kind = "aria-label"
+sites = ["cloud/save_build.rs:802", "feedback.rs:713"]
+original = "Description"
+text = "Description"
 
-[save_build.anything_else_you_want_separated_with]
+[save_build.additional_tags]
+kind = "aria-label"
+sites = ["cloud/save_build.rs:841"]
+original = "Additional tags"
+text = "Additional tags"
+
+[save_build.more_tags_comma_separated]
 kind = "placeholder"
 sites = ["cloud/save_build.rs:842"]
-original = "Anything else you want, separated with commas."
-text = "Anything else you want, separated with commas."
+original = "More tags, comma-separated"
+text = "More tags, comma-separated"
 
 [save_build.used_of_tag_vocab_max_tags]
 kind = "hint"
-sites = ["cloud/save_build.rs:845"]
+sites = ["cloud/save_build.rs:846"]
 placeholders = ["{tag_vocab::MAX_TAGS}", "{used}"]
 original = "{used} of {tag_vocab::MAX_TAGS} tags."
 text = "{used} of {tag_vocab::MAX_TAGS} tags."
@@ -529,12 +469,12 @@ text = "{used} of {tag_vocab::MAX_TAGS} tags."
 kind = "hint"
 sites = ["cloud/save_build.rs:879"]
 placeholders = ["{saved_as}"]
-original = "This build is saved in My Builds as “{saved_as}”. Update it, or save a separate copy."
-text = "This build is saved in My Builds as “{saved_as}”. Update it, or save a separate copy."
+original = "This build is saved in My Builds as “{saved_as}”."
+text = "This build is saved in My Builds as “{saved_as}”."
 
 [save_build.the_saved_build_this_was_opened]
 kind = "hint"
-sites = ["cloud/save_build.rs:885"]
+sites = ["cloud/save_build.rs:884"]
 original = "The saved build this was opened from is gone, so this saves a new one."
 text = "The saved build this was opened from is gone, so this saves a new one."
 
@@ -817,12 +757,6 @@ kind = "hint"
 sites = ["feedback.rs:679"]
 original = "."
 text = "."
-
-[feedback.description]
-kind = "aria-label"
-sites = ["feedback.rs:713"]
-original = "Description"
-text = "Description"
 
 [feedback.description_min_typed_more_characters_needed]
 kind = "hint"

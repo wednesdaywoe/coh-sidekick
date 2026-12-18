@@ -122,16 +122,6 @@ impl AuthProvider {
         }
     }
 
-    /// The beta's own `title` on each row, carried over because it is the only place the app says
-    /// what signing in is *for*.
-    #[allow(dead_code)] // Was per-provider; the sign-in group now has one shared hint.
-    pub fn hint(self) -> &'static str {
-        match self {
-            Self::Discord => "Share builds, claim a public author handle, and create short links",
-            Self::SimpleLogin => "Email-based, privacy-focused",
-        }
-    }
-
     /// The provider a stored id names. Searches [`PROVIDERS`] rather than matching strings
     /// by hand, so a third provider is a compile error here too.
     pub fn from_id(id: &str) -> Option<Self> {

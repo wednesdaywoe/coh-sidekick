@@ -805,7 +805,7 @@ fn ProfileBody() -> Element {
                 author_path(current.handle.as_deref().unwrap_or_default())
             )
         }
-        _ => "Pick a handle to give yourself a public author page.".to_string(),
+        _ => String::new(),
     };
 
     let save_now = {
@@ -843,13 +843,8 @@ fn ProfileBody() -> Element {
                 } else {
                     div { class: "sb-profile__avatar sb-profile__avatar--none" }
                 }
-                div { class: "sb-profile__who",
-                    if let Some(discord) = current.discord_username.as_deref() {
-                        p { class: "sb-profile__discord", "{discord}" }
-                    }
-                    p { class: "sb-profile__note",
-                        "Your avatar and Discord name come from Discord and are refreshed each time you save."
-                    }
+                if let Some(discord) = current.discord_username.as_deref() {
+                    p { class: "sb-profile__discord", "{discord}" }
                 }
             }
 
@@ -860,6 +855,7 @@ fn ProfileBody() -> Element {
                 disabled: locked,
                 maxlength: HANDLE_MAX as i64,
                 placeholder: "your-handle",
+                "aria-label": "Handle",
                 oninput: move |e| {
                     let value = e.value();
                     form.write().handle = value;
@@ -869,28 +865,30 @@ fn ProfileBody() -> Element {
             if let Some(fault) = fault {
                 p { class: "sb-save__error", "{fault.message()}" }
             }
-            p { class: "sb-save__hint", "{handle_hint}" }
+            if !handle_hint.is_empty() {
+                p { class: "sb-save__hint", "{handle_hint}" }
+            }
 
             label { class: "field-label", "Display name" }
             input {
                 class: "sb-save__input",
                 value: "{draft.display_name}",
                 maxlength: DISPLAY_NAME_MAX as i64,
-                placeholder: "What should your builds be signed with?",
+                "aria-label": "Display name",
                 oninput: move |e| {
                     let value = e.value();
                     form.write().display_name = value;
                     saved.set(false);
                 },
             }
-            p { class: "sb-save__hint", "{name_length}/{DISPLAY_NAME_MAX} — shown on every build you share." }
+            p { class: "sb-save__hint", "{name_length}/{DISPLAY_NAME_MAX}" }
 
             label { class: "field-label", "Bio" }
             textarea {
                 class: "sb-save__input sb-save__input--area",
                 value: "{draft.bio}",
                 maxlength: BIO_MAX as i64,
-                placeholder: "Who are you, and what do you build?",
+                "aria-label": "Bio",
                 oninput: move |e| {
                     let value = e.value();
                     form.write().bio = value;
