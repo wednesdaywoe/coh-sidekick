@@ -993,9 +993,19 @@ pub const TOPICS: &[Topic] = &[
                draws a horizontal bar for every stat: a stat with a cap fills toward that cap, and \
                an uncapped stat is compared with the largest like stat in the same panel. A lone \
                uncapped stat keeps its number because it has nothing honest to measure against. \
-               Both shows the bars under the numbers, and the choice is saved with your panels.",
+               Both shows the bars under the numbers, and the choice is saved with your panels. \
+               Where every stat in a panel shares one unit and one real cap — by default the \
+               Defense and Resistance panels — a Bars|Radar choice appears beside the switch: \
+               Radar draws the panel as one radar, a point per stat at its percent of the shared \
+               cap, rings stepping 25% of it, and the dashed outer ring is the cap. A stat at or \
+               past the cap sits on that ring with a dotted mark, because a defense soft cap is a \
+               threshold and the number keeps climbing; a negative stat pins at the centre. In \
+               Both the value rides under each axis label. A panel whose stats are not like for \
+               like — mixed units, or durations where lower is better — keeps bars only, because \
+               a radar over those axes would misstate.",
         keywords: &[
             "graph", "graphs", "bar", "bars", "chart", "numbers", "both", "display", "panel",
+            "radar", "shape", "softcap",
         ],
     },
     Topic {
