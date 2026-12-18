@@ -7990,15 +7990,37 @@ a.main-menu__item { text-decoration: none; }
 .enh-list__status.is-error { color: var(--action-danger); }
 .enh-list__empty { margin: 0; padding: 24px 0; text-align: center; color: var(--text-dim); }
 
-/* One scroll region under the totals: the Materials block, the controls and the rows all
-   scroll here together, so a tall Materials block can never sit above the rows and trap the
-   wheel between two nested scrollers. The list fills the panel so this body shrinks to the
-   room the totals leave and scrolls the rest. */
+/* The List | Materials switch, under the pinned totals. Mirrors the app's tab strip: the
+   active tab keeps the accent underline, and the strip is fixed while the pane below scrolls. */
+.enh-list__tabs {
+  display: flex; gap: 2px;
+  border-bottom: 1px solid var(--seam);
+  flex-shrink: 0;
+}
+.enh-list__tab {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  background: none; border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--text-dim);
+  font-family: var(--font-chrome); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  white-space: nowrap; cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+}
+.enh-list__tab:hover { color: var(--text); }
+.enh-list__tab.is-active { color: var(--text); border-bottom-color: var(--action-active); }
+.enh-list__tab:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus-ring); }
+
+/* One scroll region under the totals and tabs: whichever tab is open scrolls as a whole, so
+   a tall Materials list gets its own face instead of pushing the rows down the panel. */
 .enh-list__body {
   flex: 1; min-height: 0;
   overflow-y: auto;
   display: flex; flex-direction: column; gap: 12px;
 }
+.enh-list__pane { display: flex; flex-direction: column; gap: 12px; }
 .enh-list__heading {
   margin: 0 0 3px;
   font-size: 11.5px; letter-spacing: 0.03em;
@@ -8057,18 +8079,14 @@ a.main-menu__item { text-decoration: none; }
   font-size: 11px; color: var(--text-faint);
 }
 
-/* The Materials block: what the remaining pieces ask for, totalled — the numbers a person
-   reads with the auction house open on the other screen. Its own bordered block above the
-   rows, drawn only when there is something to total; the figures carry the data font the
-   tallies carry, the names read as plain text beside them. */
+/* The Materials tab's block: what the remaining pieces ask for, totalled — the numbers a
+   person reads with the auction house open on the other screen. Drawn only when there is
+   something to total; the figures carry the data font the tallies carry, the names read as
+   plain text beside them. */
 .enh-list__materials {
   display: flex; flex-direction: column; gap: 5px;
   padding: 8px 10px;
   border: 1px solid var(--seam); border-radius: var(--r);
-}
-.enh-list__materials-heading {
-  font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--text-faint);
 }
 .enh-list__material-list {
   display: grid;

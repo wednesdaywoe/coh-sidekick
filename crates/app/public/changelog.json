@@ -2,7 +2,7 @@
   {
   "date": "2026-12-18",
   "items": [
-    {"id": "enhancement-list-scroll", "type": "fix", "message": "Fixed an issue where a tall Materials list kept you from scrolling to the bottom of the Enhancement list."}
+    {"id": "enhancement-list-scroll", "type": "fix", "message": "The Enhancement list now has List and Materials tabs, so a long Materials list no longer crowds out the pieces to buy."}
   ]
   },
   {
