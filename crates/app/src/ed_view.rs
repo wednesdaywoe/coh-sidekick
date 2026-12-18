@@ -194,6 +194,13 @@ impl EdValue {
             EdValue::Both => "Both",
         }
     }
+    pub fn title(self) -> &'static str {
+        match self {
+            EdValue::Counted => "What ED lets count — what the build gets",
+            EdValue::Slotted => "What the slots add up to, before ED",
+            EdValue::Both => "Both numbers on one line",
+        }
+    }
 }
 
 /// One line per aspect: a bar with the ED steps marked, slotted against what counts, and how
@@ -230,6 +237,7 @@ pub fn EdBreakdown(rows: Vec<AspectBreakdown>, #[props(default)] switch: bool) -
                                 "damage-metric__choice"
                             },
                             "aria-checked": mode() == choice,
+                            title: choice.title(),
                             onclick: move |_| mode.set(choice),
                             "{choice.label()}"
                         }

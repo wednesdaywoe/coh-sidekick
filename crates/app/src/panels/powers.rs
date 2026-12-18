@@ -243,6 +243,8 @@ pub struct SlotTooltipTarget {
     /// The slots to grade the set bonuses against in place of the live power's. The picker
     /// passes its destination's, because a Compare row's slots are not the build's.
     pub slots: Option<Vec<Option<coh_data::Enhancement>>>,
+    /// The closing line: what a click does where the tooltip was raised.
+    pub hint: &'static str,
 }
 
 /// Context handle for the hovered-slot tooltip, provided once at the shell root (like
@@ -931,6 +933,7 @@ pub fn SlotTooltipHost(database: Db) -> Element {
                 }
                 }
             }
+            div { class: "slot-tooltip-hint", "{target.hint}" }
         }
     }
 }
@@ -3942,6 +3945,7 @@ fn EnhancementSlot(
                                 anchor_x: point.x,
                                 anchor_y: point.y,
                                 slots: None,
+                                hint: "Right-click to remove",
                             }));
                         }
                     },
@@ -4440,6 +4444,15 @@ fn EnhancementPickerModal(
                                 (false, true) => "picker-control picker-control-over",
                                 (false, false) => "picker-control",
                             },
+                            title: if craft_over_level {
+                                format!("Craft level {} is above this character's level {character_level} — Level Up mode won't raise it further", io_level())
+                            } else if craft_ceiling < band_top {
+                                format!("Crafting level for IOs. Level Up mode caps it at this character's level ({craft_ceiling}).")
+                            } else {
+                                format!(
+                                    "Crafting level for IOs ({band_floor}–{band_top}). Higher = stronger, but exemplaring below it disables the IO."
+                                )
+                            },
                             span { class: "picker-control-label", "Lv" }
                             button {
                                 class: "picker-step",
@@ -4471,6 +4484,8 @@ fn EnhancementPickerModal(
                         }
                         label {
                             class: "picker-toggle",
+                            title: "Attuned IOs scale with your current level, and are never lost \
+                                    when exemplaring.",
                             input {
                                 r#type: "checkbox",
                                 checked: attuned(),
@@ -4485,6 +4500,8 @@ fn EnhancementPickerModal(
                         if let (true, Some(band)) = (relative_axis, relative_band.filter(|b| !b.is_even_only())) {
                             div {
                                 class: "picker-control",
+                                title: "Relative level ({band.min} to +{band.max}): shifts the \
+                                        enhancement relative to the character level.",
                                 span { class: "picker-control-label", "Rel" }
                                 button {
                                     class: "picker-step",
@@ -4506,6 +4523,7 @@ fn EnhancementPickerModal(
                         } else if !relative_axis {
                             div {
                                 class: "picker-control",
+                                title: "Catalyst boosters (+0 to +5) combined into an IO.",
                                 span { class: "picker-control-label", "Boost" }
                                 button {
                                     class: "picker-step",
@@ -4530,6 +4548,10 @@ fn EnhancementPickerModal(
                         // held, so the box always says what the next click will do.
                         label {
                             class: if sticky() || shift_held() || !queue.read().is_empty() { "picker-toggle picker-toggle-on" } else { "picker-toggle" },
+                            title: "Mark several enhancements, then slot them all at once. Stays on for \
+                                    every power until you untick it. Clicking an IO, special or origin \
+                                    enhancement again marks another copy; right-click takes one off. A drag \
+                                    across a set marks the range; holding Shift marks without this toggle.",
                             input {
                                 r#type: "checkbox",
                                 checked: sticky() || shift_held() || !queue.read().is_empty(),
@@ -4549,6 +4571,8 @@ fn EnhancementPickerModal(
                         }
                         label {
                             class: if filter_to_piece() { "picker-toggle picker-toggle-on" } else { "picker-toggle" },
+                            title: "Changing a slotted set piece opens on its category and rarity. Untick to \
+                                    see every set instead. Stays as you leave it.",
                             input {
                                 r#type: "checkbox",
                                 checked: filter_to_piece(),
@@ -5023,6 +5047,7 @@ fn EnhancementPickerModal(
                                                         r#type: "button",
                                                         class: "picker-set-name",
                                                         aria_expanded: "{bonus_set().as_deref() == Some(offer.id)}",
+                                                        title: "Show this set's bonuses",
                                                         onclick: {
                                                             let id = offer.id.to_string();
                                                             move |_| {
@@ -5131,11 +5156,16 @@ fn EnhancementPickerModal(
                                                                             move |evt: Event<PointerData>| {
                                                                                 if evt.pointer_type() == "mouse" {
                                                                                     hovered.set(Some(pick.clone()));
+                                                                                    let hint = if marking() {
+                                                                                        "Click to mark · drag to mark several"
+                                                                                    } else {
+                                                                                        "Click to slot · drag to mark several"
+                                                                                    };
                                                                                     let point = evt.client_coordinates();
                                                                                     if let Some(target) = piece_tooltip(
                                                                                         &database, &pick, defaults, &session,
                                                                                         &powerset_id, &power_id, &slots,
-                                                                                        (point.x, point.y),
+                                                                                        (point.x, point.y), hint,
                                                                                     ) {
                                                                                         tip.set(Some(target));
                                                                                     }
@@ -5187,7 +5217,7 @@ fn EnhancementPickerModal(
                                                                                 let target = piece_tooltip(
                                                                                     &database, &pick, defaults, &session,
                                                                                     &powerset_id, &power_id, &slots,
-                                                                                    (point.x, point.y),
+                                                                                    (point.x, point.y), "Let go to close",
                                                                                 );
                                                                                 let held_pick = pick.clone();
                                                                                 spawn(async move {
@@ -6593,6 +6623,7 @@ fn piece_tooltip(
     power_id: &str,
     slots: &[Option<coh_data::Enhancement>],
     (anchor_x, anchor_y): (f64, f64),
+    hint: &'static str,
 ) -> Option<SlotTooltipTarget> {
     Some(SlotTooltipTarget {
         enhancement: build_queued_pick(database, pick, defaults, session)?,
@@ -6601,6 +6632,7 @@ fn piece_tooltip(
         anchor_x,
         anchor_y,
         slots: Some(slots.to_vec()),
+        hint,
     })
 }
 

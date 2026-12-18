@@ -332,6 +332,7 @@ fn SetBonusFinderBody(database: Option<Db>) -> Element {
                         class: option_class(FinderView::BySet),
                         role: "radio",
                         "aria-checked": view() == FinderView::BySet,
+                        title: "Every set bonus in the dataset, searched by what it grants",
                         onclick: move |_| view.set(FinderView::BySet),
                         "By set"
                     }
@@ -339,6 +340,7 @@ fn SetBonusFinderBody(database: Option<Db>) -> Element {
                         class: option_class(FinderView::ByPower),
                         role: "radio",
                         "aria-checked": view() == FinderView::ByPower,
+                        title: "Where in this build a set with these bonuses could go",
                         onclick: move |_| view.set(FinderView::ByPower),
                         "By power"
                     }

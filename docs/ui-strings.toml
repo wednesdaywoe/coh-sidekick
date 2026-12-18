@@ -483,29 +483,41 @@ sites = ["cloud/save_build.rs:884"]
 original = "The saved build this was opened from is gone, so this saves a new one."
 text = "The saved build this was opened from is gone, so this saves a new one."
 
+[compare_slotting.duplicate_this_configuration]
+kind = "tooltip"
+sites = ["compare_slotting.rs:737"]
+original = "Duplicate this configuration"
+text = "Duplicate this configuration"
+
+[compare_slotting.apply_this_slotting_to_the_build]
+kind = "tooltip"
+sites = ["compare_slotting.rs:744"]
+original = "Apply this slotting to the build (one undo step)"
+text = "Apply this slotting to the build (one undo step)"
+
 [compare_slotting.remove_this_configuration]
-kind = "aria-label"
-sites = ["compare_slotting.rs:750"]
+kind = "tooltip"
+sites = ["compare_slotting.rs:752"]
 original = "Remove this configuration"
 text = "Remove this configuration"
 
 [compare_slotting.title]
 kind = "tooltip"
-sites = ["compare_slotting.rs:843", "panels/henchmen.rs:459", "panels/incarnate_picker.rs:268", "panels/pool_picker.rs:1064", "panels/powers.rs:1132", "panels/powers.rs:2619", "panels/set_bonus_finder.rs:873", "panels/slotted_procs.rs:213", "panels/slotted_procs.rs:317"]
+sites = ["compare_slotting.rs:845", "panels/henchmen.rs:459", "panels/incarnate_picker.rs:268", "panels/pool_picker.rs:1064", "panels/powers.rs:1135", "panels/powers.rs:2622", "panels/set_bonus_finder.rs:875", "panels/slotted_procs.rs:213", "panels/slotted_procs.rs:317"]
 placeholders = ["{title}"]
 original = "{title}"
 text = "{title}"
 
 [compare_slotting.slot_slot_index_1]
 kind = "aria-label"
-sites = ["compare_slotting.rs:871"]
+sites = ["compare_slotting.rs:873"]
 placeholders = ["{slot_index + 1}"]
 original = "Slot {slot_index + 1}"
 text = "Slot {slot_index + 1}"
 
 [compare_slotting.slot_index_1]
 kind = "hint"
-sites = ["compare_slotting.rs:874", "panels/powers.rs:4024"]
+sites = ["compare_slotting.rs:876", "panels/powers.rs:4028"]
 placeholders = ["{slot_index + 1}"]
 original = "{slot_index + 1}"
 text = "{slot_index + 1}"
@@ -559,53 +571,114 @@ placeholders = ["{stage_label(stage)}"]
 original = "Enhancement Diversification: {stage_label(stage)}"
 text = "Enhancement Diversification: {stage_label(stage)}"
 
+[ed_view.what_ed_lets_count_what_the]
+kind = "tooltip"
+sites = ["ed_view.rs:199"]
+original = "What ED lets count — what the build gets"
+text = "What ED lets count — what the build gets"
+
+[ed_view.what_the_slots_add_up_to]
+kind = "tooltip"
+sites = ["ed_view.rs:200"]
+original = "What the slots add up to, before ED"
+text = "What the slots add up to, before ED"
+
+[ed_view.both_numbers_on_one_line]
+kind = "tooltip"
+sites = ["ed_view.rs:201"]
+original = "Both numbers on one line"
+text = "Both numbers on one line"
+
 [ed_view.which_ed_number_the_rows_lead]
 kind = "aria-label"
-sites = ["ed_view.rs:221"]
+sites = ["ed_view.rs:228"]
 original = "Which ED number the rows lead with"
 text = "Which ED number the rows lead with"
 
 [ed_view.label]
 kind = "tooltip"
-sites = ["ed_view.rs:351"]
+sites = ["ed_view.rs:359"]
 placeholders = ["{label}"]
 original = "{label}"
 text = "{label}"
 
+[enhancement_list.one_row_per_thing_to_buy]
+kind = "hint"
+sites = ["enhancement_list.rs:378"]
+original = "One row per thing to buy — for shopping"
+text = "One row per thing to buy — for shopping"
+
+[enhancement_list.each_power_in_level_order_with]
+kind = "hint"
+sites = ["enhancement_list.rs:379"]
+original = "Each power in level order, with what goes in it — for slotting"
+text = "Each power in level order, with what goes in it — for slotting"
+
+[enhancement_list.the_pieces_to_buy_by_set]
+kind = "hint"
+sites = ["enhancement_list.rs:1045"]
+original = "The pieces to buy, by set or by power"
+text = "The pieces to buy, by set or by power"
+
+[enhancement_list.the_salvage_and_store_currency_the]
+kind = "hint"
+sites = ["enhancement_list.rs:1046"]
+original = "The salvage and store currency the remaining pieces need"
+text = "The salvage and store currency the remaining pieces need"
+
 [enhancement_list.enhancement_list]
 kind = "tooltip"
-sites = ["enhancement_list.rs:1058"]
+sites = ["enhancement_list.rs:1070"]
 original = "Enhancement list"
 text = "Enhancement list"
 
 [enhancement_list.enhancement_list_views]
 kind = "aria-label"
-sites = ["enhancement_list.rs:1269"]
+sites = ["enhancement_list.rs:1281"]
 original = "Enhancement list views"
 text = "Enhancement list views"
 
+[enhancement_list.option_hint]
+kind = "tooltip"
+sites = ["enhancement_list.rs:1293", "enhancement_list.rs:1319", "forum_export.rs:624", "print_sheet.rs:490"]
+placeholders = ["{option.hint()}"]
+original = "{option.hint()}"
+text = "{option.hint()}"
+
+[enhancement_list.click_a_row_to_mark_one]
+kind = "hint"
+sites = ["enhancement_list.rs:1331"]
+original = "Click a row to mark one off; click it again to put it back. Ticks are saved with the build, and both orders share them."
+text = "Click a row to mark one off; click it again to put it back. Ticks are saved with the build, and both orders share them."
+
 [enhancement_list.influence_is_estimated_from_recent_auction]
 kind = "hint"
-sites = ["enhancement_list.rs:1323"]
+sites = ["enhancement_list.rs:1342"]
 original = "Influence is estimated from recent auction house sales."
 text = "Influence is estimated from recent auction house sales."
 
 [enhancement_list.1_item_with_no_recent_sales]
 kind = "hint"
-sites = ["enhancement_list.rs:1325"]
+sites = ["enhancement_list.rs:1344"]
 original = " 1 item with no recent sales is not counted."
 text = " 1 item with no recent sales is not counted."
 
 [enhancement_list.cost_unpriced_items_with_no_recent]
 kind = "hint"
-sites = ["enhancement_list.rs:1327"]
+sites = ["enhancement_list.rs:1346"]
 placeholders = ["{cost.unpriced}"]
 original = " {cost.unpriced} items with no recent sales are not counted."
 text = " {cost.unpriced} items with no recent sales are not counted."
 
+[enhancement_list.click_a_material_to_cross_off]
+kind = "hint"
+sites = ["enhancement_list.rs:1414"]
+original = "Click a material to cross off what you have ordered; click it again to put it back. Crosses are saved with the build."
+text = "Click a material to cross off what you have ordered; click it again to put it back. Crosses are saved with the build."
+
 [enhancement_list.about_auction_format_influence_each_each]
 kind = "tooltip"
-sites = ["enhancement_list.rs:1486"]
+sites = ["enhancement_list.rs:1510"]
 placeholders = ["{auction::format_influence(each)}"]
 original = "About {auction::format_influence(each)} each"
 text = "About {auction::format_influence(each)} each"
@@ -758,13 +831,6 @@ kind = "tooltip"
 sites = ["forum_export.rs:563"]
 original = "Share to a forum"
 text = "Share to a forum"
-
-[forum_export.option_hint]
-kind = "tooltip"
-sites = ["forum_export.rs:624", "print_sheet.rs:490"]
-placeholders = ["{option.hint()}"]
-original = "{option.hint()}"
-text = "{option.hint()}"
 
 [forum_export.the_post_as_it_will_be]
 kind = "aria-label"
@@ -1780,258 +1846,295 @@ text = "{proc_potential_tooltip(&potential)}"
 
 [powers.power_name]
 kind = "aria-label"
-sites = ["panels/powers.rs:442"]
+sites = ["panels/powers.rs:444"]
 placeholders = ["{power_name}"]
 original = "{power_name}"
 text = "{power_name}"
 
 [powers.power_layout]
 kind = "aria-label"
-sites = ["panels/powers.rs:1256"]
+sites = ["panels/powers.rs:1259"]
 original = "Power layout"
 text = "Power layout"
 
 [powers.remove_epic_pool_and_its_picked]
 kind = "aria-label"
-sites = ["panels/powers.rs:1835"]
+sites = ["panels/powers.rs:1838"]
 original = "Remove epic pool and its picked powers"
 text = "Remove epic pool and its picked powers"
 
 [powers.fold_set_name]
 kind = "aria-label"
-sites = ["panels/powers.rs:2148"]
+sites = ["panels/powers.rs:2151"]
 placeholders = ["{set_name}"]
 original = "Fold {set_name}"
 text = "Fold {set_name}"
 
 [powers.picked_count_of_row_count_picked]
 kind = "tooltip"
-sites = ["panels/powers.rs:2165", "panels/powers.rs:2185"]
+sites = ["panels/powers.rs:2168", "panels/powers.rs:2188"]
 placeholders = ["{picked_count}", "{row_count}"]
 original = "{picked_count} of {row_count} picked"
 text = "{picked_count} of {row_count} picked"
 
 [powers.remove_set_name_and_its_picked]
 kind = "aria-label"
-sites = ["panels/powers.rs:2193"]
+sites = ["panels/powers.rs:2196"]
 placeholders = ["{set_name}"]
 original = "Remove {set_name} and its picked powers"
 text = "Remove {set_name} and its picked powers"
 
 [powers.no_set_chosen]
 kind = "hint"
-sites = ["panels/powers.rs:2221"]
+sites = ["panels/powers.rs:2224"]
 original = "No set chosen."
 text = "No set chosen."
 
 [powers.reason]
 kind = "hint"
-sites = ["panels/powers.rs:2223"]
+sites = ["panels/powers.rs:2226"]
 placeholders = ["{reason}"]
 original = "{reason}"
 text = "{reason}"
 
 [powers.nothing_in_this_set_is_picked]
 kind = "hint"
-sites = ["panels/powers.rs:2225"]
+sites = ["panels/powers.rs:2228"]
 original = "Nothing in this set is picked, not granted."
 text = "Nothing in this set is picked, not granted."
 
 [powers.error]
 kind = "tooltip"
-sites = ["panels/powers.rs:2557"]
+sites = ["panels/powers.rs:2560"]
 placeholders = ["{error}"]
 original = "{error}"
 text = "{error}"
 
 [powers.primary]
 kind = "tooltip"
-sites = ["panels/powers.rs:2717"]
+sites = ["panels/powers.rs:2720"]
 original = "Primary"
 text = "Primary"
 
 [powers.secondary]
 kind = "tooltip"
-sites = ["panels/powers.rs:2761"]
+sites = ["panels/powers.rs:2764"]
 original = "Secondary"
 text = "Secondary"
 
 [powers.granted]
 kind = "tooltip"
-sites = ["panels/powers.rs:2816"]
+sites = ["panels/powers.rs:2819"]
 original = "Granted"
 text = "Granted"
 
 [powers.drag_right_to_add_slots_left]
 kind = "tooltip"
-sites = ["panels/powers.rs:2993"]
+sites = ["panels/powers.rs:2996"]
 original = "Drag right to add slots, left to remove"
 text = "Drag right to add slots, left to remove"
 
 [powers.add_or_remove_slots_on_this]
 kind = "aria-label"
-sites = ["panels/powers.rs:2994"]
+sites = ["panels/powers.rs:2997"]
 original = "Add or remove slots on this power"
 text = "Add or remove slots on this power"
 
 [powers.granted_marker_title]
 kind = "tooltip"
-sites = ["panels/powers.rs:3379"]
+sites = ["panels/powers.rs:3382"]
 placeholders = ["{granted_marker_title}"]
 original = "{granted_marker_title}"
 text = "{granted_marker_title}"
 
 [powers.reason_2]
 kind = "tooltip"
-sites = ["panels/powers.rs:3394"]
+sites = ["panels/powers.rs:3397"]
 placeholders = ["{reason}"]
 original = "{reason}"
 text = "{reason}"
 
 [powers.reason_3]
 kind = "aria-label"
-sites = ["panels/powers.rs:3395"]
+sites = ["panels/powers.rs:3398"]
 placeholders = ["{reason}"]
 original = "{reason}"
 text = "{reason}"
 
 [powers.hit_alert_title_hit]
 kind = "tooltip"
-sites = ["panels/powers.rs:3402"]
+sites = ["panels/powers.rs:3405"]
 placeholders = ["{hit_alert_title(hit)}"]
 original = "{hit_alert_title(hit)}"
 text = "{hit_alert_title(hit)}"
 
 [powers.more_for_this_power]
 kind = "aria-label"
-sites = ["panels/powers.rs:3469"]
+sites = ["panels/powers.rs:3472"]
 original = "More for this power"
 text = "More for this power"
 
 [powers.perma_title_perma]
 kind = "tooltip"
-sites = ["panels/powers.rs:3537"]
+sites = ["panels/powers.rs:3540"]
 placeholders = ["{perma_title(&perma)}"]
 original = "{perma_title(&perma)}"
 text = "{perma_title(&perma)}"
 
 [powers.clear_all_enhancements_on_this_power]
 kind = "aria-label"
-sites = ["panels/powers.rs:3626"]
+sites = ["panels/powers.rs:3629"]
 original = "Clear all enhancements on this power"
 text = "Clear all enhancements on this power"
 
 [powers.slot_granted_at_level_level]
 kind = "tooltip"
-sites = ["panels/powers.rs:4032"]
+sites = ["panels/powers.rs:4036"]
 placeholders = ["{level}"]
 original = "Slot granted at level {level}"
 text = "Slot granted at level {level}"
 
 [powers.slot_granted_at_level_level_before]
 kind = "tooltip"
-sites = ["panels/powers.rs:4035"]
+sites = ["panels/powers.rs:4039"]
 placeholders = ["{level}"]
 original = "Slot granted at level {level}, before this power was picked — a respec can place it here"
 text = "Slot granted at level {level}, before this power was picked — a respec can place it here"
 
 [powers.this_slot_has_no_level_the]
 kind = "tooltip"
-sites = ["panels/powers.rs:4040"]
+sites = ["panels/powers.rs:4044"]
 original = "This slot has no level the game could grant it — the build places more slots than the schedule issues by its level. Free one from another power."
 text = "This slot has no level the game could grant it — the build places more slots than the schedule issues by its level. Free one from another power."
 
 [powers.enhancements]
 kind = "tooltip"
-sites = ["panels/powers.rs:4250"]
+sites = ["panels/powers.rs:4254"]
 original = "Enhancements"
 text = "Enhancements"
 
+[powers.attuned_ios_scale_with_your_current]
+kind = "tooltip"
+sites = ["panels/powers.rs:4487"]
+original = "Attuned IOs scale with your current level, and are never lost when exemplaring."
+text = "Attuned IOs scale with your current level, and are never lost when exemplaring."
+
+[powers.relative_level_band_min_to_band]
+kind = "tooltip"
+sites = ["panels/powers.rs:4503"]
+placeholders = ["{band.max}", "{band.min}"]
+original = "Relative level ({band.min} to +{band.max}): shifts the enhancement relative to the character level."
+text = "Relative level ({band.min} to +{band.max}): shifts the enhancement relative to the character level."
+
+[powers.catalyst_boosters_0_to_5_combined]
+kind = "tooltip"
+sites = ["panels/powers.rs:4526"]
+original = "Catalyst boosters (+0 to +5) combined into an IO."
+text = "Catalyst boosters (+0 to +5) combined into an IO."
+
+[powers.mark_several_enhancements_then_slot_them]
+kind = "tooltip"
+sites = ["panels/powers.rs:4551"]
+original = "Mark several enhancements, then slot them all at once. Stays on for every power until you untick it. Clicking an IO, special or origin enhancement again marks another copy; right-click takes one off. A drag across a set marks the range; holding Shift marks without this toggle."
+text = "Mark several enhancements, then slot them all at once. Stays on for every power until you untick it. Clicking an IO, special or origin enhancement again marks another copy; right-click takes one off. A drag across a set marks the range; holding Shift marks without this toggle."
+
+[powers.changing_a_slotted_set_piece_opens]
+kind = "tooltip"
+sites = ["panels/powers.rs:4574"]
+original = "Changing a slotted set piece opens on its category and rarity. Untick to see every set instead. Stays as you leave it."
+text = "Changing a slotted set piece opens on its category and rarity. Untick to see every set instead. Stays as you leave it."
+
 [powers.stat_io]
 kind = "tooltip"
-sites = ["panels/powers.rs:4597"]
+sites = ["panels/powers.rs:4621"]
 placeholders = ["{stat}"]
 original = "{stat} IO"
 text = "{stat} IO"
 
 [powers.any_category]
 kind = "placeholder"
-sites = ["panels/powers.rs:4832"]
+sites = ["panels/powers.rs:4856"]
 original = "Any category"
 text = "Any category"
 
 [powers.any_rarity]
 kind = "placeholder"
-sites = ["panels/powers.rs:4847"]
+sites = ["panels/powers.rs:4871"]
 original = "Any rarity"
 text = "Any rarity"
 
 [powers.any_size]
 kind = "placeholder"
-sites = ["panels/powers.rs:4863"]
+sites = ["panels/powers.rs:4887"]
 original = "Any size"
 text = "Any size"
 
 [powers.any_bonus]
 kind = "placeholder"
-sites = ["panels/powers.rs:4878"]
+sites = ["panels/powers.rs:4902"]
 original = "Any bonus"
 text = "Any bonus"
 
 [powers.showing_total_of_all_offered_sets]
 kind = "hint"
-sites = ["panels/powers.rs:4964"]
+sites = ["panels/powers.rs:4988"]
 placeholders = ["{all_offered}", "{total}"]
 original = "Showing {total} of {all_offered} sets — "
 text = "Showing {total} of {all_offered} sets — "
 
 [powers.show_all]
 kind = "hint"
-sites = ["panels/powers.rs:4971"]
+sites = ["panels/powers.rs:4995"]
 original = "Show all"
 text = "Show all"
 
 [powers.no_io_set_matches_these_filters]
 kind = "hint"
-sites = ["panels/powers.rs:4983"]
+sites = ["panels/powers.rs:5007"]
 original = "No IO set matches these filters. Clear one to widen the list."
 text = "No IO set matches these filters. Clear one to widen the list."
 
+[powers.show_this_set_s_bonuses]
+kind = "tooltip"
+sites = ["panels/powers.rs:5050"]
+original = "Show this set's bonuses"
+text = "Show this set's bonuses"
+
 [powers.item_title]
 kind = "tooltip"
-sites = ["panels/powers.rs:5424"]
+sites = ["panels/powers.rs:5454"]
 placeholders = ["{item_title}"]
 original = "{item_title}"
 text = "{item_title}"
 
 [powers.stat_tier]
 kind = "tooltip"
-sites = ["panels/powers.rs:5543"]
+sites = ["panels/powers.rs:5573"]
 placeholders = ["{stat}", "{tier}"]
 original = "{stat} {tier}"
 text = "{stat} {tier}"
 
 [powers.power_active_counted_in_totals]
 kind = "tooltip"
-sites = ["panels/powers.rs:6020"]
+sites = ["panels/powers.rs:6050"]
 original = "Power active, counted in totals"
 text = "Power active, counted in totals"
 
 [powers.power_inactive_not_counted]
 kind = "tooltip"
-sites = ["panels/powers.rs:6021"]
+sites = ["panels/powers.rs:6051"]
 original = "Power inactive, not counted"
 text = "Power inactive, not counted"
 
 [powers.summoned_aura_counted]
 kind = "tooltip"
-sites = ["panels/powers.rs:6022"]
+sites = ["panels/powers.rs:6052"]
 original = "Summoned aura counted"
 text = "Summoned aura counted"
 
 [powers.summoned_aura_not_counted]
 kind = "tooltip"
-sites = ["panels/powers.rs:6023"]
+sites = ["panels/powers.rs:6053"]
 original = "Summoned aura not counted"
 text = "Summoned aura not counted"
 
@@ -2065,28 +2168,40 @@ sites = ["panels/set_bonus_finder.rs:330"]
 original = "Finder view"
 text = "Finder view"
 
+[set_bonus_finder.every_set_bonus_in_the_dataset]
+kind = "tooltip"
+sites = ["panels/set_bonus_finder.rs:335"]
+original = "Every set bonus in the dataset, searched by what it grants"
+text = "Every set bonus in the dataset, searched by what it grants"
+
+[set_bonus_finder.where_in_this_build_a_set]
+kind = "tooltip"
+sites = ["panels/set_bonus_finder.rs:343"]
+original = "Where in this build a set with these bonuses could go"
+text = "Where in this build a set with these bonuses could go"
+
 [set_bonus_finder.add_a_bonus]
 kind = "placeholder"
-sites = ["panels/set_bonus_finder.rs:629"]
+sites = ["panels/set_bonus_finder.rs:631"]
 original = "Add a bonus…"
 text = "Add a bonus…"
 
 [set_bonus_finder.no_power_in_this_build_can]
 kind = "hint"
-sites = ["panels/set_bonus_finder.rs:699"]
+sites = ["panels/set_bonus_finder.rs:701"]
 original = "No power in this build can take a set with those bonuses."
 text = "No power in this build can take a set with those bonuses."
 
 [set_bonus_finder.badge_title]
 kind = "tooltip"
-sites = ["panels/set_bonus_finder.rs:822"]
+sites = ["panels/set_bonus_finder.rs:824"]
 placeholders = ["{badge_title}"]
 original = "{badge_title}"
 text = "{badge_title}"
 
 [set_bonus_finder.pvp_zones_only]
 kind = "tooltip"
-sites = ["panels/set_bonus_finder.rs:940"]
+sites = ["panels/set_bonus_finder.rs:942"]
 original = "PvP zones only"
 text = "PvP zones only"
 

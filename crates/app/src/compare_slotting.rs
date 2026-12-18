@@ -734,12 +734,14 @@ fn CompareCopyRow(
                     button {
                         class: "cmp-btn",
                         r#type: "button",
+                        title: "Duplicate this configuration",
                         onclick: duplicate,
                         "Copy"
                     }
                     button {
                         class: "cmp-btn cmp-btn--apply",
                         r#type: "button",
+                        title: "Apply this slotting to the build (one undo step)",
                         onclick: apply,
                         "Apply"
                     }
@@ -747,7 +749,7 @@ fn CompareCopyRow(
                         button {
                             class: "cmp-btn cmp-btn--remove",
                             r#type: "button",
-                            "aria-label": "Remove this configuration",
+                            title: "Remove this configuration",
                             onclick: remove,
                             "✕"
                         }
