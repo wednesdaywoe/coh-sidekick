@@ -325,4 +325,15 @@ mod tests {
         // Axis 0 at 12 o'clock: (0, −10). Axis 1 of two at 180°: straight down, (0, +10).
         assert_eq!(polygon_points(&points), "0.0,-10.0 0.0,10.0");
     }
+
+    #[test]
+    fn radar_points_over_no_axes_and_one_are_no_panic() {
+        // The gate refuses panels under three stats, but the geometry is pure: an empty
+        // roster must not divide by zero, and a single axis — a line, not a shape — still
+        // stands at 12 o'clock rather than at an invented angle.
+        assert!(radar_points(&[], 100.0, 100.0, 50.0).is_empty());
+        let point = radar_points(&[0.5], 100.0, 100.0, 50.0)[0];
+        assert!((point.x - 100.0).abs() < 1e-9);
+        assert!((point.y - 75.0).abs() < 1e-9);
+    }
 }
