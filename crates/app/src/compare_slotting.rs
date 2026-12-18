@@ -460,7 +460,7 @@ fn CompareSlottingBody(database: Db) -> Element {
         return rsx! {
             div { class: "cmp-slotting cmp-slotting--empty",
                 {selector}
-                p { class: "hint", "Pick a power to compare slotting configurations for it." }
+                p { class: "hint", "No power selected." }
             }
         };
     };
@@ -734,14 +734,12 @@ fn CompareCopyRow(
                     button {
                         class: "cmp-btn",
                         r#type: "button",
-                        title: "Duplicate this configuration",
                         onclick: duplicate,
                         "Copy"
                     }
                     button {
                         class: "cmp-btn cmp-btn--apply",
                         r#type: "button",
-                        title: "Apply this slotting to the build (one undo step)",
                         onclick: apply,
                         "Apply"
                     }
@@ -749,7 +747,7 @@ fn CompareCopyRow(
                         button {
                             class: "cmp-btn cmp-btn--remove",
                             r#type: "button",
-                            title: "Remove this configuration",
+                            "aria-label": "Remove this configuration",
                             onclick: remove,
                             "✕"
                         }
@@ -834,8 +832,8 @@ fn CompareSlotCell(
             let name = crate::naming::enhancement_name(&piece).to_string();
             let qualifiers = crate::naming::enhancement_qualifiers(&piece).join(", ");
             let title = match qualifiers.is_empty() {
-                true => format!("{name} — right-click to remove"),
-                false => format!("{name} ({qualifiers}) — right-click to remove"),
+                true => name.clone(),
+                false => format!("{name} ({qualifiers})"),
             };
             rsx! {
                 div { class: "enhancement-slot",
@@ -870,7 +868,7 @@ fn CompareSlotCell(
                 button {
                     class: "slot-cell slot-cell--empty",
                     r#type: "button",
-                    title: "Slot {slot_index + 1} — click to add an enhancement",
+                    "aria-label": "Slot {slot_index + 1}",
                     onclick: open_picker,
                     oncontextmenu: move |evt: Event<MouseData>| evt.prevent_default(),
                     "{slot_index + 1}"

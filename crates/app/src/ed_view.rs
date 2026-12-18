@@ -194,13 +194,6 @@ impl EdValue {
             EdValue::Both => "Both",
         }
     }
-    pub fn title(self) -> &'static str {
-        match self {
-            EdValue::Counted => "What ED lets count — what the build gets",
-            EdValue::Slotted => "What the slots add up to, before ED",
-            EdValue::Both => "Both numbers on one line",
-        }
-    }
 }
 
 /// One line per aspect: a bar with the ED steps marked, slotted against what counts, and how
@@ -237,7 +230,6 @@ pub fn EdBreakdown(rows: Vec<AspectBreakdown>, #[props(default)] switch: bool) -
                                 "damage-metric__choice"
                             },
                             "aria-checked": mode() == choice,
-                            title: choice.title(),
                             onclick: move |_| mode.set(choice),
                             "{choice.label()}"
                         }
@@ -265,7 +257,6 @@ fn EdRow(row: AspectBreakdown, value: EdValue) -> Element {
     rsx! {
         div {
             class: "ed-row {bar_class(row.stage)}",
-            title: "{aspect_label(row.aspect)}: {words}",
             div { class: "ed-row__head",
                 span { class: "ed-row__name", {aspect_label(row.aspect)} }
                 span { class: "ed-row__values",
@@ -351,14 +342,13 @@ pub fn EdPreviewStrip(now: Vec<AspectBreakdown>, after: Vec<AspectBreakdown>) ->
                     let will_value = will.as_ref().map_or(0.0, |row| row.counted);
                     let shown = will.as_ref().or(was.as_ref());
                     let stage = shown.map_or(0, |row| row.stage);
-                    let words = shown.map_or_else(|| stage_label(0).to_string(), stage_words);
                     let label = aspect_label(aspect);
                     let short = crate::naming::stat_abbreviation(&label).to_string();
                     rsx! {
                         span {
                             key: "{aspect}",
                             class: "picker-preview__aspect",
-                            title: "{label}: {words}",
+                            title: "{label}",
                             span { class: "picker-preview__name", "{short}" }
                             " {percent(was_value)}"
                             if (will_value - was_value).abs() > 0.000_5 {

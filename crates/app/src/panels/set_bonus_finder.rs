@@ -332,7 +332,6 @@ fn SetBonusFinderBody(database: Option<Db>) -> Element {
                         class: option_class(FinderView::BySet),
                         role: "radio",
                         "aria-checked": view() == FinderView::BySet,
-                        title: "Every set bonus in the dataset, searched by what it grants",
                         onclick: move |_| view.set(FinderView::BySet),
                         "By set"
                     }
@@ -340,7 +339,6 @@ fn SetBonusFinderBody(database: Option<Db>) -> Element {
                         class: option_class(FinderView::ByPower),
                         role: "radio",
                         "aria-checked": view() == FinderView::ByPower,
-                        title: "Where in this build a set with these bonuses could go",
                         onclick: move |_| view.set(FinderView::ByPower),
                         "By power"
                     }
@@ -529,9 +527,7 @@ fn BySetView(database: Option<Db>) -> Element {
             }
 
             if picked_section.is_none() {
-                div { class: "bonus-finder__empty",
-                    "Pick an effect to search every set bonus in the dataset."
-                }
+                div { class: "bonus-finder__empty", "No effect chosen." }
             } else if results.is_empty() {
                 div { class: "bonus-finder__empty", "No set bonus matches those filters." }
             } else {
@@ -649,7 +645,7 @@ fn ByPowerView(database: Option<Db>) -> Element {
                     title: if tracked_ids.is_empty() {
                         "Track a stat in a stats panel first"
                     } else {
-                        "Look for every stat you track"
+                        ""
                     },
                     onclick: move |_| {
                         let ids = tracked.0.read().clone();
@@ -682,7 +678,6 @@ fn ByPowerView(database: Option<Db>) -> Element {
                                 button {
                                     class: "picker-chip is-on",
                                     r#type: "button",
-                                    title: "Stop looking for this bonus",
                                     onclick: {
                                         let id = id.clone();
                                         move |_| chosen.with_mut(|list| list.retain(|kept| kept != &id))
@@ -698,9 +693,7 @@ fn ByPowerView(database: Option<Db>) -> Element {
                 }
             }
             if chosen_now.is_empty() {
-                div { class: "bonus-finder__empty",
-                    "Choose a bonus, or use the stats you track, to see where in this build a set granting it could go."
-                }
+                div { class: "bonus-finder__empty", "No bonus chosen." }
             } else if shown.is_empty() {
                 div { class: "bonus-finder__empty",
                     "No power in this build can take a set with those bonuses."

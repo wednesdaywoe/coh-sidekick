@@ -243,8 +243,6 @@ pub struct SlotTooltipTarget {
     /// The slots to grade the set bonuses against in place of the live power's. The picker
     /// passes its destination's, because a Compare row's slots are not the build's.
     pub slots: Option<Vec<Option<coh_data::Enhancement>>>,
-    /// The closing line: what a click does where the tooltip was raised.
-    pub hint: &'static str,
 }
 
 /// Context handle for the hovered-slot tooltip, provided once at the shell root (like
@@ -933,7 +931,6 @@ pub fn SlotTooltipHost(database: Db) -> Element {
                 }
                 }
             }
-            div { class: "slot-tooltip-hint", "{target.hint}" }
         }
     }
 }
@@ -1002,7 +999,6 @@ fn FilterSelect(
         select {
             class: if selected.is_some() { "select-compact picker-filter-select is-on" } else { "select-compact picker-filter-select" },
             aria_label: "{label}",
-            title: "{label}",
             value: selected.clone().unwrap_or_default(),
             onchange: move |evt: Event<FormData>| {
                 let chosen = evt.value();
@@ -3945,7 +3941,6 @@ fn EnhancementSlot(
                                 anchor_x: point.x,
                                 anchor_y: point.y,
                                 slots: None,
-                                hint: "Right-click to remove",
                             }));
                         }
                     },
@@ -4440,15 +4435,6 @@ fn EnhancementPickerModal(
                                 (false, true) => "picker-control picker-control-over",
                                 (false, false) => "picker-control",
                             },
-                            title: if craft_over_level {
-                                format!("Craft level {} is above this character's level {character_level} — Level Up mode won't raise it further", io_level())
-                            } else if craft_ceiling < band_top {
-                                format!("Crafting level for IOs. Level Up mode caps it at this character's level ({craft_ceiling}).")
-                            } else {
-                                format!(
-                                    "Crafting level for IOs ({band_floor}–{band_top}). Higher = stronger, but exemplaring below it disables the IO."
-                                )
-                            },
                             span { class: "picker-control-label", "Lv" }
                             button {
                                 class: "picker-step",
@@ -4480,8 +4466,6 @@ fn EnhancementPickerModal(
                         }
                         label {
                             class: "picker-toggle",
-                            title: "Attuned IOs scale with your current level, and are never lost \
-                                    when exemplaring.",
                             input {
                                 r#type: "checkbox",
                                 checked: attuned(),
@@ -4496,8 +4480,6 @@ fn EnhancementPickerModal(
                         if let (true, Some(band)) = (relative_axis, relative_band.filter(|b| !b.is_even_only())) {
                             div {
                                 class: "picker-control",
-                                title: "Relative level ({band.min} to +{band.max}): shifts the \
-                                        enhancement relative to the character level.",
                                 span { class: "picker-control-label", "Rel" }
                                 button {
                                     class: "picker-step",
@@ -4519,7 +4501,6 @@ fn EnhancementPickerModal(
                         } else if !relative_axis {
                             div {
                                 class: "picker-control",
-                                title: "Catalyst boosters (+0 to +5) combined into an IO.",
                                 span { class: "picker-control-label", "Boost" }
                                 button {
                                     class: "picker-step",
@@ -4544,10 +4525,6 @@ fn EnhancementPickerModal(
                         // held, so the box always says what the next click will do.
                         label {
                             class: if sticky() || shift_held() || !queue.read().is_empty() { "picker-toggle picker-toggle-on" } else { "picker-toggle" },
-                            title: "Mark several enhancements, then slot them all at once. Stays on for \
-                                    every power until you untick it. Clicking an IO, special or origin \
-                                    enhancement again marks another copy; right-click takes one off. A drag \
-                                    across a set marks the range; holding Shift marks without this toggle.",
                             input {
                                 r#type: "checkbox",
                                 checked: sticky() || shift_held() || !queue.read().is_empty(),
@@ -4567,8 +4544,6 @@ fn EnhancementPickerModal(
                         }
                         label {
                             class: if filter_to_piece() { "picker-toggle picker-toggle-on" } else { "picker-toggle" },
-                            title: "Changing a slotted set piece opens on its category and rarity. Untick to \
-                                    see every set instead. Stays as you leave it.",
                             input {
                                 r#type: "checkbox",
                                 checked: filter_to_piece(),
@@ -4905,7 +4880,6 @@ fn EnhancementPickerModal(
                                             button {
                                                 class: if procs_only() { "picker-chip is-on" } else { "picker-chip" },
                                                 aria_pressed: "{procs_only()}",
-                                                title: "Only proc pieces, from the sets that carry one",
                                                 onclick: move |_| {
                                                     let next = !*procs_only.peek();
                                                     procs_only.set(next);
@@ -4920,9 +4894,9 @@ fn EnhancementPickerModal(
                                                 aria_pressed: "{tracked_only()}",
                                                 disabled: tracked_count.is_none() && !tracked_only(),
                                                 title: if tracked_count.is_some() {
-                                                    "Only sets with a bonus to a stat you track"
+                                                    ""
                                                 } else {
-                                                    "Track a stat in a stats panel first; this then shows only the sets with a bonus to it"
+                                                    "Track a stat in a stats panel first"
                                                 },
                                                 onclick: move |_| {
                                                     let next = !*tracked_only.peek();
@@ -4941,7 +4915,6 @@ fn EnhancementPickerModal(
                                             select {
                                                 class: "select-compact picker-filter-select",
                                                 aria_label: "Sort the sets",
-                                                title: "Sort the sets",
                                                 value: set_sort().token(),
                                                 onchange: move |evt: Event<FormData>| {
                                                     set_sort.set(crate::picker_sets::SetSort::from_token(&evt.value()));
@@ -4992,13 +4965,6 @@ fn EnhancementPickerModal(
                                                     onclick: clear_all_filters,
                                                     "Show all"
                                                 }
-                                            }
-                                        }
-                                        // The old planner filtered by bonus here; this one starts
-                                        // from the stats panel, so say so where people look.
-                                        if tracked_stats.0.read().is_empty() && !visible.is_empty() {
-                                            div { class: "picker-hint",
-                                                "Click or tap a stat in a stats panel to track it, and every set with a bonus to it is highlighted here."
                                             }
                                         }
                                         if visible.is_empty() {
@@ -5052,7 +5018,6 @@ fn EnhancementPickerModal(
                                                         r#type: "button",
                                                         class: "picker-set-name",
                                                         aria_expanded: "{bonus_set().as_deref() == Some(offer.id)}",
-                                                        title: "Show this set's bonuses",
                                                         onclick: {
                                                             let id = offer.id.to_string();
                                                             move |_| {
@@ -5066,9 +5031,6 @@ fn EnhancementPickerModal(
                                                         if offer.off_size {
                                                             span {
                                                                 class: "picker-set-size",
-                                                                title: "{offer.set.pieces.len()}-piece \
-                                                                        set, the full set fits in \
-                                                                        {offer.set.pieces.len()} slots",
                                                                 "{offer.set.pieces.len()}pc"
                                                             }
                                                         }
@@ -5164,16 +5126,11 @@ fn EnhancementPickerModal(
                                                                             move |evt: Event<PointerData>| {
                                                                                 if evt.pointer_type() == "mouse" {
                                                                                     hovered.set(Some(pick.clone()));
-                                                                                    let hint = if marking() {
-                                                                                        "Click to mark · drag to mark several"
-                                                                                    } else {
-                                                                                        "Click to slot · drag to mark several"
-                                                                                    };
                                                                                     let point = evt.client_coordinates();
                                                                                     if let Some(target) = piece_tooltip(
                                                                                         &database, &pick, defaults, &session,
                                                                                         &powerset_id, &power_id, &slots,
-                                                                                        (point.x, point.y), hint,
+                                                                                        (point.x, point.y),
                                                                                     ) {
                                                                                         tip.set(Some(target));
                                                                                     }
@@ -5225,7 +5182,7 @@ fn EnhancementPickerModal(
                                                                                 let target = piece_tooltip(
                                                                                     &database, &pick, defaults, &session,
                                                                                     &powerset_id, &power_id, &slots,
-                                                                                    (point.x, point.y), "Let go to close",
+                                                                                    (point.x, point.y),
                                                                                 );
                                                                                 let held_pick = pick.clone();
                                                                                 spawn(async move {
@@ -5766,7 +5723,6 @@ fn EnhancementPickerModal(
                         button {
                             class: "picker-clear picker-move",
                             r#type: "button",
-                            title: "Move this slot, and what it holds, to another power: choose the power next",
                             onclick: {
                                 let database = database.clone();
                                 let powerset_id = powerset_id.clone();
@@ -6632,7 +6588,6 @@ fn piece_tooltip(
     power_id: &str,
     slots: &[Option<coh_data::Enhancement>],
     (anchor_x, anchor_y): (f64, f64),
-    hint: &'static str,
 ) -> Option<SlotTooltipTarget> {
     Some(SlotTooltipTarget {
         enhancement: build_queued_pick(database, pick, defaults, session)?,
@@ -6641,7 +6596,6 @@ fn piece_tooltip(
         anchor_x,
         anchor_y,
         slots: Some(slots.to_vec()),
-        hint,
     })
 }
 

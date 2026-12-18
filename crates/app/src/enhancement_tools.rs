@@ -440,14 +440,9 @@ fn EnhancementToolsBody(database: Option<Db>) -> Element {
 
     rsx! {
         div { class: "enh-tools",
-            p { class: "enh-tools__lede",
-                "Each switch edits one thing about every enhancement in the build. \
-                 Leave one off and that part of the build is untouched. Apply is one undo."
-            }
-
             ToolRow {
                 label: "Craft level",
-                description: "Every non-attuned IO, common or set. A set piece lands inside its own set's level range — a level-50 piece of a set that stops at 30 is not an item.",
+                description: "Non-attuned IOs only.",
                 enabled: craft_level_on(),
                 on_toggle: move |on| craft_level_on.set(on),
                 changed: touched().craft_level,
@@ -470,7 +465,7 @@ fn EnhancementToolsBody(database: Option<Db>) -> Element {
 
             ToolRow {
                 label: "Attune every set piece",
-                description: "What a catalyst does: the piece scales with your level instead of a fixed one. It also takes the piece's craft level and any boosters already in it, so those are cleared here too.",
+                description: "One catalyst per piece; clears craft level and boosters.",
                 enabled: attune_on(),
                 on_toggle: move |on| attune_on.set(on),
                 changed: touched().attuned,
@@ -479,7 +474,7 @@ fn EnhancementToolsBody(database: Option<Db>) -> Element {
 
             ToolRow {
                 label: "Enhancement boosters",
-                description: "Applied to every IO that can take one. Attuned pieces and pure procs cannot — an attuned piece burns its boosters, and a proc has no magnitude to raise.",
+                description: "Not for attuned pieces or pure procs.",
                 enabled: booster_on(),
                 on_toggle: move |on| booster_on.set(on),
                 changed: touched().booster,
@@ -505,7 +500,7 @@ fn EnhancementToolsBody(database: Option<Db>) -> Element {
                 Some(band) => rsx! {
                     ToolRow {
                         label: "Relative level",
-                        description: "Origin and special enhancements — how far above or below your combat level they sit. This fork attenuates to {band.min} and rewards to +{band.max}.",
+                        description: "Origin and special enhancements, {band.min} to +{band.max}.",
                         enabled: relative_on(),
                         on_toggle: move |on| relative_on.set(on),
                         changed: touched().relative_level,
@@ -527,8 +522,7 @@ fn EnhancementToolsBody(database: Option<Db>) -> Element {
                 },
                 None => rsx! {
                     p { class: "enh-tools__absent",
-                        "This fork applies no penalty or bonus for an enhancement's level relative to \
-                         yours, so there is nothing to set for origin and special enhancements."
+                        "This fork has no relative-level penalty or bonus."
                     }
                 },
             }
@@ -536,9 +530,9 @@ fn EnhancementToolsBody(database: Option<Db>) -> Element {
             div { class: "enh-tools__actions",
                 span { class: "enh-tools__verdict",
                     if nothing_enabled {
-                        "Switch something on."
+                        "No changes selected."
                     } else if nothing_to_do {
-                        "The build is already like this."
+                        "No changes."
                     } else if touched().edits() == 1 {
                         "1 change across the build."
                     } else {

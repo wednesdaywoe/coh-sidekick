@@ -373,12 +373,6 @@ impl ListOrder {
         }
     }
 
-    fn hint(self) -> &'static str {
-        match self {
-            ListOrder::BySet => "One row per thing to buy — for shopping",
-            ListOrder::ByPower => "Each power in level order, with what goes in it — for slotting",
-        }
-    }
 }
 
 /// One slotted piece as its group key and the row it opens.
@@ -1040,12 +1034,6 @@ impl ListTab {
         }
     }
 
-    fn hint(self) -> &'static str {
-        match self {
-            ListTab::List => "The pieces to buy, by set or by power",
-            ListTab::Materials => "The salvage and store currency the remaining pieces need",
-        }
-    }
 }
 
 /// The list's open state, held at the shell root for the containment reason every modal here
@@ -1208,7 +1196,6 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                 if !wanted.read().is_empty() {
                     div {
                         class: "enh-list__tally",
-                        title: "Estimated from recent Homecoming auction house sales",
                         span { class: "enh-list__tally-label", "Influence" }
                         match (&*prices.read(), cost()) {
                             (Some(Err(_)), _) => rsx! {
@@ -1291,7 +1278,6 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                             r#type: "button",
                             role: "tab",
                             "aria-selected": active_tab == option,
-                            title: "{option.hint()}",
                             onclick: move |_| {
                                 tab.set(option);
                                 copied.set(None);
@@ -1317,7 +1303,6 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                                     key: "{option.label()}",
                                     class: if order() == option { "seg active" } else { "seg" },
                                     r#type: "button",
-                                    title: "{option.hint()}",
                                     "aria-pressed": order() == option,
                                     onclick: move |_| {
                                         order.set(option);
@@ -1328,11 +1313,6 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                             }
                         }
 
-                        p { class: "enh-list__hint",
-                            "Click a row to mark one off; click it again to put it back. Ticks are "
-                            "saved with the build, and both orders share them."
-                        }
-
                         if let Some(Err(error)) = &*prices.read() {
                             p { class: "enh-list__status is-error",
                                 "Auction prices could not be loaded: {error}."
@@ -1340,8 +1320,7 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                         }
                         if let Some(cost) = cost() {
                             p { class: "enh-list__hint",
-                                "Influence is estimated from recent auction house sales, and covers "
-                                "set pieces, special enhancements, catalysts and boosters."
+                                "Influence is estimated from recent auction house sales."
                                 if cost.unpriced == 1 {
                                     " 1 item with no recent sales is not counted."
                                 } else if cost.unpriced > 1 {
@@ -1412,10 +1391,6 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                             }
                         }
 
-                        p { class: "enh-list__hint",
-                            "Click a material to cross off what you have ordered; click it again to "
-                            "put it back. Crosses are saved with the build."
-                        }
                     }
                 }
             }
@@ -1469,7 +1444,6 @@ fn ItemRow(
             button {
                 class: "enh-list__tick",
                 r#type: "button",
-                title: if done { "Put this row back on the list" } else { "Tick one off" },
                 onclick: move |_| {
                     if done {
                         on_clear.call((key.clone(), acquired));
@@ -1552,11 +1526,6 @@ fn MaterialChip(row: MaterialRow, on_cross: EventHandler<(String, bool, i64)>) -
         button {
             class: if done { "enh-list__material is-done" } else { "enh-list__material" },
             r#type: "button",
-            title: if done {
-                "Ordered — click to put it back on the list"
-            } else {
-                "Click to cross it off once you have ordered it"
-            },
             "aria-pressed": done,
             // The handler is called more than once, so it clones its own copy each time —
             // the same rule the piece rows' tick follows.
