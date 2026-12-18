@@ -191,7 +191,7 @@ pub fn StatGroup(panel: DashboardId) -> Element {
                             crate::panels::stats_config::OrganizerTarget::Panel(panel),
                         ))
                     },
-                    "Empty — add stats"
+                    "Add stats"
                 }
             }
             if radar_active {
@@ -251,7 +251,7 @@ pub fn StatGroup(panel: DashboardId) -> Element {
                             // unconditionally: in the hover card, or here where there is none.
                             span {
                                 class: "stat-label",
-                                title: if hover.is_none() { Some(track_hint(stat.label, is_tracked)) } else { None },
+                                title: if hover.is_none() { Some(stat.label.to_string()) } else { None },
                                 "{stat.label}"
                             }
                             // The hairline between the name and the number. A real element rather
@@ -323,15 +323,6 @@ pub(crate) fn resolve_cued(
         resolved.rule_of_five_capped = false;
     }
     resolved
-}
-
-/// What clicking a row does, named with the stat so a truncated label still reads in full.
-fn track_hint(label: &str, is_tracked: bool) -> String {
-    if is_tracked {
-        format!("{label} — tracked: the picker marks sets that boost it. Click to untrack.")
-    } else {
-        format!("{label} — click to track: the picker marks sets that boost it.")
-    }
 }
 
 /// What the row's tooltip says: the stat's own note (what the number was projected from, for the
@@ -415,7 +406,6 @@ document.querySelectorAll('.stat-tooltip').forEach(function (tip) {\
 pub fn StatTooltipHost(database: Option<Db>) -> Element {
     let hover = use_context::<StatHover>().0;
     let totals = use_context::<BuildTotals>().0;
-    let tracked = use_context::<TrackedStats>();
 
     use_effect(move || {
         if hover.read().is_some() {
@@ -439,11 +429,6 @@ pub fn StatTooltipHost(database: Option<Db>) -> Element {
     };
     let cues = cue_description(&resolved);
     let expandable = is_expandable(&breakdowns);
-    let hint = if tracked.contains(stat.id) {
-        "Tracked: the picker marks sets that boost it. Click to untrack."
-    } else {
-        "Click to track: the picker marks sets that boost it."
-    };
 
     rsx! {
         div {
@@ -468,12 +453,9 @@ pub fn StatTooltipHost(database: Option<Db>) -> Element {
                         show_key_heading: stat.ledger_keys.len() > 1,
                     }
                 }
-            } else if stat.ledger_keys.is_empty() {
-                div { class: "stat-tooltip-note", "Worked out from other stats rather than added up from sources." }
-            } else {
+            } else if !stat.ledger_keys.is_empty() {
                 div { class: "stat-tooltip-note", "Nothing in this build adds to it." }
             }
-            div { class: "stat-tooltip-hint", "{hint}" }
         }
     }
 }

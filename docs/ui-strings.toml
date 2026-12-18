@@ -1477,16 +1477,9 @@ sites = ["panels/detailed_totals.rs:411"]
 original = "Detailed Totals"
 text = "Detailed Totals"
 
-[detailed_totals.stat_label]
-kind = "tooltip"
-sites = ["panels/detailed_totals.rs:599"]
-placeholders = ["{stat.label}"]
-original = "{stat.label}"
-text = "{stat.label}"
-
 [detailed_totals.group_label_share_100_0_0]
 kind = "tooltip"
-sites = ["panels/detailed_totals.rs:710"]
+sites = ["panels/detailed_totals.rs:704"]
 placeholders = ["{group.label()}", "{share * 100.0:.0}"]
 original = "{group.label()}: {share * 100.0:.0}%"
 text = "{group.label()}: {share * 100.0:.0}%"
@@ -2053,11 +2046,11 @@ placeholders = ["{panel_name}"]
 original = "Display for {panel_name}"
 text = "Display for {panel_name}"
 
-[stats.empty_add_stats]
+[stats.add_stats]
 kind = "hint"
 sites = ["panels/stats.rs:194"]
-original = "Empty — add stats"
-text = "Empty — add stats"
+original = "Add stats"
+text = "Add stats"
 
 [stats_config.dashboard]
 kind = "tooltip"
@@ -2065,55 +2058,43 @@ sites = ["panels/stats_config.rs:89"]
 original = "Dashboard"
 text = "Dashboard"
 
-[stats_config.split_the_stats_shown_into_one]
-kind = "tooltip"
-sites = ["panels/stats_config.rs:195"]
-original = "Split the stats shown into one panel per category"
-text = "Split the stats shown into one panel per category"
-
-[stats_config.rename_this_panel]
-kind = "tooltip"
-sites = ["panels/stats_config.rs:316"]
-original = "Rename this panel"
-text = "Rename this panel"
-
 [stats_config.delete_name]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:331"]
+sites = ["panels/stats_config.rs:329"]
 placeholders = ["{name}"]
 original = "Delete {name}"
 text = "Delete {name}"
 
 [stats_config.delete_this_panel_its_stats_go]
 kind = "tooltip"
-sites = ["panels/stats_config.rs:332"]
+sites = ["panels/stats_config.rs:330"]
 original = "Delete this panel, its stats go back to the list below"
 text = "Delete this panel, its stats go back to the list below"
 
 [stats_config.move_stat_label_up]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:404"]
+sites = ["panels/stats_config.rs:402"]
 placeholders = ["{stat.label}"]
 original = "Move {stat.label} up"
 text = "Move {stat.label} up"
 
 [stats_config.move_stat_label_down]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:412"]
+sites = ["panels/stats_config.rs:410"]
 placeholders = ["{stat.label}"]
 original = "Move {stat.label} down"
 text = "Move {stat.label} down"
 
 [stats_config.remove_stat_label]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:419"]
+sites = ["panels/stats_config.rs:417"]
 placeholders = ["{stat.label}"]
 original = "Remove {stat.label}"
 text = "Remove {stat.label}"
 
 [stats_config.toggle_every_section_title_stat]
 kind = "aria-label"
-sites = ["panels/stats_config.rs:464"]
+sites = ["panels/stats_config.rs:462"]
 placeholders = ["{section.title()}"]
 original = "Toggle every {section.title()} stat"
 text = "Toggle every {section.title()} stat"

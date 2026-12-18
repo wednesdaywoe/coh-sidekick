@@ -292,7 +292,7 @@ pub fn KeyStatChooser() -> Element {
         section { class: "mobile-sheet__panel key-stats-chooser",
             h3 { class: "popover-inline__title", "Top of the screen" }
             if archetype.is_none() {
-                p { class: "key-stats-chooser__note", "Choose an archetype to change these." }
+                p { class: "key-stats-chooser__note", "No archetype chosen." }
             }
             for (at, current) in rows.into_iter().enumerate() {
                 label { key: "{at}", class: "key-stats-chooser__row",
