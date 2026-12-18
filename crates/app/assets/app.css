@@ -5008,6 +5008,13 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   background: var(--surface-panel);
 }
 .stat-display-option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+/* The separator between the display trio and the shape pair: the two controls answer different
+   questions — whether a chart shows, and which chart — and five identical buttons in a row
+   would read as one quintet. */
+.stat-display-sep {
+  align-self: stretch; width: 1px; margin: 1px 4px;
+  background: var(--seam-raised);
+}
 
 /* Per-row bars, reusing the Detailed Totals grammar: a capped stat fills toward its ceiling,
    an uncapped one is relative to the largest like stat in the panel, and the capped track
@@ -5108,6 +5115,54 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   color: var(--surface-app);
   background: var(--stat-special);
   vertical-align: 1px;
+}
+
+/* The radar shape (stat-radar): one vertex per stat against the panel's shared cap, in
+   pr-radar's grammar — rings, axis lines, shape polygon — with the rows' own hue and the
+   dotted at-cap vocabulary. Spans the group's width the way the display switch does: it is
+   the whole body's chart, not one column's row. */
+.stat-radar { grid-column: 1 / -1; }
+.stat-radar__svg {
+  display: block; width: 100%; max-width: 400px; height: auto;
+  margin: 0 auto;
+}
+.stat-radar__ring { fill: none; stroke: var(--seam-raised); stroke-width: 1; }
+/* The cap ring is the one ring that is a number the game states, so it draws dashed and in
+   ink rather than seam. */
+.stat-radar__ring--cap { stroke: var(--text-dim); stroke-dasharray: 3 3; }
+.stat-radar__axis { stroke: var(--seam-raised); stroke-width: 1; }
+.stat-radar__shape {
+  fill: color-mix(in srgb, var(--stat-hue, var(--text-dim)) 22%, transparent);
+  stroke: var(--stat-hue, var(--text-dim));
+  stroke-width: 1.5; stroke-linejoin: round;
+}
+/* The invisible hit disc: pointer-events all, so a 9-unit target needs no paint of its own. */
+.stat-radar__hit { fill: none; pointer-events: all; }
+.stat-radar__dot { fill: var(--stat-hue, var(--text-dim)); }
+/* Hollow: the stat read negative and pinned at the centre, where a filled dot would claim
+   ground the number does not have. */
+.stat-radar__dot--hollow {
+  fill: none;
+  stroke: var(--stat-hue, var(--text-dim));
+  stroke-width: 1.5;
+}
+/* The at-cap mark, in the rows' dotted vocabulary (`.stat-value.is-at-cap`): a dashed ring
+   around the vertex that landed ON the cap ring — clamped there, the number keeps climbing. */
+.stat-radar__dot-cap {
+  fill: none;
+  stroke: var(--stat-hue, var(--text-dim));
+  stroke-width: 1.25; stroke-dasharray: 2 2;
+}
+.stat-radar__label { fill: var(--text-dim); font-size: 10px; }
+.stat-radar__value {
+  fill: var(--stat-hue, var(--text-dim));
+  font-family: var(--font-data); font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-radar__caption {
+  margin: 2px 0 0; text-align: center;
+  color: var(--text-faint);
+  font-family: var(--font-chrome); font-size: 10.5px; letter-spacing: 0.02em;
 }
 
 /* A group with every stat switched off. The empty state is the control that refills it — an

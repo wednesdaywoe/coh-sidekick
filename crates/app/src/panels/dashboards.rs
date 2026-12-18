@@ -72,6 +72,29 @@ impl StatDisplay {
     }
 }
 
+/// How a panel [`radar_ok`] admits draws its graphs: per-row bars (the default, and the only
+/// shape a refused panel can have), or one radar against the panel's shared cap. A shape beside
+/// [`StatDisplay`] rather than a fourth display mode: display says whether numbers and a chart
+/// show, shape says WHICH chart — folding radar in would fork what Both means.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum StatShape {
+    #[default]
+    Bars,
+    Radar,
+}
+
+impl StatShape {
+    pub const ALL: [StatShape; 2] = [StatShape::Bars, StatShape::Radar];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            StatShape::Bars => "Bars",
+            StatShape::Radar => "Radar",
+        }
+    }
+}
+
 /// One user-built panel: what it is called, how it draws, and the stats it holds in the order
 /// it holds them.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -83,6 +106,9 @@ pub struct DashboardPanel {
     /// A `Vec` rather than a set, because the order is the user's and a set would not keep it.
     pub stats: Vec<&'static str>,
     pub display: StatDisplay,
+    /// Which chart the graph modes draw, where [`radar_ok`] admits one; persisted like
+    /// `display`, so a Radar choice survives a reload the way the mode does.
+    pub shape: StatShape,
 }
 
 /// Every panel the user has, plus the counter that mints the next one.
@@ -156,6 +182,20 @@ impl Dashboards {
     pub fn set_display(&mut self, id: DashboardId, display: StatDisplay) {
         if let Some(panel) = self.panels.iter_mut().find(|panel| panel.id == id) {
             panel.display = display;
+        }
+    }
+
+    /// Which chart shape a panel's graphs draw; an unknown id falls back to bars, the fresh
+    /// default. A shape the panel's composition does not admit is inert — [`radar_ok`] decides
+    /// at draw time whether a stored Radar may draw, so a stat dragged in after the choice only
+    /// ever downgrades the drawing, never the document.
+    pub fn shape_of(&self, id: DashboardId) -> StatShape {
+        self.panel(id).map_or(StatShape::Bars, |panel| panel.shape)
+    }
+
+    pub fn set_shape(&mut self, id: DashboardId, shape: StatShape) {
+        if let Some(panel) = self.panels.iter_mut().find(|panel| panel.id == id) {
+            panel.shape = shape;
         }
     }
 
@@ -290,6 +330,7 @@ impl Dashboards {
             name: format!("{DEFAULT_NAME} {}", id.0),
             stats: Vec::new(),
             display: StatDisplay::Numbers,
+            shape: StatShape::Bars,
         });
         id
     }
@@ -357,6 +398,7 @@ impl Dashboards {
                 name: section.title().to_string(),
                 stats,
                 display: StatDisplay::Numbers,
+                shape: StatShape::Bars,
             });
         }
     }
@@ -377,6 +419,35 @@ impl Dashboards {
     //
     // To make roster order user-settable, give the organizer (panels/stats_config.rs) a drag on
     // the CARD the way it already has one on the rows, and write through it.
+}
+
+/// Whether a panel's stats can share one radar: every id resolves, all of them carry one
+/// family, one format and one REAL cap, and there are at least three axes — one or two are a
+/// point or a line, not a shape.
+///
+/// Composition, not a section list: today it admits Defense (11 × Percent·DefenseSoftcap) and
+/// Resistance (8 × Percent·ResistanceCap), and refuses Status Protection (Magnitude·None) and
+/// the mez-duration sections (lower is better — a radar would invert what the number means)
+/// without naming any of them. A panel that fails keeps bars; a Radar shape stored on it is
+/// inert until its composition changes, which is the downgrade [`Self::shape_of`] names.
+pub fn radar_ok(stats: &[&'static str]) -> bool {
+    if stats.len() < 3 {
+        return false;
+    }
+    let defs: Vec<&StatDef> = stats
+        .iter()
+        .filter_map(|id| stat_registry::by_id(id))
+        .collect();
+    if defs.len() != stats.len() {
+        return false;
+    }
+    let first = defs[0];
+    defs.iter().all(|stat| {
+        stat.family == first.family
+            && stat.format == first.format
+            && stat.cap == first.cap
+            && stat.cap != stat_registry::StatCap::None
+    })
 }
 
 /// Every surface that exists right now: the fixed six, with the user's panels between
@@ -454,6 +525,8 @@ pub struct StoredDashboard {
     pub stats: Vec<String>,
     #[serde(default)]
     pub display: StatDisplay,
+    #[serde(default)]
+    pub shape: StatShape,
 }
 
 /// The roster as it is written to storage.
@@ -517,6 +590,7 @@ impl From<StoredDashboards> for Dashboards {
                 },
                 stats,
                 display: panel.display,
+                shape: panel.shape,
             });
         }
 
@@ -540,6 +614,7 @@ impl From<Dashboards> for StoredDashboards {
                     name: panel.name,
                     stats: panel.stats.into_iter().map(str::to_string).collect(),
                     display: panel.display,
+                    shape: panel.shape,
                 })
                 .collect(),
         }
@@ -658,12 +733,14 @@ mod tests {
                         .map(String::from)
                         .to_vec(),
                     display: StatDisplay::Numbers,
+                    shape: StatShape::Bars,
                 },
                 StoredDashboard {
                     id: 2,
                     name: "Other".to_string(),
                     stats: ["res_lethal", "res_en"].map(String::from).to_vec(),
                     display: StatDisplay::Numbers,
+                    shape: StatShape::Bars,
                 },
             ],
             next_id: 3,
@@ -703,6 +780,61 @@ mod tests {
         let old = r#"{"panels":[{"id":1,"name":"Defense","stats":["defense_melee"]}],"next_id":2}"#;
         let from_old: Dashboards = serde_json::from_str(old).expect("old roster restores");
         assert_eq!(from_old.display_of(DashboardId(1)), StatDisplay::Numbers);
+    }
+
+    /// The shape choice rides the panel like the display mode does, and a document written
+    /// before panels knew a shape opens as bars rather than as a parse failure.
+    #[test]
+    fn a_panel_shape_round_trips_and_old_saves_open_as_bars() {
+        let mut dashboards = Dashboards::defaults();
+        let id = dashboards.ids().next().unwrap();
+        dashboards.set_shape(id, StatShape::Radar);
+        assert_eq!(dashboards.shape_of(id), StatShape::Radar);
+        let stored = serde_json::to_string(&dashboards).expect("roster serializes");
+        let restored: Dashboards = serde_json::from_str(&stored).expect("roster restores");
+        assert_eq!(restored.shape_of(id), StatShape::Radar);
+        assert_eq!(restored.shape_of(DashboardId(999)), StatShape::Bars);
+
+        let old = r#"{"panels":[{"id":1,"name":"Defense","stats":["defense_melee"]}],"next_id":2}"#;
+        let from_old: Dashboards = serde_json::from_str(old).expect("old roster restores");
+        assert_eq!(from_old.shape_of(DashboardId(1)), StatShape::Bars);
+    }
+
+    /// The gate admits a panel whose stats are like-for-like — one family, one format, one real
+    /// cap, three axes or more — and refuses every way that can fail, including the cap-less mez
+    /// protection and a stat id the registry has never heard of.
+    #[test]
+    fn the_radar_gate_admits_like_for_like_panels_only() {
+        // Defense and Resistance: the two sections the registry states as uniform.
+        assert!(radar_ok(&[
+            "defense_melee",
+            "defense_ranged",
+            "def_smashing",
+            "def_fire"
+        ]));
+        assert!(radar_ok(&[
+            "res_smashing",
+            "res_lethal",
+            "res_fire",
+            "res_cold"
+        ]));
+
+        // A mixed panel: defense beside resistance is two caps and two families in one shape.
+        assert!(!radar_ok(&[
+            "defense_melee",
+            "defense_ranged",
+            "res_smashing"
+        ]));
+        // Two axes are a line, not a shape.
+        assert!(!radar_ok(&["defense_melee", "defense_ranged"]));
+        // Status protection shares one family and format but no cap — nothing honest to ring.
+        assert!(!radar_ok(&["prot_hold", "prot_stun", "prot_immob"]));
+        // A stat the registry does not know is not a stat the gate can vouch for.
+        assert!(!radar_ok(&[
+            "defense_melee",
+            "defense_ranged",
+            "not_a_stat"
+        ]));
     }
 
     #[test]

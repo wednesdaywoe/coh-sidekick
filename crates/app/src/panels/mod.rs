@@ -23,6 +23,7 @@ pub mod proc_settings;
 pub mod set_bonus_finder;
 pub mod set_bonus_totals;
 pub mod slotted_procs;
+pub mod stat_radar;
 pub mod stat_registry;
 pub mod stats;
 pub mod stats_config;

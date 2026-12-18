@@ -29,10 +29,11 @@
 //! only as visible as that panel's placement — and Rule 1 wants it visible unconditionally.
 
 use crate::grid::model::DashboardId;
-use crate::panels::dashboards::{DashboardConfig, StatDisplay};
+use crate::panels::dashboards::{radar_ok, DashboardConfig, StatDisplay, StatShape};
 use crate::panels::detailed_totals::{
     breakdowns_for_stat, is_expandable, stat_bar, KeyBreakdownBlock,
 };
+use crate::panels::stat_radar::{RadarStat, StatRadar};
 use crate::panels::stat_registry;
 use crate::panels::stats_config::StatsConfigOpen;
 use crate::shell::Db;
@@ -68,6 +69,7 @@ pub fn StatGroup(panel: DashboardId) -> Element {
     let alert = try_use_context::<crate::shell::RuleOfFiveAlert>();
 
     let display = dashboards.read().display_of(panel);
+    let shape = dashboards.read().shape_of(panel);
     let panel_name = dashboards
         .read()
         .name_of(panel)
@@ -75,17 +77,24 @@ pub fn StatGroup(panel: DashboardId) -> Element {
         .to_string();
 
     // Both reads resolve to owned values before `rsx!`, so no borrow of the shared totals memo
-    // or the config is held across the render (keep logic above `rsx!`).
-    let rows: Vec<_> = {
+    // or the config is held across the render (keep logic above `rsx!`). The gate reads the
+    // roster's ids, and the shared cap comes from the first stat's ceiling — a gated panel's
+    // every stat carries the same `StatCap`, so one ceiling IS the panel's, and `None` (a db
+    // that states no cap) means bars draw even where Radar is stored.
+    let (rows, radar_gate, radar_cap) = {
         let totals = totals.read();
         let dashboards = dashboards.read();
+        let radar_gate = radar_ok(dashboards.stats_in(panel));
         let stats: Vec<(&'static stat_registry::StatDef, f64)> = dashboards
             .stats_in(panel)
             .iter()
             .filter_map(|id| stat_registry::by_id(id))
             .map(|stat| (stat, (stat.read)(&totals)))
             .collect();
-        stats
+        let radar_cap = stats
+            .first()
+            .and_then(|(stat, _)| stat.cap.ceiling(&totals));
+        let rows: Vec<_> = stats
             .iter()
             .map(|(stat, value)| {
                 let bar = stat_bar(stat, *value, stat.cap.ceiling(&totals), &stats);
@@ -94,12 +103,36 @@ pub fn StatGroup(panel: DashboardId) -> Element {
                     resolve_cued(stat, &totals, alert),
                     tracked.contains(stat.id),
                     bar,
+                    *value,
                 )
             })
-            .collect()
+            .collect();
+        (rows, radar_gate, radar_cap)
     };
     let show_numbers = display.shows_numbers();
     let show_graph = display.shows_graph();
+    // The shape pair rides beside the display trio only where it can mean something: the gate
+    // admits the composition, and the mode actually draws a graph.
+    let show_shape_pair = radar_gate && show_graph;
+    let radar_active = show_shape_pair && shape == StatShape::Radar && radar_cap.is_some();
+    let cap_text = match (radar_cap, rows.first()) {
+        (Some(cap), Some((stat, ..))) => stat.format.render(cap),
+        _ => String::new(),
+    };
+    let radar_stats: Vec<RadarStat> = match radar_cap {
+        Some(cap) if radar_active => rows
+            .iter()
+            .map(|(stat, resolved, _, _, value)| RadarStat {
+                id: stat.id,
+                label: stat.label,
+                value_text: resolved.text.clone(),
+                share: value / cap,
+                at_cap: resolved.at_cap,
+                hue: stat.family.token(),
+            })
+            .collect(),
+        _ => Vec::new(),
+    };
 
     rsx! {
         div {
@@ -124,6 +157,25 @@ pub fn StatGroup(panel: DashboardId) -> Element {
                             "{mode.title()}"
                         }
                     }
+                    if show_shape_pair {
+                        // The shape pair: WHICH chart the graph modes draw. Beside the display
+                        // trio behind a separator, because it answers a different question —
+                        // the trio says whether a chart shows, the pair says which one.
+                        span { class: "stat-display-sep", aria_hidden: "true" }
+                        for shape_option in StatShape::ALL {
+                            button {
+                                key: "{shape_option.title()}",
+                                class: if shape_option == shape { "stat-display-option is-active" } else { "stat-display-option" },
+                                r#type: "button",
+                                "aria-pressed": shape_option == shape,
+                                onclick: move |_| {
+                                    let mut dashboards = dashboards;
+                                    dashboards.write().set_shape(panel, shape_option);
+                                },
+                                "{shape_option.title()}"
+                            }
+                        }
+                    }
                 }
             }
             if rows.is_empty() {
@@ -142,7 +194,17 @@ pub fn StatGroup(panel: DashboardId) -> Element {
                     "Empty — add stats"
                 }
             }
-            for (stat, resolved, is_tracked, bar) in rows {
+            if radar_active {
+                // The radar replaces the row list: the shape IS the read, and rows would be a
+                // second, bar-shaped answer to the same question. Vertices carry the hover
+                // card; tracking stays a row gesture (v1).
+                StatRadar {
+                    stats: radar_stats,
+                    cap_text,
+                    show_values: show_numbers,
+                }
+            } else {
+                for (stat, resolved, is_tracked, bar, _) in rows {
                 {
                     // Graphs hide the number only where there is a bar to read instead; a lone
                     // uncapped stat has no honest scale, so its number stays visible.
@@ -242,6 +304,7 @@ pub fn StatGroup(panel: DashboardId) -> Element {
                             }
                         }
                     }
+                }
                 }
             }
         }
