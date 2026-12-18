@@ -1,5 +1,11 @@
 [
   {
+  "date": "2026-12-18",
+  "items": [
+    {"id": "enhancement-list-scroll", "type": "fix", "message": "Fixed an issue where a tall Materials list kept you from scrolling to the bottom of the Enhancement list."}
+  ]
+  },
+  {
   "date": "2026-12-17",
   "items": [
     {"id": "stat-panel-graphs", "type": "feat", "message": "Each dashboard panel now has its display options for numbers and/or graphs."},

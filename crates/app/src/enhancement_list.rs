@@ -1233,90 +1233,93 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>) -> Elemen
                 }
             }
 
-            if !materials.read().is_empty() {
-                div { class: "enh-list__materials",
-                    span { class: "enh-list__materials-heading", "Materials" }
-                    div { class: "enh-list__material-list",
-                        for row in materials.read().iter() {
-                            MaterialChip {
-                                key: "{row.name}",
-                                row: row.clone(),
-                                on_cross: move |(name, done, count): (String, bool, i64)| {
-                                    // An open row's count is what is still to order; crossing it
-                                    // off orders all of it, so the stored count is the row's
-                                    // need plus whatever was already ordered against it.
-                                    let needed =
-                                        count + bought.read().get(&name).map_or(0, |n| *n as i64);
-                                    session.commit(move |build| {
-                                        if done {
-                                            build.enhancement_materials_acquired.remove(&name);
-                                        } else {
-                                            build
-                                                .enhancement_materials_acquired
-                                                .insert(name, needed as u32);
-                                        }
-                                    });
-                                    copied.set(None);
-                                },
+            // One scroll region for everything under the totals: the Materials block, the
+            // controls and the rows move together. Kept separate, a tall Materials block pushes
+            // the rows below the card and traps the wheel between two nested scrollers.
+            div { class: "enh-list__body",
+                if !materials.read().is_empty() {
+                    div { class: "enh-list__materials",
+                        span { class: "enh-list__materials-heading", "Materials" }
+                        div { class: "enh-list__material-list",
+                            for row in materials.read().iter() {
+                                MaterialChip {
+                                    key: "{row.name}",
+                                    row: row.clone(),
+                                    on_cross: move |(name, done, count): (String, bool, i64)| {
+                                        // An open row's count is what is still to order; crossing it
+                                        // off orders all of it, so the stored count is the row's
+                                        // need plus whatever was already ordered against it.
+                                        let needed =
+                                            count + bought.read().get(&name).map_or(0, |n| *n as i64);
+                                        session.commit(move |build| {
+                                            if done {
+                                                build.enhancement_materials_acquired.remove(&name);
+                                            } else {
+                                                build
+                                                    .enhancement_materials_acquired
+                                                    .insert(name, needed as u32);
+                                            }
+                                        });
+                                        copied.set(None);
+                                    },
+                                }
                             }
                         }
                     }
                 }
-            }
 
-            div { class: "enh-list__order",
-                for option in ListOrder::ALL {
-                    button {
-                        key: "{option.label()}",
-                        class: if order() == option { "seg active" } else { "seg" },
-                        r#type: "button",
-                        title: "{option.hint()}",
-                        "aria-pressed": order() == option,
-                        onclick: move |_| {
-                            order.set(option);
-                            copied.set(None);
-                        },
-                        "{option.label()}"
+                div { class: "enh-list__order",
+                    for option in ListOrder::ALL {
+                        button {
+                            key: "{option.label()}",
+                            class: if order() == option { "seg active" } else { "seg" },
+                            r#type: "button",
+                            title: "{option.hint()}",
+                            "aria-pressed": order() == option,
+                            onclick: move |_| {
+                                order.set(option);
+                                copied.set(None);
+                            },
+                            "{option.label()}"
+                        }
                     }
                 }
-            }
 
-            p { class: "enh-list__hint",
-                "Click a row to mark one off, or a material to cross off what you have ordered; "
-                "click either again to put it back. Crosses are saved with the build, and both "
-                "orders share them."
-            }
-
-            if let Some(Err(error)) = &*prices.read() {
-                p { class: "enh-list__status is-error",
-                    "Auction prices could not be loaded: {error}."
-                }
-            }
-            if let Some(cost) = cost() {
                 p { class: "enh-list__hint",
-                    "Influence is estimated from recent auction house sales, and covers set pieces, "
-                    "special enhancements, catalysts and boosters."
-                    if cost.unpriced == 1 {
-                        " 1 item with no recent sales is not counted."
-                    } else if cost.unpriced > 1 {
-                        " {cost.unpriced} items with no recent sales are not counted."
+                    "Click a row to mark one off, or a material to cross off what you have ordered; "
+                    "click either again to put it back. Crosses are saved with the build, and both "
+                    "orders share them."
+                }
+
+                if let Some(Err(error)) = &*prices.read() {
+                    p { class: "enh-list__status is-error",
+                        "Auction prices could not be loaded: {error}."
                     }
                 }
-            }
-
-            match copied() {
-                Some(Ok(())) => rsx! {
-                    p { class: "enh-list__status", "Copied — what you see is what was copied." }
-                },
-                Some(Err(reason)) => rsx! {
-                    p { class: "enh-list__status is-error",
-                        "Nothing was copied: {reason}."
+                if let Some(cost) = cost() {
+                    p { class: "enh-list__hint",
+                        "Influence is estimated from recent auction house sales, and covers set pieces, "
+                        "special enhancements, catalysts and boosters."
+                        if cost.unpriced == 1 {
+                            " 1 item with no recent sales is not counted."
+                        } else if cost.unpriced > 1 {
+                            " {cost.unpriced} items with no recent sales are not counted."
+                        }
                     }
-                },
-                None => rsx! {},
-            }
+                }
 
-            div { class: "enh-list__body",
+                match copied() {
+                    Some(Ok(())) => rsx! {
+                        p { class: "enh-list__status", "Copied — what you see is what was copied." }
+                    },
+                    Some(Err(reason)) => rsx! {
+                        p { class: "enh-list__status is-error",
+                            "Nothing was copied: {reason}."
+                        }
+                    },
+                    None => rsx! {},
+                }
+
                 for (index, (section, shares)) in sections.iter().zip(shares.iter()).enumerate() {
                     div { key: "{index}-{section.heading}", class: "enh-list__section",
                         h3 { class: "enh-list__heading", "{section.heading}" }

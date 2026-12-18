@@ -7963,7 +7963,7 @@ a.main-menu__item { text-decoration: none; }
    Nothing here is colour-coded. The stat hues mean "this is a stat of this kind", and a count
    of catalysts is not a stat; the words `catalyst` and `boosters` are already in the row, so
    spending a hue on them would be a second channel saying what the first one said. */
-.enh-list { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 4px var(--pad-modal) 12px; }
+.enh-list { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; padding: 4px var(--pad-modal) 12px; }
 
 /* The three running totals and the two acts, on one line: what is left, and what you can do
    about it. Wraps rather than compressing — on a narrow card the acts drop under the tallies. */
@@ -7990,10 +7990,12 @@ a.main-menu__item { text-decoration: none; }
 .enh-list__status.is-error { color: var(--action-danger); }
 .enh-list__empty { margin: 0; padding: 24px 0; text-align: center; color: var(--text-dim); }
 
-/* The list itself takes the room. A viewport share rather than `flex: 1`: the modal card is
-   content-sized under a 90vh cap, so a `flex: 1` child of it has nothing to grow into. */
+/* One scroll region under the totals: the Materials block, the controls and the rows all
+   scroll here together, so a tall Materials block can never sit above the rows and trap the
+   wheel between two nested scrollers. The list fills the panel so this body shrinks to the
+   room the totals leave and scrolls the rest. */
 .enh-list__body {
-  flex: 1; min-height: min(42vh, 480px);
+  flex: 1; min-height: 0;
   overflow-y: auto;
   display: flex; flex-direction: column; gap: 12px;
 }
