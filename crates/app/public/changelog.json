@@ -2,7 +2,8 @@
   {
   "date": "2026-12-18",
   "items": [
-    {"id": "enhancement-list-scroll", "type": "fix", "message": "Moved the enhancement salvage list to its own tab."}
+    {"id": "enhancement-list-scroll", "type": "fix", "message": "Moved the enhancement salvage list to its own tab."},
+    {"id": "info-effect-label-wrap", "type": "fix", "message": "Fixed an issue where long effect names in the Info panel pushed their values out of view. Sonic Dispersion's resistance line now wraps so the percentage stays visible."}
   ]
   },
   {

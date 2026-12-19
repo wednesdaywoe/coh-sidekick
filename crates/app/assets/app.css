@@ -5973,7 +5973,10 @@ html.modal-open .grid-root *::-webkit-scrollbar-thumb {
   display: flex; align-items: baseline; gap: 6px;
   font-size: 12.5px; font-variant-numeric: tabular-nums;
 }
-.info-line__label { color: var(--text); white-space: nowrap; }
+/* A merged label can outrun the panel on its own (Sonic Dispersion's seven resistance
+   types); let it wrap so the value after it stays inside instead of being pushed off the
+   edge. */
+.info-line__label { color: var(--text); }
 .info-line__value { font-weight: 600; color: var(--stat-hue, var(--text)); }
 .info-line__base { color: var(--text-faint); font-size: 11px; }
 /* Beside the label it qualifies, and shrinking before the label does — a mez rank or a tick
