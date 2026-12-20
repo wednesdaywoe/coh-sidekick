@@ -32,7 +32,7 @@
 use crate::projection::{extra_object, object_number};
 use coh_data::atom::lands_on_caster;
 use coh_data::slot_value::Scaled;
-use coh_data::{AtomicEffect, EffectType, Power, Stacking, SubType};
+use coh_data::{Aspect, AtomicEffect, EffectType, Power, PvMode, Stacking, SubType};
 use serde_json::{Map, Value};
 
 /// Does this atom self-stack, and to what depth? — the converter's `detectSelfStacking` test
@@ -106,9 +106,9 @@ fn self_stacks(atom: &AtomicEffect) -> bool {
 pub enum StackFamily {
     /// The buff face of one effect type, optionally narrowed to one enhancement half.
     ///
-    /// Defined as the leftovers, so the three variants partition the atom stream by construction
-    /// instead of by three filters that have to be kept consistent by hand. An atom of this type
-    /// is its buff unless one of the other two variants has already claimed it.
+    /// Defined as the leftovers, so the buff variants partition the atom stream by construction
+    /// instead of by filters that have to be kept consistent by hand. An atom of this type
+    /// is its buff unless one of the other variants has already claimed it.
     ///
     /// Both exclusions are the bag's own partition rather than a tidying, and both were measured
     /// wrong in a simpler spelling first. A `ToHit|Res` atom is toHit-DEBUFF-resistance — but a
@@ -144,6 +144,18 @@ pub enum StackFamily {
     /// a type with no `specialBuff` key is the strength meta-template METHOD-2 filters, and
     /// crediting it would stack a value no consumer reads.
     SpecialBuff,
+    /// Mez protection: a `Mez` atom on a non-`Res` / non-`Str` face, narrowed to one sub type.
+    /// `fear` folds `Terrorized` and `Afraid` together, as `mez_protection_value` does.
+    MezProtection(SubType),
+    /// Knockback / knockup / repel protection: the `Mez` + `MezResist` atoms
+    /// `kb_protection_value` folds, narrowed to one sub type. A `Res` KB atom on a
+    /// non-`Res_Boolean` table is KB *resistance*, not protection, and a PvP twin does
+    /// not decide the cap.
+    KnockbackProtection(SubType),
+    /// Mez resistance: a `MezResist` atom on the `Res` face, narrowed to one sub type.
+    /// A KB sub type on a `Res_Boolean` table rides the protection path instead, so it
+    /// does not decide the resistance cap.
+    MezResistance(SubType),
 }
 
 /// Which enhancement half of a buff face a stacking question is about — the discriminator behind
@@ -192,6 +204,39 @@ impl StackFamily {
                 crate::appliers::debuff_resistance::is_debuff_resistance_atom(atom)
             }
             Self::SpecialBuff => crate::strength::is_special_buff_atom(atom),
+            Self::MezProtection(sub) => {
+                atom.effect_type == Some(EffectType::Mez)
+                    && atom.aspect != Some(Aspect::Res)
+                    && atom.aspect != Some(Aspect::Str)
+                    && atom.not_on_caster != Some(true)
+                    && Self::mez_protection_sub(atom.sub_type, sub)
+            }
+            Self::KnockbackProtection(sub) => {
+                matches!(
+                    atom.effect_type,
+                    Some(EffectType::Mez) | Some(EffectType::MezResist)
+                ) && atom.sub_type == Some(sub)
+                    && atom.pv_mode != Some(PvMode::PvP)
+                    && atom.not_on_caster != Some(true)
+                    && !crate::appliers::mez_protection::is_kb_resistance(atom)
+            }
+            Self::MezResistance(sub) => {
+                atom.effect_type == Some(EffectType::MezResist)
+                    && atom.aspect == Some(Aspect::Res)
+                    && atom.sub_type == Some(sub)
+                    && !(matches!(sub, SubType::Knockback | SubType::Knockup | SubType::Repel)
+                        && is_res_boolean_table(atom))
+            }
+        }
+    }
+
+    /// Whether an atom's sub type belongs to a mez-protection row: `fear` folds both
+    /// `Terrorized` and `Afraid`, every other row names exactly one sub type.
+    fn mez_protection_sub(atom_sub: Option<SubType>, sub: SubType) -> bool {
+        if matches!(sub, SubType::Terrorized | SubType::Afraid) {
+            matches!(atom_sub, Some(SubType::Terrorized) | Some(SubType::Afraid))
+        } else {
+            atom_sub == Some(sub)
         }
     }
 
@@ -286,6 +331,17 @@ impl StackFamily {
                 Half::Either,
                 Some(SubType::JumpHeight),
             ),
+            // Mez protection rows: the six mez types are `Mez` atoms, the KB family
+            // folds `Mez` + `MezResist` (see the variants' docs).
+            "hold" => Self::MezProtection(SubType::Held),
+            "stun" => Self::MezProtection(SubType::Stunned),
+            "immobilize" => Self::MezProtection(SubType::Immobilized),
+            "sleep" => Self::MezProtection(SubType::Sleep),
+            "confuse" => Self::MezProtection(SubType::Confused),
+            "fear" => Self::MezProtection(SubType::Terrorized),
+            "knockback" => Self::KnockbackProtection(SubType::Knockback),
+            "knockup" => Self::KnockbackProtection(SubType::Knockup),
+            "repel" => Self::KnockbackProtection(SubType::Repel),
             _ => return None,
         })
     }
@@ -307,6 +363,7 @@ impl StackFamily {
                 .map(|sub| Self::Buff(EffectType::Defense, Half::Either, Some(sub))),
             "resistance" => SubType::from_wire_lower(child)
                 .map(|sub| Self::Buff(EffectType::Resistance, Half::Either, Some(sub))),
+            "mezResistance" => mez_resistance_subtype(child).map(Self::MezResistance),
             _ => None,
         }
     }
@@ -323,6 +380,35 @@ impl StackFamily {
             _ => None,
         }
     }
+}
+
+/// Whether an atom's table is a `Res_Boolean` one — the mez-protection spelling, as
+/// `mez_protection::is_res_boolean` reads it.
+fn is_res_boolean_table(atom: &AtomicEffect) -> bool {
+    atom.modifier_table
+        .as_deref()
+        .is_some_and(|t| t.to_lowercase().contains("res_boolean"))
+}
+
+/// The sub type a mez-resistance key names — the `mez_resist_key` spelling, read back.
+/// `fear` answers `Terrorized` only: the resistance reader drops `Afraid` atoms, which
+/// only the protection fold folds into fear.
+pub fn mez_resistance_subtype(key: &str) -> Option<SubType> {
+    Some(match key {
+        "hold" => SubType::Held,
+        "stun" => SubType::Stunned,
+        "sleep" => SubType::Sleep,
+        "immobilize" => SubType::Immobilized,
+        "confuse" => SubType::Confused,
+        "fear" => SubType::Terrorized,
+        "knockback" => SubType::Knockback,
+        "knockup" => SubType::Knockup,
+        "repel" => SubType::Repel,
+        "taunt" => SubType::Taunt,
+        "placate" => SubType::Placate,
+        "teleport" => SubType::Teleport,
+        _ => return None,
+    })
 }
 
 /// The deepest stack any of a power's atoms reaches — the atom-native `effects.maxStacks`.

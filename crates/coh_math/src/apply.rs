@@ -1540,6 +1540,36 @@ impl<'a, 'b> WalkCtx<'a, 'b> {
             if !protection {
                 continue;
             }
+            // Stack the folded scale to the depth its own sub type reaches: a second cast
+            // of a `Stack` power applies the same protection again, and the slider moves
+            // the total only when the fold's atoms self-stack (unfiled-179). `Replace`
+            // folds answer cap `None` and pass through unchanged.
+            let family = if is_kb {
+                StackFamily::KnockbackProtection(match field {
+                    "knockback" => SubType::Knockback,
+                    "knockup" => SubType::Knockup,
+                    "repel" => SubType::Repel,
+                    _ => continue,
+                })
+            } else {
+                StackFamily::MezProtection(match field {
+                    "hold" => SubType::Held,
+                    "stun" => SubType::Stunned,
+                    "immobilize" => SubType::Immobilized,
+                    "sleep" => SubType::Sleep,
+                    "confuse" => SubType::Confused,
+                    "fear" => SubType::Terrorized,
+                    _ => continue,
+                })
+            };
+            let mez = self.stack(
+                Scaled {
+                    scale: mez.scale,
+                    table: Some(mez.table.clone()),
+                    per_target: None,
+                },
+                family,
+            );
             // Read at the build level, like every other table read in this pass. The beta
             // pinned 50 here on the claim that "protection magnitude is a fixed value that
             // doesn't scale down during leveling"; the claim is false on both oracles —
@@ -1612,6 +1642,12 @@ impl<'a, 'b> WalkCtx<'a, 'b> {
                 let enh_multiplier = match ty.as_str() {
                     "taunt" | "placate" => 1.0,
                     _ => 1.0 + self.enh.get(&ty),
+                };
+                // Stack the folded scale to the depth its own sub type reaches, as the
+                // protection pass does (unfiled-179); `Replace` folds pass through.
+                let s = match crate::stacking::mez_resistance_subtype(&ty) {
+                    Some(sub) => self.stack(s, StackFamily::MezResistance(sub)),
+                    None => s,
                 };
                 let percent = resolve_scaled_effect(
                     s.scale,

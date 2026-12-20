@@ -178,7 +178,7 @@ pub fn kb_protection_value(power: &Power, field: &str) -> Option<ScaledMez> {
 
 /// The converter's branch 2b: a `Self` aspect=Res KB/KU atom on a NON-`Res_Boolean` table routes to
 /// `effects.mezResistance` (knockback *resistance*, a distinct slot), not the protection slot.
-fn is_kb_resistance(a: &AtomicEffect) -> bool {
+pub(crate) fn is_kb_resistance(a: &AtomicEffect) -> bool {
     a.aspect == Some(Aspect::Res)
         && !table_of(a).is_some_and(|t| t.to_ascii_lowercase().contains("res_boolean"))
 }
