@@ -1,5 +1,11 @@
 [
   {
+  "date": "2026-12-20",
+  "items": [
+    {"id": "practiced-brawler-stacking", "type": "fix", "message": "Fixed an issue where Practiced Brawler's Stacks slider changed nothing: its mez protection and knockback resistance now double at two stacks, in your totals and in the Info panel, like the power does in game."}
+  ]
+  },
+  {
   "date": "2026-12-18",
   "items": [
     {"id": "enhancement-list-scroll", "type": "fix", "message": "Moved the enhancement salvage list to its own tab."},
