@@ -18,9 +18,11 @@
 //!   declare (Domination, ammo, insight, combo levels), read by the same display resolver
 //!   from [`CombatContext::global_conditionals`]. Display only.
 //!
-//! Every list is scoped to the powers the build actually holds, so a control appears exactly
-//! when it can change something the build shows — and, where a conditional forks on the caster's
-//! archetype, to the classes the entry names ([`conditional_for_class`], COND-4).
+//! Every list is scoped to the sets and powers the build holds, so a control appears when it can
+//! change something the build shows — and, where a conditional forks on the caster's archetype,
+//! to the classes the entry names ([`conditional_for_class`], COND-4). Global mechanics also read
+//! declarations from unpicked siblings in those sets: a combo builder can use a meter whose
+//! controls are authored on its finisher.
 //!
 //! [`CombatContext::active_modes`]: crate::CombatContext::active_modes
 //! [`CombatContext::global_conditionals`]: crate::CombatContext::global_conditionals
@@ -28,7 +30,7 @@
 use crate::granted_powers::{granted_by, MIN_STANCE_OPTIONS};
 use crate::{CharacterState, Power, PowerDatabase, Powerset, SelectedPower};
 use serde_json::Value;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 /// Shown for the no-stance state when the set publishes no conditional naming the parent —
 /// i.e. when clearing the stance leaves the build in no named form at all.
@@ -166,7 +168,7 @@ fn stance_group(
     if forms.len() < MIN_STANCE_OPTIONS {
         return None;
     }
-    let scope = held_scope(state, db, set);
+    let scope = held_scope(state, db, Some(set));
     let options: Vec<StanceOption> = forms
         .iter()
         .map(|power| {
@@ -197,7 +199,7 @@ fn stance_group(
 }
 
 /// Every power whose `conditionalEffects` a stance in `parent_set` can answer: the parent's own
-/// set, plus every set the build holds.
+/// set, plus every set the build holds. `None` asks for the held sets without a parent.
 ///
 /// The parent's set alone is not enough. Thunderspy issues Swap Ammo, Staff Mastery and Bio
 /// Armor's Adaptation from the inherent set, while the attacks and armours whose conditionals
@@ -208,14 +210,21 @@ fn stance_group(
 fn held_scope<'a>(
     state: &CharacterState,
     db: &'a PowerDatabase,
-    parent_set: &'a Powerset,
+    parent_set: Option<&'a Powerset>,
 ) -> Vec<&'a Power> {
-    let mut scope: Vec<&Power> = parent_set.powers.iter().collect();
-    for id in [&state.primary.id, &state.secondary.id]
-        .into_iter()
-        .flatten()
-    {
-        if let Some(set) = db.find_powerset(id).filter(|set| set.id != parent_set.id) {
+    let parent_id = parent_set.map(|set| set.id.as_str());
+    let mut scope: Vec<&Power> = parent_set
+        .map(|set| set.powers.iter().collect())
+        .unwrap_or_default();
+    for id in parent_id.into_iter().chain(
+        [state.primary.id.as_deref(), state.secondary.id.as_deref()]
+            .into_iter()
+            .flatten(),
+    ) {
+        if let Some(set) = db
+            .find_powerset(id)
+            .filter(|set| Some(set.id.as_str()) != parent_id)
+        {
             scope.extend(set.powers.iter());
         }
     }
@@ -232,6 +241,35 @@ fn held_scope<'a>(
             .filter(|entry| partitions.contains(&entry.set_id.as_str()))
             .map(|entry| &entry.power),
     );
+    scope
+}
+
+/// The powers whose global conditionals this build can declare.
+///
+/// Selected powers come first, then every power in a held set. A combo builder can read a meter
+/// whose toggle is authored on an unpicked finisher; looking only at picks hides that control.
+fn global_mechanic_scope<'a>(state: &CharacterState, db: &'a PowerDatabase) -> Vec<&'a Power> {
+    let mut scope: Vec<&Power> = state
+        .all_selected()
+        .filter_map(|selection| db.resolve_power(&selection.powerset, &selection.internal_name))
+        .collect();
+    let mut seen: HashSet<*const Power> =
+        scope.iter().map(|power| *power as *const Power).collect();
+    for selection in state.all_selected() {
+        let Some(set) = db.find_powerset(&selection.powerset) else {
+            continue;
+        };
+        for power in &set.powers {
+            if seen.insert(power as *const Power) {
+                scope.push(power);
+            }
+        }
+    }
+    for power in held_scope(state, db, None) {
+        if seen.insert(power as *const Power) {
+            scope.push(power);
+        }
+    }
     scope
 }
 
@@ -472,10 +510,7 @@ pub fn global_mechanics(state: &CharacterState, db: &PowerDatabase) -> Vec<Mecha
 
     let class_name = caster_class_name(state, db);
     let mut toggles: BTreeMap<String, MechanicToggle> = BTreeMap::new();
-    for selection in state.all_selected() {
-        let Some(power) = db.resolve_power(&selection.powerset, &selection.internal_name) else {
-            continue;
-        };
+    for power in global_mechanic_scope(state, db) {
         for conditional in conditional_effects(power, class_name).filter(|c| c.global) {
             if owned.contains(&conditional.id) || conditional.answered_by_picks(db) {
                 continue;
@@ -775,9 +810,8 @@ fn conditional_effects<'a>(
 /// state whichever control set it.
 pub fn active_ownership_claims(state: &CharacterState, db: &PowerDatabase) -> Vec<(String, f64)> {
     let class_name = caster_class_name(state, db);
-    state
-        .all_selected()
-        .filter_map(|selection| db.resolve_power(&selection.powerset, &selection.internal_name))
+    global_mechanic_scope(state, db)
+        .into_iter()
         .flat_map(move |power| conditional_effects(power, class_name))
         .filter(|conditional| conditional.global)
         // The picks answer these in `coh_math::gather::owned_powers`, and a stale saved toggle
