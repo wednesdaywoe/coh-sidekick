@@ -875,7 +875,7 @@ fn MechanicChoice(
 
     rsx! {
         div { class: "combat-row combat-row-stack",
-            span { class: "combat-label", "{coh_data::group_label(&group)}" }
+            span { class: "combat-label", "{mechanic_group_label(&group, compact)}" }
             div { class: "combat-choices",
                 button {
                     class: "combat-choice",
@@ -909,7 +909,27 @@ fn MechanicChoice(
     }
 }
 
-/// The Info card's combo-level strip already says “combo levels” above it, so its compact
+/// The Info card capitalizes the combo-level heading; Build Settings keeps the export's
+/// lowercase group label.
+fn mechanic_group_label(group: &str, compact: bool) -> String {
+    let label = coh_data::group_label(group);
+    if !compact || group != "combo-levels" {
+        return label;
+    }
+    label
+        .split(' ')
+        .map(|word| {
+            let mut chars = word.chars();
+            match chars.next() {
+                Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+                None => String::new(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// The Info card's combo-level strip already says “Combo Levels” above it, so its compact
 /// buttons carry just the level. Build Settings keeps the export's full label.
 fn mechanic_choice_label(group: &str, label: &str, compact: bool) -> String {
     if compact && group == "combo-levels" {
@@ -1048,6 +1068,12 @@ mod tests {
 
     #[test]
     fn compact_combo_labels_keep_build_settings_labels_intact() {
+        assert_eq!(mechanic_group_label("combo-levels", true), "Combo Levels");
+        assert_eq!(mechanic_group_label("combo-levels", false), "combo levels");
+        assert_eq!(
+            mechanic_group_label("tidal_power-stacks", true),
+            "tidal power stacks"
+        );
         assert_eq!(
             mechanic_choice_label("combo-levels", "Combo Level 2", true),
             "2"
