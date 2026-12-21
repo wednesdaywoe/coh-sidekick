@@ -2,6 +2,7 @@
   {
   "date": "2026-12-20",
   "items": [
+    {"id": "combo-point-adjustment", "type": "fix", "message": "Sets that use combo systems like Street Justice now have Combo Point adjusters in the infopanel and also under Build Settings."}
     {"id": "practiced-brawler-stacking", "type": "fix", "message": "Fixed an issue where Practiced Brawler's Stacks slider didn't affect its stats."}
   ]
   },
