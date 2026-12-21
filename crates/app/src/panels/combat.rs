@@ -706,24 +706,7 @@ fn CasterStateSections(state: CasterState) -> Element {
         }
         if !state.mechanics.is_empty() {
             h4 { class: "combat-section", "Mechanics" }
-            // A mechanic the export groups is a state the caster is IN, one of several, so it
-            // renders as the same choice strip a stance does. Independent switches would let a
-            // build claim every combo level at once — which the display would then merge.
-            for (group , members) in grouped(&state.mechanics) {
-                MechanicChoice {
-                    key: "{group}",
-                    group,
-                    members,
-                    siblings: state.mechanics.clone(),
-                }
-            }
-            for mechanic in state.mechanics.iter().filter(|m| m.group.is_none()) {
-                MechanicRow {
-                    key: "{mechanic.id}",
-                    mechanic: mechanic.clone(),
-                    siblings: state.mechanics.clone(),
-                }
-            }
+            MechanicBlock { mechanics: state.mechanics.clone() }
         }
     }
 }
@@ -817,6 +800,36 @@ fn ModeRow(mode: ModeToggle) -> Element {
                     },
                 }
                 span { class: "switch-track" }
+            }
+        }
+    }
+}
+
+/// The build-wide mechanic controls, shared by Build Settings and the Info card's settings band.
+/// Both surfaces pass the same derived list and write through [`set_global_mechanic`], so neither
+/// can become a second, disagreeing state store.
+#[component]
+pub fn MechanicBlock(mechanics: Vec<MechanicToggle>) -> Element {
+    if mechanics.is_empty() {
+        return rsx! {};
+    }
+    rsx! {
+        // A mechanic the export groups is a state the caster is IN, one of several, so it
+        // renders as the same choice strip a stance does. Independent switches would let a
+        // build claim every combo level at once — which the display would then merge.
+        for (group , members) in grouped(&mechanics) {
+            MechanicChoice {
+                key: "{group}",
+                group,
+                members,
+                siblings: mechanics.clone(),
+            }
+        }
+        for mechanic in mechanics.iter().filter(|m| m.group.is_none()) {
+            MechanicRow {
+                key: "{mechanic.id}",
+                mechanic: mechanic.clone(),
+                siblings: mechanics.clone(),
             }
         }
     }

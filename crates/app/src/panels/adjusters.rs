@@ -25,12 +25,15 @@
 //!   The bands are the power's ([`coh_math::distance::bands`]), and the choice is stored on the
 //!   pick ([`coh_data::SelectedPower::target_distance`]) for the same reason as targets hit.
 //!
-//! The build-wide half of the same vocabulary (stances, forms, global mechanics) is not here:
-//! it is one decision for the whole character and it lives in the Combat popover
-//! ([`crate::panels::combat`]). Two controls over one value can disagree; one cannot.
+//! Build-wide mechanics are derived separately in [`coh_data::global_mechanics_for_power`]. Where
+//! the displayed power references one, its Info settings band offers the same control as the
+//! Combat popover ([`crate::panels::combat`]); both render through [`crate::panels::combat::MechanicBlock`]
+//! and write through [`coh_data::set_global_mechanic`], so the two surfaces cannot disagree.
 
 use crate::build_session::BuildSession;
+use crate::panels::combat::MechanicBlock;
 use crate::panels::stat_registry;
+use coh_data::MechanicToggle;
 use coh_math::adjusters::{toggle_writes, PowerAdjuster};
 use coh_math::buff_pets::BuffPetSource;
 use coh_math::stacking::{SliderKind, StackingSlider};
@@ -45,6 +48,9 @@ use dioxus::prelude::*;
 #[derive(Clone, PartialEq, Default)]
 pub struct PowerAdjusters {
     pub conditionals: Vec<PowerAdjuster>,
+    /// Build-wide mechanics this power references. These are rendered by the same shared
+    /// control as Build Settings, but only here for the card being read.
+    pub global_mechanics: Vec<MechanicToggle>,
     pub buff_pets: Vec<BuffPetSource>,
     /// The key the buff-pet opt-in writes, and whether it is on. `None` when the build does not
     /// hold this power.
@@ -61,6 +67,7 @@ pub struct PowerAdjusters {
 impl PowerAdjusters {
     pub fn is_empty(&self) -> bool {
         self.conditionals.is_empty()
+            && self.global_mechanics.is_empty()
             && self.buff_pets.is_empty()
             && self.targets_hit.is_none()
             && self.distance.is_none()
@@ -107,6 +114,9 @@ pub fn AdjusterBlock(adjusters: PowerAdjusters) -> Element {
 
     rsx! {
         div { class: "info-adjusters",
+            if !adjusters.global_mechanics.is_empty() {
+                MechanicBlock { mechanics: adjusters.global_mechanics.clone() }
+            }
             for (name , members) in groups.iter() {
                 AdjusterChoice {
                     key: "{name}",

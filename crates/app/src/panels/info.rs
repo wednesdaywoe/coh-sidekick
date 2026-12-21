@@ -1540,6 +1540,7 @@ pub fn Info(
         PowerAdjusters {
             targets_hit,
             distance,
+            global_mechanics: coh_data::global_mechanics_for_power(power, &build, &database),
             conditionals: coh_math::adjusters::power_adjusters(
                 power,
                 &build,

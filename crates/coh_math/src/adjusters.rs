@@ -125,9 +125,9 @@ fn entry_keys(power: &Power, dataset: DatasetId, id: &str) -> BTreeSet<&'static 
 
 /// Every per-power adjuster `power` declares, in the export's own order.
 ///
-/// `scope: "global"` entries are skipped: those are caster state, decided once for the build
-/// through [`coh_data::global_mechanics`] and its stance selectors. Offering them a second time
-/// here would be two controls over one value that can disagree.
+/// `scope: "global"` entries are skipped: those are caster state, derived separately by
+/// [`coh_data::global_mechanics_for_power`] and rendered through the same shared control and
+/// [`coh_data::set_global_mechanic`] writer as Build Settings.
 ///
 /// So are the entries an archetype fork puts outside this build's class — `caster_class` is the
 /// build's own class token ([`coh_data::caster_class_name`]), and a control for a state the

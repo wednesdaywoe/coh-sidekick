@@ -534,6 +534,37 @@ pub fn global_mechanics(state: &CharacterState, db: &PowerDatabase) -> Vec<Mecha
     toggles
 }
 
+/// The build-wide mechanics that `power` references, in the same order as [`global_mechanics`].
+///
+/// A finisher can carry the declarations while a builder only carries the ownership gate or grant
+/// edge that reads the same meter. Looking at the displayed power's own `conditionalEffects`
+/// alone would hide the combo control on Initial Strike and Heavy Blow; looking at every mechanic
+/// in the build would put Domination on an unrelated card. The reference is therefore read from
+/// the export: the power's declarations, conditional atoms, displaced damage, grant edges and
+/// ownership expressions all count, and the declaration's `ownedPower` path joins them to the
+/// build-wide toggle.
+pub fn global_mechanics_for_power(
+    power: &Power,
+    state: &CharacterState,
+    db: &PowerDatabase,
+) -> Vec<MechanicToggle> {
+    let class_name = caster_class_name(state, db);
+    let declarations: Vec<Conditional> = global_mechanic_scope(state, db)
+        .into_iter()
+        .flat_map(|candidate| conditional_effects(candidate, class_name))
+        .filter(|conditional| conditional.global)
+        .collect();
+
+    global_mechanics(state, db)
+        .into_iter()
+        .filter(|mechanic| {
+            declarations.iter().any(|conditional| {
+                conditional.id == mechanic.id && power_references_conditional(power, conditional)
+            })
+        })
+        .collect()
+}
+
 /// Switch a global mechanic on or off, clearing the group it excludes.
 ///
 /// The sibling half is the point. A grouped mechanic is a state the caster is IN, one of
@@ -689,6 +720,99 @@ impl Conditional {
         self.owned_power
             .as_ref()
             .is_some_and(|(path, count)| claim_is_pickable(path, *count, db))
+    }
+}
+
+/// Does `power` read or declare `conditional`? The declaration is the direct case; the other
+/// cases are how a builder or a downstream attack consumes a meter whose toggle lives on a
+/// sibling power.
+fn power_references_conditional(power: &Power, conditional: &Conditional) -> bool {
+    let id = conditional.id.as_str();
+    if conditional_entries(power).any(|entry| entry.get("id").and_then(Value::as_str) == Some(id)) {
+        return true;
+    }
+
+    let mut atoms = power
+        .atoms
+        .iter()
+        .chain(power.quick_snipe_atoms.iter())
+        .chain(power.mode_variant_atoms.values().flatten())
+        .chain(power.form_variant_atoms.iter().flatten());
+    if atoms.any(|atom| atom.conditional_id.as_deref() == Some(id)) {
+        return true;
+    }
+
+    if damage_displaced_by(power.extra.get("damage"), id) {
+        return true;
+    }
+
+    let Some((path, _)) = &conditional.owned_power else {
+        return false;
+    };
+
+    // Expression gates live on decoded atoms rather than in `extra`; grant edges and form
+    // conditions live in the raw JSON. Both are references to the same ownership path.
+    let mut expressions = power
+        .atoms
+        .iter()
+        .chain(power.quick_snipe_atoms.iter())
+        .chain(power.mode_variant_atoms.values().flatten())
+        .chain(power.form_variant_atoms.iter().flatten());
+    if expressions.any(|atom| {
+        atom.requires_expression
+            .as_deref()
+            .is_some_and(|expression| {
+                expression
+                    .iter()
+                    .any(|token| token.eq_ignore_ascii_case(path))
+            })
+    }) {
+        return true;
+    }
+
+    power
+        .extra
+        .values()
+        .any(|value| json_contains_power_path(value, path))
+}
+
+/// Whether a base damage row names the conditional it is displaced by.
+fn damage_displaced_by(damage: Option<&Value>, id: &str) -> bool {
+    let displaced = |entry: &Value| {
+        entry
+            .get("displacedBy")
+            .and_then(Value::as_array)
+            .is_some_and(|ids| {
+                ids.iter()
+                    .filter_map(Value::as_str)
+                    .any(|candidate| candidate == id)
+            })
+    };
+    match damage {
+        Some(Value::Array(entries)) => entries.iter().any(displaced),
+        Some(entry) => displaced(entry),
+        None => false,
+    }
+}
+
+/// Find an ownership path in the export's raw JSON. Expression gates are token arrays and grant
+/// edges carry the path as a string, so matching complete strings (or whitespace-delimited
+/// tokens) avoids a substring match turning a similarly named power into a reference.
+fn json_contains_power_path(value: &Value, path: &str) -> bool {
+    match value {
+        Value::String(candidate) => {
+            candidate.eq_ignore_ascii_case(path)
+                || candidate
+                    .split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '_' || ch == '.'))
+                    .any(|token| token.eq_ignore_ascii_case(path))
+        }
+        Value::Array(values) => values
+            .iter()
+            .any(|value| json_contains_power_path(value, path)),
+        Value::Object(values) => values
+            .values()
+            .any(|value| json_contains_power_path(value, path)),
+        _ => false,
     }
 }
 

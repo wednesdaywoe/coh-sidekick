@@ -42,6 +42,22 @@ fn combo_controls(state: &CharacterState, db: &PowerDatabase) -> Vec<(String, St
     controls
 }
 
+fn info_combo_controls(
+    state: &CharacterState,
+    db: &PowerDatabase,
+    powerset: &str,
+    internal_name: &str,
+) -> Vec<String> {
+    let power = db
+        .resolve_power(powerset, internal_name)
+        .unwrap_or_else(|| panic!("missing {powerset}/{internal_name}"));
+    coh_data::global_mechanics_for_power(power, state, db)
+        .into_iter()
+        .filter(|mechanic| mechanic.group.as_deref() == Some("combo-levels"))
+        .map(|mechanic| mechanic.id)
+        .collect()
+}
+
 #[test]
 fn combo_controls_do_not_require_the_finisher() {
     let db = load();
@@ -85,4 +101,23 @@ fn combo_toggle_without_the_finisher_drives_ownership() {
     );
     assert!(!owned.contains_key("temporary_powers.temporary_powers.combo_level_1"));
     assert!(!owned.contains_key("temporary_powers.temporary_powers.combo_level_3"));
+}
+
+#[test]
+fn info_combo_controls_follow_builders_without_the_finisher() {
+    let db = load();
+    let state = build(&["Initial_Strike", "Heavy_Blow"]);
+    let expected = vec![
+        "combo_level_1".to_string(),
+        "combo_level_2".to_string(),
+        "combo_level_3".to_string(),
+    ];
+    for power in ["Initial_Strike", "Heavy_Blow"] {
+        assert_eq!(info_combo_controls(&state, &db, PRIMARY, power), expected);
+    }
+
+    let unrelated = db.resolve_power(SECONDARY, "Active_Defense").unwrap();
+    assert!(coh_data::global_mechanics_for_power(unrelated, &state, &db)
+        .into_iter()
+        .all(|mechanic| mechanic.group.as_deref() != Some("combo-levels")));
 }
