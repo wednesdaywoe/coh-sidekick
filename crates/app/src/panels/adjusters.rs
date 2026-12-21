@@ -115,7 +115,10 @@ pub fn AdjusterBlock(adjusters: PowerAdjusters) -> Element {
     rsx! {
         div { class: "info-adjusters",
             if !adjusters.global_mechanics.is_empty() {
-                MechanicBlock { mechanics: adjusters.global_mechanics.clone() }
+                MechanicBlock {
+                    mechanics: adjusters.global_mechanics.clone(),
+                    compact: true
+                }
             }
             for (name , members) in groups.iter() {
                 AdjusterChoice {

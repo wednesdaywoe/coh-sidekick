@@ -706,7 +706,10 @@ fn CasterStateSections(state: CasterState) -> Element {
         }
         if !state.mechanics.is_empty() {
             h4 { class: "combat-section", "Mechanics" }
-            MechanicBlock { mechanics: state.mechanics.clone() }
+            MechanicBlock {
+                mechanics: state.mechanics.clone(),
+                compact: false
+            }
         }
     }
 }
@@ -809,7 +812,7 @@ fn ModeRow(mode: ModeToggle) -> Element {
 /// Both surfaces pass the same derived list and write through [`set_global_mechanic`], so neither
 /// can become a second, disagreeing state store.
 #[component]
-pub fn MechanicBlock(mechanics: Vec<MechanicToggle>) -> Element {
+pub fn MechanicBlock(mechanics: Vec<MechanicToggle>, compact: bool) -> Element {
     if mechanics.is_empty() {
         return rsx! {};
     }
@@ -823,6 +826,7 @@ pub fn MechanicBlock(mechanics: Vec<MechanicToggle>) -> Element {
                 group,
                 members,
                 siblings: mechanics.clone(),
+                compact,
             }
         }
         for mechanic in mechanics.iter().filter(|m| m.group.is_none()) {
@@ -860,6 +864,7 @@ fn MechanicChoice(
     group: String,
     members: Vec<MechanicToggle>,
     siblings: Vec<MechanicToggle>,
+    compact: bool,
 ) -> Element {
     let session = use_context::<BuildSession>();
     let select = move |siblings: Vec<MechanicToggle>, id: String, on: bool| {
@@ -887,19 +892,33 @@ fn MechanicChoice(
                     {
                         let siblings = siblings.clone();
                         let id = member.id.clone();
+                        let label = mechanic_choice_label(&group, &member.label, compact);
                         rsx! {
                             button {
                                 key: "{member.id}",
                                 class: "combat-choice",
                                 "aria-pressed": member.active,
                                 onclick: move |_| select(siblings.clone(), id.clone(), true),
-                                "{member.label}"
+                                "{label}"
                             }
                         }
                     }
                 }
             }
         }
+    }
+}
+
+/// The Info card's combo-level strip already says “combo levels” above it, so its compact
+/// buttons carry just the level. Build Settings keeps the export's full label.
+fn mechanic_choice_label(group: &str, label: &str, compact: bool) -> String {
+    if compact && group == "combo-levels" {
+        label
+            .strip_prefix("Combo Level ")
+            .unwrap_or(label)
+            .to_string()
+    } else {
+        label.to_string()
     }
 }
 
@@ -1025,5 +1044,21 @@ mod tests {
         assert!(parts.contains(&"Destiny @45s".to_string()), "{parts:?}");
         assert!(parts.contains(&"9 foes".to_string()), "{parts:?}");
         assert!(drift_summary(&CombatContext::default()).is_empty());
+    }
+
+    #[test]
+    fn compact_combo_labels_keep_build_settings_labels_intact() {
+        assert_eq!(
+            mechanic_choice_label("combo-levels", "Combo Level 2", true),
+            "2"
+        );
+        assert_eq!(
+            mechanic_choice_label("combo-levels", "Combo Level 2", false),
+            "Combo Level 2"
+        );
+        assert_eq!(
+            mechanic_choice_label("tidal_power-stacks", "Tidal Power (1 stacks)", true),
+            "Tidal Power (1 stacks)"
+        );
     }
 }
