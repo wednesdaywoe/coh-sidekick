@@ -18,7 +18,7 @@ use crate::panels::branch_view;
 use crate::panels::powers::BuildRole;
 use crate::shell::Db;
 use crate::view::icons;
-use coh_data::PowersetSelection;
+use coh_data::{Enhancement, PowersetSelection, SelectedPower};
 use dioxus::prelude::*;
 
 /// One `<option>`-worth of powerset choice: its id (the `<select>` value), display name, and
@@ -112,6 +112,71 @@ pub fn resolve_set(choices: &[SetChoice], database: &Db, set_id: &str) -> Powers
         name,
         powers: Vec::new(),
     }
+}
+
+/// Carry the old set's picks across into the new one, Mids-style: a pick switches to the new
+/// set's power at the same row index — the row a swap reads as, and the reason it is the index
+/// and not the level that matches, because two powers can share a level (both blast sets open
+/// with two at 1). The pick keeps its toggle; each slotted piece comes along when the new power
+/// accepts it ([`crate::archetype_convert::fits`]), at its own slot index and under the new
+/// power's slot ceiling. A pick with no row in the new set is dropped: there is nothing to
+/// switch to.
+pub fn carry_over(
+    old: &PowersetSelection,
+    new: &PowersetSelection,
+    database: &Db,
+) -> Vec<SelectedPower> {
+    let (Some(old_id), Some(new_id)) = (old.id.as_deref(), new.id.as_deref()) else {
+        return Vec::new();
+    };
+    if old_id == new_id {
+        return Vec::new();
+    }
+    let (Some(old_set), Some(new_set)) = (
+        database.find_powerset(old_id),
+        database.find_powerset(new_id),
+    ) else {
+        return Vec::new();
+    };
+    let sets = database.io_sets.as_ref();
+    let catalog = database.enhancements.as_ref();
+    let mut powers = Vec::new();
+    for pick in &old.powers {
+        let Some(index) = old_set
+            .powers
+            .iter()
+            .position(|power| power.ident() == pick.internal_name)
+        else {
+            continue;
+        };
+        let Some(power) = new_set.powers.get(index) else {
+            continue;
+        };
+        let mut picked = SelectedPower::picked(power.ident(), new_id, power.unlock_level());
+        picked.is_active = pick.is_active;
+        let mut slots: Vec<Option<Enhancement>> = Vec::new();
+        for held in &pick.slots {
+            let Some(piece) = held else {
+                slots.push(None);
+                continue;
+            };
+            if crate::archetype_convert::fits(piece, power, sets, catalog) {
+                slots.push(Some(piece.clone()));
+            }
+        }
+        if let Some(ceiling) = power.max_slots().map(|ceiling| ceiling as usize) {
+            slots.truncate(ceiling);
+        }
+        while slots.last() == Some(&None) {
+            slots.pop();
+        }
+        if slots.is_empty() {
+            slots.push(None);
+        }
+        picked.slots = slots;
+        powers.push(picked);
+    }
+    powers
 }
 
 /// The control itself — the whole of the powerset choice, wrapped by whatever frame the
@@ -289,9 +354,15 @@ pub fn PowersetSelect(
                             return;
                         }
                     }
+                    let old = match role {
+                        BuildRole::Primary => build.read().primary.clone(),
+                        BuildRole::Secondary => build.read().secondary.clone(),
+                    };
                     let selection = resolve_set(&choices, &database, &value);
                     let database = database.clone();
                     session.commit(move |state| {
+                        let mut selection = selection;
+                        selection.powers = carry_over(&old, &selection, &database);
                         match role {
                             BuildRole::Primary => state.primary = selection,
                             BuildRole::Secondary => state.secondary = selection,
@@ -302,5 +373,103 @@ pub fn PowersetSelect(
             },
         }
         }
+    }
+}
+
+#[cfg(test)]
+mod carry_over_tests {
+    use super::*;
+    use coh_data::PowerDatabase;
+    use std::path::PathBuf;
+
+    fn db() -> Db {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../contract/homecoming/bundle.json.gz");
+        Db(std::sync::Arc::new(
+            PowerDatabase::from_gz_bytes(&std::fs::read(path).unwrap()).unwrap(),
+        ))
+    }
+
+    fn piece(stat: &str) -> Enhancement {
+        Enhancement::generic_io(stat, None, 0)
+    }
+
+    fn pick(set: &str, ident: &str, level: u8, slot0: Option<Enhancement>) -> SelectedPower {
+        let mut picked = SelectedPower::picked(ident, set, level);
+        if let Some(piece) = slot0 {
+            picked.slots[0] = Some(piece);
+        }
+        picked
+    }
+
+    #[test]
+    fn a_swapped_set_carries_the_rows_and_the_pieces_that_fit() {
+        let db = db();
+        let mut old = PowersetSelection {
+            id: Some("sentinel/ice-blast".into()),
+            name: "Ice Blast".into(),
+            powers: vec![
+                {
+                    let mut bolt = pick("sentinel/ice-blast", "Ice_Bolt", 1, Some(piece("Damage")));
+                    bolt.is_active = true;
+                    bolt
+                },
+                pick("sentinel/ice-blast", "Ice_Blast", 1, None),
+                pick("sentinel/ice-blast", "Aim", 8, Some(piece("Damage"))),
+            ],
+        };
+        let new = PowersetSelection {
+            id: Some("sentinel/fire-blast".into()),
+            name: "Fire Blast".into(),
+            powers: Vec::new(),
+        };
+        let carried = carry_over(&old, &new, &db);
+        assert_eq!(carried.len(), 3, "every row has a counterpart");
+        // Row for row: the two level-1 powers switch by row, not by level, which is the only
+        // rule that keeps Ice_Blast off Flares.
+        assert_eq!(carried[0].internal_name, "Flares");
+        assert_eq!(carried[0].powerset, "sentinel/fire-blast");
+        assert_eq!(carried[0].level, 1);
+        assert!(carried[0].is_active, "the toggle comes across");
+        assert_eq!(carried[1].internal_name, "Fire_Blast");
+        // A Damage generic IO fits Fire Blast's row 0 and not Aim's, which takes no Damage.
+        assert_eq!(carried[0].slots[0], Some(piece("Damage")));
+        assert_eq!(carried[2].internal_name, "Aim");
+        assert_eq!(carried[2].slots[0], None);
+        let _ = &mut old;
+    }
+
+    #[test]
+    fn a_pick_with_no_row_in_the_new_set_is_dropped() {
+        let db = db();
+        let old = PowersetSelection {
+            id: Some("sentinel/ice-blast".into()),
+            name: "Ice Blast".into(),
+            powers: vec![
+                pick("sentinel/ice-blast", "Ice_Bolt", 1, None),
+                pick("sentinel/ice-blast", "Aim", 8, None),
+            ],
+        };
+        let new = PowersetSelection {
+            id: Some("arachnos-soldier/bane-spider-training".into()),
+            name: "Bane Spider Training".into(),
+            powers: Vec::new(),
+        };
+        let carried = carry_over(&old, &new, &db);
+        assert_eq!(carried.len(), 1, "row 4 has no counterpart in a four-row set");
+        let row0 = db.find_powerset("arachnos-soldier/bane-spider-training").unwrap();
+        assert_eq!(carried[0].internal_name, row0.powers[0].ident());
+    }
+
+    #[test]
+    fn the_same_set_carries_nothing() {
+        let db = db();
+        let old = PowersetSelection {
+            id: Some("sentinel/ice-blast".into()),
+            name: "Ice Blast".into(),
+            powers: vec![pick("sentinel/ice-blast", "Ice_Bolt", 1, None)],
+        };
+        let same = old.clone();
+        assert!(carry_over(&old, &same, &db).is_empty());
     }
 }
