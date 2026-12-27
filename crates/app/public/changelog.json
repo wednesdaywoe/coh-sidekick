@@ -1,5 +1,11 @@
 [
   {
+  "date": "2026-12-27",
+  "items": [
+    {"id": "powerset-swap-carryover", "type": "feat", "message": "Swapping a primary or secondary powerset now carries your picks over: each picked power switches to the new set's power at the same row, and the enhancements that fit the new power come with it."}
+  ]
+  },
+  {
   "date": "2026-12-20",
   "items": [
     {"id": "combo-point-adjustment", "type": "fix", "message": "Sets that use combo systems like Street Justice now have Combo Point adjusters in the infopanel and also under Build Settings."},
