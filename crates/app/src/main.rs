@@ -78,6 +78,7 @@ mod print_sheet;
 mod proc_potential_store;
 mod quickbar;
 mod reorder_menu;
+mod respec_helper;
 mod save_file;
 mod shape;
 mod shell;

@@ -408,6 +408,10 @@ pub fn Shell() -> Element {
     // the state it owns.
     let enhancement_tools_open = use_signal(|| false);
     use_context_provider(|| crate::enhancement_tools::EnhancementToolsOpen(enhancement_tools_open));
+    // The respec helper's open flag. It writes nothing to the build: it reads the build as a
+    // reconstruction order, so the flag is all the state it owns.
+    let respec_helper_open = use_signal(|| false);
+    use_context_provider(|| crate::respec_helper::RespecHelperOpen(respec_helper_open));
     // The powerset comparison's open flag. Like the two above it writes nothing to the build:
     // it projects two powersets the build does not hold against synthetic characters.
     let powerset_compare_open = use_signal(|| false);
@@ -1680,6 +1684,15 @@ pub fn Shell() -> Element {
         // a set's own level range is what bounds a build-wide re-level, and the fork's curves
         // are what say whether relative level means anything here at all.
         crate::enhancement_tools::EnhancementToolsHost {
+            database: match &*db.read() {
+                Some(Ok(database)) => Some(Db(database.clone())),
+                _ => None,
+            },
+        }
+
+        // The respec helper, hosted here for the same reason. It takes the database because
+        // the leveling schedule is what says where each slot lands.
+        crate::respec_helper::RespecHelperHost {
             database: match &*db.read() {
                 Some(Ok(database)) => Some(Db(database.clone())),
                 _ => None,

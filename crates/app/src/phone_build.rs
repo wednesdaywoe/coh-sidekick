@@ -373,6 +373,12 @@ pub fn BuildList(database: Db) -> Element {
             p { class: "phone-job__note",
                 "Tap an empty level to choose its power, or a power to change it. Slots opens a power's slots."
             }
+            button {
+                class: "respec-helper-entry",
+                r#type: "button",
+                onclick: move |_| sheet.set(Some(Sheet::RespecHelper)),
+                "Respec helper"
+            }
             if unplaced > 0 {
                 p { class: "phone-job__fault",
                     "{unplaced} chosen powers fit no level this server grants. Remove them from the Stats tab's Powers panel."

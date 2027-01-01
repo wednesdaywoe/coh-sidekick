@@ -159,6 +159,7 @@ pub enum Surface {
     WhatIf,
     AttackChain,
     PowersetCompare,
+    RespecHelper,
     // Layout
     Grid,
     Quickbar,
@@ -188,7 +189,7 @@ impl Surface {
     /// list cannot silently fall behind the enum — and `help_covers_every_surface` reads this
     /// array, so a surface added here with no topic reds rather than disappearing.
     #[allow(dead_code)] // read by the coverage and symbol tests; that is the whole job.
-    pub const ALL: [Surface; 52] = {
+    pub const ALL: [Surface; 53] = {
         match Surface::Identity {
             Surface::Identity
             | Surface::PowersetSelect
@@ -223,6 +224,7 @@ impl Surface {
             | Surface::WhatIf
             | Surface::AttackChain
             | Surface::PowersetCompare
+            | Surface::RespecHelper
             | Surface::Grid
             | Surface::Quickbar
             | Surface::PanelVisibility
@@ -277,6 +279,7 @@ impl Surface {
             Surface::WhatIf,
             Surface::AttackChain,
             Surface::PowersetCompare,
+            Surface::RespecHelper,
             Surface::Grid,
             Surface::Quickbar,
             Surface::PanelVisibility,
@@ -341,6 +344,7 @@ impl Surface {
             Surface::WhatIf => "panels::what_if::WhatIfHost",
             Surface::AttackChain => "panels::attack_chain::AttackChainHost",
             Surface::PowersetCompare => "powerset_compare::PowersetCompareHost",
+            Surface::RespecHelper => "respec_helper::RespecHelperHost",
             Surface::Grid => "grid::view::GridContainer",
             Surface::Quickbar => "quickbar::Quickbar",
             Surface::PanelVisibility => "panel_visibility::PanelVisibilityHost",
@@ -384,6 +388,7 @@ fn surface_of_tool(tool: ToolId) -> Surface {
         ToolId::EnhancementList => Surface::EnhancementList,
         ToolId::EnhancementTools => Surface::EnhancementTools,
         ToolId::PowersetCompare => Surface::PowersetCompare,
+        ToolId::RespecHelper => Surface::RespecHelper,
         ToolId::CompareSlotting => Surface::CompareSlotting,
         ToolId::Controls => Surface::Controls,
     }
@@ -1105,6 +1110,26 @@ pub const TOPICS: &[Topic] = &[
             "pick",
             "metric",
             "unslotted",
+        ],
+    },
+    Topic {
+        id: "tools-respec-helper",
+        title: "Rebuilding a build after a respec",
+        category: Category::Tools,
+        surface: Surface::RespecHelper,
+        body: "The respec helper walks the build as a reconstruction order: level by level, \
+               the powers to take and every slot grant with the power it lands on, the way \
+               Mids' Respec Helper does it. Brief is the order alone; Detailed adds the \
+               enhancement to slot into each grant. The level spinner sets how far up the \
+               order runs, and opening it never changes the build.",
+        keywords: &[
+            "respec",
+            "rebuild",
+            "order",
+            "level by level",
+            "mids",
+            "helper",
+            "slots",
         ],
     },
     // ---- Layout -------------------------------------------------------------------------

@@ -30,6 +30,8 @@ pub(crate) enum Sheet {
     More,
     /// Choosing the power for one pick level (see [`crate::phone_build::PickSheet`]).
     Pick(u8),
+    /// The respec helper, opened from the Build tab (see [`crate::respec_helper`]).
+    RespecHelper,
 }
 
 /// Which sheet is open, shared by the shell so the build bar can open one too.
@@ -44,6 +46,7 @@ impl Sheet {
             Sheet::Identity => "identity",
             Sheet::More => "more",
             Sheet::Pick(_) => "pick",
+            Sheet::RespecHelper => "respec",
         }
     }
 
@@ -52,6 +55,7 @@ impl Sheet {
             Sheet::Identity => "Build Identity".to_string(),
             Sheet::More => "More".to_string(),
             Sheet::Pick(level) => format!("Level {level}"),
+            Sheet::RespecHelper => "Respec helper".to_string(),
         }
     }
 }
@@ -115,6 +119,11 @@ pub fn MobileNav(
                             if let Some(database) = database.clone() {
                                 crate::phone_build::PickSheet { key: "{level}", level, database }
                             }
+                        },
+                        // The desktop modal's own body in a sheet: the same list, the same
+                        // spinner and toggle, only the shell differs.
+                        Sheet::RespecHelper => rsx! {
+                            crate::respec_helper::RespecHelperBody { database: database.clone() }
                         },
                         Sheet::More => rsx! {
                             FileMenu { database: database.clone(), dataset }

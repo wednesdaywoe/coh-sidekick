@@ -268,6 +268,19 @@ pub fn keyboard() -> Element {
     }
 }
 
+/// Respec helper: a staircase, one tread per level — the order a respec replays.
+pub fn steps() -> Element {
+    rsx! {
+        svg {
+            class: "panel-icon",
+            view_box: "0 0 12 12",
+            "aria-hidden": "true",
+            "focusable": "false",
+            path { d: "M1.6 10.4 H4.6 V7.4 H7.6 V4.4 H10.4" }
+        }
+    }
+}
+
 /// The pin toggle in the quickbar's More menu. One shape for both states, like
 /// [`chevron`]: the head, the shaft and the point are the same geometry either way, and
 /// *filled* is what says the item is on the row.

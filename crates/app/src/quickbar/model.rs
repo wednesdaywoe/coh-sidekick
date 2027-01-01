@@ -105,6 +105,7 @@ pub enum ToolId {
     ProcSources,
     EnhancementList,
     EnhancementTools,
+    RespecHelper,
     PowersetCompare,
     CompareSlotting,
     Controls,
@@ -114,7 +115,7 @@ impl ToolId {
     /// Every variant, in row order. The exhaustive `match` fails to compile when a variant is
     /// added, forcing this list to be extended with it — the same guard [`roster()`]
     /// carries, and for the same reason: a tool missing from here is a tool with no way in.
-    pub const ALL: [ToolId; 11] = {
+    pub const ALL: [ToolId; 12] = {
         match ToolId::Accolades {
             ToolId::Accolades
             | ToolId::SetBonusFinder
@@ -124,6 +125,7 @@ impl ToolId {
             | ToolId::ProcSources
             | ToolId::EnhancementList
             | ToolId::EnhancementTools
+            | ToolId::RespecHelper
             | ToolId::PowersetCompare
             | ToolId::CompareSlotting
             | ToolId::Controls => {}
@@ -137,6 +139,7 @@ impl ToolId {
             ToolId::ProcSources,
             ToolId::EnhancementList,
             ToolId::EnhancementTools,
+            ToolId::RespecHelper,
             ToolId::PowersetCompare,
             ToolId::CompareSlotting,
             ToolId::Controls,
@@ -163,6 +166,7 @@ impl ToolId {
             ToolId::ProcSources => "Proc Sources",
             ToolId::EnhancementList => "Enhancement List",
             ToolId::EnhancementTools => "Enhancement Tools",
+            ToolId::RespecHelper => "Respec Helper",
             ToolId::PowersetCompare => "Compare Powersets",
             ToolId::CompareSlotting => "Compare Slotting",
             ToolId::Controls => "Controls",
@@ -179,6 +183,7 @@ impl ToolId {
             ToolId::ProcSources => "proc-sources",
             ToolId::EnhancementList => "enhancement-list",
             ToolId::EnhancementTools => "enhancement-tools",
+            ToolId::RespecHelper => "respec-helper",
             ToolId::PowersetCompare => "powerset-compare",
             ToolId::CompareSlotting => "compare-slotting",
             ToolId::Controls => "controls",
@@ -198,6 +203,7 @@ impl ToolId {
             ToolId::ProcSources => marks::procs(),
             ToolId::EnhancementList => marks::list(),
             ToolId::EnhancementTools => marks::lift(),
+            ToolId::RespecHelper => marks::steps(),
             ToolId::PowersetCompare => marks::columns(),
             ToolId::CompareSlotting => marks::slotting(),
             ToolId::Controls => marks::keyboard(),

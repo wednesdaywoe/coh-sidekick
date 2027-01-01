@@ -191,6 +191,7 @@ fn ToolLauncher(tool: ToolId, database: Option<crate::shell::Db>) -> Element {
         ToolId::ProcSources => rsx! { ProcSourcesAction {} },
         ToolId::EnhancementList => rsx! { EnhancementListAction {} },
         ToolId::EnhancementTools => rsx! { EnhancementToolsAction { database } },
+        ToolId::RespecHelper => rsx! { RespecHelperAction {} },
         ToolId::PowersetCompare => rsx! { PowersetCompareAction {} },
         ToolId::CompareSlotting => rsx! { CompareSlottingAction {} },
         ToolId::Controls => rsx! { ControlsAction {} },
@@ -734,6 +735,22 @@ fn EnhancementToolsAction(database: Option<crate::shell::Db>) -> Element {
                 Some(n) if n > 0 => rsx! { span { "{ToolId::EnhancementTools.title()} · {n} low" } },
                 _ => rsx! { span { "{ToolId::EnhancementTools.title()}" } },
             }
+        }
+    }
+}
+
+/// Opens the respec helper: the build as a reconstruction order, read-only.
+#[component]
+fn RespecHelperAction() -> Element {
+    let mut open = use_context::<crate::respec_helper::RespecHelperOpen>().0;
+    rsx! {
+        button {
+            class: "quickbar-action",
+            r#type: "button",
+            "aria-pressed": open(),
+            onclick: move |_| open.toggle(),
+            {ToolId::RespecHelper.mark()}
+            span { "{ToolId::RespecHelper.title()}" }
         }
     }
 }
