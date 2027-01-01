@@ -1,5 +1,11 @@
 [
   {
+  "date": "2027-01-01",
+  "items": [
+    {"id": "respec-helper", "type": "feat", "message": "New Respec helper under Tools: the build as a step-by-step reconstruction order — powers to take and slot grants by level, with a Brief/Detailed switch and a respec-level spinner, the way Mids' Respec Helper does it."}
+  ]
+  },
+  {
   "date": "2026-12-27",
   "items": [
     {"id": "powerset-swap-carryover", "type": "feat", "message": "Swapping a primary or secondary powerset now carries your picks over: each picked power switches to the new set's power at the same row, and the enhancements that fit the new power come with it."}
