@@ -2,11 +2,11 @@
   {
   "date": "2027-01-01",
   "items": [
-    {"id": "respec-helper", "type": "feat", "message": "New Respec helper under Tools: the build as a step-by-step reconstruction order — powers to take and slot grants by level, with a Brief/Detailed switch and a respec-level spinner, the way Mids' Respec Helper does it."},
-    {"id": "enh-list-materials-toggle", "type": "feat", "message": "The Enhancement list can now hide the per-piece Invention Table materials lines: a Materials per piece switch in the List view removes them from the list and from Copy the list, and is remembered."},
-    {"id": "click-buff-time", "type": "feat", "message": "Click buffs with stages, like Dark Armor's Obscure Sustenance, now have a Time since cast control on the Info card. Moving it steps through each stage and updates your totals."},
+    {"id": "respec-helper", "type": "feat", "message": "New Respec helper under Tools gives your build as a step-by-step ordered list that covers powers to take and slot grants by level."},
+    {"id": "enh-list-materials-toggle", "type": "feat", "message": "The Enhancement list can now hide the per-piece materials lines with a Materials per piece switch "},
+    {"id": "click-buff-time", "type": "feat", "message": "Click buffs with stages, like Dark Armor's Obscure Sustenance, now have a Time since cast control on the Info card."},
     {"id": "sr-scaling-resistance-row", "type": "fix", "message": "Super Reflexes' Agile, Dodge and Lucky now show their missing-health resistance on the Info card, and point to the Health % setting in Build Settings."},
-    {"id": "scourge-name", "type": "fix", "message": "Corruptor attacks on Homecoming and Brainstorm now label their Scourge damage and say its chance rises as the target's health falls. Other untagged inherent critical rows show the game's own floater name too."},
+    {"id": "scourge-name", "type": "fix", "message": "Corruptor attacks on Homecoming and Brainstorm now label Scourge damage and say its chance rises as the target's health falls."},
     {"id": "rank-clear", "type": "update", "message": "After choosing an enemy rank for a crit-dependent power, the Info card now shows the chosen rank with a clear button."}
   ]
   },
