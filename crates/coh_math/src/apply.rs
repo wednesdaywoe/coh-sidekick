@@ -2095,7 +2095,16 @@ pub fn apply_active_power_bonuses(
         // (AT-FORK-1). The narrowing lives here rather than in the gather because every
         // family below re-reads `power.atoms` off the power itself.
         let narrowed = active.def.for_caster_class(db.class_name_of(archetype));
-        let power: &Power = &narrowed;
+        // A tiered click buff read at a chosen time since cast; no entry borrows untouched.
+        let elapsed = combat
+            .power_time
+            .get(&coh_data::power_address(
+                active.power_set,
+                active.def.internal_name.as_deref().unwrap_or_default(),
+            ))
+            .copied();
+        let timed = crate::power_time::power_at_elapsed(&narrowed, elapsed);
+        let power: &Power = &timed;
         // The per-power stacking input (targets hit / stacks active). `None` — every M3
         // synthetic build bar the stacking probe — is the identity on the linear path and 0
         // targets on the per-target one ([`crate::stacking`]).

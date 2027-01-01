@@ -566,7 +566,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Scrapper"
      ],
      [
@@ -662,7 +662,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -703,7 +712,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -757,7 +775,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",
@@ -9246,7 +9273,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Scrapper"
      ],
      [
@@ -9433,7 +9460,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -9474,7 +9510,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -9528,7 +9573,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",
@@ -12615,7 +12669,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Stalker"
      ],
      [
@@ -12676,7 +12730,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Stalker"
      ],
      [
@@ -12731,7 +12785,16 @@
        "&&",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",
@@ -14006,7 +14069,16 @@
        "&&",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",
@@ -14129,7 +14201,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Stalker"
      ],
      [
@@ -14190,7 +14262,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Stalker"
      ],
      [
@@ -15499,7 +15571,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Scrapper"
      ],
      [
@@ -16024,7 +16096,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -16065,7 +16146,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -16119,7 +16209,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",
@@ -17154,7 +17253,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Scrapper"
      ],
      [
@@ -17678,7 +17777,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -17719,7 +17827,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -17773,7 +17890,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",
@@ -27640,7 +27766,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Scrapper"
      ],
      [
@@ -27784,7 +27910,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -27825,7 +27960,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -27952,7 +28096,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",
@@ -36068,7 +36221,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Scrapper",
       null,
       null,
@@ -36296,7 +36449,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       null,
       null,
       null,
@@ -36350,7 +36503,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       null,
       null,
       null,
@@ -36417,7 +36570,7 @@
       null,
       null,
       null,
-      null,
+      "Scourge",
       null,
       null,
       null,
@@ -41802,7 +41955,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Scrapper"
      ],
      [
@@ -42456,7 +42609,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -42497,7 +42659,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -42551,7 +42722,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",
@@ -43785,7 +43965,7 @@
       null,
       null,
       null,
-      null,
+      "CRITICAL",
       "Class_Scrapper"
      ],
      [
@@ -44439,7 +44619,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -44480,7 +44669,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "CRITICAL"
      ],
      [
       "Damage",
@@ -44534,7 +44732,16 @@
        "eq",
        "&&"
       ],
-      true
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Scourge"
      ],
      [
       "Damage",

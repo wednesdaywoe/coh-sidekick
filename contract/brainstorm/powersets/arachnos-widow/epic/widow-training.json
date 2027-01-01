@@ -415,7 +415,16 @@
       "eq",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "CRITICAL"
     ],
     [
      "Damage",
@@ -738,7 +747,16 @@
       "eq",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "CRITICAL"
     ],
     [
      "Damage",
@@ -1503,7 +1521,16 @@
       "eq",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "CRITICAL"
     ],
     [
      "Damage",
@@ -1831,7 +1858,16 @@
       "eq",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "CRITICAL"
     ],
     [
      "Damage",
@@ -2161,7 +2197,16 @@
       "eq",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "CRITICAL"
     ],
     [
      "Damage",

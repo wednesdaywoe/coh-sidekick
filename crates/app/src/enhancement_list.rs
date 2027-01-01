@@ -88,6 +88,30 @@ use dioxus::prelude::*;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
+/// Whether each crafted piece prints its `Invention Table — ...` materials line in the List view
+/// and in Copy the list. A preference about the reader, kept across reloads on the same
+/// localStorage channel as the other stores; on by default, matching the list as it shipped.
+const KEY_ENH_MATERIALS_PER_PIECE: &str = "sk-enh-materials-per-piece";
+
+fn persist_materials_per_piece(on: bool) {
+    let Ok(json) = serde_json::to_string(&on) else {
+        return;
+    };
+    let js = format!(
+        "try {{ localStorage.setItem({KEY_ENH_MATERIALS_PER_PIECE:?}, {json:?}); }} catch (_) {{}}"
+    );
+    crate::storage::commit(js);
+}
+
+async fn load_materials_per_piece() -> Option<bool> {
+    let js = format!(
+        "try {{ return localStorage.getItem({KEY_ENH_MATERIALS_PER_PIECE:?}); }} catch (_) {{ return null; }}"
+    );
+    let value = document::eval(&js).await.ok()?;
+    let text = value.as_str()?;
+    serde_json::from_str(text).ok()
+}
+
 // ============================================================
 // The list.
 // ============================================================
@@ -576,7 +600,9 @@ fn effective_craft_level(
 ) -> Option<u32> {
     let band = CraftBand::from_boost_index(database.boost_index.as_ref())?;
     // The deferral resolves to the build's level, the way the calc resolves it.
-    let requested = enhancement.level.map_or(character_level, |level| level.get());
+    let requested = enhancement
+        .level
+        .map_or(character_level, |level| level.get());
     match craft_level_for(enhancement, requested, &band, database.io_sets.as_ref()) {
         CraftLevel::At(level) => Some(u32::from(level.get())),
         // A set the dataset does not carry: no band to clamp into, so the piece's own level
@@ -700,11 +726,7 @@ fn material_totals(
             }
             let mut seen: BTreeSet<Vec<(String, i64)>> = BTreeSet::new();
             for route in &item.acquisition {
-                let workshop = route
-                    .workshops
-                    .first()
-                    .map(String::as_str)
-                    .unwrap_or("");
+                let workshop = route.workshops.first().map(String::as_str).unwrap_or("");
                 let is_store = STORE_WORKSHOPS.contains(&workshop);
                 if workshop != "Worktable_Invention" && !is_store {
                     continue;
@@ -717,7 +739,11 @@ fn material_totals(
                 if ing.is_empty() || !seen.insert(ing.clone()) {
                     continue;
                 }
-                let into = if is_store { &mut currency } else { &mut salvage };
+                let into = if is_store {
+                    &mut currency
+                } else {
+                    &mut salvage
+                };
                 for (id, amount) in ing {
                     *into.entry(naming::salvage_name(&id)).or_default() += amount * remaining;
                 }
@@ -834,6 +860,7 @@ impl ShoppingList {
         sections: &[Section],
         shares: &[Vec<usize>],
         with_group: bool,
+        with_routes: bool,
     ) -> String {
         let mut lines: Vec<String> = Vec::new();
         for (section, shares) in sections.iter().zip(shares) {
@@ -857,8 +884,10 @@ impl ShoppingList {
                 lines.push(line);
                 // The routes on screen, under the row they belong to: the copy carries what
                 // is shown, for the reason the clipboard note at the top of this file gives.
-                for route in route_lines(&item.acquisition) {
-                    lines.push(format!("      {route}"));
+                if with_routes {
+                    for route in route_lines(&item.acquisition) {
+                        lines.push(format!("      {route}"));
+                    }
                 }
             }
             lines.push(String::new());
@@ -1058,9 +1087,25 @@ pub struct EnhancementListOpen(pub Signal<bool>);
 #[component]
 pub fn EnhancementListHost(database: Option<Db>) -> Element {
     let mut open = use_context::<EnhancementListOpen>().0;
-    // Held here, above the body, so the order and tab chosen survive closing and reopening.
+    // Held here, above the body, so the order, tab and materials-line preference survive
+    // closing and reopening; the last also survives a reload through localStorage.
     let order = use_signal(ListOrder::default);
     let tab = use_signal(ListTab::default);
+    let mut show_routes = use_signal(|| true);
+    let mut restored = use_signal(|| false);
+    use_future(move || async move {
+        if let Some(saved) = load_materials_per_piece().await {
+            show_routes.set(saved);
+        }
+        restored.set(true);
+    });
+    use_effect(move || {
+        let on = *show_routes.read();
+        if !*restored.read() {
+            return;
+        }
+        persist_materials_per_piece(on);
+    });
     if !open() {
         return rsx! {};
     }
@@ -1070,13 +1115,18 @@ pub fn EnhancementListHost(database: Option<Db>) -> Element {
             title: "Enhancement list".to_string(),
             default_size: (620.0, 680.0),
             on_close: move |_| open.set(false),
-            EnhancementListBody { database, order, tab }
+            EnhancementListBody { database, order, tab, show_routes }
         }
     }
 }
 
 #[component]
-fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Signal<ListTab>) -> Element {
+fn EnhancementListBody(
+    database: Option<Db>,
+    order: Signal<ListOrder>,
+    tab: Signal<ListTab>,
+    mut show_routes: Signal<bool>,
+) -> Element {
     let session = use_context::<BuildSession>();
     let acquired = use_memo(move || session.build.read().enhancement_acquired.clone());
     // The material crosses, off the build like the piece ticks: an order is placed in the game
@@ -1107,7 +1157,10 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
         }
     });
     let acquisition_landed = move || -> Option<Arc<IoAcquisition>> {
-        acquisition.read().as_ref().and_then(|loaded| loaded.clone())
+        acquisition
+            .read()
+            .as_ref()
+            .and_then(|loaded| loaded.clone())
     };
     let list = use_memo(move || match &database {
         Some(database) => {
@@ -1255,6 +1308,7 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                                 &sections,
                                 &shares,
                                 with_group,
+                                show_routes(),
                             );
                             copied.set(Some(crate::clipboard::copy(&text).await));
                         },
@@ -1325,6 +1379,19 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                                     "{option.label()}"
                                 }
                             }
+                            label {
+                                class: "enh-list__option",
+                                title: "Show each piece's Invention Table materials under its row, in the list and in the copy",
+                                input {
+                                    r#type: "checkbox",
+                                    checked: show_routes(),
+                                    onchange: move |evt: Event<FormData>| {
+                                        show_routes.set(evt.checked());
+                                        copied.set(None);
+                                    },
+                                }
+                                span { "Materials per piece" }
+                            }
                         }
 
                         p { class: "enh-list__hint",
@@ -1358,6 +1425,7 @@ fn EnhancementListBody(database: Option<Db>, order: Signal<ListOrder>, tab: Sign
                                             item: item.clone(),
                                             acquired: share,
                                             show_group,
+                                            show_routes: show_routes(),
                                             price: shown_prices.as_ref().and_then(|prices| item.price(prices)),
                                             on_tick: move |key: String| {
                                                 session.commit(move |build| {
@@ -1444,6 +1512,8 @@ fn ItemRow(
     acquired: usize,
     /// Name the row's set beside the piece — the power view, whose headings are powers.
     show_group: bool,
+    /// Whether the row prints its Invention Table route line beneath it (the reader's toggle).
+    show_routes: bool,
     price: Option<RowPrice>,
     on_tick: EventHandler<String>,
     /// The row's key and how many copies it has ticked, to put back.
@@ -1456,7 +1526,7 @@ fn ItemRow(
     // auction figure: the craft with materials and cost, a vendor with currency. Computed
     // here rather than in the rsx, and outside the button so the tick's accessible name
     // stays the row, not the recipe. A finished row draws nothing.
-    let routes = if done {
+    let routes = if done || !show_routes {
         Vec::new()
     } else {
         route_lines(&item.acquisition)
@@ -1694,21 +1764,25 @@ mod tests {
         assert!(common
             .acquisition
             .iter()
-            .any(|route| route
-                .ingredients
-                .contains(&("S_Fortune".to_string(), 1))));
+            .any(|route| route.ingredients.contains(&("S_Fortune".to_string(), 1))));
 
         let special = list
             .items()
             .find(|item| item.key.starts_with("special:"))
             .expect("the special");
-        assert!(special.acquisition.is_empty(), "no Hamidon recipe is stated");
+        assert!(
+            special.acquisition.is_empty(),
+            "no Hamidon recipe is stated"
+        );
 
         let origin = list
             .items()
             .find(|item| item.group == "SO Enhancements")
             .expect("the origin");
-        assert!(origin.acquisition.is_empty(), "no lookup names an origin piece");
+        assert!(
+            origin.acquisition.is_empty(),
+            "no lookup names an origin piece"
+        );
     }
 
     /// An attuned piece carries no craft level to read: it gets the level-1 rows the dataset
@@ -1768,7 +1842,12 @@ mod tests {
             .items()
             .find(|item| item.key.contains("set:absolute_amazement:1"))
             .expect("the attuned Amazement piece");
-        assert_eq!(amazement.acquisition.len(), 1, "{:?}", amazement.acquisition);
+        assert_eq!(
+            amazement.acquisition.len(),
+            1,
+            "{:?}",
+            amazement.acquisition
+        );
         assert_eq!(amazement.acquisition[0].workshops, ["Worktable_Alt"]);
         assert!(amazement.acquisition[0].ingredients.is_empty());
     }
@@ -1882,7 +1961,10 @@ mod tests {
             ingredients: vec![("S_MeritReward".to_string(), 100)],
             cost: vec![],
         };
-        assert_eq!(route_line(&vendor).as_deref(), Some("Merit store — Merit Reward 100"));
+        assert_eq!(
+            route_line(&vendor).as_deref(),
+            Some("Merit store — Merit Reward 100")
+        );
 
         let attunement = IoRoute {
             level: 1,
@@ -1895,7 +1977,11 @@ mod tests {
         assert_eq!(route_line(&attunement), None);
 
         let lines = route_lines(&[craft.clone(), craft.clone(), vendor]);
-        assert_eq!(lines.len(), 2, "a recipe that reads alike is one line: {lines:?}");
+        assert_eq!(
+            lines.len(),
+            2,
+            "a recipe that reads alike is one line: {lines:?}"
+        );
     }
 
     /// The total of what the remaining pieces ask for: each crafted piece's one salvage set —
@@ -2069,7 +2155,15 @@ mod tests {
         let acquired = Acquired::new();
         let sections = list.sections.clone();
         let shares = list.shares(&acquired);
-        let text = list.to_text(&acquired, &Acquired::new(), None, &sections, &shares, false);
+        let text = list.to_text(
+            &acquired,
+            &Acquired::new(),
+            None,
+            &sections,
+            &shares,
+            false,
+            true,
+        );
         assert!(
             !text.contains("Materials"),
             "a build stating no recipe still grew a block: {text}"
@@ -2087,10 +2181,54 @@ mod tests {
         let acquired = Acquired::new();
         let sections = list.sections.clone();
         let shares = list.shares(&acquired);
-        let text = list.to_text(&acquired, &Acquired::new(), None, &sections, &shares, false);
-        let at = text.find("Materials").expect("the Materials block in the copy");
+        let text = list.to_text(
+            &acquired,
+            &Acquired::new(),
+            None,
+            &sections,
+            &shares,
+            false,
+            true,
+        );
+        let at = text
+            .find("Materials")
+            .expect("the Materials block in the copy");
         assert!(text[at..].contains("1 Psionic Threat Report"));
         assert!(text[at..].contains("1 Fortune"));
+    }
+
+    /// The materials-per-piece toggle: off, the copy drops the per-piece Invention Table lines
+    /// while the Materials block still totals them; on, the lines are there.
+    #[test]
+    fn the_copy_can_omit_the_per_piece_routes() {
+        let database = homecoming();
+        let map = acquisition();
+        let build = skif::decode(FILE, &database).expect("decodes").build;
+        let list = ShoppingList::build(&build, &database, Some(&map));
+        let acquired = Acquired::new();
+        let sections = list.sections.clone();
+        let shares = list.shares(&acquired);
+        let with = list.to_text(
+            &acquired,
+            &Acquired::new(),
+            None,
+            &sections,
+            &shares,
+            false,
+            true,
+        );
+        let without = list.to_text(
+            &acquired,
+            &Acquired::new(),
+            None,
+            &sections,
+            &shares,
+            false,
+            false,
+        );
+        assert!(with.contains("Invention Table —"), "{with}");
+        assert!(!without.contains("Invention Table"), "{without}");
+        assert!(without.contains("Materials"), "{without}");
     }
 
     fn row(estimate: Option<i64>) -> Option<PriceRow> {
@@ -2346,7 +2484,10 @@ mod tests {
             .find(|row| row.name == "Fortune")
             .expect("the row");
         assert!(crossed.done);
-        assert_eq!(crossed.count, 1, "the row shows the need, not the over-order");
+        assert_eq!(
+            crossed.count, 1,
+            "the row shows the need, not the over-order"
+        );
     }
 
     /// The cross is the owner's record of an order placed in the game, so a piece's tick does
@@ -2397,10 +2538,13 @@ mod tests {
         bought.insert("Fortune".to_string(), 1);
         let sections = list.sections.clone();
         let shares = list.shares(&acquired);
-        let text = list.to_text(&acquired, &bought, None, &sections, &shares, false);
+        let text = list.to_text(&acquired, &bought, None, &sections, &shares, false, true);
         let at = text.find("Materials").expect("the Materials block");
         let block = &text[at..];
-        assert!(block.contains("x 1 Fortune"), "the cross is missing: {block}");
+        assert!(
+            block.contains("x 1 Fortune"),
+            "the cross is missing: {block}"
+        );
         assert!(
             block.contains("1 Psionic Threat Report"),
             "an open row went missing: {block}"

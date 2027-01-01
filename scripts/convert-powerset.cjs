@@ -1034,7 +1034,7 @@ function _tagGroupContext(template, effect, ancestorRequires = [], ancestorArche
     template._groupRequires = _composeRequires(ancestorRequires, effect.requires_expression);
   }
   if (template._groupTags === undefined) template._groupTags = effect.tags || [];
-  if (template._wornTags === undefined) template._wornTags = _wornTags(effect);
+  if (template._wornTags === undefined) template._wornTags = _wornTags(effect, template);
   if (template._casterArchetypes === undefined) {
     template._casterArchetypes = _childArchetypes(ancestorArchetypes, effect);
   }
@@ -1044,8 +1044,22 @@ function _tagGroupContext(template, effect, ancestorRequires = [], ancestorArche
 // parent and nest the rows under it (Brainstorm's SpinePoison Toxic), so the name reaches
 // the atom. Stops at a redirect: its top groups start clean, since its tags are its own.
 // Variant gating still reads `_groupTags`, the group's own list.
-function _wornTags(effect) {
-  return effect.tags?.length ? effect.tags : (effect._parentTags || []);
+//
+// A damage template whose group wears NO tag still carries the game's floater word in
+// `messages.display_float` (`Scourge` on a Corruptor's inherent-damage row, `CRITICAL` on the
+// untagged inherent rows). For the archetype hit-time tables that is the only place the
+// mechanic is named, so it joins the worn tags there — the verbatim label the game floats, not
+// a proper-noun table of our own. Other tables are left alone: a floater like "SNIPER SHOT"
+// or "Insight!" is feedback, not the name of a damage row.
+function _wornTags(effect, template) {
+  const worn = effect.tags?.length ? effect.tags : (effect._parentTags || []);
+  if (worn.length || !template) return worn;
+  const table = template.table || '';
+  const floater = template.messages && template.messages.display_float;
+  if (typeof floater === 'string' && floater && table.endsWith('InherentDamage')) {
+    return [floater];
+  }
+  return worn;
 }
 
 function _passTagsDown(effect) {

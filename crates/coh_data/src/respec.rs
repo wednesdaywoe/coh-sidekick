@@ -66,7 +66,12 @@ pub fn respec_steps(
             .slots
             .len()
             .saturating_sub(usize::from(pick.inherent_slot_count));
-        for (index, grant) in levels.iter().enumerate().skip(1).take(band_end.saturating_sub(1)) {
+        for (index, grant) in levels
+            .iter()
+            .enumerate()
+            .skip(1)
+            .take(band_end.saturating_sub(1))
+        {
             let Some(grant) = grant else {
                 continue;
             };
@@ -190,7 +195,10 @@ mod tests {
         }
         match &steps[1] {
             RespecStep::Grant { piece, .. } => {
-                assert_eq!(piece.as_ref().map(|p| p.id.as_str()), Some("generic-io-Damage"));
+                assert_eq!(
+                    piece.as_ref().map(|p| p.id.as_str()),
+                    Some("generic-io-Damage")
+                );
             }
             other => panic!("expected a grant, got {other:?}"),
         }

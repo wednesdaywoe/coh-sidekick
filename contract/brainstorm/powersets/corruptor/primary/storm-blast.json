@@ -293,7 +293,16 @@
       "*",
       "<"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -873,7 +882,7 @@
      null,
      null,
      null,
-     null,
+     "Scourge",
      null,
      null,
      null,
@@ -1344,7 +1353,16 @@
       "*",
       "<"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -2205,7 +2223,7 @@
           null,
           null,
           null,
-          null,
+          "Scourge",
           null,
           null,
           [
@@ -4490,7 +4508,16 @@
       "*",
       "<"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -5267,7 +5294,16 @@
       "*",
       "<"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -5763,7 +5799,17 @@
            "Class_Corruptor",
            "eq",
            "&&"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Scourge"
          ],
          [
           "Damage",
@@ -5829,7 +5875,17 @@
            "Class_Corruptor",
            "eq",
            "&&"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Scourge"
          ],
          [
           "GrantPower",
@@ -6375,7 +6431,17 @@
            "Class_Corruptor",
            "eq",
            "&&"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Scourge"
          ],
          [
           "Meta",

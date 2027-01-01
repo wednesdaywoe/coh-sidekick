@@ -144939,7 +144939,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 4,
@@ -145062,7 +145072,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 7,
@@ -145165,7 +145185,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 8,
@@ -145735,7 +145765,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 4,
@@ -145858,7 +145898,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 7,
@@ -145961,7 +146011,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 8,
@@ -185894,7 +185954,17 @@
           "target>",
           "critter",
           "eq"
-         ]
+         ],
+         null,
+         null,
+         null,
+         null,
+         null,
+         null,
+         null,
+         null,
+         null,
+         "CRITICAL"
         ]
        ],
        "recharge": 14,
@@ -191901,7 +191971,7 @@
          null,
          null,
          null,
-         null,
+         "Scourge",
          null,
          null,
          null,
@@ -191963,7 +192033,7 @@
          null,
          null,
          null,
-         null,
+         "Scourge",
          null,
          null,
          null,
@@ -220375,7 +220445,17 @@
         "critter",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Damage",
@@ -220423,7 +220503,17 @@
         "player",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Mez",
@@ -220587,7 +220677,17 @@
         "critter",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Damage",
@@ -220635,7 +220735,17 @@
         "player",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ]
      ],
      "recharge": 0,
@@ -220930,7 +221040,17 @@
         "critter",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Damage",
@@ -220978,7 +221098,17 @@
         "player",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Movement",
@@ -221256,7 +221386,17 @@
         "critter",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Damage",
@@ -221304,7 +221444,17 @@
         "player",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ]
      ],
      "recharge": 0,
@@ -263613,7 +263763,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 4,
@@ -263757,7 +263917,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 3,
@@ -263955,7 +264125,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 15,
@@ -264124,7 +264304,17 @@
         "source>",
         ".9",
         "<"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ]
      ],
      "recharge": 10,
@@ -287645,7 +287835,17 @@
         "critter",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "Scourge"
       ],
       [
        "Damage",
@@ -287693,7 +287893,17 @@
         "player",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "Scourge"
       ]
      ],
      "recharge": 0,
@@ -323330,7 +323540,17 @@
         "source.owner>",
         "Class_Scrapper",
         "eq"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "CRITICAL"
       ],
       [
        "Damage",
@@ -323806,7 +324026,17 @@
         "critter",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "Scourge"
       ],
       [
        "Damage",
@@ -323854,7 +324084,17 @@
         "player",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "Scourge"
       ]
      ],
      "recharge": 0,
@@ -398760,7 +399000,17 @@
         "critter",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Damage",
@@ -398808,7 +399058,17 @@
         "player",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Damage",
@@ -405856,7 +406116,17 @@
         "critter",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Damage",
@@ -405904,7 +406174,17 @@
         "player",
         "eq",
         "&&"
-       ]
+       ],
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "SCOURGE"
       ],
       [
        "Movement",

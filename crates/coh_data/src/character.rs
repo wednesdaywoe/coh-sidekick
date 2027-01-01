@@ -1170,6 +1170,14 @@ pub struct CombatContext {
     /// live dashboard input like [`Self::target_held`]; a pre-field saved build loads empty.
     #[serde(default)]
     pub target_stacks: BTreeMap<String, u32>,
+    /// Seconds since cast to read a tiered click-buff power at, keyed by
+    /// [`power_address`] (`<powerset>:<internalName>`). A live dashboard scrub like
+    /// [`Self::destiny_time`] — what the user is previewing at a stage of a decaying click
+    /// buff (Obscure Sustenance's 10/20/60s bands), not a persisted build-design fact. Absent
+    /// (the default) reads the power at its peak: every timed atom contributes, the prior fixed
+    /// behavior. A saved build predating the field loads with the map empty.
+    #[serde(default)]
+    pub power_time: BTreeMap<String, f64>,
     /// The what-if TEAM-BUFF layer: how much of each stat to pretend a teammate is handing the
     /// build, keyed by the `GlobalBonuses` field name the buff lands in
     /// (`"damage"`, `"toHit"`, `"recharge"`, …) and valued in that field's own units.
@@ -1218,6 +1226,7 @@ impl Default for CombatContext {
             target_is_player: false,
             target_held: false,
             target_stacks: BTreeMap::new(),
+            power_time: BTreeMap::new(),
             what_if_buffs: BTreeMap::new(),
         }
     }

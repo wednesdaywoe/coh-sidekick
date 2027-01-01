@@ -4754,7 +4754,17 @@
            "source.owner>",
            "Class_Scrapper",
            "eq"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "CRITICAL"
          ],
          [
           "GrantPower",
@@ -4882,7 +4892,17 @@
            "source.owner>",
            "Class_Stalker",
            "eq"
-          ]
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "CRITICAL"
          ]
         ]
        }

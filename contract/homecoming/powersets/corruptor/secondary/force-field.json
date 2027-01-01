@@ -2095,7 +2095,16 @@
       "*",
       "<"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Mez",
@@ -4931,7 +4940,16 @@
       "*",
       "<"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Resistance",

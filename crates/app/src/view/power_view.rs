@@ -88,11 +88,9 @@ pub fn view_for(
 ) -> Option<PowerView> {
     let power = resolve_power_def(database, powerset_id, ident)?;
     let projection = projection_for(database, build, totals, powerset_id, ident);
-    Some(PowerView::build(
-        power,
-        projection.as_ref(),
-        totals.damage_ceiling,
-    ))
+    let mut view = PowerView::build(power, projection.as_ref(), totals.damage_ceiling);
+    view.address = Some(coh_data::power_address(powerset_id, ident));
+    Some(view)
 }
 
 /// Resolve the current selection against the current database — the one derivation the
@@ -187,6 +185,10 @@ pub struct DamageView {
     /// How many components are waiting only on a target rank. They are kept out of `unresolved`
     /// because the planner can answer them: the panel offers the rank instead of the gate text.
     pub waiting_on_rank: usize,
+    /// Whether any damage row is gated on the target's rank, whether it is still waiting for a
+    /// rank or has one chosen. Lets the card keep a way to clear a chosen rank after the prompt
+    /// it was picked from has gone.
+    pub rank_dependent: bool,
     /// How many of the situational rows would join the hit if the target were said to be held
     /// (Containment, chiefly). The panel offers that switch beside them.
     pub waiting_on_held: usize,
@@ -398,6 +400,14 @@ impl DamageView {
 pub struct PowerView {
     pub name: String,
     pub internal_name: Option<String>,
+    /// The per-power map key (`<powerset>:<internalName>`) for the live controls that live on
+    /// the build's combat context, set by [`view_for`]. `None` on a view built without its set
+    /// (tests and previews), which is also when those controls are not offered.
+    pub address: Option<String>,
+    /// The scrub stops of a tiered click buff (`0` plus each distinct positive duration), when
+    /// this power is one; `None` for everything else. Read from the raw definition so the
+    /// control is offered before any time is chosen.
+    pub tiered_stops: Option<Vec<f64>>,
     /// The def's `icon` FILENAME, not a resolved URL — the same field the picked card and the
     /// Available rail read. Kept as the export states it so the URL stays derived at render
     /// (`view::icons`), which is the rule that module opens with.
@@ -537,6 +547,8 @@ impl PowerView {
         PowerView {
             name: power.name.clone(),
             internal_name: power.internal_name.clone(),
+            address: None,
+            tiered_stops: coh_math::power_time::tiered_buff_stops(power),
             icon: string_field("icon"),
             short_help,
             description: string_field("description")
@@ -858,6 +870,16 @@ fn damage_view(
             .iter()
             .filter(|unresolved| unresolved.waits_on_rank)
             .count(),
+        rank_dependent: damage
+            .unresolved
+            .iter()
+            .any(|unresolved| unresolved.waits_on_rank)
+            || damage.components.iter().any(|component| {
+                component
+                    .gate
+                    .as_deref()
+                    .is_some_and(gate_reads_target_rank)
+            }),
         waiting_on_held: damage
             .unresolved
             .iter()
@@ -917,17 +939,47 @@ fn damage_delta(base: f64, r#final: f64) -> Option<String> {
     ))
 }
 
+/// Whether a gate's token text reads the target's rank (`arch target>`). Kept token-wise so an
+/// attribute merely containing the word cannot match.
+fn gate_reads_target_rank(gate: &str) -> bool {
+    let tokens: Vec<&str> = gate.split_whitespace().collect();
+    tokens
+        .windows(2)
+        .any(|pair| pair[0] == "arch" && (pair[1] == "target>" || pair[1] == "Target>"))
+}
+
 /// Why a component sits outside the total: a roll it has to win, or the export shipping it
 /// inert. Stated on the row itself, because a damage number a reader cannot tell apart from a
 /// certain one is worse than no row.
+///
+/// A gate reading the TARGET's health (`kHitPoints% target>`, Scourge) adds its plain-words
+/// condition: the result is not a roll the planner can show a percentage for, because the
+/// target's health was never said, but the reader is owed the reason it is situational.
 fn conditional_note(component: &DamageComponent) -> String {
+    let mut parts: Vec<String> = Vec::new();
     match component.application {
-        DamageApplication::Always => String::new(),
-        DamageApplication::Chance(probability) => {
-            format!("{}% chance", format_precision(probability * 100.0, 1))
-        }
-        DamageApplication::Dormant => "inactive".to_string(),
+        DamageApplication::Always => {}
+        DamageApplication::Chance(probability) => parts.push(format!(
+            "{}% chance",
+            format_precision(probability * 100.0, 1)
+        )),
+        DamageApplication::Dormant => parts.push("inactive".to_string()),
     }
+    if let Some(gate) = component.gate.as_deref() {
+        let tokens: Vec<&str> = gate.split_whitespace().collect();
+        let target_health = tokens
+            .windows(2)
+            .any(|pair| pair[0] == "kHitPoints%" && (pair[1] == "target>" || pair[1] == "Target>"));
+        if target_health {
+            let note = if tokens.contains(&"rand") {
+                "chance rises as target health falls"
+            } else {
+                "depends on target health"
+            };
+            parts.push(note.to_string());
+        }
+    }
+    parts.join(" · ")
 }
 
 /// The mechanic a component belongs to, as the game names it — the effect group's authored tags,
@@ -1161,16 +1213,20 @@ fn effect_row(granted: &GrantedMagnitude) -> EffectRow {
         key: granted.row_key.clone(),
         label,
         token: StatFamily::for_effect(&granted.effect_key, granted.category).token(),
-        magnitude: match granted.quantity {
-            GrantedQuantity::MezDuration { magnitude } => {
-                Some(format!("Mag {}", format_precision(magnitude, 1)))
+        magnitude: if granted.scales_with_health {
+            Some("scales with Health % in Build Settings".to_string())
+        } else {
+            match granted.quantity {
+                GrantedQuantity::MezDuration { magnitude } => {
+                    Some(format!("Mag {}", format_precision(magnitude, 1)))
+                }
+                GrantedQuantity::Value
+                | GrantedQuantity::MezMagnitude
+                | GrantedQuantity::MezExpression
+                | GrantedQuantity::MezConstant
+                | GrantedQuantity::MezUnstated
+                | GrantedQuantity::Distance => None,
             }
-            GrantedQuantity::Value
-            | GrantedQuantity::MezMagnitude
-            | GrantedQuantity::MezExpression
-            | GrantedQuantity::MezConstant
-            | GrantedQuantity::MezUnstated
-            | GrantedQuantity::Distance => None,
         },
         // The effective duration, when the engine row carries one and the tier is not already
         // the seconds. `MezDuration` rows are excluded by the engine itself (their tier IS the

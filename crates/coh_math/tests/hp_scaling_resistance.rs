@@ -70,3 +70,27 @@ fn super_reflexes_scaling_resistance_skips_toxic_and_psionic_in_pve() {
     assert_eq!(full.res_psionic, hurt.res_psionic);
     assert!(hurt.res_smashing > full.res_smashing);
 }
+
+#[test]
+fn super_reflexes_scaling_resistance_has_a_display_row() {
+    let db = load(DatasetId::Homecoming);
+    let rows = |health: f64| {
+        let totals = coh_math::recalculate(&super_reflexes(&db, &["Agile"], health), &db);
+        totals
+            .power_projection
+            .iter()
+            .find(|p| p.power_internal_name == "Agile")
+            .expect("Agile projection")
+            .granted_magnitudes
+            .iter()
+            .filter(|row| row.scales_with_health)
+            .cloned()
+            .collect::<Vec<_>>()
+    };
+    let full = rows(100.0);
+    let hurt = rows(0.0);
+    assert!(!full.is_empty() && !hurt.is_empty());
+    assert!(full.iter().all(|row| row.value.base.abs() < 1e-9));
+    assert!(hurt.iter().all(|row| (row.value.base - 20.0).abs() < 1e-6));
+    assert!(full.iter().all(|row| row.effect_key == "resistance"));
+}

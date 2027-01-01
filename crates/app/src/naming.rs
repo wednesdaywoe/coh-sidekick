@@ -220,10 +220,19 @@ mod tests {
         assert_eq!(salvage_name("S_MutantDNAStrand"), "Mutant DNA Strand");
         assert_eq!(salvage_name("S_PVPMerit"), "PVP Merit");
         assert_eq!(salvage_name("S_AlchemicalSIlver"), "Alchemical Silver");
-        assert_eq!(salvage_name("S_BlackBloodoftheEarth"), "Black Blood of the Earth");
+        assert_eq!(
+            salvage_name("S_BlackBloodoftheEarth"),
+            "Black Blood of the Earth"
+        );
         assert_eq!(salvage_name("NoPrefixHere"), "NoPrefixHere");
         assert_eq!(workshop_label("Worktable_Invention"), "Invention Table");
-        assert_eq!(workshop_label("Worktable_VigilanteMerit"), "Vigilante Merit store");
-        assert_eq!(workshop_label("Worktable_SomewhereNew"), "Worktable_SomewhereNew");
+        assert_eq!(
+            workshop_label("Worktable_VigilanteMerit"),
+            "Vigilante Merit store"
+        );
+        assert_eq!(
+            workshop_label("Worktable_SomewhereNew"),
+            "Worktable_SomewhereNew"
+        );
     }
 }

@@ -108,12 +108,8 @@ pub fn RespecHelperBody(database: Option<Db>) -> Element {
 }
 
 #[component]
-fn RespecStepRow(
-    step: RespecStep,
-    database: Option<Db>,
-    detailed: bool,
-) -> Element {
-    let (level, line, piece) = match &step {
+fn RespecStepRow(step: RespecStep, database: Option<Db>, detailed: bool) -> Element {
+    let (_level, line, piece) = match &step {
         RespecStep::Take {
             level,
             powerset,
@@ -121,7 +117,10 @@ fn RespecStepRow(
             piece,
         } => (
             *level,
-            format!("Level {level}: {}", power_name(&database, powerset, internal_name)),
+            format!(
+                "Level {level}: {}",
+                power_name(&database, powerset, internal_name)
+            ),
             piece,
         ),
         RespecStep::Grant {

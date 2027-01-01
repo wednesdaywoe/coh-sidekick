@@ -226,7 +226,16 @@
       "eq",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -458,7 +467,16 @@
       "eq",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -701,7 +719,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -998,7 +1025,16 @@
       "eq",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -1218,7 +1254,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -1786,7 +1831,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -2369,7 +2423,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -3119,7 +3182,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",

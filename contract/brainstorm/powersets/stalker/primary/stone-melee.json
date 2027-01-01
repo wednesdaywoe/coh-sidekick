@@ -2252,7 +2252,16 @@
         "&&",
         "&&"
        ],
-       true
+       true,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "ASSASSIN STRIKE"
       ],
       [
        "Damage",
@@ -2751,7 +2760,16 @@
         "&&",
         "&&"
        ],
-       true
+       true,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "ASSASSIN STRIKE"
       ],
       [
        "Damage",

@@ -196,6 +196,11 @@ pub struct GrantedMagnitude {
     /// so `false` here means "no self mark", not "foe-facing": a self-only power's buffs are
     /// reader-facing by the power's own targeting, which no row field states.
     pub caster_facing: bool,
+    /// This row was resolved from an HP-scaling Expression atom (`kHitPoints% source>`, chiefly
+    /// Super Reflexes' missing-health resistance) rather than from a fixed bag value. The view
+    /// uses the mark to explain why the number is what it is: the value follows Build Settings
+    /// Health %, not a slot.
+    pub scales_with_health: bool,
 }
 
 // ---------------------------------------------------------------------------
@@ -2202,6 +2207,7 @@ pub fn resolve_display_bag(
                 // source template that the source template does not say.
                 ignores_strength: ignores_strength(collapsed_source(value, config)),
                 caster_facing: states_self(value),
+                scales_with_health: false,
             });
             continue;
         }
@@ -2266,6 +2272,7 @@ pub fn resolve_display_bag(
             duration: recorded_duration(effects, bag_key, quantity),
             ignores_strength: unenhanceable,
             caster_facing,
+            scales_with_health: false,
         });
 
         // The same buff or debuff applied again at a different length (Inner Light's 10s burst
@@ -2303,6 +2310,7 @@ pub fn resolve_display_bag(
                     ignores_strength: unenhanceable,
                     // The variant clones its parent's value, stamp included.
                     caster_facing,
+                    scales_with_health: false,
                 });
             }
         }
@@ -2432,6 +2440,7 @@ fn push_expanded_rows(
             duration: None,
             ignores_strength: unenhanceable,
             caster_facing,
+            scales_with_health: false,
         });
     };
 

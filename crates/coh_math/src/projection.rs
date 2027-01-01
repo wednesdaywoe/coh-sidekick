@@ -21,12 +21,13 @@
 //! The beta `powerProjectionParity` test grades the whole block against those TS calculators
 //! over each fork's corpus.
 
+use crate::appliers::hp_scaling_resource::hp_scaling_resistance_value;
 use crate::apply::{power_enhancement, PowerBreakdownSource};
 use crate::damage::{resolve_power_damage, PowerDamage};
 use crate::enhancement::EnhancementBonuses;
 use crate::expr::{SourceContext, TargetIdentity, CURRENT_TO_HIT, HIDE_METER};
 use crate::gather::PowerSourceKind;
-use crate::granted::{resolve_granted_magnitudes, GrantedMagnitude};
+use crate::granted::{resolve_granted_magnitudes, GrantedMagnitude, GrantedQuantity};
 use crate::incarnates::AlphaEnhancement;
 use crate::perma::{calculate_perma_info, is_perma_eligible, PermaInfo};
 use crate::totals::{CalcError, GlobalBonuses};
@@ -510,7 +511,13 @@ fn project_one(
     // mode-gated contributions are merged in (PROD6C-3k). Only the slotting above and the perma
     // tracker below stay keyed to the base power, as both beta surfaces keep them.
     let effective = crate::effective::effective_power(power, state, gate, db);
-    let shown = effective.as_ref();
+    let elapsed = state
+        .combat
+        .power_time
+        .get(&coh_data::power_address(powerset, internal_name))
+        .copied();
+    let timed = crate::power_time::power_at_elapsed(effective.as_ref(), elapsed);
+    let shown = timed.as_ref();
 
     // `StrengthsDisallowed RechargeTime` drops slotted and global recharge alike,
     // `GlobalStrengthsDisallowed` only the global — the pair perma reads too. Stripped here so
@@ -641,6 +648,16 @@ fn project_one(
     if !has_hit_roll {
         granted_magnitudes.retain(|row| row.effect_key != "accuracy");
     }
+    append_health_scaling_resistance(
+        shown,
+        archetype,
+        level,
+        &state.combat,
+        &enhancement,
+        db,
+        errors,
+        &mut granted_magnitudes,
+    );
 
     // Damage reads the SHOWN power for the same reason every tier above does — a snipe fired
     // in combat is a different attack — and the build's chosen target, which its atoms' gates
@@ -681,6 +698,71 @@ fn project_one(
         damage,
         distance_bands,
     })
+}
+
+/// The HP-scaling resistance a power grants at the build's current Health % (Super Reflexes'
+/// Agile/Dodge/Lucky, Teamwork's Foresight), as display rows. The totals pass already applies
+/// the same reader; the projection had no row for it because its `scale` is zero on
+/// `Melee_Ones`, so the ordinary resistance bag read skipped it. Pushed here, with the same
+/// `resistance_<type>` keys ordinary resistance rows use so the by-type fold merges them.
+#[allow(clippy::too_many_arguments)]
+fn append_health_scaling_resistance(
+    power: &Power,
+    archetype: &str,
+    level: i32,
+    combat: &coh_data::CombatContext,
+    enhancement: &EnhancementBonuses,
+    db: &PowerDatabase,
+    errors: &mut Vec<CalcError>,
+    rows: &mut Vec<GrantedMagnitude>,
+) {
+    let Some(config) = crate::effect_registry::lookup("resistance") else {
+        return;
+    };
+    let base_rows = hp_scaling_resistance_value(power, archetype, level, combat, 1.0, db, errors);
+    if base_rows.is_empty() {
+        return;
+    }
+    let strength = 1.0 + enhancement.get("resistance");
+    let enhanced_rows = if (strength - 1.0).abs() > 1e-12 {
+        hp_scaling_resistance_value(power, archetype, level, combat, strength, db, errors)
+    } else {
+        Vec::new()
+    };
+    let enhanced_by_type: HashMap<&str, f64> = enhanced_rows
+        .iter()
+        .map(|(ty, fraction)| (ty.as_str(), *fraction))
+        .collect();
+    for (ty, fraction) in base_rows {
+        let base = fraction * 100.0;
+        let enhanced = enhanced_by_type
+            .get(ty.as_str())
+            .map_or(base, |f| f * 100.0);
+        let ignores_strength = (enhanced - base).abs() <= 1e-9;
+        rows.push(GrantedMagnitude {
+            row_key: format!("resistance_{ty}"),
+            effect_key: "resistance".to_string(),
+            label: format!(
+                "{}: {}",
+                config.label,
+                crate::effect_registry::type_label(&ty)
+            ),
+            category: config.category,
+            format: config.format,
+            priority: config.priority,
+            value: ThreeTier {
+                base,
+                enhanced,
+                r#final: enhanced,
+            },
+            quantity: GrantedQuantity::Value,
+            by_type_label: None,
+            duration: None,
+            ignores_strength,
+            caster_facing: false,
+            scales_with_health: true,
+        });
+    }
 }
 
 /// Project every selected power's non-DPS execution + perma values, plus any `extra` ref the

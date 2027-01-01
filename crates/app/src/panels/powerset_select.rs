@@ -456,8 +456,14 @@ mod carry_over_tests {
             powers: Vec::new(),
         };
         let carried = carry_over(&old, &new, &db);
-        assert_eq!(carried.len(), 1, "row 4 has no counterpart in a four-row set");
-        let row0 = db.find_powerset("arachnos-soldier/bane-spider-training").unwrap();
+        assert_eq!(
+            carried.len(),
+            1,
+            "row 4 has no counterpart in a four-row set"
+        );
+        let row0 = db
+            .find_powerset("arachnos-soldier/bane-spider-training")
+            .unwrap();
         assert_eq!(carried[0].internal_name, row0.powers[0].ident());
     }
 

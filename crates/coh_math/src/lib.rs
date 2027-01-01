@@ -29,6 +29,7 @@ pub mod incarnates;
 pub mod inherents;
 pub mod movement;
 pub mod perma;
+pub mod power_time;
 pub mod proc_potential;
 pub mod procs;
 pub mod projection;

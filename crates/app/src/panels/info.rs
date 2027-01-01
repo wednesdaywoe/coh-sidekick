@@ -10,6 +10,7 @@
 
 use crate::build_session::BuildSession;
 use crate::panels::adjusters::{AdjusterBlock, PowerAdjusters};
+use crate::panels::incarnate_readout::secs;
 use crate::panels::slotted_procs::{SlottedProcBlock, SlottedProcRow};
 use crate::panels::stats::BuildTotals;
 use crate::pinned_powers::PermaTrackButton;
@@ -170,7 +171,10 @@ pub fn PowerViewCard(
         false => view.headline_rows.clone(),
     };
     let has_numbers = view.damage.is_some() || !view.sections.is_empty();
-    let has_settings = has_numbers || !adjusters.is_empty();
+    let time_control = pin_controls
+        .then(|| view.address.clone().zip(view.tiered_stops.clone()))
+        .flatten();
+    let has_settings = has_numbers || !adjusters.is_empty() || time_control.is_some();
 
     rsx! {
         div { class: "info-power",
@@ -223,6 +227,9 @@ pub fn PowerViewCard(
                     }
                     if has_numbers {
                         BreakdownSwitch {}
+                    }
+                    if let Some((address, stops)) = time_control.clone() {
+                        PowerTimeRow { address, stops }
                     }
                     if !adjusters.is_empty() {
                         AdjusterBlock { adjusters: adjusters.clone() }
@@ -534,6 +541,104 @@ pub fn PowerTooltipCard(view: PowerView, slotted_procs: Vec<SlottedProcRow>) -> 
     }
 }
 
+/// A tiered click buff's decay scrub: the stops are the peak (`0`) and each distinct positive
+/// duration its timed atoms carry (Obscure Sustenance: `Peak · 10s · 20s · 60s`). Choosing a
+/// time writes the same live map the engine and projection read, so the card rows and the
+/// dashboard both re-resolve at the chosen stage; Peak clears the entry.
+#[component]
+fn PowerTimeRow(address: String, stops: Vec<f64>) -> Element {
+    let session = use_context::<BuildSession>();
+    let chosen = session
+        .build
+        .read()
+        .combat
+        .power_time
+        .get(&address)
+        .copied();
+    let total = stops.last().copied().unwrap_or(0.0);
+    let shown = chosen.unwrap_or(0.0).min(total);
+    let expired = total > 0.0 && shown >= total;
+    let slider_address = address.clone();
+    let slider_stops = stops.clone();
+    rsx! {
+        div { class: "info-time",
+            div { class: "info-time__head",
+                span { class: "info-time__label",
+                    "Time since cast: "
+                    if chosen.is_none() {
+                        "Peak"
+                    } else {
+                        "{secs(shown)}"
+                    }
+                    if expired {
+                        span { class: "info-time__hint", "expired" }
+                    }
+                }
+            }
+            div { class: "slider info-time__slider",
+                input {
+                    r#type: "range",
+                    min: "0",
+                    max: "{total}",
+                    step: "0.5",
+                    value: "{shown}",
+                    "aria-label": "Seconds since this power was cast",
+                    onchange: move |evt: Event<FormData>| {
+                        let Ok(raw) = evt.value().parse::<f64>() else {
+                            return;
+                        };
+                        let next = coh_math::power_time::snap_buff_time(raw.min(total), &slider_stops);
+                        let address = slider_address.clone();
+                        session.commit(move |s| {
+                            if next <= 0.0 {
+                                s.combat.power_time.remove(&address);
+                            } else {
+                                s.combat.power_time.insert(address.clone(), next);
+                            }
+                        });
+                    },
+                }
+            }
+            div { class: "combat-stops info-time__stops",
+                for stop in stops.iter().copied() {
+                    {
+                        let is_peak = stop == 0.0;
+                        let active = if is_peak {
+                            chosen.is_none()
+                        } else {
+                            chosen == Some(stop)
+                        };
+                        let label = if is_peak {
+                            "Peak".to_string()
+                        } else {
+                            secs(stop)
+                        };
+                        let address = address.clone();
+                        rsx! {
+                            button {
+                                key: "{stop}",
+                                class: if active { "combat-stop is-active" } else { "combat-stop" },
+                                r#type: "button",
+                                onclick: move |_| {
+                                    let address = address.clone();
+                                    session.commit(move |s| {
+                                        if is_peak {
+                                            s.combat.power_time.remove(&address);
+                                        } else {
+                                            s.combat.power_time.insert(address.clone(), stop);
+                                        }
+                                    });
+                                },
+                                {label}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// The damage block — what this power deals against the build's chosen target.
 ///
 /// Four groups, never merged. The certain rows and their total are what every landed hit
@@ -696,7 +801,15 @@ fn DamageBlock(
                     RankPrompt {
                         count: damage.waiting_on_rank,
                         options: rank_options.clone(),
-                        chosen: target_class,
+                        chosen: target_class.clone(),
+                    }
+                }
+                if damage.rank_dependent {
+                    if let Some(chosen) = target_class.as_deref() {
+                        RankChip {
+                            options: rank_options.clone(),
+                            chosen: chosen.to_string(),
+                        }
                     }
                 }
                 for (index , note) in damage.unresolved.iter().enumerate() {
@@ -907,6 +1020,37 @@ fn RankPrompt(
                 for option in options {
                     option { value: "{option.class}", "{option.label}" }
                 }
+            }
+        }
+    }
+}
+
+/// The chosen target rank once the rank prompt has served its purpose: a compact chip on the
+/// card with a clear control, so a rank picked for a crit-dependent power can be put back to
+/// `Unspecified` here as well as in Build Settings.
+#[component]
+fn RankChip(options: Vec<crate::panels::combat::TargetOption>, chosen: String) -> Element {
+    let session = use_context::<crate::build_session::BuildSession>();
+    let label = options
+        .iter()
+        .find(|option| option.class == chosen)
+        .map_or(chosen.as_str(), |option| option.label.as_str())
+        .to_string();
+    rsx! {
+        div { class: "info-rank info-rank--chip",
+            span { class: "info-rank__chip-label",
+                "Enemy rank: "
+                span { class: "info-rank__chip-value", "{label}" }
+            }
+            button {
+                class: "info-rank__clear",
+                r#type: "button",
+                "aria-label": "Clear enemy rank",
+                title: "Clear the enemy rank",
+                onclick: move |_| {
+                    session.commit(|s| s.combat.target_class = None);
+                },
+                "✕"
             }
         }
     }

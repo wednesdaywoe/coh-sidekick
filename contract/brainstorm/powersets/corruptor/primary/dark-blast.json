@@ -153,7 +153,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -381,7 +390,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -1120,7 +1138,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -1903,7 +1930,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -2152,7 +2188,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Mez",
@@ -2427,7 +2472,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -2690,7 +2744,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",

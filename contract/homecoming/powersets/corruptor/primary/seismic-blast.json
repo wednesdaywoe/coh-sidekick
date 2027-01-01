@@ -632,7 +632,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -1337,7 +1346,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -2480,7 +2498,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -4050,7 +4077,16 @@
       "<",
       "&&"
      ],
-     true
+     true,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Scourge"
     ],
     [
      "Damage",
@@ -5454,7 +5490,7 @@
           null,
           null,
           null,
-          null,
+          "Scourge",
           null,
           null,
           [

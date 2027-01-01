@@ -204,6 +204,7 @@ pub fn Combat(database: Option<Db>) -> Element {
         // what stops a simulated number sitting among the build's real combat state. Bound to
         // `_` for the same reason as the fields above.
         what_if_buffs: _,
+        power_time: _,
     } = session.build.read().combat.clone();
 
     // One derivation per (database, build) change: it walks the build's powers and their sets.

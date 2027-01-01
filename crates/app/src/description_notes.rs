@@ -34,7 +34,11 @@ mod tests {
         let claimed = "…Disorients, Holds, Immobilizes, Knockbacks and more, are all improved.";
         assert!(note_for(Some("Power_Boost"), claimed).is_some());
         assert!(
-            note_for(Some("Power_Boost"), "Disorients, Holds, Immobilizes and more.").is_none(),
+            note_for(
+                Some("Power_Boost"),
+                "Disorients, Holds, Immobilizes and more."
+            )
+            .is_none(),
             "a text that dropped the claim kept the note"
         );
         assert!(note_for(Some("Dual_Wield"), claimed).is_none());
@@ -59,11 +63,19 @@ mod tests {
                 .to_string()
         };
         assert!(
-            note_for(Some("Power_Boost"), &description("blaster/energy-manipulation")).is_some(),
+            note_for(
+                Some("Power_Boost"),
+                &description("blaster/energy-manipulation")
+            )
+            .is_some(),
             "the blaster's text claims Knockback and drew no note"
         );
         assert!(
-            note_for(Some("Power_Boost"), &description("dominator/energy-assault")).is_none(),
+            note_for(
+                Some("Power_Boost"),
+                &description("dominator/energy-assault")
+            )
+            .is_none(),
             "the dominator's text lists no Knockback but grew a note"
         );
     }
